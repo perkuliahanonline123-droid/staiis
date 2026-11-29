@@ -144,16 +144,25 @@
       border-color: #fca5a5;
       color: #b91c1c;
     }
-    .age-card .age-title {
-      font-size: 0.78rem;
+    .age-row {
+      margin-bottom: 6px;
+    }
+    .age-row:last-child {
+      margin-bottom: 0;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(0,0,0,0.12);
+    }
+    .age-title {
+      font-size: 0.74rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.03em;
-      margin-bottom: 3px;
+      opacity: 0.85;
     }
-    .age-card .age-value {
-      font-size: 1.05rem;
+    .age-value {
+      font-size: 0.98rem;
       font-weight: 700;
+      margin-top: 2px;
     }
     .lock-badge {
       display: inline-block;
@@ -180,7 +189,7 @@
       padding: 9px 11px;
       border: 1px solid #d1d5db;
       border-radius: 7px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       text-transform: uppercase;
       background-color: #f3f4f6;
       color: #111827;
@@ -219,7 +228,7 @@
 <div class="container">
   <div class="header">
     <h2>Scan & Arsip KTP Otomatis</h2>
-    <p>Batas usia maksimal pendaftar adalah 22 tahun</p>
+    <p id="subHeaderInfo">Batas usia maksimal pendaftar adalah 22 tahun per 1 Juli</p>
   </div>
 
   <div class="action-grid">
@@ -243,8 +252,14 @@
   <div id="statusBox" class="status-box"></div>
 
   <div id="ageCard" class="age-card">
-    <div class="age-title">Usia Saat Ini</div>
-    <div id="ageValue" class="age-value">-</div>
+    <div class="age-row">
+      <div class="age-title">Usia Saat Ini</div>
+      <div id="ageCurrentValue" class="age-value">-</div>
+    </div>
+    <div class="age-row">
+      <div id="ageCutoffTitle" class="age-title">Usia Patokan Per 1 Juli</div>
+      <div id="ageCutoffValue" class="age-value">-</div>
+    </div>
   </div>
 
   <div class="lock-badge">🔒 Data terbaca otomatis dan terkunci (tidak dapat diedit)</div>
@@ -315,20 +330,19 @@
         <input type="text" id="status_perkawinan" readonly>
       </div>
       <div class="form-group">
-        <label for="pekerjaan">Pekerjaan</label>
-        <input type="text" id="pekerjaan" readonly>
-      </div>
-    </div>
-
-    <div class="row-2">
-      <div class="form-group">
         <label for="kewarganegaraan">Kewarganegaraan</label>
         <input type="text" id="kewarganegaraan" readonly>
       </div>
-      <div class="form-group">
-        <label for="berlaku_hingga">Berlaku Hingga</label>
-        <input type="text" id="berlaku_hingga" readonly>
-      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="pekerjaan">Pekerjaan</label>
+      <input type="text" id="pekerjaan" readonly>
+    </div>
+
+    <div class="form-group">
+      <label for="berlaku_hingga">Berlaku Hingga</label>
+      <input type="text" id="berlaku_hingga" readonly>
     </div>
 
     <button type="button" id="btnReset" class="btn btn-reset">Reset / Scan KTP Lain</button>
@@ -338,15 +352,18 @@
 <script>
   const GAS_URL = 'https://script.google.com/macros/s/AKfycbxJUSKkzN6Fxmcop515yaIY5kBTUK_NukMFNbWldDigGG_LAPZifOntHEunKaaGV2jwfQ/exec';
 
-  const inputKamera = document.getElementById('inputKamera');
-  const inputUpload = document.getElementById('inputUpload');
-  const previewWrap = document.getElementById('previewWrap');
-  const previewImg  = document.getElementById('previewImg');
-  const statusBox   = document.getElementById('statusBox');
-  const ageCard     = document.getElementById('ageCard');
-  const ageValue    = document.getElementById('ageValue');
-  const formKTP     = document.getElementById('formKTP');
-  const btnReset    = document.getElementById('btnReset');
+  const inputKamera     = document.getElementById('inputKamera');
+  const inputUpload     = document.getElementById('inputUpload');
+  const previewWrap     = document.getElementById('previewWrap');
+  const previewImg      = document.getElementById('previewImg');
+  const statusBox       = document.getElementById('statusBox');
+  const ageCard         = document.getElementById('ageCard');
+  const ageCurrentValue = document.getElementById('ageCurrentValue');
+  const ageCutoffTitle  = document.getElementById('ageCutoffTitle');
+  const ageCutoffValue  = document.getElementById('ageCutoffValue');
+  const subHeaderInfo   = document.getElementById('subHeaderInfo');
+  const formKTP         = document.getElementById('formKTP');
+  const btnReset        = document.getElementById('btnReset');
 
   let timerInterval = null;
 
@@ -355,6 +372,13 @@
     'gol_darah', 'alamat', 'rt_rw', 'kel_desa', 'kecamatan',
     'agama', 'status_perkawinan', 'pekerjaan', 'kewarganegaraan', 'berlaku_hingga'
   ];
+
+  // Tampilkan informasi tahun patokan 1 Juli aktif pada header halaman
+  (function initCutoffBanner() {
+    const now = new Date();
+    const targetYear = (now.getMonth() + 1 <= 7) ? now.getFullYear() : (now.getFullYear() + 1);
+    subHeaderInfo.textContent = `Batas usia maksimal 22 tahun per 1 Juli ${targetYear}`;
+  })();
 
   function stopTimer() {
     if (timerInterval) {
@@ -384,12 +408,15 @@
       return;
     }
     ageCard.style.display = 'block';
+    ageCurrentValue.textContent = usiaObj.currentText;
+    ageCutoffTitle.textContent = `Usia Patokan Per ${usiaObj.cutoffLabel}`;
+
     if (usiaObj.isOverLimit) {
       ageCard.className = 'age-card invalid';
-      ageValue.textContent = `${usiaObj.text} (DITOLAK - Lebih dari 22 Tahun)`;
+      ageCutoffValue.textContent = `${usiaObj.cutoffText} (DITOLAK - Lebih dari 22 Tahun)`;
     } else {
       ageCard.className = 'age-card valid';
-      ageValue.textContent = `${usiaObj.text} (Memenuhi Syarat ≤ 22 Tahun)`;
+      ageCutoffValue.textContent = `${usiaObj.cutoffText} (DITERIMA - ≤ 22 Tahun)`;
     }
   }
 
@@ -419,22 +446,18 @@
     previewWrap.style.display = 'block';
 
     try {
-      const [ocrDataUrl, archiveDataUrl] = await Promise.all([
-        compressFast(file, 900, 0.72),
-        compressFast(file, 1280, 0.82)
-      ]);
+      // Gunakan resolusi tajam 1400px agar tiap baris KTP terbaca utuh & tidak tergabung
+      const sharpDataUrl = await compressFast(file, 1400, 0.85);
+      const sharpBase64 = sharpDataUrl.split(',')[1];
 
-      const ocrBase64 = ocrDataUrl.split(',')[1];
-      const archiveBase64 = archiveDataUrl.split(',')[1];
-
-      setStatus('loading', '⏳ Membaca KTP, menghitung usia & memproses otomatis...', true);
+      setStatus('loading', '⏳ Membaca KTP, menghitung usia per Juli & memproses otomatis...', true);
 
       const res = await fetchWithTimeout(GAS_URL, {
         method: 'POST',
         body: JSON.stringify({
           action: 'scan_and_save',
-          ocrBase64: ocrBase64,
-          archiveBase64: archiveBase64,
+          ocrBase64: sharpBase64,
+          archiveBase64: sharpBase64,
           mimeType: 'image/jpeg'
         })
       }, 40000);
