@@ -67,9 +67,8 @@
       font-size: 0.9rem;
       cursor: pointer;
       text-align: center;
-      transition: background 0.2s;
     }
-    .btn-source:hover {
+    .btn-source:active {
       background: #dff0e8;
     }
     .btn-source span.icon {
@@ -80,7 +79,6 @@
     }
     .preview-wrap {
       display: none;
-      position: relative;
       margin-bottom: 14px;
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -90,7 +88,7 @@
     }
     .preview-wrap img {
       max-width: 100%;
-      max-height: 230px;
+      max-height: 220px;
       border-radius: 8px;
       object-fit: contain;
     }
@@ -102,6 +100,7 @@
       font-weight: 500;
       margin-bottom: 14px;
       text-align: center;
+      line-height: 1.4;
     }
     .status-loading {
       display: block;
@@ -138,7 +137,6 @@
       border-radius: 7px;
       font-size: 0.92rem;
       text-transform: uppercase;
-      transition: border-color 0.2s;
     }
     input[type="text"]:focus {
       outline: none;
@@ -168,9 +166,6 @@
       background: var(--primary);
       color: #ffffff;
     }
-    .btn-primary:hover {
-      background: var(--primary-dark);
-    }
     .btn-primary:disabled {
       background: #9ca3af;
       cursor: not-allowed;
@@ -178,9 +173,6 @@
     .btn-reset {
       background: #e5e7eb;
       color: #374151;
-    }
-    .btn-reset:hover {
-      background: #d1d5db;
     }
   </style>
 </head>
@@ -192,7 +184,6 @@
     <p>Ambil foto langsung dari kamera atau unggah file gambar KTP</p>
   </div>
 
-  <!-- Dua Mode Input: Kamera Langsung atau Upload Galeri/File -->
   <div class="action-grid">
     <label class="btn-source" for="inputKamera">
       <span class="icon">📷</span>
@@ -207,15 +198,12 @@
     </label>
   </div>
 
-  <!-- Preview Gambar KTP -->
   <div id="previewWrap" class="preview-wrap">
     <img id="previewImg" alt="Pratinjau KTP">
   </div>
 
-  <!-- Notifikasi Status -->
   <div id="statusBox" class="status-box"></div>
 
-  <!-- Form Hasil Ekstraksi -->
   <form id="formKTP">
     <div class="form-group">
       <label for="nik">NIK (16 Digit)</label>
@@ -306,7 +294,6 @@
 </div>
 
 <script>
-  // GANTI DENGAN URL WEB APP GOOGLE APPS SCRIPT ANDA
   const GAS_URL = 'https://script.google.com/macros/s/AKfycbxJUSKkzN6Fxmcop515yaIY5kBTUK_NukMFNbWldDigGG_LAPZifOntHEunKaaGV2jwfQ/exec';
 
   const inputKamera = document.getElementById('inputKamera');
@@ -318,7 +305,8 @@
   const btnSimpan   = document.getElementById('btnSimpan');
   const btnReset    = document.getElementById('btnReset');
 
-  let currentPureBase64 = '';
+  let archiveBase64 = '';
+  let timerInterval = null;
 
   const fields = [
     'nik', 'nama', 'tempat_lahir', 'tanggal_lahir', 'jenis_kelamin',
@@ -326,34 +314,73 @@
     'agama', 'status_perkawinan', 'pekerjaan', 'kewarganegaraan', 'berlaku_hingga'
   ];
 
-  function setStatus(type, msg) {
+  function stopTimer() {
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+  }
+
+  function setStatus(type, msg, withTimer = false) {
+    stopTimer();
     statusBox.className = 'status-box status-' + type;
-    statusBox.textContent = msg;
+    if (withTimer) {
+      let sec = 1;
+      statusBox.textContent = `${msg} (${sec}d)`;
+      timerInterval = setInterval(() => {
+        sec++;
+        statusBox.textContent = `${msg} (${sec}d)`;
+      }, 1000);
+    } else {
+      statusBox.textContent = msg;
+    }
+  }
+
+  async function fetchWithTimeout(url, options, timeoutMs = 35000) {
+    const controller = new AbortController();
+    const id = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const response = await fetch(url, { ...options, signal: controller.signal });
+      clearTimeout(id);
+      return response;
+    } catch (err) {
+      clearTimeout(id);
+      throw err;
+    }
   }
 
   async function handleFileSelect(e) {
     const file = e.target.files[0];
     if (!file) return;
 
-    setStatus('loading', '⏳ Mengompres dan membaca data KTP dengan AI...');
     btnSimpan.disabled = true;
+    setStatus('loading', '⏳ [1/2] Menyiapkan foto KTP...');
+
+    // Tampilkan pratinjau seketika tanpa menunggu proses Base64
+    const instantUrl = URL.createObjectURL(file);
+    previewImg.src = instantUrl;
+    previewWrap.style.display = 'block';
 
     try {
-      // Kompres gambar ke lebar maks 1400px kualitas 85% agar tetap tajam untuk arsip Drive & OCR
-      const dataUrl = await compressImage(file, 1400, 0.85);
-      currentPureBase64 = dataUrl.split(',')[1];
+      // Kompres cepat (900px, 72%) untuk OCR agar unggahan kilat
+      const ocrDataUrl = await compressFast(file, 900, 0.72);
+      const ocrBase64 = ocrDataUrl.split(',')[1];
 
-      previewImg.src = dataUrl;
-      previewWrap.style.display = 'block';
+      // Siapkan versi tajam (1280px, 82%) di latar belakang untuk arsip Drive
+      compressFast(file, 1280, 0.82).then(res => {
+        archiveBase64 = res.split(',')[1];
+      });
 
-      const res = await fetch(GAS_URL, {
+      setStatus('loading', '⏳ [2/2] Membaca data KTP dengan AI...', true);
+
+      const res = await fetchWithTimeout(GAS_URL, {
         method: 'POST',
         body: JSON.stringify({
           action: 'scan',
-          imageBase64: currentPureBase64,
+          imageBase64: ocrBase64,
           mimeType: 'image/jpeg'
         })
-      });
+      }, 35000);
 
       const result = await res.json();
 
@@ -365,12 +392,16 @@
             el.value = d[key];
           }
         });
-        setStatus('success', '✅ KTP berhasil terbaca! Periksa kesesuaian data lalu klik Simpan.');
+        setStatus('success', '✅ KTP berhasil terbaca! Periksa data lalu klik Simpan.');
       } else {
         setStatus('error', '❌ Gagal membaca KTP: ' + result.message);
       }
     } catch (err) {
-      setStatus('error', '❌ Gagal terhubung ke server Apps Script.');
+      if (err.name === 'AbortError') {
+        setStatus('error', '❌ Waktu habis (lebih dari 35 detik). Periksa koneksi internet atau API Key Gemini di Apps Script.');
+      } else {
+        setStatus('error', '❌ Gagal terhubung ke server: ' + err.message);
+      }
     } finally {
       btnSimpan.disabled = false;
       e.target.value = '';
@@ -383,13 +414,13 @@
   formKTP.addEventListener('submit', async (e) => {
     e.preventDefault();
 
-    if (!currentPureBase64) {
+    if (!archiveBase64) {
       setStatus('error', '⚠️ Silakan scan kamera atau upload file foto KTP terlebih dahulu.');
       return;
     }
 
     btnSimpan.disabled = true;
-    setStatus('loading', '⏳ Menyimpan file KTP ke Google Drive dan merekam data ke Spreadsheet...');
+    setStatus('loading', '⏳ Menyimpan foto KTP ke Drive & data ke Spreadsheet...', true);
 
     const data = {};
     fields.forEach(key => {
@@ -397,14 +428,14 @@
     });
 
     try {
-      const res = await fetch(GAS_URL, {
+      const res = await fetchWithTimeout(GAS_URL, {
         method: 'POST',
         body: JSON.stringify({
           action: 'simpan',
           data: data,
-          imageBase64: currentPureBase64
+          imageBase64: archiveBase64
         })
-      });
+      }, 35000);
 
       const result = await res.json();
 
@@ -415,30 +446,32 @@
         setStatus('error', '❌ Gagal menyimpan: ' + result.message);
       }
     } catch (err) {
-      setStatus('error', '❌ Terjadi kesalahan jaringan saat menyimpan data.');
+      setStatus('error', '❌ Gagal menyimpan data: ' + err.message);
     } finally {
       btnSimpan.disabled = false;
     }
   });
 
   btnReset.addEventListener('click', () => {
+    stopTimer();
     resetForm();
     statusBox.style.display = 'none';
   });
 
   function resetForm() {
     formKTP.reset();
-    currentPureBase64 = '';
+    archiveBase64 = '';
     previewImg.src = '';
     previewWrap.style.display = 'none';
   }
 
-  function compressImage(file, maxWidth, quality) {
-    return new Promise((resolve) => {
-      const reader = new FileReader();
-      reader.onload = (event) => {
-        const img = new Image();
-        img.onload = () => {
+  // Kompresi cepat berbasis ObjectURL (hemat RAM di browser HP)
+  function compressFast(file, maxWidth, quality) {
+    return new Promise((resolve, reject) => {
+      const objectUrl = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        try {
           const canvas = document.createElement('canvas');
           let w = img.width;
           let h = img.height;
@@ -448,12 +481,21 @@
           }
           canvas.width = w;
           canvas.height = h;
-          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-          resolve(canvas.toDataURL('image/jpeg', quality));
-        };
-        img.src = event.target.result;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          const result = canvas.toDataURL('image/jpeg', quality);
+          URL.revokeObjectURL(objectUrl);
+          resolve(result);
+        } catch (e) {
+          URL.revokeObjectURL(objectUrl);
+          reject(e);
+        }
       };
-      reader.readAsDataURL(file);
+      img.onerror = () => {
+        URL.revokeObjectURL(objectUrl);
+        reject(new Error('Format gambar tidak didukung browser.'));
+      };
+      img.src = objectUrl;
     });
   }
 </script>
