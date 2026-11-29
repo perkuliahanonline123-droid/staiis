@@ -286,15 +286,9 @@
       </div>
     </div>
 
-    <div class="row-2">
-      <div class="form-group">
-        <label for="jenis_kelamin">Jenis Kelamin</label>
-        <input type="text" id="jenis_kelamin" readonly>
-      </div>
-      <div class="form-group">
-        <label for="gol_darah">Golongan Darah</label>
-        <input type="text" id="gol_darah" readonly>
-      </div>
+    <div class="form-group">
+      <label for="jenis_kelamin">Jenis Kelamin</label>
+      <input type="text" id="jenis_kelamin" readonly>
     </div>
 
     <div class="form-group">
@@ -369,11 +363,10 @@
 
   const fields = [
     'nik', 'nama', 'tempat_lahir', 'tanggal_lahir', 'jenis_kelamin',
-    'gol_darah', 'alamat', 'rt_rw', 'kel_desa', 'kecamatan',
+    'alamat', 'rt_rw', 'kel_desa', 'kecamatan',
     'agama', 'status_perkawinan', 'pekerjaan', 'kewarganegaraan', 'berlaku_hingga'
   ];
 
-  // Tampilkan informasi tahun patokan 1 Juli aktif pada header halaman
   (function initCutoffBanner() {
     const now = new Date();
     const targetYear = (now.getMonth() + 1 <= 7) ? now.getFullYear() : (now.getFullYear() + 1);
@@ -446,7 +439,6 @@
     previewWrap.style.display = 'block';
 
     try {
-      // Gunakan resolusi tajam 1400px agar tiap baris KTP terbaca utuh & tidak tergabung
       const sharpDataUrl = await compressFast(file, 1400, 0.85);
       const sharpBase64 = sharpDataUrl.split(',')[1];
 
