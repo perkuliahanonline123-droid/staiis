@@ -94,13 +94,13 @@
     }
     .status-box {
       display: none;
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      font-weight: 500;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
       margin-bottom: 14px;
       text-align: center;
-      line-height: 1.4;
+      line-height: 1.45;
     }
     .status-loading {
       display: block;
@@ -114,11 +114,56 @@
       color: #166534;
       border: 1px solid #86efac;
     }
+    .status-rejected {
+      display: block;
+      background: #fee2e2;
+      color: #991b1b;
+      border: 2px solid #ef4444;
+    }
     .status-error {
       display: block;
       background: #fee2e2;
       color: #991b1b;
       border: 1px solid #fca5a5;
+    }
+    .age-card {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+    }
+    .age-card.valid {
+      background: #eef7f3;
+      border-color: #86efac;
+      color: #14724e;
+    }
+    .age-card.invalid {
+      background: #fef2f2;
+      border-color: #fca5a5;
+      color: #b91c1c;
+    }
+    .age-card .age-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 3px;
+    }
+    .age-card .age-value {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+    .lock-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #4b5563;
+      background: #f3f4f6;
+      padding: 4px 9px;
+      border-radius: 6px;
+      margin-bottom: 12px;
     }
     .form-group {
       margin-bottom: 11px;
@@ -133,25 +178,22 @@
     input[type="text"] {
       width: 100%;
       padding: 9px 11px;
-      border: 1px solid #cbd5e1;
+      border: 1px solid #d1d5db;
       border-radius: 7px;
       font-size: 0.92rem;
       text-transform: uppercase;
+      background-color: #f3f4f6;
+      color: #111827;
+      font-weight: 500;
+      cursor: not-allowed;
     }
     input[type="text"]:focus {
       outline: none;
-      border-color: var(--primary);
     }
     .row-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-    }
-    .btn-group-bottom {
-      display: grid;
-      grid-template-columns: 1fr 2fr;
-      gap: 10px;
-      margin-top: 16px;
     }
     .btn {
       width: 100%;
@@ -161,18 +203,14 @@
       font-weight: 600;
       font-size: 0.95rem;
       cursor: pointer;
+      margin-top: 8px;
     }
-    .btn-primary {
+    .btn-reset {
       background: var(--primary);
       color: #ffffff;
     }
-    .btn-primary:disabled {
-      background: #9ca3af;
-      cursor: not-allowed;
-    }
-    .btn-reset {
-      background: #e5e7eb;
-      color: #374151;
+    .btn-reset:active {
+      background: var(--primary-dark);
     }
   </style>
 </head>
@@ -181,7 +219,7 @@
 <div class="container">
   <div class="header">
     <h2>Scan & Arsip KTP Otomatis</h2>
-    <p>Ambil foto langsung dari kamera atau unggah file gambar KTP</p>
+    <p>Batas usia maksimal pendaftar adalah 22 tahun</p>
   </div>
 
   <div class="action-grid">
@@ -204,92 +242,96 @@
 
   <div id="statusBox" class="status-box"></div>
 
+  <div id="ageCard" class="age-card">
+    <div class="age-title">Usia Saat Ini</div>
+    <div id="ageValue" class="age-value">-</div>
+  </div>
+
+  <div class="lock-badge">🔒 Data terbaca otomatis dan terkunci (tidak dapat diedit)</div>
+
   <form id="formKTP">
     <div class="form-group">
       <label for="nik">NIK (16 Digit)</label>
-      <input type="text" id="nik" maxlength="16" required>
+      <input type="text" id="nik" readonly>
     </div>
 
     <div class="form-group">
       <label for="nama">Nama Lengkap</label>
-      <input type="text" id="nama" required>
+      <input type="text" id="nama" readonly>
     </div>
 
     <div class="row-2">
       <div class="form-group">
         <label for="tempat_lahir">Tempat Lahir</label>
-        <input type="text" id="tempat_lahir">
+        <input type="text" id="tempat_lahir" readonly>
       </div>
       <div class="form-group">
         <label for="tanggal_lahir">Tanggal Lahir</label>
-        <input type="text" id="tanggal_lahir" placeholder="DD-MM-YYYY">
+        <input type="text" id="tanggal_lahir" placeholder="DD-MM-YYYY" readonly>
       </div>
     </div>
 
     <div class="row-2">
       <div class="form-group">
         <label for="jenis_kelamin">Jenis Kelamin</label>
-        <input type="text" id="jenis_kelamin">
+        <input type="text" id="jenis_kelamin" readonly>
       </div>
       <div class="form-group">
         <label for="gol_darah">Golongan Darah</label>
-        <input type="text" id="gol_darah" maxlength="3">
+        <input type="text" id="gol_darah" readonly>
       </div>
     </div>
 
     <div class="form-group">
       <label for="alamat">Alamat</label>
-      <input type="text" id="alamat">
+      <input type="text" id="alamat" readonly>
     </div>
 
     <div class="row-2">
       <div class="form-group">
         <label for="rt_rw">RT / RW</label>
-        <input type="text" id="rt_rw">
+        <input type="text" id="rt_rw" readonly>
       </div>
       <div class="form-group">
         <label for="kel_desa">Kelurahan / Desa</label>
-        <input type="text" id="kel_desa">
+        <input type="text" id="kel_desa" readonly>
       </div>
     </div>
 
     <div class="row-2">
       <div class="form-group">
         <label for="kecamatan">Kecamatan</label>
-        <input type="text" id="kecamatan">
+        <input type="text" id="kecamatan" readonly>
       </div>
       <div class="form-group">
         <label for="agama">Agama</label>
-        <input type="text" id="agama">
+        <input type="text" id="agama" readonly>
       </div>
     </div>
 
     <div class="row-2">
       <div class="form-group">
         <label for="status_perkawinan">Status Perkawinan</label>
-        <input type="text" id="status_perkawinan">
+        <input type="text" id="status_perkawinan" readonly>
       </div>
       <div class="form-group">
         <label for="pekerjaan">Pekerjaan</label>
-        <input type="text" id="pekerjaan">
+        <input type="text" id="pekerjaan" readonly>
       </div>
     </div>
 
     <div class="row-2">
       <div class="form-group">
         <label for="kewarganegaraan">Kewarganegaraan</label>
-        <input type="text" id="kewarganegaraan" value="WNI">
+        <input type="text" id="kewarganegaraan" readonly>
       </div>
       <div class="form-group">
         <label for="berlaku_hingga">Berlaku Hingga</label>
-        <input type="text" id="berlaku_hingga" value="SEUMUR HIDUP">
+        <input type="text" id="berlaku_hingga" readonly>
       </div>
     </div>
 
-    <div class="btn-group-bottom">
-      <button type="button" id="btnReset" class="btn btn-reset">Reset</button>
-      <button type="submit" id="btnSimpan" class="btn btn-primary">Simpan Data & Arsip KTP</button>
-    </div>
+    <button type="button" id="btnReset" class="btn btn-reset">Reset / Scan KTP Lain</button>
   </form>
 </div>
 
@@ -301,11 +343,11 @@
   const previewWrap = document.getElementById('previewWrap');
   const previewImg  = document.getElementById('previewImg');
   const statusBox   = document.getElementById('statusBox');
+  const ageCard     = document.getElementById('ageCard');
+  const ageValue    = document.getElementById('ageValue');
   const formKTP     = document.getElementById('formKTP');
-  const btnSimpan   = document.getElementById('btnSimpan');
   const btnReset    = document.getElementById('btnReset');
 
-  let archiveBase64 = '';
   let timerInterval = null;
 
   const fields = [
@@ -336,7 +378,22 @@
     }
   }
 
-  async function fetchWithTimeout(url, options, timeoutMs = 35000) {
+  function tampilkanUsia(usiaObj) {
+    if (!usiaObj) {
+      ageCard.style.display = 'none';
+      return;
+    }
+    ageCard.style.display = 'block';
+    if (usiaObj.isOverLimit) {
+      ageCard.className = 'age-card invalid';
+      ageValue.textContent = `${usiaObj.text} (DITOLAK - Lebih dari 22 Tahun)`;
+    } else {
+      ageCard.className = 'age-card valid';
+      ageValue.textContent = `${usiaObj.text} (Memenuhi Syarat ≤ 22 Tahun)`;
+    }
+  }
+
+  async function fetchWithTimeout(url, options, timeoutMs = 40000) {
     const controller = new AbortController();
     const id = setTimeout(() => controller.abort(), timeoutMs);
     try {
@@ -353,57 +410,64 @@
     const file = e.target.files[0];
     if (!file) return;
 
-    btnSimpan.disabled = true;
-    setStatus('loading', '⏳ [1/2] Menyiapkan foto KTP...');
+    formKTP.reset();
+    ageCard.style.display = 'none';
+    setStatus('loading', '⏳ Menyiapkan foto KTP...');
 
-    // Tampilkan pratinjau seketika tanpa menunggu proses Base64
     const instantUrl = URL.createObjectURL(file);
     previewImg.src = instantUrl;
     previewWrap.style.display = 'block';
 
     try {
-      // Kompres cepat (900px, 72%) untuk OCR agar unggahan kilat
-      const ocrDataUrl = await compressFast(file, 900, 0.72);
+      const [ocrDataUrl, archiveDataUrl] = await Promise.all([
+        compressFast(file, 900, 0.72),
+        compressFast(file, 1280, 0.82)
+      ]);
+
       const ocrBase64 = ocrDataUrl.split(',')[1];
+      const archiveBase64 = archiveDataUrl.split(',')[1];
 
-      // Siapkan versi tajam (1280px, 82%) di latar belakang untuk arsip Drive
-      compressFast(file, 1280, 0.82).then(res => {
-        archiveBase64 = res.split(',')[1];
-      });
-
-      setStatus('loading', '⏳ [2/2] Membaca data KTP dengan AI...', true);
+      setStatus('loading', '⏳ Membaca KTP, menghitung usia & memproses otomatis...', true);
 
       const res = await fetchWithTimeout(GAS_URL, {
         method: 'POST',
         body: JSON.stringify({
-          action: 'scan',
-          imageBase64: ocrBase64,
+          action: 'scan_and_save',
+          ocrBase64: ocrBase64,
+          archiveBase64: archiveBase64,
           mimeType: 'image/jpeg'
         })
-      }, 35000);
+      }, 40000);
 
       const result = await res.json();
 
-      if (result.status === 'success') {
-        const d = result.data;
+      if (result.data) {
         fields.forEach(key => {
           const el = document.getElementById(key);
-          if (el && d[key] !== undefined) {
-            el.value = d[key];
+          if (el && result.data[key] !== undefined) {
+            el.value = result.data[key];
           }
         });
-        setStatus('success', '✅ KTP berhasil terbaca! Periksa data lalu klik Simpan.');
+      }
+
+      if (result.usia) {
+        tampilkanUsia(result.usia);
+      }
+
+      if (result.status === 'success') {
+        setStatus('success', '✅ ' + result.message);
+      } else if (result.status === 'rejected') {
+        setStatus('rejected', '❌ ' + result.message);
       } else {
-        setStatus('error', '❌ Gagal membaca KTP: ' + result.message);
+        setStatus('error', '❌ ' + result.message);
       }
     } catch (err) {
       if (err.name === 'AbortError') {
-        setStatus('error', '❌ Waktu habis (lebih dari 35 detik). Periksa koneksi internet atau API Key Gemini di Apps Script.');
+        setStatus('error', '❌ Waktu proses habis. Silakan periksa koneksi internet dan ulangi.');
       } else {
         setStatus('error', '❌ Gagal terhubung ke server: ' + err.message);
       }
     } finally {
-      btnSimpan.disabled = false;
       e.target.value = '';
     }
   }
@@ -411,61 +475,15 @@
   inputKamera.addEventListener('change', handleFileSelect);
   inputUpload.addEventListener('change', handleFileSelect);
 
-  formKTP.addEventListener('submit', async (e) => {
-    e.preventDefault();
-
-    if (!archiveBase64) {
-      setStatus('error', '⚠️ Silakan scan kamera atau upload file foto KTP terlebih dahulu.');
-      return;
-    }
-
-    btnSimpan.disabled = true;
-    setStatus('loading', '⏳ Menyimpan foto KTP ke Drive & data ke Spreadsheet...', true);
-
-    const data = {};
-    fields.forEach(key => {
-      data[key] = document.getElementById(key).value.trim().toUpperCase();
-    });
-
-    try {
-      const res = await fetchWithTimeout(GAS_URL, {
-        method: 'POST',
-        body: JSON.stringify({
-          action: 'simpan',
-          data: data,
-          imageBase64: archiveBase64
-        })
-      }, 35000);
-
-      const result = await res.json();
-
-      if (result.status === 'success') {
-        setStatus('success', '✅ ' + result.message);
-        resetForm();
-      } else {
-        setStatus('error', '❌ Gagal menyimpan: ' + result.message);
-      }
-    } catch (err) {
-      setStatus('error', '❌ Gagal menyimpan data: ' + err.message);
-    } finally {
-      btnSimpan.disabled = false;
-    }
-  });
-
   btnReset.addEventListener('click', () => {
     stopTimer();
-    resetForm();
-    statusBox.style.display = 'none';
-  });
-
-  function resetForm() {
     formKTP.reset();
-    archiveBase64 = '';
     previewImg.src = '';
     previewWrap.style.display = 'none';
-  }
+    statusBox.style.display = 'none';
+    ageCard.style.display = 'none';
+  });
 
-  // Kompresi cepat berbasis ObjectURL (hemat RAM di browser HP)
   function compressFast(file, maxWidth, quality) {
     return new Promise((resolve, reject) => {
       const objectUrl = URL.createObjectURL(file);
