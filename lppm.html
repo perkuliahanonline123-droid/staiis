@@ -309,7 +309,7 @@
       cursor: not-allowed;
     }
 
-    /* Kotak Anggota Tim (2 Kolom: Nama + Status + Hapus) */
+    /* Kotak Anggota Tim (Nama + Status + Hapus) */
     .team-box {
       background: #f8fbf9;
       border: 1px solid #cfe0d6;
@@ -1072,7 +1072,7 @@
 
         <div class="field-space">
           <label for="updateStatusKeputusan">Status Evaluasi / Keputusan</label>
-          <select id="updateStatusKeputusan" onchange="applyStatusPrefix()">
+          <select id="updateStatusKeputusan">
             <option value="Diterima">Diterima</option>
             <option value="Revisi Minor">Revisi Minor</option>
             <option value="Revisi Mayor">Revisi Mayor</option>
@@ -1082,8 +1082,8 @@
         </div>
 
         <div class="field-space">
-          <label for="updateKeteranganInput">Catatan / Komentar Evaluasi LPPM</label>
-          <textarea id="updateKeteranganInput" rows="2" placeholder="Tuliskan catatan penilaian, revisi, atau arahan LPPM..."></textarea>
+          <label for="updateKeteranganInput">Catatan / Rekomendasi Evaluasi LPPM (Opsional)</label>
+          <textarea id="updateKeteranganInput" rows="2" placeholder="Tuliskan catatan penilaian, revisi, atau rekomendasi jika ada..."></textarea>
         </div>
 
         <div class="field-space">
@@ -1104,7 +1104,7 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbz730B9Zc3j1GnPyacj2uYrsbZI4Bjz6vtn3uhDQavSdcgooCk9p8Fq86u_mruoEfct/exec';
-    const CACHE_KEY = 'staiis_lppm_cache_v12';
+    const CACHE_KEY = 'staiis_lppm_cache_v13';
     const CACHE_TTL_MS = 365 * 24 * 60 * 60 * 1000;
     const MAX_FILE_SIZE_BYTES = 15 * 1024 * 1024;
 
@@ -1131,6 +1131,14 @@
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
+    }
+
+    // Menghilangkan awalan otomatis seperti "[Diterima] Hasil Review Proposal:" dan "[Revisi ...]"
+    function cleanKeterangan(raw) {
+      let s = String(raw || '').trim();
+      s = s.replace(/^\[[^\]]+\]\s*/i, '');
+      s = s.replace(/^Hasil\s+(Pengajuan Proposal|Review Proposal|Penetapan Penerimaan|Monev LPPM|Laporan Akhir|Proposal Ditolak)\s*:\s*/i, '');
+      return s.trim();
     }
 
     function parseDetail(item) {
@@ -1273,7 +1281,7 @@
             processRecords(parsed.data || []);
             updateStats();
             applyFilter();
-            cacheInfo.textContent = 'Versi cache: ' + (parsed.version || 'v12');
+            cacheInfo.textContent = 'Versi cache: ' + (parsed.version || 'v13');
           }
         }
       } catch (e) {
@@ -1286,7 +1294,7 @@
         const json = await res.json();
 
         if (json.status === 'success') {
-          const serverVersion = json.version || 'v12';
+          const serverVersion = json.version || 'v13';
           const isVersionChanged = !cachedObj || cachedObj.version !== serverVersion;
 
           if (forceRefresh || isVersionChanged || JSON.stringify(cachedObj.data) !== JSON.stringify(json.data)) {
@@ -1325,6 +1333,7 @@
       const filtered = latestRecords.filter(item => {
         const matchJenis = !fJenis || item.Jenis === fJenis;
         const matchTahap = !fTahap || item.Tahapan === fTahap;
+        const ketBersih = cleanKeterangan(item.Keterangan).toLowerCase();
         const matchQuery = !q ||
           (item.Judul || '').toLowerCase().includes(q) ||
           (item.Ketua || '').toLowerCase().includes(q) ||
@@ -1332,7 +1341,7 @@
           (item.NomorSK || '').toLowerCase().includes(q) ||
           (item.Reviewer || '').toLowerCase().includes(q) ||
           (item.MahasiswaMonev || '').toLowerCase().includes(q) ||
-          (item.Keterangan || '').toLowerCase().includes(q);
+          ketBersih.includes(q);
         return matchJenis && matchTahap && matchQuery;
       });
 
@@ -1347,10 +1356,12 @@
       }
 
       container.innerHTML = items.map(item => {
+        const d = parseDetail(item);
         const tahapLower = (item.Tahapan || '').toLowerCase();
-        const ketLower = (item.Keterangan || '').toLowerCase();
-        const isDitolak = tahapLower.includes('ditolak') || ketLower.startsWith('[ditolak]');
-        const isRevisi = ketLower.includes('revisi');
+        const ketRawLower = (item.Keterangan || '').toLowerCase();
+        const statusLower = (d.statusKeputusan || '').toLowerCase();
+        const isDitolak = tahapLower.includes('ditolak') || ketRawLower.startsWith('[ditolak]') || statusLower === 'ditolak';
+        const isRevisi = ketRawLower.includes('revisi') || statusLower.includes('revisi');
 
         let badgeClass = 'badge';
         if (isDitolak) badgeClass = 'badge badge-danger';
@@ -1358,6 +1369,7 @@
         else if (item.Jenis === 'PkM') badgeClass = 'badge badge-pkm';
 
         const skInfo = item.NomorSK ? ` &bull; No. Surat: ${escapeHtml(item.NomorSK)}` : '';
+        const ketBersih = cleanKeterangan(item.Keterangan);
 
         return `
           <div class="row-item" onclick="openDetail('${escapeHtml(item.ID)}')">
@@ -1368,7 +1380,7 @@
             <div class="row-sub">
               <strong>${escapeHtml(item.Jenis)}</strong> &bull; ${escapeHtml(item.Ketua)} (${escapeHtml(item.Prodi)})${skInfo} &bull; ${escapeHtml(item.Waktu)}
             </div>
-            ${item.Keterangan ? `<div class="row-note">Keterangan: ${escapeHtml(item.Keterangan)}</div>` : ''}
+            ${ketBersih && ketBersih !== '-' ? `<div class="row-note">Keterangan: ${escapeHtml(ketBersih)}</div>` : ''}
           </div>
         `;
       }).join('');
@@ -1526,20 +1538,6 @@
       document.getElementById('adminMonevFields').style.display = stage === 'Monev LPPM' ? 'block' : 'none';
     }
 
-    function applyStatusPrefix() {
-      const status = document.getElementById('updateStatusKeputusan').value;
-      const tahap = document.getElementById('updateTahapanSelect').value;
-      const ketInput = document.getElementById('updateKeteranganInput');
-      const currentText = ketInput.value.replace(/^\[.*?\]\s*/, '').trim();
-
-      if (!currentText) {
-        ketInput.value = `[${status}] Hasil ${tahap}: `;
-      } else {
-        ketInput.value = `[${status}] ${currentText}`;
-      }
-      ketInput.focus();
-    }
-
     function openDetail(id) {
       const item = latestRecords.find(r => r.ID === id) || allRecords.find(r => r.ID === id);
       if (!item) return;
@@ -1573,7 +1571,7 @@
 
       renderDosenDynamicFields(anggotaList, detail);
 
-      // Panel Admin
+      // Panel Admin (Biarkan kolom catatan kosong tanpa teks awalan "[Diterima] Hasil ...")
       const tahapSelect = document.getElementById('updateTahapanSelect');
       if (currentIdx >= 0 && currentIdx < STAGES_5.length - 1) {
         tahapSelect.value = STAGES_5[currentIdx + 1];
@@ -1595,7 +1593,7 @@
       document.getElementById('adminHasilMonev').value = detail.hasilMonev || '';
       document.getElementById('adminSkorMonev').value = detail.skorMonev || '';
       document.getElementById('updateStatusKeputusan').value = 'Diterima';
-      document.getElementById('updateKeteranganInput').value = `[Diterima] Hasil ${tahapSelect.value}: `;
+      document.getElementById('updateKeteranganInput').value = '';
 
       // Rincian Tautan Berkas
       let linksHtml = '';
@@ -1622,6 +1620,8 @@
         ? anggotaList.map((a, idx) => `${idx + 1}. ${escapeHtml(a.nama)} <em>(${escapeHtml(a.peran)})</em>`).join('<br/>')
         : '<em>Pelaksana Tunggal (Tanpa Anggota)</em>';
 
+      const ketBersih = cleanKeterangan(item.Keterangan);
+
       document.getElementById('modalContent').innerHTML = `
         <div class="detail-row"><span>ID &amp; Tahapan Saat Ini</span><strong>${escapeHtml(item.ID)} &bull; ${escapeHtml(item.Tahapan)}</strong></div>
         <div class="detail-row"><span>Jenis &amp; Program Studi</span><strong>${escapeHtml(item.Jenis)} &mdash; ${escapeHtml(item.Prodi)}</strong></div>
@@ -1632,7 +1632,7 @@
         ${detail.namaReviewer ? `<div class="detail-row"><span>Reviewer &amp; No. Surat Review</span><strong>${escapeHtml(detail.namaReviewer)} (${escapeHtml(detail.skReviewer || '-')}) &bull; Nilai: ${escapeHtml(detail.skorReview || '-')}</strong></div>` : ''}
         ${(item.NomorSK || detail.nomorSK) ? `<div class="detail-row"><span>Nomor Surat Tugas / SK &amp; Dana</span><strong>${escapeHtml(item.NomorSK || detail.nomorSK)} &bull; ${escapeHtml(item.Dana || '-')}</strong></div>` : `<div class="detail-row"><span>Anggaran / Nilai Dana</span><strong>${escapeHtml(item.Dana || '-')}</strong></div>`}
         <div class="detail-row"><span>Berkas &amp; Dokumentasi Tersimpan</span><div>${linksHtml}</div></div>
-        <div class="detail-row"><span>Keterangan Terakhir</span><strong>${escapeHtml(item.Keterangan || '-')}</strong></div>
+        <div class="detail-row"><span>Keterangan Terakhir</span><strong>${escapeHtml(ketBersih || '-')}</strong></div>
       `;
 
       // Kotak Unduh Surat Resmi Otomatis
@@ -1666,13 +1666,16 @@
         historyContainer.innerHTML = `
           <div class="history-box">
             <div class="history-title">Riwayat Tahap &amp; Revisi Sebelumnya (${historyList.length})</div>
-            ${historyList.map(h => `
-              <div class="history-item">
-                <strong>${escapeHtml(h.Tahapan)}</strong> (${escapeHtml(h.Waktu)})<br/>
-                ${escapeHtml(h.Keterangan || '-')}
-                ${h.Tautan ? `<br/><a href="${escapeHtml(h.Tautan)}" target="_blank" rel="noopener" class="history-link">Lihat Berkas Tahap Ini &nearr;</a>` : ''}
-              </div>
-            `).join('')}
+            ${historyList.map(h => {
+              const hKet = cleanKeterangan(h.Keterangan);
+              return `
+                <div class="history-item">
+                  <strong>${escapeHtml(h.Tahapan)}</strong> (${escapeHtml(h.Waktu)})<br/>
+                  ${escapeHtml(hKet || '-')}
+                  ${h.Tautan ? `<br/><a href="${escapeHtml(h.Tautan)}" target="_blank" rel="noopener" class="history-link">Lihat Berkas Tahap Ini &nearr;</a>` : ''}
+                </div>
+              `;
+            }).join('')}
           </div>
         `;
       } else {
@@ -1698,7 +1701,7 @@
       const msg = document.getElementById('dosenStatusMsg');
       const mode = document.getElementById('dosenModeSelect').value;
       const ketuaInput = document.getElementById('dosenKetuaInput').value.trim();
-      const ketInput = document.getElementById('dosenKeteranganInput').value.trim();
+      const ketInput = cleanKeterangan(document.getElementById('dosenKeteranganInput').value);
 
       if (!ketuaInput) {
         msg.style.color = '#b91c1c';
@@ -1788,15 +1791,9 @@
       const btn = document.getElementById('btnUpdateStage');
       const msg = document.getElementById('modalStatusMsg');
       const tahapanBaru = document.getElementById('updateTahapanSelect').value;
-      const keteranganBaru = document.getElementById('updateKeteranganInput').value.trim();
+      const keteranganBaru = cleanKeterangan(document.getElementById('updateKeteranganInput').value);
       const sandi = document.getElementById('lppmPasswordInput').value.trim();
       const adminFile = document.getElementById('updateBerkasFile').files?.[0] || null;
-
-      if (!keteranganBaru) {
-        msg.style.color = '#b91c1c';
-        msg.textContent = 'Harap isi catatan evaluasi LPPM.';
-        return;
-      }
 
       if (sandi !== 'lppm26') {
         msg.style.color = '#b91c1c';
@@ -1816,6 +1813,7 @@
           action: 'updateStatus',
           sourceId: selectedRecordId,
           tahapan: tahapanBaru,
+          statusKeputusan: document.getElementById('updateStatusKeputusan').value,
           keterangan: keteranganBaru,
           password: sandi,
           namaReviewer: document.getElementById('adminNamaReviewer').value.trim(),
@@ -1948,7 +1946,7 @@
     }
 
     // =========================================================================
-    // GENERATOR SURAT RESMI LPPM (SPASI PADAT 1 HALAMAN A4, MARGIN ATAS 1 CM, CAMBRIA, AUTO-ARSIP PDF KE DRIVE)
+    // GENERATOR SURAT RESMI LPPM (MARGIN ATAS 1 CM, CAMBRIA, AUTO-ARSIP PDF KE DRIVE)
     // =========================================================================
     function openOfficialLetterWindow(title, bodyHtml) {
       const win = window.open('', '_blank');
@@ -2319,6 +2317,7 @@
         : 'Pengabdian kepada Masyarakat (PkM)';
       const noSurat = d.skReviewer || '001/LPPM-ST/STAIIS/XII/26';
       const tglSurat = formatTodayIndo();
+      const catatanBersih = cleanKeterangan(item.Keterangan);
 
       const bodyHtml = `
         <div class="judul-surat">
@@ -2333,12 +2332,12 @@
         ${buildPelaksanaTableHtml(item, d)}
 
         <p class="isi">
-          Dengan tema/judul &ldquo;<strong>${escapeHtml(item.Judul)}</strong>&rdquo;, menyatakan hasil penilaian reviewer (${escapeHtml(d.namaReviewer || 'Tim Reviewer LPPM STAIIS')}) dengan skor/predikat <strong>${escapeHtml(d.skorReview || 'Layak Dilaksanakan')}</strong> serta catatan sebagai berikut:
+          Dengan tema/judul &ldquo;<strong>${escapeHtml(item.Judul)}</strong>&rdquo;, menyatakan hasil penilaian reviewer (${escapeHtml(d.namaReviewer || 'Tim Reviewer LPPM STAIIS')}) dengan skor/predikat <strong>${escapeHtml(d.skorReview || d.statusKeputusan || 'Layak Dilaksanakan')}</strong>.
         </p>
 
         <div class="kotak-catatan">
           <strong>Catatan &amp; Rekomendasi Reviewer:</strong><br/>
-          ${escapeHtml(item.Keterangan || '-')}
+          ${escapeHtml(catatanBersih || '-')}
         </div>
 
         <p class="isi">Demikian surat hasil penilaian dan review proposal ini diterbitkan untuk dipergunakan sebagaimana mestinya.</p>
@@ -2362,6 +2361,7 @@
       const noBA = d.nomorBAMonev || '002/LPPM-Dok/STAIIS/XII/26';
       const tglMonev = d.tanggalMonev || formatTodayIndo();
       const noSuratTugas = item.NomorSK || d.nomorSK || '-';
+      const catatanBersih = cleanKeterangan(item.Keterangan);
 
       const bodyHtml = `
         <div class="judul-surat">
@@ -2381,7 +2381,7 @@
 
         <div class="kotak-catatan">
           <strong>Catatan &amp; Rekomendasi Tindak Lanjut Monev:</strong><br/>
-          ${escapeHtml(item.Keterangan || '-')}
+          ${escapeHtml(catatanBersih || '-')}
         </div>
 
         <p class="isi">Demikian berita acara monitoring dan evaluasi ini dibuat dengan sebenar-benarnya untuk dipergunakan sebagaimana mestinya.</p>
