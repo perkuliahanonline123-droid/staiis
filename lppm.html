@@ -764,7 +764,7 @@
         <div class="flow-step">
           <div>
             <strong>3. Penetapan Penerimaan</strong>
-            Kelengkapan pelaksana, waktu, tempat &amp; MoU mitra, terbit Surat Tugas otomatis.
+            Kelengkapan pelaksana, waktu, tempat &amp; MoU mitra, terbit Surat Tugas otomatis ke Drive.
           </div>
           <small>Bukti: Surat Tugas / SK Resmi</small>
         </div>
@@ -977,7 +977,7 @@
       <div class="admin-panel">
         <span class="admin-badge">KHUSUS ADMIN LPPM (KELOLA TAHAP &amp; SURAT RESMI)</span>
         <p class="admin-hint">
-          Perubahan tahap akan membuat riwayat baru dan menerbitkan nomor surat urut otomatis sesuai kode divisi LPPM STAIIS.
+          Saat memilih <strong>Penetapan Penerimaan</strong> dan menyimpan, sistem otomatis menerbitkan nomor urut dan langsung menyimpan PDF Surat Tugas/SK ke folder Drive LPPM.
         </p>
 
         <div class="field-space">
@@ -1010,7 +1010,7 @@
           </div>
         </div>
 
-        <!-- Field Khusus Tahap 3: Penetapan Penerimaan (Surat Tugas Resmi) -->
+        <!-- Field Khusus Tahap 3: Penetapan Penerimaan (Surat Tugas Resmi -> Auto PDF Drive) -->
         <div id="adminSkFields" style="display:none;">
           <div class="form-grid field-space">
             <div>
@@ -1028,7 +1028,7 @@
           <div class="form-grid field-space">
             <div>
               <label for="adminTanggalSK">Tanggal Surat Tugas</label>
-              <input type="text" id="adminTanggalSK" placeholder="Contoh: 27 Januari 2026" />
+              <input type="text" id="adminTanggalSK" placeholder="Contoh: 1 Desember 2026" />
             </div>
             <div>
               <label for="adminDanaDisetujui">Nilai Dana Disetujui (Opsional)</label>
@@ -1104,9 +1104,11 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbz730B9Zc3j1GnPyacj2uYrsbZI4Bjz6vtn3uhDQavSdcgooCk9p8Fq86u_mruoEfct/exec';
-    const CACHE_KEY = 'staiis_lppm_cache_v13';
+    const CACHE_KEY = 'staiis_lppm_cache_v15';
     const CACHE_TTL_MS = 365 * 24 * 60 * 60 * 1000;
     const MAX_FILE_SIZE_BYTES = 15 * 1024 * 1024;
+    const KETUA_LPPM_NUPTK = '3334769670130313';
+    const KETUA_LPPM_QR_URL = 'https://api.qrserver.com/v1/create-qr-code/?size=140x140&margin=1&data=' + encodeURIComponent(KETUA_LPPM_NUPTK);
 
     const STAGES_5 = [
       'Pengajuan Proposal',
@@ -1133,7 +1135,6 @@
         .replace(/"/g, '&quot;');
     }
 
-    // Menghilangkan awalan otomatis seperti "[Diterima] Hasil Review Proposal:" dan "[Revisi ...]"
     function cleanKeterangan(raw) {
       let s = String(raw || '').trim();
       s = s.replace(/^\[[^\]]+\]\s*/i, '');
@@ -1281,7 +1282,7 @@
             processRecords(parsed.data || []);
             updateStats();
             applyFilter();
-            cacheInfo.textContent = 'Versi cache: ' + (parsed.version || 'v13');
+            cacheInfo.textContent = 'Versi cache: ' + (parsed.version || 'v15');
           }
         }
       } catch (e) {
@@ -1294,7 +1295,7 @@
         const json = await res.json();
 
         if (json.status === 'success') {
-          const serverVersion = json.version || 'v13';
+          const serverVersion = json.version || 'v15';
           const isVersionChanged = !cachedObj || cachedObj.version !== serverVersion;
 
           if (forceRefresh || isVersionChanged || JSON.stringify(cachedObj.data) !== JSON.stringify(json.data)) {
@@ -1571,7 +1572,7 @@
 
       renderDosenDynamicFields(anggotaList, detail);
 
-      // Panel Admin (Biarkan kolom catatan kosong tanpa teks awalan "[Diterima] Hasil ...")
+      // Panel Admin
       const tahapSelect = document.getElementById('updateTahapanSelect');
       if (currentIdx >= 0 && currentIdx < STAGES_5.length - 1) {
         tahapSelect.value = STAGES_5[currentIdx + 1];
@@ -1599,6 +1600,9 @@
       let linksHtml = '';
       if (item.Tautan) {
         linksHtml += `<a href="${escapeHtml(item.Tautan)}" target="_blank" rel="noopener" class="link-btn">Berkas Utama / Laporan &rarr;</a>`;
+      }
+      if (detail.tautanSuratTugas) {
+        linksHtml += `<a href="${escapeHtml(detail.tautanSuratTugas)}" target="_blank" rel="noopener" class="link-btn">Surat Tugas / SK (PDF Drive) &rarr;</a>`;
       }
       if (detail.tautanMoU) {
         linksHtml += `<a href="${escapeHtml(detail.tautanMoU)}" target="_blank" rel="noopener" class="link-btn">Berkas MoU Mitra &rarr;</a>`;
@@ -1641,7 +1645,7 @@
         docButtons.push(`<button type="button" class="btn-doc" onclick="printLembarReview('${escapeHtml(item.ID)}')">Unduh Surat Hasil Review</button>`);
       }
       if (item.NomorSK || detail.nomorSK || currentIdx >= 2) {
-        docButtons.push(`<button type="button" class="btn-doc" onclick="printSuratTugasSK('${escapeHtml(item.ID)}')">Unduh Surat Tugas</button>`);
+        docButtons.push(`<button type="button" class="btn-doc" onclick="printSuratTugasSK('${escapeHtml(item.ID)}')">Unduh / Cetak Surat Tugas</button>`);
       }
       if (detail.hasilMonev || currentIdx >= 3) {
         docButtons.push(`<button type="button" class="btn-doc" onclick="printBeritaAcaraMonev('${escapeHtml(item.ID)}')">Unduh Berita Acara Monev</button>`);
@@ -1652,7 +1656,7 @@
 
       document.getElementById('modalDocActions').innerHTML = docButtons.length > 0 ? `
         <div class="doc-box">
-          <div class="doc-box-title">Surat Resmi &amp; Dokumen Bukti Fisik LPPM (Siap Cetak / Simpan PDF &amp; Arsip Drive)</div>
+          <div class="doc-box-title">Surat Resmi &amp; Dokumen Bukti Fisik LPPM (Siap Cetak / Simpan PDF)</div>
           <div>${docButtons.join('')}</div>
         </div>
       ` : '';
@@ -1803,7 +1807,9 @@
       }
 
       btn.disabled = true;
-      btn.textContent = 'Menyimpan Perubahan Tahap...';
+      btn.textContent = tahapanBaru === 'Penetapan Penerimaan'
+        ? 'Menyimpan & Mengarsipkan PDF Surat Tugas ke Drive...'
+        : 'Menyimpan Perubahan Tahap...';
       msg.textContent = '';
 
       try {
@@ -1844,7 +1850,7 @@
           msg.style.color = '#14724e';
           msg.textContent = result.message;
           await loadData(true);
-          setTimeout(() => closeModal(), 900);
+          setTimeout(() => closeModal(), 1200);
         } else {
           throw new Error(result.message);
         }
@@ -1946,7 +1952,7 @@
     }
 
     // =========================================================================
-    // GENERATOR SURAT RESMI LPPM (MARGIN ATAS 1 CM, CAMBRIA, AUTO-ARSIP PDF KE DRIVE)
+    // GENERATOR SURAT RESMI LPPM (MARGIN ATAS 1 CM, CAMBRIA, QR NUPTK DI TEMPAT TTD)
     // =========================================================================
     function openOfficialLetterWindow(title, bodyHtml) {
       const win = window.open('', '_blank');
@@ -2120,7 +2126,7 @@
           text-align: justify;
         }
 
-        /* BLOK TANDA TANGAN KANAN BAWAH (BERSIH TANPA STEMPEL) */
+        /* BLOK TANDA TANGAN KANAN BAWAH DENGAN QR CODE NUPTK 3334769670130313 */
         .ttd-container {
           margin-top: 12px;
           display: flex;
@@ -2134,8 +2140,13 @@
           font-size: 11.5pt;
           line-height: 1.3;
         }
-        .ttd-space {
-          height: 56px;
+        .ttd-qr-wrap {
+          margin: 5px 0 5px 14px;
+        }
+        .ttd-qr {
+          width: 64px;
+          height: 64px;
+          display: block;
         }
         .ttd-nama {
           font-weight: 700;
@@ -2174,7 +2185,7 @@
           <div class="no-print">
             <div>
               <strong>Pratinjau Dokumen Resmi LPPM</strong> (Margin Atas 1 cm &bull; Cambria)<br/>
-              <span id="driveArchiveBadge">Klik tombol di samping untuk menyimpan PDF sekaligus mengarsipkan ke Drive LPPM.</span>
+              <span id="driveArchiveBadge">Klik tombol di samping untuk mencetak atau menyimpan PDF ke Drive LPPM.</span>
             </div>
             <button type="button" onclick="printAndArchiveDrive()">Cetak / Simpan sebagai PDF</button>
           </div>
@@ -2245,9 +2256,11 @@
           <div class="ttd-box">
             Cianjur, ${escapeHtml(tanggalStr)}<br/>
             Ketua LPPM,
-            <div class="ttd-space"></div>
+            <div class="ttd-qr-wrap">
+              <img src="${KETUA_LPPM_QR_URL}" alt="QR ${KETUA_LPPM_NUPTK}" class="ttd-qr" />
+            </div>
             <div class="ttd-nama">Moh. Ahsin, S.H.I., M.H.</div>
-            <div>NUPTK: 3334769670130313</div>
+            <div>NUPTK: ${KETUA_LPPM_NUPTK}</div>
           </div>
         </div>
       `;
