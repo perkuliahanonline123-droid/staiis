@@ -20,8 +20,6 @@
       --danger-bg: #fef2f2;
       --warn: #b45309;
       --warn-bg: #fffbeb;
-      --blue-soft: #eff6ff;
-      --blue-text: #1d4ed8;
     }
 
     * {
@@ -41,7 +39,7 @@
 
     .container {
       width: 100%;
-      max-width: 960px;
+      max-width: 940px;
       margin: 0 auto;
       padding: 14px;
     }
@@ -113,10 +111,10 @@
       background: rgba(255, 255, 255, 0.25);
     }
 
-    /* Statistik Ringkas (4 Kartu) */
+    /* Statistik Ringkas */
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 10px;
       margin-bottom: 16px;
     }
@@ -125,7 +123,7 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 12px 10px;
+      padding: 12px;
       text-align: center;
     }
 
@@ -137,7 +135,7 @@
     }
 
     .stat-label {
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       color: var(--muted);
       margin-top: 2px;
     }
@@ -311,11 +309,42 @@
       cursor: not-allowed;
     }
 
-    .mhs-initial-box {
-      background: #f4fbf7;
-      border: 1px solid #bfe0cf;
+    /* Kotak Anggota Tim */
+    .team-box {
+      background: #f8fbf9;
+      border: 1px solid #cfe0d6;
       border-radius: 10px;
       padding: 12px;
+    }
+
+    .member-row {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1.4fr auto;
+      gap: 6px;
+      margin-bottom: 6px;
+      align-items: center;
+    }
+
+    .member-row input, .member-row select {
+      padding: 8px 9px;
+      font-size: 0.83rem;
+    }
+
+    .btn-mini {
+      background: #e2e8f0;
+      border: none;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-mini-add {
+      background: var(--primary-light);
+      color: var(--primary-deep);
+      border: 1px solid #b7dac9;
+      margin-top: 2px;
     }
 
     .btn-primary {
@@ -372,10 +401,10 @@
       font-weight: 600;
     }
 
-    /* Filter Bar (4 Kolom) */
+    /* Filter Bar */
     .filter-bar {
       display: grid;
-      grid-template-columns: 1.6fr 1fr 1.2fr 1.2fr;
+      grid-template-columns: 2fr 1fr 1fr;
       gap: 8px;
       margin-bottom: 14px;
     }
@@ -406,7 +435,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
       width: 100%;
       min-width: 0;
     }
@@ -420,13 +449,6 @@
       font-size: 0.9rem;
       font-weight: 700;
       color: var(--text);
-    }
-
-    .row-badges {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      flex-shrink: 0;
     }
 
     .row-sub {
@@ -449,7 +471,7 @@
 
     .badge {
       flex-shrink: 0;
-      font-size: 0.71rem;
+      font-size: 0.72rem;
       font-weight: 700;
       padding: 3px 9px;
       border-radius: 999px;
@@ -475,18 +497,6 @@
       border: 1px solid #fecaca;
     }
 
-    .badge-mhs {
-      background: var(--blue-soft);
-      color: var(--blue-text);
-      border: 1px solid #bfdbfe;
-    }
-
-    .badge-mandiri {
-      background: #f1f5f9;
-      color: #475569;
-      border: 1px solid #cbd5e1;
-    }
-
     /* Modal Detail & Aksi */
     .modal-backdrop {
       display: none;
@@ -506,7 +516,7 @@
     .modal-box {
       background: #ffffff;
       width: 100%;
-      max-width: 620px;
+      max-width: 640px;
       border-radius: 14px;
       padding: 20px;
       max-height: 92vh;
@@ -699,53 +709,16 @@
       margin-top: 4px;
     }
 
-    /* Tabel Input Mahasiswa Terbimbing */
-    .mhs-row {
-      display: grid;
-      grid-template-columns: 1.1fr 1.5fr 1.5fr 0.7fr auto;
-      gap: 6px;
-      margin-bottom: 6px;
-      align-items: center;
-    }
-
-    .mhs-row input {
-      padding: 7px 8px;
-      font-size: 0.82rem;
-    }
-
-    .btn-mini {
-      background: #e2e8f0;
-      border: none;
-      padding: 7px 10px;
-      border-radius: 6px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-mini-add {
-      background: var(--primary-light);
-      color: var(--primary-deep);
-      border: 1px solid #b7dac9;
-      margin-bottom: 6px;
-    }
-
-    @media (max-width: 760px) {
-      .stats-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
+    @media (max-width: 720px) {
       .flow-steps-5, .stepper, .form-grid, .filter-bar {
         grid-template-columns: 1fr;
       }
-      .mhs-row {
+      .member-row {
         grid-template-columns: 1fr;
         background: #ffffff;
         padding: 8px;
         border-radius: 8px;
         border: 1px solid var(--border);
-      }
-      .row-line {
-        flex-wrap: wrap;
       }
     }
   </style>
@@ -777,7 +750,7 @@
         <div class="flow-step">
           <div>
             <strong>1. Pengajuan Proposal</strong>
-            Pilih jenis kegiatan &amp; skema (Melibatkan / Tanpa Mahasiswa), lalu unggah proposal.
+            Dosen membaca pedoman, mengisi data pelaksana/tim &amp; mengunggah proposal.
           </div>
           <small>Bukti: Pedoman &amp; Rubrik</small>
         </div>
@@ -786,28 +759,28 @@
             <strong>2. Review Proposal</strong>
             Penilaian kelayakan oleh tim reviewer &amp; unggah revisi dosen.
           </div>
-          <small>Bukti: SK Reviewer &amp; Lembar Nilai</small>
+          <small>Bukti: Lembar Hasil Review</small>
         </div>
         <div class="flow-step">
           <div>
             <strong>3. Penetapan Penerimaan</strong>
-            Kelengkapan mahasiswa konversi SKS (jika melibatkan mahasiswa) &amp; MoU mitra.
+            Kelengkapan pelaksana, waktu, tempat &amp; MoU mitra, terbit Surat Tugas otomatis.
           </div>
-          <small>Bukti: SK &amp; Surat Tugas Otomatis</small>
+          <small>Bukti: Surat Tugas / SK Resmi</small>
         </div>
         <div class="flow-step">
           <div>
             <strong>4. Monev LPPM</strong>
             Unggah laporan kemajuan &amp; logbook, lalu evaluasi Monev.
           </div>
-          <small>Bukti: Berita Acara Monev (QR)</small>
+          <small>Bukti: Berita Acara Monev</small>
         </div>
         <div class="flow-step">
           <div>
             <strong>5. Laporan Akhir</strong>
             Unggah Laporan Akhir (PDF) &amp; dokumentasi luaran (DOI/LoA/HKI).
           </div>
-          <small>Bukti: Laporan &amp; Metadata Luaran</small>
+          <small>Bukti: Surat Keterangan Selesai</small>
         </div>
       </div>
     </section>
@@ -825,10 +798,6 @@
       <div class="stat-box">
         <div class="stat-num" id="statPkm">0</div>
         <div class="stat-label">Pengabdian (PkM)</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-num" id="statMelibatkanMhs">0</div>
-        <div class="stat-label">Melibatkan Mahasiswa</div>
       </div>
     </section>
 
@@ -857,13 +826,6 @@
             </select>
           </div>
           <div>
-            <label for="keterlibatan">Skema Keterlibatan Mahasiswa</label>
-            <select id="keterlibatan" required onchange="toggleFormMahasiswaSection()">
-              <option value="Melibatkan Mahasiswa">Melibatkan Mahasiswa (Konversi SKS)</option>
-              <option value="Tidak Melibatkan Mahasiswa">Tidak Melibatkan Mahasiswa (Mandiri / Tim Dosen)</option>
-            </select>
-          </div>
-          <div>
             <label for="prodi">Program Studi</label>
             <select id="prodi" required>
               <option value="Hukum Keluarga Islam (HKI)">Hukum Keluarga Islam (HKI)</option>
@@ -875,17 +837,34 @@
             <label for="ketua">Ketua Peneliti / Pelaksana</label>
             <input type="text" id="ketua" required placeholder="Nama lengkap & gelar..." />
           </div>
+          <div>
+            <label for="tahapan">Tahapan Awal</label>
+            <input type="text" id="tahapan" value="Pengajuan Proposal" readonly />
+          </div>
           <div class="form-full">
-            <label for="judul">Judul Penelitian / Kegiatan PkM</label>
-            <input type="text" id="judul" required placeholder="Tuliskan judul lengkap proposal..." />
+            <label for="judul">Tema / Judul Penelitian atau Kegiatan PkM</label>
+            <input type="text" id="judul" required placeholder="Tuliskan tema atau judul lengkap kegiatan..." />
           </div>
 
-          <!-- Input Mahasiswa Awal (Tampil jika Melibatkan Mahasiswa) -->
-          <div id="formMahasiswaSection" class="form-full mhs-initial-box">
-            <label>Daftar Mahasiswa yang Dilibatkan &amp; Rencana Konversi SKS (Opsional di Awal)</label>
-            <div id="formMhsWrapper"></div>
-            <button type="button" class="btn-mini btn-mini-add" onclick="addFormMhsRow()">+ Tambah Mahasiswa</button>
-            <span class="field-subhint">Dapat diisi sekarang atau dilengkapi pada Tahap 3 (Penetapan Penerimaan) sebelum pencetakan SK.</span>
+          <!-- Input Anggota Tim Opsional (Kosongkan jika pelaksana tunggal / sendirian) -->
+          <div class="form-full team-box">
+            <label>Anggota Tim Pelaksana (Opsional &mdash; Kosongkan jika pelaksana tunggal / tanpa anggota)</label>
+            <div id="formAnggotaWrapper"></div>
+            <button type="button" class="btn-mini btn-mini-add" onclick="addAnggotaRow('formAnggotaWrapper')">+ Tambah Anggota Tim</button>
+            <span class="field-subhint">Isi jika berkelompok (Dosen, Mahasiswa, Peneliti, Mitra). Jika sendirian tanpa anggota, biarkan kosong atau hapus baris.</span>
+          </div>
+
+          <div>
+            <label for="waktuPelaksanaan">Waktu Pelaksanaan (Untuk Surat Tugas)</label>
+            <input type="text" id="waktuPelaksanaan" placeholder="Contoh: 3 Februari s.d. 29 Mei 2026" />
+          </div>
+          <div>
+            <label for="bentukKegiatan">Bentuk / Deskripsi Kegiatan (Opsional)</label>
+            <input type="text" id="bentukKegiatan" placeholder="Contoh: penyuluhan hukum Islam seputar pernikahan" />
+          </div>
+          <div class="form-full">
+            <label for="tempatPelaksanaan">Tempat / Lokasi Pelaksanaan (Untuk Surat Tugas)</label>
+            <input type="text" id="tempatPelaksanaan" placeholder="Contoh: Lembaga Dirasat Islamiyyah Wa Arabiyyah (L-Diwa Cianjur), Jl. Sarongge..." />
           </div>
 
           <div>
@@ -898,8 +877,8 @@
             <span class="field-subhint">Maks. 15 MB. Otomatis tersimpan di Drive LPPM.</span>
           </div>
           <div class="form-full">
-            <label for="keterangan">Anggota Tim Dosen &amp; Ringkasan Usulan</label>
-            <textarea id="keterangan" rows="2" placeholder="Tuliskan nama anggota tim dosen atau ringkasan rencana kegiatan..."></textarea>
+            <label for="keterangan">Ringkasan Usulan / Catatan Tambahan</label>
+            <textarea id="keterangan" rows="2" placeholder="Tuliskan ringkasan singkat rencana kegiatan atau catatan tambahan..."></textarea>
           </div>
           <div class="form-full">
             <button type="submit" class="btn-primary" id="btnSubmit">Simpan Pengajuan Proposal ke LPPM</button>
@@ -913,20 +892,15 @@
     <section class="card">
       <div class="card-title">
         <span>Daftar Rekap Penelitian &amp; PkM</span>
-        <span style="font-size:0.76rem; font-weight:500; color:var(--muted);">Klik baris untuk unduh SK/Dokumen, kirim revisi, &amp; update tahap</span>
+        <span style="font-size:0.76rem; font-weight:500; color:var(--muted);">Klik baris untuk unduh Surat Tugas/Review/Monev, kirim revisi, &amp; update tahap</span>
       </div>
 
       <div class="filter-bar">
-        <input type="text" id="searchInput" placeholder="Cari judul, ketua, nomor SK, reviewer..." oninput="applyFilter()" />
+        <input type="text" id="searchInput" placeholder="Cari judul, ketua, nomor surat, reviewer..." oninput="applyFilter()" />
         <select id="filterJenis" onchange="applyFilter()">
           <option value="">Semua Jenis</option>
           <option value="Penelitian">Penelitian</option>
           <option value="PkM">PkM</option>
-        </select>
-        <select id="filterKeterlibatan" onchange="applyFilter()">
-          <option value="">Semua Skema</option>
-          <option value="Melibatkan Mahasiswa">Melibatkan Mahasiswa</option>
-          <option value="Tidak Melibatkan Mahasiswa">Tidak Melibatkan Mahasiswa</option>
         </select>
         <select id="filterTahapan" onchange="applyFilter()">
           <option value="">Semua Tahapan (5 Tahap)</option>
@@ -949,7 +923,7 @@
   <div id="detailModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event)">
     <div class="modal-box">
       <div class="modal-header">
-        <strong style="color:var(--primary-deep); font-size:1rem;">Detail Usulan, Dokumen SK &amp; Tindak Lanjut</strong>
+        <strong style="color:var(--primary-deep); font-size:1rem;">Detail Usulan, Surat Resmi &amp; Tindak Lanjut</strong>
         <button type="button" class="btn-close" onclick="closeModal()">&times;</button>
       </div>
 
@@ -967,14 +941,19 @@
 
       <!-- PANEL KHUSUS DOSEN -->
       <div class="dosen-panel">
-        <span class="dosen-badge">UNTUK DOSEN / KETUA PENELITI</span>
-        <p class="admin-hint" id="dosenPanelHint">
-          Lengkapi berkas atau data sesuai tahapan usulan Anda saat ini.
+        <span class="dosen-badge">UNTUK DOSEN / KETUA PELAKSANA</span>
+        <p class="admin-hint">
+          Lengkapi berkas revisi, data pelaksana/waktu/tempat Surat Tugas, laporan kemajuan, atau laporan akhir sesuai tahapan saat ini.
         </p>
 
         <div class="field-space">
           <label for="dosenModeSelect">Jenis Pengiriman Dosen</label>
-          <select id="dosenModeSelect" onchange="renderDosenDynamicFields()"></select>
+          <select id="dosenModeSelect" onchange="renderDosenDynamicFields()">
+            <option value="revisi">1. Kirim Berkas Revisi Proposal / Dokumen</option>
+            <option value="tim_mou">2. Tahap Penerimaan: Kelengkapan Tim, Waktu, Tempat &amp; MoU Mitra</option>
+            <option value="monev_logbook">3. Tahap Monev: Upload Laporan Kemajuan &amp; Logbook</option>
+            <option value="laporan_akhir">4. Tahap Laporan Akhir: Upload Laporan Akhir &amp; Bukti Luaran</option>
+          </select>
         </div>
 
         <div class="field-space">
@@ -982,7 +961,7 @@
           <input type="text" id="dosenKetuaInput" placeholder="Ketik persis nama ketua peneliti..." autocomplete="off" />
         </div>
 
-        <!-- Kontainer Dinamis Sesuai Pilihan Dosen & Skema Mahasiswa -->
+        <!-- Kontainer Dinamis Sesuai Pilihan Dosen -->
         <div id="dosenDynamicContainer"></div>
 
         <div class="field-space">
@@ -996,30 +975,21 @@
 
       <!-- PANEL KHUSUS ADMIN LPPM (SANDI lppm26) -->
       <div class="admin-panel">
-        <span class="admin-badge">KHUSUS ADMIN LPPM (KELOLA TAHAP &amp; SK)</span>
+        <span class="admin-badge">KHUSUS ADMIN LPPM (KELOLA TAHAP &amp; SURAT RESMI)</span>
         <p class="admin-hint">
-          Perubahan tahap akan membuat riwayat baru tanpa menghapus data pengajuan awal.
+          Perubahan tahap akan membuat riwayat baru dan menerbitkan nomor surat urut otomatis sesuai kode divisi LPPM STAIIS.
         </p>
 
-        <div class="form-grid field-space">
-          <div>
-            <label for="updateTahapanSelect">Tahapan Proses LPPM Baru</label>
-            <select id="updateTahapanSelect" onchange="toggleAdminStageFields()">
-              <option value="Pengajuan Proposal">1. Pengajuan Proposal</option>
-              <option value="Review Proposal">2. Review Proposal</option>
-              <option value="Penetapan Penerimaan">3. Penetapan Penerimaan (Terbit SK)</option>
-              <option value="Monev LPPM">4. Monev LPPM (Berita Acara Monev)</option>
-              <option value="Laporan Akhir">5. Laporan Akhir</option>
-              <option value="Proposal Ditolak">Proposal Ditolak</option>
-            </select>
-          </div>
-          <div>
-            <label for="adminKeterlibatanSelect">Skema Keterlibatan Mahasiswa</label>
-            <select id="adminKeterlibatanSelect">
-              <option value="Melibatkan Mahasiswa">Melibatkan Mahasiswa</option>
-              <option value="Tidak Melibatkan Mahasiswa">Tidak Melibatkan Mahasiswa</option>
-            </select>
-          </div>
+        <div class="field-space">
+          <label for="updateTahapanSelect">Tahapan Proses LPPM Baru</label>
+          <select id="updateTahapanSelect" onchange="toggleAdminStageFields()">
+            <option value="Pengajuan Proposal">1. Pengajuan Proposal</option>
+            <option value="Review Proposal">2. Review Proposal</option>
+            <option value="Penetapan Penerimaan">3. Penetapan Penerimaan (Terbit Surat Tugas)</option>
+            <option value="Monev LPPM">4. Monev LPPM (Berita Acara Monev)</option>
+            <option value="Laporan Akhir">5. Laporan Akhir (Surat Keterangan Selesai)</option>
+            <option value="Proposal Ditolak">Proposal Ditolak</option>
+          </select>
         </div>
 
         <!-- Field Khusus Tahap 2: Review Proposal -->
@@ -1030,8 +1000,8 @@
               <input type="text" id="adminNamaReviewer" placeholder="Nama lengkap & gelar reviewer..." />
             </div>
             <div>
-              <label for="adminSkReviewer">Nomor SK Reviewer</label>
-              <input type="text" id="adminSkReviewer" placeholder="Contoh: 012/SK-REV/LPPM/2026" />
+              <label for="adminSkReviewer">Nomor Surat Review (Kosong = Otomatis)</label>
+              <input type="text" id="adminSkReviewer" placeholder="Otomatis: 001/LPPM-ST/STAIIS/..." />
             </div>
           </div>
           <div class="field-space">
@@ -1040,16 +1010,43 @@
           </div>
         </div>
 
-        <!-- Field Khusus Tahap 3: Penetapan Penerimaan -->
+        <!-- Field Khusus Tahap 3: Penetapan Penerimaan (Surat Tugas Resmi) -->
         <div id="adminSkFields" style="display:none;">
           <div class="form-grid field-space">
             <div>
-              <label for="adminNomorSK">Nomor SK Penerimaan (Kosongkan = Otomatis)</label>
-              <input type="text" id="adminNomorSK" placeholder="Otomatis terbit saat disimpan..." />
+              <label for="adminKodeSurat">Jenis &amp; Kode Surat Resmi</label>
+              <select id="adminKodeSurat">
+                <option value="ST">ST — Surat Tugas (001/LPPM-ST/STAIIS/...)</option>
+                <option value="SK">SK — Surat Keputusan (001/LPPM-SK/STAIIS/...)</option>
+              </select>
             </div>
             <div>
-              <label for="adminDanaDisetujui">Nilai Dana Disetujui</label>
+              <label for="adminNomorSK">Nomor Surat (Kosongkan = Otomatis Urut)</label>
+              <input type="text" id="adminNomorSK" placeholder="Otomatis urut saat disimpan..." />
+            </div>
+          </div>
+          <div class="form-grid field-space">
+            <div>
+              <label for="adminTanggalSK">Tanggal Surat Tugas</label>
+              <input type="text" id="adminTanggalSK" placeholder="Contoh: 27 Januari 2026" />
+            </div>
+            <div>
+              <label for="adminDanaDisetujui">Nilai Dana Disetujui (Opsional)</label>
               <input type="text" id="adminDanaDisetujui" placeholder="Contoh: Rp 5.000.000" />
+            </div>
+          </div>
+          <div class="field-space">
+            <label for="adminBentukKegiatan">Bentuk / Uraian Kegiatan (Untuk Surat Tugas)</label>
+            <input type="text" id="adminBentukKegiatan" placeholder="Contoh: penyuluhan hukum Islam seputar pernikahan" />
+          </div>
+          <div class="form-grid field-space">
+            <div>
+              <label for="adminWaktuPelaksanaan">Waktu Pelaksanaan (Untuk Surat Tugas)</label>
+              <input type="text" id="adminWaktuPelaksanaan" placeholder="Contoh: 3 Februari s.d. 29 Mei 2026" />
+            </div>
+            <div>
+              <label for="adminTempatPelaksanaan">Tempat Pelaksanaan (Untuk Surat Tugas)</label>
+              <input type="text" id="adminTempatPelaksanaan" placeholder="Contoh: L-Diwa Cianjur, Jl. Sarongge..." />
             </div>
           </div>
         </div>
@@ -1107,7 +1104,7 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbz730B9Zc3j1GnPyacj2uYrsbZI4Bjz6vtn3uhDQavSdcgooCk9p8Fq86u_mruoEfct/exec';
-    const CACHE_KEY = 'staiis_lppm_cache_v7';
+    const CACHE_KEY = 'staiis_lppm_cache_v10';
     const CACHE_TTL_MS = 365 * 24 * 60 * 60 * 1000;
     const MAX_FILE_SIZE_BYTES = 15 * 1024 * 1024;
 
@@ -1123,7 +1120,6 @@
     let latestRecords = [];
     let historyByKey = {};
     let selectedRecordId = null;
-    let activeKeterlibatan = 'Melibatkan Mahasiswa';
 
     function toggleFlow() {
       document.getElementById('flowPanel').classList.toggle('active');
@@ -1147,14 +1143,29 @@
       }
     }
 
-    function getKeterlibatanStatus(item) {
-      if (item && item.KeterlibatanMahasiswa) {
-        return item.KeterlibatanMahasiswa;
+    function formatTodayIndo() {
+      const bulan = [
+        'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+        'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+      ];
+      const d = new Date();
+      return d.getDate() + ' ' + bulan[d.getMonth()] + ' ' + d.getFullYear();
+    }
+
+    function getNormalizedAnggotaList(detail) {
+      if (Array.isArray(detail.anggotaList) && detail.anggotaList.length > 0) {
+        return detail.anggotaList.filter(a => String(a.nama || '').trim() !== '');
       }
-      const d = parseDetail(item);
-      if (d.keterlibatanMahasiswa) return d.keterlibatanMahasiswa;
-      if (d.mahasiswaList && d.mahasiswaList.length > 0) return 'Melibatkan Mahasiswa';
-      return 'Tidak Melibatkan Mahasiswa';
+      if (Array.isArray(detail.mahasiswaList) && detail.mahasiswaList.length > 0) {
+        return detail.mahasiswaList
+          .filter(m => String(m.nama || '').trim() !== '')
+          .map(m => ({
+            nama: m.nama || '',
+            peran: 'Mahasiswa',
+            ket: [m.nim ? 'NIM: ' + m.nim : '', m.mk ? 'MK: ' + m.mk : '', m.sks ? m.sks + ' SKS' : ''].filter(Boolean).join(', ')
+          }));
+      }
+      return [];
     }
 
     function mapStageIndex(stageName) {
@@ -1167,32 +1178,39 @@
       return 0;
     }
 
-    function toggleFormMahasiswaSection() {
-      const val = document.getElementById('keterlibatan').value;
-      const box = document.getElementById('formMahasiswaSection');
-      if (val === 'Melibatkan Mahasiswa') {
-        box.style.display = 'block';
-        if (document.getElementById('formMhsWrapper').children.length === 0) {
-          addFormMhsRow();
-        }
-      } else {
-        box.style.display = 'none';
-      }
-    }
-
-    function addFormMhsRow(data = {}) {
-      const wrapper = document.getElementById('formMhsWrapper');
+    function addAnggotaRow(wrapperId, data = {}) {
+      const wrapper = document.getElementById(wrapperId);
       if (!wrapper) return;
       const div = document.createElement('div');
-      div.className = 'mhs-row';
+      div.className = 'member-row';
+
+      const peranVal = data.peran || 'Dosen';
+      const standardRoles = ['Dosen', 'Mahasiswa', 'Peneliti', 'Mitra'];
+      const normalizedRole = peranVal === 'Dosen / Peneliti' ? 'Dosen' : (peranVal === 'Mitra / Praktisi' ? 'Mitra' : peranVal);
+      const isCustom = normalizedRole && !standardRoles.includes(normalizedRole);
+
       div.innerHTML = `
-        <input type="text" class="f-mhs-nim" placeholder="NIM" value="${escapeHtml(data.nim || '')}" />
-        <input type="text" class="f-mhs-nama" placeholder="Nama Mahasiswa" value="${escapeHtml(data.nama || '')}" />
-        <input type="text" class="f-mhs-mk" placeholder="Mata Kuliah Konversi" value="${escapeHtml(data.mk || '')}" />
-        <input type="text" class="f-mhs-sks" placeholder="SKS" value="${escapeHtml(data.sks || '')}" />
+        <input type="text" class="ang-nama" placeholder="Nama lengkap & gelar" value="${escapeHtml(data.nama || '')}" />
+        <select class="ang-peran">
+          <option value="Dosen" ${normalizedRole === 'Dosen' ? 'selected' : ''}>Dosen</option>
+          <option value="Mahasiswa" ${normalizedRole === 'Mahasiswa' ? 'selected' : ''}>Mahasiswa</option>
+          <option value="Peneliti" ${normalizedRole === 'Peneliti' ? 'selected' : ''}>Peneliti</option>
+          <option value="Mitra" ${normalizedRole === 'Mitra' ? 'selected' : ''}>Mitra</option>
+          ${isCustom ? `<option value="${escapeHtml(normalizedRole)}" selected>${escapeHtml(normalizedRole)}</option>` : ''}
+        </select>
+        <input type="text" class="ang-ket" placeholder="Keterangan (NIM / Prodi / Konversi SKS / dll)" value="${escapeHtml(data.ket || '')}" />
         <button type="button" class="btn-mini" onclick="this.parentElement.remove()" title="Hapus baris">&times;</button>
       `;
       wrapper.appendChild(div);
+    }
+
+    function collectAnggotaRows(wrapperId) {
+      const rows = Array.from(document.querySelectorAll(`#${wrapperId} .member-row`));
+      return rows.map(r => ({
+        nama: r.querySelector('.ang-nama').value.trim(),
+        peran: r.querySelector('.ang-peran').value.trim(),
+        ket: r.querySelector('.ang-ket').value.trim()
+      })).filter(a => a.nama !== '');
     }
 
     function readFileAsBase64(file) {
@@ -1258,7 +1276,7 @@
             processRecords(parsed.data || []);
             updateStats();
             applyFilter();
-            cacheInfo.textContent = 'Versi cache: ' + (parsed.version || 'v7');
+            cacheInfo.textContent = 'Versi cache: ' + (parsed.version || 'v10');
           }
         }
       } catch (e) {
@@ -1271,7 +1289,7 @@
         const json = await res.json();
 
         if (json.status === 'success') {
-          const serverVersion = json.version || 'v7';
+          const serverVersion = json.version || 'v10';
           const isVersionChanged = !cachedObj || cachedObj.version !== serverVersion;
 
           if (forceRefresh || isVersionChanged || JSON.stringify(cachedObj.data) !== JSON.stringify(json.data)) {
@@ -1300,21 +1318,15 @@
       document.getElementById('statTotal').textContent = latestRecords.length;
       document.getElementById('statPenelitian').textContent = latestRecords.filter(r => r.Jenis === 'Penelitian').length;
       document.getElementById('statPkm').textContent = latestRecords.filter(r => r.Jenis === 'PkM').length;
-      document.getElementById('statMelibatkanMhs').textContent = latestRecords.filter(
-        r => getKeterlibatanStatus(r) === 'Melibatkan Mahasiswa'
-      ).length;
     }
 
     function applyFilter() {
       const q = document.getElementById('searchInput').value.toLowerCase().trim();
       const fJenis = document.getElementById('filterJenis').value;
-      const fKeterlibatan = document.getElementById('filterKeterlibatan').value;
       const fTahap = document.getElementById('filterTahapan').value;
 
       const filtered = latestRecords.filter(item => {
-        const statusKeterlibatan = getKeterlibatanStatus(item);
         const matchJenis = !fJenis || item.Jenis === fJenis;
-        const matchKeterlibatan = !fKeterlibatan || statusKeterlibatan === fKeterlibatan;
         const matchTahap = !fTahap || item.Tahapan === fTahap;
         const matchQuery = !q ||
           (item.Judul || '').toLowerCase().includes(q) ||
@@ -1322,8 +1334,9 @@
           (item.ID || '').toLowerCase().includes(q) ||
           (item.NomorSK || '').toLowerCase().includes(q) ||
           (item.Reviewer || '').toLowerCase().includes(q) ||
+          (item.MahasiswaMonev || '').toLowerCase().includes(q) ||
           (item.Keterangan || '').toLowerCase().includes(q);
-        return matchJenis && matchKeterlibatan && matchTahap && matchQuery;
+        return matchJenis && matchTahap && matchQuery;
       });
 
       renderList(filtered);
@@ -1341,28 +1354,19 @@
         const ketLower = (item.Keterangan || '').toLowerCase();
         const isDitolak = tahapLower.includes('ditolak') || ketLower.startsWith('[ditolak]');
         const isRevisi = ketLower.includes('revisi');
-        const statusKeterlibatan = getKeterlibatanStatus(item);
-        const isWithMhs = statusKeterlibatan === 'Melibatkan Mahasiswa';
 
         let badgeClass = 'badge';
         if (isDitolak) badgeClass = 'badge badge-danger';
         else if (isRevisi) badgeClass = 'badge badge-warn';
         else if (item.Jenis === 'PkM') badgeClass = 'badge badge-pkm';
 
-        const mhsBadge = isWithMhs
-          ? `<span class="badge badge-mhs">+ Mahasiswa</span>`
-          : `<span class="badge badge-mandiri">Mandiri</span>`;
-
-        const skInfo = item.NomorSK ? ` &bull; SK: ${escapeHtml(item.NomorSK)}` : '';
+        const skInfo = item.NomorSK ? ` &bull; No. Surat: ${escapeHtml(item.NomorSK)}` : '';
 
         return `
           <div class="row-item" onclick="openDetail('${escapeHtml(item.ID)}')">
             <div class="row-line">
               <div class="row-title">${escapeHtml(item.Judul)}</div>
-              <div class="row-badges">
-                ${mhsBadge}
-                <span class="${badgeClass}">${escapeHtml(item.Tahapan)}</span>
-              </div>
+              <span class="${badgeClass}">${escapeHtml(item.Tahapan)}</span>
             </div>
             <div class="row-sub">
               <strong>${escapeHtml(item.Jenis)}</strong> &bull; ${escapeHtml(item.Ketua)} (${escapeHtml(item.Prodi)})${skInfo} &bull; ${escapeHtml(item.Waktu)}
@@ -1380,18 +1384,7 @@
       const msg = document.getElementById('statusMsg');
       const fileInput = document.getElementById('berkasFile');
       const selectedFile = fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
-      const keterlibatanVal = document.getElementById('keterlibatan').value;
-
-      let mhsAwalList = [];
-      if (keterlibatanVal === 'Melibatkan Mahasiswa') {
-        const rows = Array.from(document.querySelectorAll('#formMhsWrapper .mhs-row'));
-        mhsAwalList = rows.map(r => ({
-          nim: r.querySelector('.f-mhs-nim').value.trim(),
-          nama: r.querySelector('.f-mhs-nama').value.trim(),
-          mk: r.querySelector('.f-mhs-mk').value.trim(),
-          sks: r.querySelector('.f-mhs-sks').value.trim()
-        })).filter(m => m.nim || m.nama);
-      }
+      const anggotaAwalList = collectAnggotaRows('formAnggotaWrapper');
 
       btn.disabled = true;
       btn.textContent = selectedFile ? 'Mengunggah Proposal ke Drive...' : 'Menyimpan Pengajuan...';
@@ -1406,12 +1399,14 @@
           body: JSON.stringify({
             action: 'create',
             jenis: document.getElementById('jenis').value,
-            keterlibatanMahasiswa: keterlibatanVal,
-            mahasiswaList: mhsAwalList,
             prodi: document.getElementById('prodi').value,
             ketua: document.getElementById('ketua').value.trim(),
             tahapan: 'Pengajuan Proposal',
             judul: document.getElementById('judul').value.trim(),
+            anggotaList: anggotaAwalList,
+            bentukKegiatan: document.getElementById('bentukKegiatan').value.trim(),
+            waktuPelaksanaan: document.getElementById('waktuPelaksanaan').value.trim(),
+            tempatPelaksanaan: document.getElementById('tempatPelaksanaan').value.trim(),
             dana: document.getElementById('dana').value.trim(),
             keterangan: document.getElementById('keterangan').value.trim(),
             fileBase64: fileData ? fileData.fileBase64 : '',
@@ -1425,8 +1420,7 @@
           msg.style.color = '#14724e';
           msg.textContent = result.message + ' (' + result.id + ')';
           document.getElementById('lppmForm').reset();
-          document.getElementById('formMhsWrapper').innerHTML = '';
-          toggleFormMahasiswaSection();
+          document.getElementById('formAnggotaWrapper').innerHTML = '';
           await loadData(true);
         } else {
           throw new Error(result.message || 'Terjadi kesalahan');
@@ -1441,10 +1435,9 @@
     });
 
     // FORM DINAMIS PANEL DOSEN
-    function renderDosenDynamicFields(existingMhsList = []) {
+    function renderDosenDynamicFields(existingAnggotaList = [], existingDetail = {}) {
       const mode = document.getElementById('dosenModeSelect').value;
       const container = document.getElementById('dosenDynamicContainer');
-      const isWithMhs = activeKeterlibatan === 'Melibatkan Mahasiswa';
 
       if (mode === 'revisi') {
         container.innerHTML = `
@@ -1454,24 +1447,29 @@
             <span class="field-subhint">Maks. 15 MB. Otomatis tersimpan di folder Google Drive LPPM.</span>
           </div>
         `;
-      } else if (mode === 'mahasiswa_mou') {
-        const mhsBlock = isWithMhs ? `
-          <div class="field-space">
-            <label>Data Mahasiswa Terbimbing &amp; Konversi SKS (Untuk SK / Surat Tugas)</label>
-            <div id="mhsListWrapper"></div>
-            <button type="button" class="btn-mini btn-mini-add" onclick="addMahasiswaRow()">+ Tambah Mahasiswa</button>
-          </div>
-        ` : `
-          <div class="field-space" style="background:#ffffff; padding:9px 11px; border-radius:8px; border:1px solid var(--border); font-size:0.8rem; color:var(--muted);">
-            Skema kegiatan ini terdaftar sebagai <strong>Tidak Melibatkan Mahasiswa (Mandiri / Tim Dosen)</strong>. Silakan lengkapi data mitra kerja sama atau MoU (jika ada).
-          </div>
-        `;
-
+      } else if (mode === 'tim_mou') {
         container.innerHTML = `
-          ${mhsBlock}
+          <div class="field-space team-box">
+            <label>Susunan Anggota Tim (Opsional &mdash; Kosongkan jika sendirian tanpa anggota)</label>
+            <div id="modalAnggotaWrapper"></div>
+            <button type="button" class="btn-mini btn-mini-add" onclick="addAnggotaRow('modalAnggotaWrapper')">+ Tambah Anggota Tim</button>
+            <span class="field-subhint">Jika ada anggota, tabel Surat Tugas menampilkan 4 kolom bernomor; jika sendirian tanpa anggota, surat menyesuaikan format pelaksana tunggal.</span>
+          </div>
           <div class="field-space">
-            <label for="dosenNamaMitra">Nama Lembaga / Instansi Mitra Kerja Sama (Opsional)</label>
-            <input type="text" id="dosenNamaMitra" placeholder="Contoh: KUA Kec. Cianjur / Madrasah Aliyah..." />
+            <label for="dosenBentukKegiatan">Bentuk / Uraian Kegiatan (Untuk Surat Tugas)</label>
+            <input type="text" id="dosenBentukKegiatan" value="${escapeHtml(existingDetail.bentukKegiatan || '')}" placeholder="Contoh: penyuluhan hukum Islam seputar pernikahan" />
+          </div>
+          <div class="field-space">
+            <label for="dosenWaktuPelaksanaan">Waktu Pelaksanaan (Untuk Surat Tugas)</label>
+            <input type="text" id="dosenWaktuPelaksanaan" value="${escapeHtml(existingDetail.waktuPelaksanaan || '')}" placeholder="Contoh: 3 Februari s.d. 29 Mei 2026" />
+          </div>
+          <div class="field-space">
+            <label for="dosenTempatPelaksanaan">Tempat / Lokasi Pelaksanaan Lengkap (Untuk Surat Tugas)</label>
+            <input type="text" id="dosenTempatPelaksanaan" value="${escapeHtml(existingDetail.tempatPelaksanaan || '')}" placeholder="Contoh: Lembaga Dirasat Islamiyyah Wa Arabiyyah (L-Diwa Cianjur), Jl. Sarongge..." />
+          </div>
+          <div class="field-space">
+            <label for="dosenNamaMitra">Nama Lembaga Mitra Kerja Sama (Opsional)</label>
+            <input type="text" id="dosenNamaMitra" value="${escapeHtml(existingDetail.namaMitra || '')}" placeholder="Contoh: L-Diwa Cianjur / KUA Kec. Pacet..." />
           </div>
           <div class="field-space">
             <label for="dosenFileMoU">Upload MoU / Surat Kerja Sama Mitra (PDF/Gambar, Opsional)</label>
@@ -1479,12 +1477,8 @@
           </div>
         `;
 
-        if (isWithMhs) {
-          if (existingMhsList && existingMhsList.length > 0) {
-            existingMhsList.forEach(m => addMahasiswaRow(m));
-          } else {
-            addMahasiswaRow();
-          }
+        if (existingAnggotaList && existingAnggotaList.length > 0) {
+          existingAnggotaList.forEach(a => addAnggotaRow('modalAnggotaWrapper', a));
         }
       } else if (mode === 'monev_logbook') {
         container.innerHTML = `
@@ -1515,29 +1509,17 @@
           </div>
           <div class="field-space">
             <label for="dosenLinkDOI">3. Tautan DOI / URL Jurnal / Repositori Luaran</label>
-            <input type="url" id="dosenLinkDOI" placeholder="https://doi.org/10.... atau tautan artikel terbit" />
+            <input type="url" id="dosenLinkDOI" value="${escapeHtml(existingDetail.linkDOI || '')}" placeholder="https://doi.org/10.... atau tautan artikel terbit" />
           </div>
           <div class="field-space">
             <label for="dosenFileLuaran">4. Upload Bukti Luaran (PDF LoA / Published / Sertifikat HKI / Produk)</label>
             <input type="file" id="dosenFileLuaran" accept=".pdf,.jpg,.jpeg,.png,.zip" />
           </div>
         `;
+        if (existingDetail.jenisLuaran && document.getElementById('dosenJenisLuaran')) {
+          document.getElementById('dosenJenisLuaran').value = existingDetail.jenisLuaran;
+        }
       }
-    }
-
-    function addMahasiswaRow(data = {}) {
-      const wrapper = document.getElementById('mhsListWrapper');
-      if (!wrapper) return;
-      const div = document.createElement('div');
-      div.className = 'mhs-row';
-      div.innerHTML = `
-        <input type="text" class="mhs-nim" placeholder="NIM" value="${escapeHtml(data.nim || '')}" />
-        <input type="text" class="mhs-nama" placeholder="Nama Mahasiswa" value="${escapeHtml(data.nama || '')}" />
-        <input type="text" class="mhs-mk" placeholder="Mata Kuliah Konversi" value="${escapeHtml(data.mk || '')}" />
-        <input type="text" class="mhs-sks" placeholder="SKS" value="${escapeHtml(data.sks || '')}" />
-        <button type="button" class="btn-mini" onclick="this.parentElement.remove()" title="Hapus baris">&times;</button>
-      `;
-      wrapper.appendChild(div);
     }
 
     function toggleAdminStageFields() {
@@ -1567,8 +1549,7 @@
 
       selectedRecordId = item.ID;
       const detail = parseDetail(item);
-      activeKeterlibatan = getKeterlibatanStatus(item);
-      const isWithMhs = activeKeterlibatan === 'Melibatkan Mahasiswa';
+      const anggotaList = getNormalizedAnggotaList(detail);
 
       document.getElementById('dosenStatusMsg').textContent = '';
       document.getElementById('modalStatusMsg').textContent = '';
@@ -1586,40 +1567,16 @@
         return `<div class="${cls}">${idx + 1}. ${st}</div>`;
       }).join('');
 
-      // Bangun opsi mode dosen menyesuaikan skema keterlibatan mahasiswa
+      // Otomatis pilih mode formulir dosen sesuai tahapan saat ini
       const dosenMode = document.getElementById('dosenModeSelect');
-      const labelTahap3 = isWithMhs
-        ? '2. Tahap Penerimaan: Input Mahasiswa Terbimbing (SKS) & MoU Mitra'
-        : '2. Tahap Penerimaan: Upload MoU / Kerja Sama Mitra (Tanpa Mahasiswa)';
-
-      dosenMode.innerHTML = `
-        <option value="revisi">1. Kirim Berkas Revisi Proposal / Dokumen</option>
-        <option value="mahasiswa_mou">${labelTahap3}</option>
-        <option value="monev_logbook">3. Tahap Monev: Upload Laporan Kemajuan &amp; Logbook</option>
-        <option value="laporan_akhir">4. Tahap Laporan Akhir: Upload Laporan Akhir &amp; Bukti Luaran</option>
-      `;
-
-      if (item.Tahapan === 'Penetapan Penerimaan') dosenMode.value = 'mahasiswa_mou';
+      if (item.Tahapan === 'Penetapan Penerimaan') dosenMode.value = 'tim_mou';
       else if (item.Tahapan === 'Monev LPPM') dosenMode.value = 'monev_logbook';
       else if (item.Tahapan === 'Laporan Akhir') dosenMode.value = 'laporan_akhir';
       else dosenMode.value = 'revisi';
 
-      renderDosenDynamicFields(detail.mahasiswaList || []);
-      if (dosenMode.value === 'mahasiswa_mou' && detail.namaMitra) {
-        const mitraEl = document.getElementById('dosenNamaMitra');
-        if (mitraEl) mitraEl.value = detail.namaMitra;
-      }
-      if (dosenMode.value === 'laporan_akhir') {
-        if (detail.linkDOI && document.getElementById('dosenLinkDOI')) {
-          document.getElementById('dosenLinkDOI').value = detail.linkDOI;
-        }
-        if (detail.jenisLuaran && document.getElementById('dosenJenisLuaran')) {
-          document.getElementById('dosenJenisLuaran').value = detail.jenisLuaran;
-        }
-      }
+      renderDosenDynamicFields(anggotaList, detail);
 
       // Panel Admin
-      document.getElementById('adminKeterlibatanSelect').value = activeKeterlibatan;
       const tahapSelect = document.getElementById('updateTahapanSelect');
       if (currentIdx >= 0 && currentIdx < STAGES_5.length - 1) {
         tahapSelect.value = STAGES_5[currentIdx + 1];
@@ -1631,8 +1588,13 @@
       document.getElementById('adminNamaReviewer').value = detail.namaReviewer || '';
       document.getElementById('adminSkReviewer').value = detail.skReviewer || '';
       document.getElementById('adminSkorReview').value = detail.skorReview || '';
+      document.getElementById('adminKodeSurat').value = detail.kodeSuratPenetapan || 'ST';
       document.getElementById('adminNomorSK').value = detail.nomorSK || item.NomorSK || '';
+      document.getElementById('adminTanggalSK').value = detail.tanggalSK || formatTodayIndo();
       document.getElementById('adminDanaDisetujui').value = item.Dana || '';
+      document.getElementById('adminBentukKegiatan').value = detail.bentukKegiatan || '';
+      document.getElementById('adminWaktuPelaksanaan').value = detail.waktuPelaksanaan || '';
+      document.getElementById('adminTempatPelaksanaan').value = detail.tempatPelaksanaan || '';
       document.getElementById('adminHasilMonev').value = detail.hasilMonev || '';
       document.getElementById('adminSkorMonev').value = detail.skorMonev || '';
       document.getElementById('updateStatusKeputusan').value = 'Diterima';
@@ -1659,41 +1621,41 @@
       }
       if (!linksHtml) linksHtml = '<strong>-</strong>';
 
-      const mhsBlockDetail = isWithMhs
-        ? `<div class="detail-row"><span>Mahasiswa Terbimbing &amp; Konversi SKS</span><strong>${
-            (detail.mahasiswaList && detail.mahasiswaList.length > 0)
-              ? detail.mahasiswaList.map(m => `${escapeHtml(m.nama)} (${escapeHtml(m.nim)}) &rarr; ${escapeHtml(m.mk)} [${escapeHtml(m.sks)} SKS]`).join('<br/>')
-              : 'Belum diinput (lengkapi pada panel dosen di bawah)'
-          }</strong></div>`
-        : '';
+      const anggotaHtml = anggotaList.length > 0
+        ? anggotaList.map((a, idx) => `${idx + 1}. ${escapeHtml(a.nama)} <em>(${escapeHtml(a.peran)}${a.ket ? ' &mdash; ' + escapeHtml(a.ket) : ''})</em>`).join('<br/>')
+        : '<em>Pelaksana Tunggal (Tanpa Anggota)</em>';
 
       document.getElementById('modalContent').innerHTML = `
         <div class="detail-row"><span>ID &amp; Tahapan Saat Ini</span><strong>${escapeHtml(item.ID)} &bull; ${escapeHtml(item.Tahapan)}</strong></div>
-        <div class="detail-row"><span>Jenis, Skema &amp; Program Studi</span><strong>${escapeHtml(item.Jenis)} (${escapeHtml(activeKeterlibatan)}) &mdash; ${escapeHtml(item.Prodi)}</strong></div>
+        <div class="detail-row"><span>Jenis &amp; Program Studi</span><strong>${escapeHtml(item.Jenis)} &mdash; ${escapeHtml(item.Prodi)}</strong></div>
         <div class="detail-row"><span>Ketua Pelaksana</span><strong>${escapeHtml(item.Ketua)}</strong></div>
-        <div class="detail-row"><span>Judul Kegiatan</span><strong>${escapeHtml(item.Judul)}</strong></div>
-        ${detail.namaReviewer ? `<div class="detail-row"><span>Reviewer &amp; SK Penugasan</span><strong>${escapeHtml(detail.namaReviewer)} (SK: ${escapeHtml(detail.skReviewer || '-')}) &bull; Nilai: ${escapeHtml(detail.skorReview || '-')}</strong></div>` : ''}
-        ${(item.NomorSK || detail.nomorSK) ? `<div class="detail-row"><span>Nomor SK Penerimaan &amp; Dana</span><strong>${escapeHtml(item.NomorSK || detail.nomorSK)} &bull; ${escapeHtml(item.Dana || '-')}</strong></div>` : `<div class="detail-row"><span>Anggaran / Nilai Dana</span><strong>${escapeHtml(item.Dana || '-')}</strong></div>`}
-        ${mhsBlockDetail}
+        <div class="detail-row"><span>Anggota Tim</span><strong>${anggotaHtml}</strong></div>
+        <div class="detail-row"><span>Tema / Judul Kegiatan</span><strong>${escapeHtml(item.Judul)}</strong></div>
+        ${detail.waktuPelaksanaan ? `<div class="detail-row"><span>Waktu &amp; Tempat Pelaksanaan</span><strong>${escapeHtml(detail.waktuPelaksanaan)} &bull; ${escapeHtml(detail.tempatPelaksanaan || '-')}</strong></div>` : ''}
+        ${detail.namaReviewer ? `<div class="detail-row"><span>Reviewer &amp; No. Surat Review</span><strong>${escapeHtml(detail.namaReviewer)} (${escapeHtml(detail.skReviewer || '-')}) &bull; Nilai: ${escapeHtml(detail.skorReview || '-')}</strong></div>` : ''}
+        ${(item.NomorSK || detail.nomorSK) ? `<div class="detail-row"><span>Nomor Surat Tugas / SK &amp; Dana</span><strong>${escapeHtml(item.NomorSK || detail.nomorSK)} &bull; ${escapeHtml(item.Dana || '-')}</strong></div>` : `<div class="detail-row"><span>Anggaran / Nilai Dana</span><strong>${escapeHtml(item.Dana || '-')}</strong></div>`}
         <div class="detail-row"><span>Berkas &amp; Dokumentasi Tersimpan</span><div>${linksHtml}</div></div>
         <div class="detail-row"><span>Keterangan Terakhir</span><strong>${escapeHtml(item.Keterangan || '-')}</strong></div>
       `;
 
-      // Kotak Unduh Dokumen Resmi Otomatis
+      // Kotak Unduh Surat Resmi Otomatis (Semua menggunakan Kop & Format Resmi LPPM STAIIS)
       const docButtons = [];
       if (detail.namaReviewer || detail.skorReview || currentIdx >= 1) {
-        docButtons.push(`<button type="button" class="btn-doc" onclick="printLembarReview('${escapeHtml(item.ID)}')">Unduh Lembar Hasil Review</button>`);
+        docButtons.push(`<button type="button" class="btn-doc" onclick="printLembarReview('${escapeHtml(item.ID)}')">Unduh Surat Hasil Review</button>`);
       }
       if (item.NomorSK || detail.nomorSK || currentIdx >= 2) {
-        docButtons.push(`<button type="button" class="btn-doc" onclick="printSKPenerimaan('${escapeHtml(item.ID)}')">Unduh SK Penerimaan &amp; Surat Tugas</button>`);
+        docButtons.push(`<button type="button" class="btn-doc" onclick="printSuratTugasSK('${escapeHtml(item.ID)}')">Unduh Surat Tugas</button>`);
       }
       if (detail.hasilMonev || currentIdx >= 3) {
-        docButtons.push(`<button type="button" class="btn-doc" onclick="printBeritaAcaraMonev('${escapeHtml(item.ID)}')">Unduh Berita Acara Monev (QR)</button>`);
+        docButtons.push(`<button type="button" class="btn-doc" onclick="printBeritaAcaraMonev('${escapeHtml(item.ID)}')">Unduh Berita Acara Monev</button>`);
+      }
+      if (currentIdx >= 4) {
+        docButtons.push(`<button type="button" class="btn-doc" onclick="printSuratKeteranganAkhir('${escapeHtml(item.ID)}')">Unduh Surat Keterangan Selesai</button>`);
       }
 
       document.getElementById('modalDocActions').innerHTML = docButtons.length > 0 ? `
         <div class="doc-box">
-          <div class="doc-box-title">Dokumen Legalitas &amp; Bukti Fisik Otomatis (Siap Cetak / Simpan PDF)</div>
+          <div class="doc-box-title">Surat Resmi &amp; Dokumen Bukti Fisik LPPM (Siap Cetak / Simpan PDF)</div>
           <div>${docButtons.join('')}</div>
         </div>
       ` : '';
@@ -1767,18 +1729,11 @@
           if (!file) throw new Error('Pilih berkas yang akan diunggah terlebih dahulu.');
           const fileData = await readFileAsBase64(file);
           Object.assign(payload, fileData);
-        } else if (mode === 'mahasiswa_mou') {
-          if (activeKeterlibatan === 'Melibatkan Mahasiswa') {
-            const rows = Array.from(document.querySelectorAll('#mhsListWrapper .mhs-row'));
-            const mhsList = rows.map(r => ({
-              nim: r.querySelector('.mhs-nim').value.trim(),
-              nama: r.querySelector('.mhs-nama').value.trim(),
-              mk: r.querySelector('.mhs-mk').value.trim(),
-              sks: r.querySelector('.mhs-sks').value.trim()
-            })).filter(m => m.nim || m.nama);
-            payload.mahasiswaList = mhsList;
-          }
-
+        } else if (mode === 'tim_mou') {
+          payload.anggotaList = collectAnggotaRows('modalAnggotaWrapper');
+          payload.bentukKegiatan = (document.getElementById('dosenBentukKegiatan')?.value || '').trim();
+          payload.waktuPelaksanaan = (document.getElementById('dosenWaktuPelaksanaan')?.value || '').trim();
+          payload.tempatPelaksanaan = (document.getElementById('dosenTempatPelaksanaan')?.value || '').trim();
           payload.namaMitra = (document.getElementById('dosenNamaMitra')?.value || '').trim();
 
           const fMoU = document.getElementById('dosenFileMoU')?.files?.[0] || null;
@@ -1864,14 +1819,18 @@
           action: 'updateStatus',
           sourceId: selectedRecordId,
           tahapan: tahapanBaru,
-          keterlibatanMahasiswa: document.getElementById('adminKeterlibatanSelect').value,
           keterangan: keteranganBaru,
           password: sandi,
           namaReviewer: document.getElementById('adminNamaReviewer').value.trim(),
           skReviewer: document.getElementById('adminSkReviewer').value.trim(),
           skorReview: document.getElementById('adminSkorReview').value.trim(),
+          kodeSurat: document.getElementById('adminKodeSurat').value,
           nomorSK: document.getElementById('adminNomorSK').value.trim(),
+          tanggalSK: document.getElementById('adminTanggalSK').value.trim(),
           dana: document.getElementById('adminDanaDisetujui').value.trim(),
+          bentukKegiatan: document.getElementById('adminBentukKegiatan').value.trim(),
+          waktuPelaksanaan: document.getElementById('adminWaktuPelaksanaan').value.trim(),
+          tempatPelaksanaan: document.getElementById('adminTempatPelaksanaan').value.trim(),
           hasilMonev: document.getElementById('adminHasilMonev').value,
           skorMonev: document.getElementById('adminSkorMonev').value.trim(),
           fileBase64: fileData ? fileData.fileBase64 : '',
@@ -1904,14 +1863,110 @@
     }
 
     // =========================================================================
-    // GENERATOR DOKUMEN RESMI OTOMATIS (SIAP CETAK / SIMPAN PDF)
+    // HELPER TABEL PELAKSANA ADAPTIF (SENDIRIAN VS BERKELOMPOK)
     // =========================================================================
-    function openPrintWindow(title, bodyHtml) {
+    function buildPelaksanaTableHtml(item, detail) {
+      const isPenelitian = String(item.Jenis || '').trim() === 'Penelitian';
+      const headerJabatan = isPenelitian ? 'Jabatan Penelitian' : 'Jabatan PkM';
+      const jabatanKetua = isPenelitian ? 'Ketua Penelitian' : 'Ketua PkM';
+      const anggotaList = getNormalizedAnggotaList(detail);
+
+      // JIKA SENDIRIAN (TANPA ANGGOTA): Tabel identitas 2 kolom tanpa kolom No.
+      if (anggotaList.length === 0) {
+        return `
+          <table class="tabel-tunggal">
+            <tr>
+              <td class="lbl">Nama</td>
+              <td class="sep">:</td>
+              <td><strong>${escapeHtml(item.Ketua)}</strong></td>
+            </tr>
+            <tr>
+              <td class="lbl">Status</td>
+              <td class="sep">:</td>
+              <td>Dosen</td>
+            </tr>
+            <tr>
+              <td class="lbl">Program Studi</td>
+              <td class="sep">:</td>
+              <td>${escapeHtml(item.Prodi || '-')}</td>
+            </tr>
+            <tr>
+              <td class="lbl">Jabatan</td>
+              <td class="sep">:</td>
+              <td>${jabatanKetua}</td>
+            </tr>
+          </table>
+        `;
+      }
+
+      // JIKA BERKELOMPOK (KETUA + ANGGOTA): Tabel 4 kolom bernomor menyesuaikan jumlah tim
+      const rowsHtml = [
+        `<tr>
+          <td class="col-no">1.</td>
+          <td><strong>${escapeHtml(item.Ketua)}</strong></td>
+          <td class="col-status">Dosen</td>
+          <td class="col-jabatan">${jabatanKetua}</td>
+        </tr>`,
+        ...anggotaList.map((a, idx) => {
+          const statusLabel = a.peran || 'Anggota';
+          const namaLengkap = a.ket ? `${escapeHtml(a.nama)} (${escapeHtml(a.ket)})` : escapeHtml(a.nama);
+          return `
+            <tr>
+              <td class="col-no">${idx + 2}.</td>
+              <td>${namaLengkap}</td>
+              <td class="col-status">${escapeHtml(statusLabel)}</td>
+              <td class="col-jabatan">Anggota</td>
+            </tr>
+          `;
+        })
+      ].join('');
+
+      return `
+        <table class="tabel-tugas">
+          <thead>
+            <tr>
+              <th class="col-no">No.</th>
+              <th>Nama</th>
+              <th class="col-status">Status</th>
+              <th class="col-jabatan">${headerJabatan}</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rowsHtml}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function buildKlausaWaktuTempat(detail) {
+      const waktuText = (detail.waktuPelaksanaan || '').trim();
+      const tempatText = (detail.tempatPelaksanaan || '').trim();
+      if (waktuText && tempatText) {
+        return `, yang dilaksanakan pada ${escapeHtml(waktuText)} di ${escapeHtml(tempatText)}.`;
+      }
+      if (waktuText) {
+        return `, yang dilaksanakan pada ${escapeHtml(waktuText)}.`;
+      }
+      if (tempatText) {
+        return `, yang dilaksanakan di ${escapeHtml(tempatText)}.`;
+      }
+      return '.';
+    }
+
+    // =========================================================================
+    // GENERATOR SURAT RESMI LPPM STAI IMAM SYAFI'I CIANJUR (KOP & FORMAT SERAGAM)
+    // =========================================================================
+    function openOfficialLetterWindow(title, bodyHtml, showStampOption = true) {
       const win = window.open('', '_blank');
       if (!win) {
         alert('Izinkan pop-up browser untuk mengunduh/mencetak dokumen PDF.');
         return;
       }
+
+      const stampToggleBtn = showStampOption
+        ? `<button type="button" id="btnToggleStamp" onclick="toggleStamp()">Sembunyikan Stempel LPPM</button>`
+        : '';
+
       win.document.write(`
         <!DOCTYPE html>
         <html lang="id">
@@ -1919,288 +1974,496 @@
           <meta charset="UTF-8" />
           <title>${escapeHtml(title)}</title>
           <style>
-            @page { size: A4; margin: 18mm 20mm; }
-            body { font-family: 'Times New Roman', Times, serif; color: #111; line-height: 1.5; font-size: 12pt; }
+            @page { size: A4 portrait; margin: 18mm 22mm; }
+            body {
+              font-family: 'Times New Roman', Times, serif;
+              color: #000000;
+              line-height: 1.48;
+              font-size: 12pt;
+              max-width: 720px;
+              margin: 0 auto;
+              padding: 16px;
+            }
             .no-print {
-              background: #14724e; color: #fff; padding: 10px 16px; border-radius: 8px;
-              margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center;
-              font-family: system-ui, sans-serif; font-size: 13px;
+              background: #14724e;
+              color: #ffffff;
+              padding: 10px 14px;
+              border-radius: 8px;
+              margin-bottom: 20px;
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              gap: 8px;
+              flex-wrap: wrap;
+              font-family: system-ui, sans-serif;
+              font-size: 13px;
             }
+            .no-print-actions { display: flex; gap: 8px; }
             .no-print button {
-              background: #d4af37; color: #0b4630; border: none; padding: 8px 16px;
-              border-radius: 6px; font-weight: 700; cursor: pointer;
+              background: #d4af37;
+              color: #0b4630;
+              border: none;
+              padding: 7px 14px;
+              border-radius: 6px;
+              font-weight: 700;
+              cursor: pointer;
             }
-            @media print { .no-print { display: none !important; } }
-            .kop {
-              text-align: center; border-bottom: 3px double #14724e; padding-bottom: 10px; margin-bottom: 18px;
+            .no-print button#btnToggleStamp {
+              background: rgba(255,255,255,0.2);
+              color: #ffffff;
+              border: 1px solid rgba(255,255,255,0.4);
             }
-            .kop h2 { margin: 0; font-size: 14pt; color: #0b4630; text-transform: uppercase; }
-            .kop h3 { margin: 2px 0; font-size: 12.5pt; color: #14724e; }
-            .kop p { margin: 2px 0 0; font-size: 9.5pt; color: #333; }
-            .doc-title { text-align: center; margin: 14px 0 16px; }
-            .doc-title h4 { margin: 0; font-size: 12.5pt; text-decoration: underline; text-transform: uppercase; }
-            .doc-title span { font-size: 10.5pt; }
-            table.meta { width: 100%; border-collapse: collapse; margin: 10px 0 14px; }
-            table.meta td { padding: 4px 6px; vertical-align: top; }
-            table.grid { width: 100%; border-collapse: collapse; margin: 10px 0 16px; font-size: 10.5pt; }
-            table.grid th, table.grid td { border: 1px solid #333; padding: 6px 8px; text-align: left; }
-            table.grid th { background: #e8f5ef; }
-            .ttd-wrap { margin-top: 26px; display: flex; justify-content: space-between; align-items: flex-end; }
-            .qr-box { font-family: system-ui, sans-serif; font-size: 8.5pt; color: #444; }
-            .ttd-box { text-align: left; width: 260px; }
+            @media print {
+              body { padding: 0; max-width: 100%; }
+              .no-print { display: none !important; }
+            }
+
+            /* KOP SURAT RESMI YAPIKI - STAIIS - LPPM */
+            .kop-surat {
+              text-align: center;
+              padding-bottom: 8px;
+              border-bottom: 3px double #000000;
+              margin-bottom: 18px;
+            }
+            .kop-yayasan {
+              font-size: 11.5pt;
+              font-weight: 700;
+              letter-spacing: 0.2px;
+              text-transform: uppercase;
+            }
+            .kop-kampus {
+              font-size: 14pt;
+              font-weight: 700;
+              text-transform: uppercase;
+              margin: 1px 0;
+            }
+            .kop-lembaga {
+              font-size: 11.5pt;
+              font-weight: 700;
+              text-transform: uppercase;
+            }
+            .kop-alamat {
+              font-size: 9.5pt;
+              font-style: italic;
+              margin-top: 3px;
+            }
+
+            /* JUDUL & NOMOR SURAT */
+            .judul-surat {
+              text-align: center;
+              margin: 16px 0 18px;
+            }
+            .judul-surat h4 {
+              font-size: 12pt;
+              font-weight: 700;
+              text-decoration: underline;
+              text-transform: uppercase;
+              margin: 0;
+            }
+            .judul-surat .nomor {
+              font-size: 11.5pt;
+              margin-top: 2px;
+            }
+
+            /* PARAGRAF ISI */
+            p.isi {
+              text-align: justify;
+              margin-bottom: 12px;
+            }
+
+            /* TABEL PELAKSANA TUNGGAL (SENDIRIAN TANPA ANGGOTA) */
+            table.tabel-tunggal {
+              width: 100%;
+              border-collapse: collapse;
+              margin: 10px 0 14px 18px;
+              font-size: 11.5pt;
+            }
+            table.tabel-tunggal td {
+              padding: 3px 4px;
+              vertical-align: top;
+            }
+            table.tabel-tunggal td.lbl { width: 145px; }
+            table.tabel-tunggal td.sep { width: 14px; text-align: center; }
+
+            /* TABEL 4 KOLOM (KETUA + ANGGOTA) */
+            table.tabel-tugas {
+              width: 100%;
+              border-collapse: collapse;
+              margin: 12px 0 14px;
+              font-size: 11.5pt;
+            }
+            table.tabel-tugas th, table.tabel-tugas td {
+              border: 1px solid #000000;
+              padding: 5px 8px;
+              vertical-align: middle;
+            }
+            table.tabel-tugas th {
+              font-weight: 700;
+              text-align: center;
+              background: #ffffff;
+            }
+            .col-no { width: 42px; text-align: center; }
+            .col-status { width: 135px; text-align: center; }
+            .col-jabatan { width: 155px; text-align: center; }
+
+            /* KOTAK CATATAN / EVALUASI RESMI */
+            .kotak-catatan {
+              border: 1px solid #000000;
+              padding: 10px 12px;
+              margin: 10px 0 14px;
+              font-size: 11.5pt;
+              text-align: justify;
+            }
+
+            /* BLOK TANDA TANGAN KANAN BAWAH */
+            .ttd-container {
+              margin-top: 26px;
+              display: flex;
+              justify-content: flex-end;
+            }
+            .ttd-box {
+              width: 275px;
+              position: relative;
+              text-align: left;
+              font-size: 11.5pt;
+            }
+            .ttd-space {
+              height: 68px;
+              position: relative;
+            }
+            .ttd-nama {
+              font-weight: 700;
+              text-decoration: underline;
+            }
+
+            /* STEMPEL VISUAL OPSIONAL */
+            .stamp-graphic {
+              position: absolute;
+              left: -58px;
+              top: -8px;
+              width: 102px;
+              height: 102px;
+              pointer-events: none;
+              opacity: 0.86;
+            }
+            .hidden-stamp {
+              display: none !important;
+            }
           </style>
         </head>
         <body>
           <div class="no-print">
-            <span>Pratinjau Dokumen Resmi LPPM STAI Imam Syafi'i Cianjur</span>
-            <button onclick="window.print()">Cetak / Simpan sebagai PDF</button>
+            <span>Pratinjau Surat Resmi LPPM STAI Imam Syafi'i Cianjur</span>
+            <div class="no-print-actions">
+              ${stampToggleBtn}
+              <button type="button" onclick="window.print()">Cetak / Simpan sebagai PDF</button>
+            </div>
           </div>
-          <div class="kop">
-            <h2>Sekolah Tinggi Agama Islam (STAI) Imam Syafi'i Cianjur</h2>
-            <h3>Lembaga Penelitian dan Pengabdian kepada Masyarakat (LPPM)</h3>
-            <p>Kabupaten Cianjur, Provinsi Jawa Barat &bull; Laman: https://staiis.vercel.app</p>
+
+          <div class="kop-surat">
+            <div class="kop-yayasan">YAYASAN PUSAT ILMU KEISLAMAN INTERNASIONAL (YAPIKI)</div>
+            <div class="kop-kampus">STAI IMAM SYAFI'I CIANJUR</div>
+            <div class="kop-lembaga">LEMBAGA PENELITIAN DAN PENGABDIAN KEPADA MASYARAKAT</div>
+            <div class="kop-alamat">Jl. Sarongge, No. 16, RT 01/RW 04, Desa Ciputri, Kecamatan Pacet, Kabupaten Cianjur, Provinsi Jawa Barat 43253</div>
           </div>
+
           ${bodyHtml}
+
+          <script>
+            function toggleStamp() {
+              const el = document.getElementById('officialStampGraphic');
+              const btn = document.getElementById('btnToggleStamp');
+              if (!el) return;
+              el.classList.toggle('hidden-stamp');
+              btn.textContent = el.classList.contains('hidden-stamp')
+                ? 'Tampilkan Stempel LPPM'
+                : 'Sembunyikan Stempel LPPM';
+            }
+          <\/script>
         </body>
         </html>
       `);
       win.document.close();
     }
 
-    function getQrHtml(verifyCode) {
-      const verifyUrl = encodeURIComponent('https://staiis.vercel.app/lppm.html?verify=' + verifyCode);
+    function getStampSvgHtml() {
       return `
-        <div class="qr-box">
-          <img src="https://api.qrserver.com/v1/create-qr-code/?size=92x92&data=${verifyUrl}" alt="QR Verifikasi" width="84" height="84" style="border:1px solid #ccc; padding:2px;" /><br/>
-          Verifikasi Digital: <strong>${escapeHtml(verifyCode)}</strong>
+        <svg id="officialStampGraphic" class="stamp-graphic" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="70" cy="70" r="64" fill="none" stroke="#1b2a7a" stroke-width="3.2"/>
+          <circle cx="70" cy="70" r="59" fill="none" stroke="#1b2a7a" stroke-width="1"/>
+          <circle cx="70" cy="70" r="41" fill="none" stroke="#1b2a7a" stroke-width="1.8"/>
+          <defs>
+            <path id="topArc" d="M 19,70 A 51,51 0 1,1 121,70" />
+            <path id="bottomArc" d="M 121,70 A 51,51 0 1,1 19,70" />
+          </defs>
+          <text fill="#1b2a7a" font-size="8.6" font-weight="bold" font-family="serif" letter-spacing="0.8">
+            <textPath href="#topArc" startOffset="50%" text-anchor="middle">SEKOLAH TINGGI AGAMA ISLAM</textPath>
+          </text>
+          <text fill="#1b2a7a" font-size="8.4" font-weight="bold" font-family="serif" letter-spacing="0.8">
+            <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">IMAM SYAFI'I CIANJUR</textPath>
+          </text>
+          <text x="70" y="66" text-anchor="middle" fill="#1b2a7a" font-size="11" font-weight="bold" font-family="sans-serif">LPPM</text>
+          <text x="70" y="80" text-anchor="middle" fill="#1b2a7a" font-size="8" font-weight="bold" font-family="sans-serif">STAIIS</text>
+        </svg>
+      `;
+    }
+
+    function getSignatureBlockHtml(tanggalStr) {
+      return `
+        <div class="ttd-container">
+          <div class="ttd-box">
+            Cianjur, ${escapeHtml(tanggalStr)}<br/>
+            Ketua LPPM,
+            <div class="ttd-space">
+              ${getStampSvgHtml()}
+            </div>
+            <div class="ttd-nama">Moh. Ahsin, S.H.I., M.H.</div>
+            <div>NUPTK: 3334769670130313</div>
+          </div>
         </div>
       `;
     }
 
-    // 1. DOKUMEN TAHAP 1: BUKU PANDUAN & RUBRIK PENILAIAN
-    function openPanduanRubrik() {
-      const html = `
-        <div class="doc-title">
-          <h4>Buku Panduan &amp; Rubrik Penilaian Penelitian dan PkM</h4>
-          <span>LPPM STAI Imam Syafi'i Cianjur &mdash; Tahun Akademik 2026/2027</span>
+    // 1. SURAT TUGAS / SK RESMI (TAHAP 3)
+    function printSuratTugasSK(id) {
+      const item = latestRecords.find(r => r.ID === id) || allRecords.find(r => r.ID === id);
+      if (!item) return;
+
+      const d = parseDetail(item);
+      const isPenelitian = String(item.Jenis || '').trim() === 'Penelitian';
+      const noSurat = item.NomorSK || d.nomorSK || '001/LPPM-ST/STAIIS/XII/26';
+      const isSK = noSurat.includes('/LPPM-SK/');
+      const judulDokumen = isSK ? 'SURAT KEPUTUSAN' : 'SURAT TUGAS';
+      const tglSurat = d.tanggalSK || formatTodayIndo();
+
+      const namaJenisLengkap = isPenelitian
+        ? 'Penelitian'
+        : 'Pengabdian kepada Masyarakat (PkM)';
+      const defaultBentuk = isPenelitian
+        ? 'penelitian ilmiah'
+        : 'penyuluhan dan pendampingan kepada masyarakat';
+      const bentukText = (d.bentukKegiatan || '').trim() || defaultBentuk;
+      const temaText = escapeHtml(item.Judul || '');
+      const klausaWaktuTempat = buildKlausaWaktuTempat(d);
+
+      const kalimatPembuka = isSK
+        ? 'Ketua Lembaga Penelitian dan Pengabdian kepada Masyarakat (LPPM) STAI Imam Syafi’i Cianjur dengan ini menetapkan dan memberikan tugas kepada:'
+        : 'Ketua Lembaga Penelitian dan Pengabdian kepada Masyarakat (LPPM) STAI Imam Syafi’i Cianjur dengan ini memberikan tugas kepada:';
+
+      const kalimatPenutup = isSK
+        ? 'Demikian surat keputusan ini ditetapkan untuk dilaksanakan sebaik-baiknya.'
+        : 'Demikian surat tugas ini diberikan untuk dilaksanakan sebaik-baiknya.';
+
+      const bodyHtml = `
+        <div class="judul-surat">
+          <h4>${judulDokumen}</h4>
+          <div class="nomor">Nomor: ${escapeHtml(noSurat)}</div>
         </div>
-        <p><strong>A. Skema &amp; Alur Pengelolaan Penelitian dan PkM (5 Tahap):</strong></p>
-        <p>Setiap usulan Penelitian maupun PkM terbagi ke dalam dua skema pelaksanaan: <strong>(a) Skema Melibatkan Mahasiswa</strong> (terintegrasi konversi SKS mata kuliah) dan <strong>(b) Skema Mandiri / Tim Dosen</strong> (tidak melibatkan mahasiswa).</p>
-        <ol>
-          <li><strong>Pengajuan Proposal:</strong> Ketua peneliti/pelaksana memilih jenis kegiatan serta skema keterlibatan mahasiswa, lalu mengunggah proposal PDF.</li>
-          <li><strong>Review Proposal:</strong> Tim reviewer menilai kelayakan substansi dan metodologi usulan.</li>
-          <li><strong>Penetapan Penerimaan:</strong> LPPM menerbitkan SK Penerimaan &amp; Surat Tugas otomatis. Untuk skema melibatkan mahasiswa, dosen melengkapi NIM, nama mahasiswa, mata kuliah konversi, dan bobot SKS.</li>
-          <li><strong>Monitoring &amp; Evaluasi (Monev):</strong> Dosen mengunggah laporan kemajuan dan logbook; LPPM menerbitkan Berita Acara Monev.</li>
-          <li><strong>Laporan Akhir &amp; Luaran:</strong> Dosen mengunggah Laporan Akhir PDF beserta bukti luaran (artikel jurnal ber-DOI/LoA, buku, sertifikat HKI, atau dokumentasi produk).</li>
+
+        <p class="isi">${kalimatPembuka}</p>
+
+        ${buildPelaksanaTableHtml(item, d)}
+
+        <p class="isi">
+          Untuk melaksanakan kegiatan ${namaJenisLengkap} berupa ${escapeHtml(bentukText)} dengan tema &ldquo;<strong>${temaText}</strong>&rdquo;${klausaWaktuTempat}
+        </p>
+
+        <p class="isi">${kalimatPenutup}</p>
+
+        ${getSignatureBlockHtml(tglSurat)}
+      `;
+
+      openOfficialLetterWindow(judulDokumen + ' - ' + item.Ketua, bodyHtml, true);
+    }
+
+    // 2. SURAT HASIL PENILAIAN & REVIEW PROPOSAL (TAHAP 2 — KOP & FORMAT SERAGAM)
+    function printLembarReview(id) {
+      const item = latestRecords.find(r => r.ID === id) || allRecords.find(r => r.ID === id);
+      if (!item) return;
+
+      const d = parseDetail(item);
+      const isPenelitian = String(item.Jenis || '').trim() === 'Penelitian';
+      const namaJenisLengkap = isPenelitian
+        ? 'Penelitian'
+        : 'Pengabdian kepada Masyarakat (PkM)';
+      const noSurat = d.skReviewer || '001/LPPM-ST/STAIIS/XII/26';
+      const tglSurat = formatTodayIndo();
+
+      const bodyHtml = `
+        <div class="judul-surat">
+          <h4>SURAT HASIL PENILAIAN DAN REVIEW PROPOSAL</h4>
+          <div class="nomor">Nomor: ${escapeHtml(noSurat)}</div>
+        </div>
+
+        <p class="isi">
+          Ketua Lembaga Penelitian dan Pengabdian kepada Masyarakat (LPPM) STAI Imam Syafi’i Cianjur berdasarkan hasil penilaian tim reviewer terhadap usulan kegiatan ${namaJenisLengkap} yang diajukan oleh:
+        </p>
+
+        ${buildPelaksanaTableHtml(item, d)}
+
+        <p class="isi">
+          Dengan tema/judul &ldquo;<strong>${escapeHtml(item.Judul)}</strong>&rdquo;, menyatakan hasil penilaian reviewer (${escapeHtml(d.namaReviewer || 'Tim Reviewer LPPM STAIIS')}) dengan skor/predikat <strong>${escapeHtml(d.skorReview || 'Layak Dilaksanakan')}</strong> serta catatan sebagai berikut:
+        </p>
+
+        <div class="kotak-catatan">
+          <strong>Catatan &amp; Rekomendasi Reviewer:</strong><br/>
+          ${escapeHtml(item.Keterangan || '-')}
+        </div>
+
+        <p class="isi">Demikian surat hasil penilaian dan review proposal ini diterbitkan untuk dipergunakan sebagaimana mestinya.</p>
+
+        ${getSignatureBlockHtml(tglSurat)}
+      `;
+
+      openOfficialLetterWindow('Surat Hasil Review - ' + item.Ketua, bodyHtml, true);
+    }
+
+    // 3. BERITA ACARA MONITORING DAN EVALUASI (TAHAP 4 — KOP & FORMAT SERAGAM)
+    function printBeritaAcaraMonev(id) {
+      const item = latestRecords.find(r => r.ID === id) || allRecords.find(r => r.ID === id);
+      if (!item) return;
+
+      const d = parseDetail(item);
+      const isPenelitian = String(item.Jenis || '').trim() === 'Penelitian';
+      const namaJenisLengkap = isPenelitian
+        ? 'Penelitian'
+        : 'Pengabdian kepada Masyarakat (PkM)';
+      const noBA = d.nomorBAMonev || '002/LPPM-Dok/STAIIS/XII/26';
+      const tglMonev = d.tanggalMonev || formatTodayIndo();
+      const noSuratTugas = item.NomorSK || d.nomorSK || '-';
+
+      const bodyHtml = `
+        <div class="judul-surat">
+          <h4>BERITA ACARA MONITORING DAN EVALUASI (MONEV)</h4>
+          <div class="nomor">Nomor: ${escapeHtml(noBA)}</div>
+        </div>
+
+        <p class="isi">
+          Pada tanggal ${escapeHtml(tglMonev)}, Lembaga Penelitian dan Pengabdian kepada Masyarakat (LPPM) STAI Imam Syafi’i Cianjur telah melaksanakan Monitoring dan Evaluasi (Monev) terhadap pelaksanaan kegiatan ${namaJenisLengkap} (Nomor Surat Tugas: ${escapeHtml(noSuratTugas)}) yang dilaksanakan oleh:
+        </p>
+
+        ${buildPelaksanaTableHtml(item, d)}
+
+        <p class="isi">
+          Dengan tema &ldquo;<strong>${escapeHtml(item.Judul)}</strong>&rdquo;${buildKlausaWaktuTempat(d)} Berdasarkan pemeriksaan laporan kemajuan dan logbook kegiatan, diperoleh capaian kemajuan sebesar <strong>${escapeHtml(d.skorMonev || '-')}</strong> dengan status evaluasi <strong>${escapeHtml(d.hasilMonev || 'Telah Dimonev')}</strong>.
+        </p>
+
+        <div class="kotak-catatan">
+          <strong>Catatan &amp; Rekomendasi Tindak Lanjut Monev:</strong><br/>
+          ${escapeHtml(item.Keterangan || '-')}
+        </div>
+
+        <p class="isi">Demikian berita acara monitoring dan evaluasi ini dibuat dengan sebenar-benarnya untuk dipergunakan sebagaimana mestinya.</p>
+
+        ${getSignatureBlockHtml(tglMonev)}
+      `;
+
+      openOfficialLetterWindow('Berita Acara Monev - ' + item.Ketua, bodyHtml, true);
+    }
+
+    // 4. SURAT KETERANGAN SELESAI & LUARAN (TAHAP 5 — KOP & FORMAT SERAGAM)
+    function printSuratKeteranganAkhir(id) {
+      const item = latestRecords.find(r => r.ID === id) || allRecords.find(r => r.ID === id);
+      if (!item) return;
+
+      const d = parseDetail(item);
+      const isPenelitian = String(item.Jenis || '').trim() === 'Penelitian';
+      const namaJenisLengkap = isPenelitian
+        ? 'Penelitian'
+        : 'Pengabdian kepada Masyarakat (PkM)';
+      const noSKet = d.nomorSKetAkhir || '003/LPPM-SKet/STAIIS/XII/26';
+      const tglSKet = d.tanggalSKetAkhir || formatTodayIndo();
+      const luaranText = d.jenisLuaran ? ` dengan luaran berupa ${escapeHtml(d.jenisLuaran)}` : '';
+      const doiText = (item.LinkDOI || d.linkDOI) ? ` (${escapeHtml(item.LinkDOI || d.linkDOI)})` : '';
+
+      const bodyHtml = `
+        <div class="judul-surat">
+          <h4>SURAT KETERANGAN SELESAI PELAKSANAAN</h4>
+          <div class="nomor">Nomor: ${escapeHtml(noSKet)}</div>
+        </div>
+
+        <p class="isi">
+          Ketua Lembaga Penelitian dan Pengabdian kepada Masyarakat (LPPM) STAI Imam Syafi’i Cianjur dengan ini menerangkan bahwa:
+        </p>
+
+        ${buildPelaksanaTableHtml(item, d)}
+
+        <p class="isi">
+          Telah menyelesaikan seluruh rangkaian kegiatan ${namaJenisLengkap} dengan tema &ldquo;<strong>${escapeHtml(item.Judul)}</strong>&rdquo;${buildKlausaWaktuTempat(d)} Pelaksana telah menyerahkan Laporan Akhir serta dokumentasi luaran kegiatan${luaranText}${doiText} kepada LPPM STAI Imam Syafi’i Cianjur.
+        </p>
+
+        <p class="isi">Demikian surat keterangan ini diberikan untuk dipergunakan sebagaimana mestinya.</p>
+
+        ${getSignatureBlockHtml(tglSKet)}
+      `;
+
+      openOfficialLetterWindow('Surat Keterangan Selesai - ' + item.Ketua, bodyHtml, true);
+    }
+
+    // 5. BUKU PANDUAN & RUBRIK PENILAIAN (TAHAP 1 — KOP & FORMAT SERAGAM)
+    function openPanduanRubrik() {
+      const bodyHtml = `
+        <div class="judul-surat">
+          <h4>BUKU PANDUAN &amp; RUBRIK PENILAIAN PENELITIAN DAN PKM</h4>
+          <div class="nomor">Tahun Akademik 2026/2027</div>
+        </div>
+        <p class="isi"><strong>A. Alur Pengelolaan Penelitian dan PkM (5 Tahap):</strong></p>
+        <ol style="margin-left: 20px; margin-bottom: 14px;">
+          <li><strong>Pengajuan Proposal:</strong> Ketua pelaksana mengisi identitas usulan, susunan anggota tim (jika berkelompok), waktu/tempat pelaksanaan, dan mengunggah berkas proposal PDF.</li>
+          <li><strong>Review Proposal:</strong> Tim reviewer menilai kelayakan substansi dan metodologi usulan serta menerbitkan Surat Hasil Penilaian &amp; Review.</li>
+          <li><strong>Penetapan Penerimaan:</strong> LPPM menerbitkan Surat Tugas resmi beserta susunan pelaksana, tema, waktu, dan lokasi kegiatan.</li>
+          <li><strong>Monitoring &amp; Evaluasi (Monev):</strong> Pelaksana mengunggah laporan kemajuan dan logbook; LPPM menerbitkan Berita Acara Monev.</li>
+          <li><strong>Laporan Akhir &amp; Luaran:</strong> Pelaksana mengunggah Laporan Akhir PDF beserta bukti luaran (artikel jurnal ber-DOI/LoA, buku, sertifikat HKI, atau dokumentasi produk) dan menerima Surat Keterangan Selesai.</li>
         </ol>
-        <p><strong>B. Rubrik Penilaian Proposal Penelitian &amp; PkM:</strong></p>
-        <table class="grid">
+        <p class="isi"><strong>B. Rubrik Penilaian Proposal Penelitian &amp; PkM:</strong></p>
+        <table class="tabel-tugas">
           <thead>
             <tr>
-              <th>No</th>
+              <th class="col-no">No.</th>
               <th>Komponen Penilaian</th>
               <th>Indikator Utama</th>
-              <th>Bobot</th>
+              <th width="75">Bobot</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>1</td>
+              <td class="col-no">1.</td>
               <td>Perumusan Masalah &amp; Urgensi</td>
               <td>Ketajaman latar belakang, rumusan masalah, dan kontribusi keilmuan/masyarakat.</td>
-              <td>25%</td>
+              <td style="text-align:center;">25%</td>
             </tr>
             <tr>
-              <td>2</td>
+              <td class="col-no">2.</td>
               <td>Tinjauan Pustaka &amp; Orisinalitas</td>
               <td>Kemutakhiran referensi, kebaruan (novelty), dan kesesuaian dengan peta jalan LPPM.</td>
-              <td>20%</td>
+              <td style="text-align:center;">20%</td>
             </tr>
             <tr>
-              <td>3</td>
+              <td class="col-no">3.</td>
               <td>Metode Pelaksanaan</td>
               <td>Ketepatan pendekatan, instrumen pengumpulan data, atau tahapan pemberdayaan mitra.</td>
-              <td>25%</td>
+              <td style="text-align:center;">25%</td>
             </tr>
             <tr>
-              <td>4</td>
-              <td>Relevansi Kurikulum / Keterlibatan Mahasiswa</td>
-              <td>Integrasi hasil kajian ke pembelajaran atau rekam jejak keterlibatan mahasiswa konversi SKS.</td>
-              <td>15%</td>
+              <td class="col-no">4.</td>
+              <td>Kompetensi Pelaksana &amp; Relevansi</td>
+              <td>Kesesuaian kepakaran pelaksana/tim serta integrasi kegiatan dengan bidang keilmuan.</td>
+              <td style="text-align:center;">15%</td>
             </tr>
             <tr>
-              <td>5</td>
+              <td class="col-no">5.</td>
               <td>Target Luaran &amp; Kewajaran RAB</td>
               <td>Kejelasan luaran wajib (jurnal/HKI/produk) dan rasionalitas rencana anggaran biaya.</td>
-              <td>15%</td>
+              <td style="text-align:center;">15%</td>
             </tr>
           </tbody>
         </table>
-        <div class="ttd-wrap">
-          ${getQrHtml('PEDOMAN-LPPM-STAIIS-2026')}
-          <div class="ttd-box">
-            Cianjur, 2026<br/>
-            Ketua LPPM STAI Imam Syafi'i Cianjur,<br/><br/><br/><br/>
-            <strong><u>Moh. Ahsin, S.H.I., M.H.</u></strong>
-          </div>
-        </div>
+        ${getSignatureBlockHtml(formatTodayIndo())}
       `;
-      openPrintWindow('Buku Panduan & Rubrik Penilaian LPPM STAIIS', html);
+      openOfficialLetterWindow('Buku Panduan & Rubrik Penilaian LPPM STAIIS', bodyHtml, true);
     }
 
-    // 2. DOKUMEN TAHAP 2: LEMBAR HASIL PENILAIAN & REVIEW PROPOSAL
-    function printLembarReview(id) {
-      const item = latestRecords.find(r => r.ID === id) || allRecords.find(r => r.ID === id);
-      if (!item) return;
-      const d = parseDetail(item);
-      const skema = getKeterlibatanStatus(item);
-      const html = `
-        <div class="doc-title">
-          <h4>Lembar Hasil Penilaian &amp; Review Proposal ${escapeHtml(item.Jenis)}</h4>
-          <span>Nomor SK Reviewer: ${escapeHtml(d.skReviewer || '-')}</span>
-        </div>
-        <table class="meta">
-          <tr><td width="190">ID Usulan</td><td>: <strong>${escapeHtml(item.ID)}</strong></td></tr>
-          <tr><td>Jenis &amp; Skema</td><td>: ${escapeHtml(item.Jenis)} &mdash; <strong>${escapeHtml(skema)}</strong></td></tr>
-          <tr><td>Program Studi</td><td>: ${escapeHtml(item.Prodi)}</td></tr>
-          <tr><td>Ketua Pelaksana</td><td>: ${escapeHtml(item.Ketua)}</td></tr>
-          <tr><td>Judul Usulan</td><td>: <strong>${escapeHtml(item.Judul)}</strong></td></tr>
-          <tr><td>Nama Reviewer</td><td>: <strong>${escapeHtml(d.namaReviewer || 'Tim Reviewer LPPM STAIIS')}</strong></td></tr>
-          <tr><td>Skor / Hasil Penilaian</td><td>: <strong>${escapeHtml(d.skorReview || '-')}</strong></td></tr>
-        </table>
-        <p><strong>Catatan &amp; Rekomendasi Hasil Review:</strong></p>
-        <div style="border:1px solid #333; padding:12px; min-height:90px; margin-bottom:16px;">
-          ${escapeHtml(item.Keterangan || '-')}
-        </div>
-        <div class="ttd-wrap">
-          ${getQrHtml('REV-' + item.ID)}
-          <div class="ttd-box">
-            Cianjur, ${escapeHtml(item.Waktu.split(' ')[0])}<br/>
-            Reviewer / Ketua LPPM,<br/><br/><br/><br/>
-            <strong><u>${escapeHtml(d.namaReviewer || 'Moh. Ahsin, S.H.I., M.H.')}</u></strong>
-          </div>
-        </div>
-      `;
-      openPrintWindow('Lembar Hasil Review - ' + item.Ketua, html);
-    }
-
-    // 3. DOKUMEN TAHAP 3: SK PENERIMAAN & SURAT TUGAS OTOMATIS (MENYESUAIKAN SKEMA MAHASISWA)
-    function printSKPenerimaan(id) {
-      const item = latestRecords.find(r => r.ID === id) || allRecords.find(r => r.ID === id);
-      if (!item) return;
-      const d = parseDetail(item);
-      const skema = getKeterlibatanStatus(item);
-      const isWithMhs = skema === 'Melibatkan Mahasiswa';
-      const noSK = item.NomorSK || d.nomorSK || '.../SK-LPPM/STAIIS/2026';
-      const tglSK = d.tanggalSK || item.Waktu.split(' ')[0];
-      const mhsList = d.mahasiswaList || [];
-
-      let mhsSectionHtml = '';
-      if (isWithMhs) {
-        const mhsRowsHtml = mhsList.length > 0
-          ? mhsList.map((m, i) => `
-              <tr>
-                <td>${i + 1}</td>
-                <td>${escapeHtml(m.nim)}</td>
-                <td>${escapeHtml(m.nama)}</td>
-                <td>${escapeHtml(m.mk)}</td>
-                <td>${escapeHtml(m.sks)} SKS</td>
-              </tr>
-            `).join('')
-          : `<tr><td colspan="5" style="text-align:center;">Data mahasiswa terbimbing belum diinput oleh ketua pelaksana.</td></tr>`;
-
-        mhsSectionHtml = `
-          <p><strong>Daftar Mahasiswa Terbimbing &amp; Konversi SKS Mata Kuliah:</strong></p>
-          <table class="grid">
-            <thead>
-              <tr>
-                <th width="35">No</th>
-                <th width="110">NIM</th>
-                <th>Nama Mahasiswa</th>
-                <th>Mata Kuliah Konversi</th>
-                <th width="70">Bobot</th>
-              </tr>
-            </thead>
-            <tbody>${mhsRowsHtml}</tbody>
-          </table>
-        `;
-      } else {
-        mhsSectionHtml = `
-          <p><strong>Keterangan Pelaksanaan:</strong> Kegiatan ${escapeHtml(item.Jenis)} ini dilaksanakan pada skema <strong>Mandiri / Tim Dosen (Tidak Melibatkan Mahasiswa)</strong> sesuai ketentuan pedoman LPPM STAI Imam Syafi'i Cianjur.</p>
-        `;
-      }
-
-      const html = `
-        <div class="doc-title">
-          <h4>Surat Keputusan &amp; Surat Tugas Pelaksanaan ${escapeHtml(item.Jenis)}</h4>
-          <span>Nomor: <strong>${escapeHtml(noSK)}</strong></span>
-        </div>
-        <p>Ketua Lembaga Penelitian dan Pengabdian kepada Masyarakat (LPPM) STAI Imam Syafi'i Cianjur menugaskan dan menetapkan penerimaan kegiatan ${escapeHtml(item.Jenis)} kepada:</p>
-        <table class="meta">
-          <tr><td width="190">Ketua Pelaksana</td><td>: <strong>${escapeHtml(item.Ketua)}</strong></td></tr>
-          <tr><td>Program Studi</td><td>: ${escapeHtml(item.Prodi)}</td></tr>
-          <tr><td>Skema Pelaksanaan</td><td>: <strong>${escapeHtml(skema)}</strong></td></tr>
-          <tr><td>Judul Kegiatan</td><td>: <strong>${escapeHtml(item.Judul)}</strong></td></tr>
-          <tr><td>Dana Disetujui</td><td>: <strong>${escapeHtml(item.Dana || '-')}</strong></td></tr>
-          ${d.namaMitra ? `<tr><td>Mitra Kerja Sama</td><td>: ${escapeHtml(d.namaMitra)}</td></tr>` : ''}
-        </table>
-        ${mhsSectionHtml}
-        <p>Demikian Surat Keputusan dan Surat Tugas ini diterbitkan untuk dilaksanakan dengan penuh tanggung jawab dan dilaporkan sesuai ketentuan LPPM STAI Imam Syafi'i Cianjur.</p>
-        <div class="ttd-wrap">
-          ${getQrHtml(noSK)}
-          <div class="ttd-box">
-            Ditetapkan di: Cianjur<br/>
-            Pada Tanggal: ${escapeHtml(tglSK)}<br/>
-            Ketua LPPM STAI Imam Syafi'i Cianjur,<br/><br/><br/><br/>
-            <strong><u>Moh. Ahsin, S.H.I., M.H.</u></strong>
-          </div>
-        </div>
-      `;
-      openPrintWindow('SK Penerimaan & Surat Tugas - ' + item.Ketua, html);
-    }
-
-    // 4. DOKUMEN TAHAP 4: BERITA ACARA MONEV BERTANDA TANGAN DIGITAL / QR
-    function printBeritaAcaraMonev(id) {
-      const item = latestRecords.find(r => r.ID === id) || allRecords.find(r => r.ID === id);
-      if (!item) return;
-      const d = parseDetail(item);
-      const skema = getKeterlibatanStatus(item);
-      const noBA = d.nomorBAMonev || ('BA-MONEV/' + item.ID);
-      const tglMonev = d.tanggalMonev || item.Waktu.split(' ')[0];
-
-      const html = `
-        <div class="doc-title">
-          <h4>Berita Acara Monitoring dan Evaluasi (Monev) ${escapeHtml(item.Jenis)}</h4>
-          <span>Nomor: <strong>${escapeHtml(noBA)}</strong></span>
-        </div>
-        <p>Pada hari/tanggal ${escapeHtml(tglMonev)}, telah dilaksanakan Monitoring dan Evaluasi (Monev) terhadap pelaksanaan kegiatan ${escapeHtml(item.Jenis)} pada LPPM STAI Imam Syafi'i Cianjur dengan rincian sebagai berikut:</p>
-        <table class="meta">
-          <tr><td width="190">ID / Nomor SK</td><td>: ${escapeHtml(item.ID)} / ${escapeHtml(item.NomorSK || d.nomorSK || '-')}</td></tr>
-          <tr><td>Ketua Pelaksana</td><td>: <strong>${escapeHtml(item.Ketua)}</strong></td></tr>
-          <tr><td>Program Studi</td><td>: ${escapeHtml(item.Prodi)}</td></tr>
-          <tr><td>Skema Pelaksanaan</td><td>: ${escapeHtml(skema)}</td></tr>
-          <tr><td>Judul Kegiatan</td><td>: <strong>${escapeHtml(item.Judul)}</strong></td></tr>
-          <tr><td>Capaian Kemajuan</td><td>: <strong>${escapeHtml(d.skorMonev || '-')}</strong></td></tr>
-          <tr><td>Hasil Evaluasi Monev</td><td>: <strong>${escapeHtml(d.hasilMonev || 'Telah Dimonev')}</strong></td></tr>
-        </table>
-        <p><strong>Catatan &amp; Rekomendasi Tindak Lanjut Monev:</strong></p>
-        <div style="border:1px solid #333; padding:12px; min-height:80px; margin-bottom:16px;">
-          ${escapeHtml(item.Keterangan || '-')}
-        </div>
-        <div class="ttd-wrap">
-          ${getQrHtml(noBA)}
-          <div class="ttd-box">
-            Cianjur, ${escapeHtml(tglMonev)}<br/>
-            Ketua LPPM STAI Imam Syafi'i Cianjur,<br/><br/><br/><br/>
-            <strong><u>Moh. Ahsin, S.H.I., M.H.</u></strong>
-          </div>
-        </div>
-      `;
-      openPrintWindow('Berita Acara Monev - ' + item.Ketua, html);
-    }
-
-    // Inisialisasi tampilan awal form & muat data
-    toggleFormMahasiswaSection();
+    // Muat data saat halaman dibuka
     loadData();
   </script>
 </body>
