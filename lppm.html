@@ -1075,7 +1075,7 @@
         </div>
       </div>
 
-      <!-- PANEL KHUSUS ADMIN LPPM (TERBUKA SETELAH SANDI TERVERIFIKASI, TANPA SANDI SAAT SIMPAN) -->
+      <!-- PANEL KHUSUS ADMIN LPPM (TERBUKA SETELAH SANDI TERVERIFIKASI, OTOMATIS TERTUTUP SETELAH SIMPAN) -->
       <div id="adminPanelBox" class="admin-panel">
         <div class="admin-panel-header">
           <span class="admin-badge">KHUSUS ADMIN LPPM (KELOLA TAHAP &amp; SURAT RESMI)</span>
@@ -1936,7 +1936,7 @@
       }
     }
 
-    // SUBMIT ADMIN LPPM (TANPA INPUT SANDI SAAT SIMPAN — MENGGUNAKAN SESI ADMIN TERBUKA)
+    // SUBMIT ADMIN LPPM (OTOMATIS MENUTUP/MENGUNCI PANEL ADMIN SETELAH SIMPAN BERHASIL)
     async function submitAdminStageUpdate() {
       if (!selectedRecordId) return;
       const btn = document.getElementById('btnUpdateStage');
@@ -1993,7 +1993,10 @@
           msg.style.color = '#14724e';
           msg.textContent = result.message;
           await loadData(true);
-          setTimeout(() => closeModal(), 1200);
+          setTimeout(() => {
+            lockAdminPanel();
+            closeModal();
+          }, 900);
         } else {
           throw new Error(result.message);
         }
