@@ -309,7 +309,7 @@
       cursor: not-allowed;
     }
 
-    /* Kotak Anggota Tim (Nama + Status + Hapus) */
+    /* Kotak Anggota Tim */
     .team-box {
       background: #f8fbf9;
       border: 1px solid #cfe0d6;
@@ -654,7 +654,7 @@
       text-decoration: underline;
     }
 
-    /* Panel Dosen & Panel Admin */
+    /* Panel Dosen */
     .dosen-panel {
       background: #f0f8f4;
       padding: 14px;
@@ -674,11 +674,77 @@
       margin-bottom: 8px;
     }
 
+    /* Gerbang Tombol Akses Admin & Panel Admin Tersembunyi */
+    .admin-gate {
+      text-align: center;
+      padding-top: 4px;
+    }
+
+    .btn-admin-unlock {
+      background: #f8faf9;
+      color: var(--primary-deep);
+      border: 1px dashed #9ec3b2;
+      padding: 9px 14px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .btn-admin-unlock:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+
+    .admin-auth-box {
+      display: none;
+      background: #f8faf9;
+      border: 1px solid #cfe0d6;
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 8px;
+      text-align: left;
+    }
+
+    .admin-auth-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn-auth-submit {
+      background: var(--primary-deep);
+      color: #ffffff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-auth-submit:hover {
+      background: var(--primary);
+    }
+
     .admin-panel {
+      display: none;
       background: #f8faf9;
       padding: 14px;
       border-radius: 10px;
       border: 1px solid #cfe0d6;
+      margin-top: 8px;
+    }
+
+    .admin-panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
     }
 
     .admin-badge {
@@ -689,7 +755,17 @@
       color: #ffffff;
       padding: 2px 8px;
       border-radius: 6px;
-      margin-bottom: 8px;
+    }
+
+    .btn-lock-admin {
+      background: #e2e8f0;
+      color: #334155;
+      border: none;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     .admin-hint {
@@ -719,6 +795,10 @@
         padding: 8px;
         border-radius: 8px;
         border: 1px solid var(--border);
+      }
+      .admin-auth-row {
+        flex-direction: column;
+        align-items: stretch;
       }
     }
   </style>
@@ -846,7 +926,7 @@
             <input type="text" id="judul" required placeholder="Tuliskan tema atau judul lengkap kegiatan..." />
           </div>
 
-          <!-- Input Anggota Tim Opsional (Nama + Status) -->
+          <!-- Input Anggota Tim Opsional -->
           <div class="form-full team-box">
             <label>Anggota Tim Pelaksana (Opsional &mdash; Kosongkan jika pelaksana tunggal / tanpa anggota)</label>
             <div id="formAnggotaWrapper"></div>
@@ -973,9 +1053,34 @@
         <div id="dosenStatusMsg" class="status-msg"></div>
       </div>
 
-      <!-- PANEL KHUSUS ADMIN LPPM (SANDI lppm26) -->
-      <div class="admin-panel">
-        <span class="admin-badge">KHUSUS ADMIN LPPM (KELOLA TAHAP &amp; SURAT RESMI)</span>
+      <!-- GERBANG AKSES PANEL ADMIN LPPM (TERSEMBUNYI DALAM TOMBOL BERSANDI) -->
+      <div id="adminGateContainer" class="admin-gate">
+        <button type="button" class="btn-admin-unlock" onclick="toggleAdminAuthBox()">
+          Kelola Tahap &amp; Surat Resmi (Khusus Admin LPPM)
+        </button>
+
+        <div id="adminAuthBox" class="admin-auth-box">
+          <label for="adminGatePasswordInput">Masukkan Sandi Admin LPPM untuk Membuka Panel</label>
+          <div class="admin-auth-row">
+            <input
+              type="password"
+              id="adminGatePasswordInput"
+              placeholder="Sandi LPPM..."
+              autocomplete="off"
+              onkeydown="if (event.key === 'Enter') { event.preventDefault(); unlockAdminPanel(); }"
+            />
+            <button type="button" class="btn-auth-submit" onclick="unlockAdminPanel()">Buka Panel</button>
+          </div>
+          <div id="adminGateMsg" class="status-msg" style="margin-top:6px;"></div>
+        </div>
+      </div>
+
+      <!-- PANEL KHUSUS ADMIN LPPM (TERBUKA SETELAH SANDI TERVERIFIKASI, TANPA SANDI SAAT SIMPAN) -->
+      <div id="adminPanelBox" class="admin-panel">
+        <div class="admin-panel-header">
+          <span class="admin-badge">KHUSUS ADMIN LPPM (KELOLA TAHAP &amp; SURAT RESMI)</span>
+          <button type="button" class="btn-lock-admin" onclick="lockAdminPanel()">Tutup Panel Admin</button>
+        </div>
         <p class="admin-hint">
           Perubahan tahap akan membuat riwayat baru dan menerbitkan nomor surat urut berbeda untuk setiap dokumen LPPM.
         </p>
@@ -1091,11 +1196,6 @@
           <input type="file" id="updateBerkasFile" accept=".pdf,.doc,.docx,.zip,.rar" />
         </div>
 
-        <div class="field-space">
-          <label for="lppmPasswordInput">Sandi LPPM (Wajib untuk Admin)</label>
-          <input type="password" id="lppmPasswordInput" placeholder="Masukkan sandi LPPM..." autocomplete="off" />
-        </div>
-
         <button type="button" class="btn-primary btn-admin" id="btnUpdateStage" onclick="submitAdminStageUpdate()">Simpan Perubahan Tahap (Admin)</button>
         <div id="modalStatusMsg" class="status-msg"></div>
       </div>
@@ -1104,7 +1204,9 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbz730B9Zc3j1GnPyacj2uYrsbZI4Bjz6vtn3uhDQavSdcgooCk9p8Fq86u_mruoEfct/exec';
-    const CACHE_KEY = 'staiis_lppm_cache_v17';
+    const CACHE_KEY = 'staiis_lppm_cache_v18';
+    const ADMIN_SESSION_KEY = 'staiis_lppm_admin_auth';
+    const ADMIN_PASSWORD = 'lppm26';
     const CACHE_TTL_MS = 365 * 24 * 60 * 60 * 1000;
     const MAX_FILE_SIZE_BYTES = 15 * 1024 * 1024;
     const KETUA_LPPM_NUPTK = '3334769670130313';
@@ -1122,6 +1224,54 @@
     let latestRecords = [];
     let historyByKey = {};
     let selectedRecordId = null;
+
+    function isAdminUnlocked() {
+      return sessionStorage.getItem(ADMIN_SESSION_KEY) === ADMIN_PASSWORD;
+    }
+
+    function syncAdminVisibility() {
+      const unlocked = isAdminUnlocked();
+      document.getElementById('adminGateContainer').style.display = unlocked ? 'none' : 'block';
+      document.getElementById('adminPanelBox').style.display = unlocked ? 'block' : 'none';
+      if (!unlocked) {
+        document.getElementById('adminAuthBox').style.display = 'none';
+        document.getElementById('adminGatePasswordInput').value = '';
+        document.getElementById('adminGateMsg').textContent = '';
+      }
+    }
+
+    function toggleAdminAuthBox() {
+      const box = document.getElementById('adminAuthBox');
+      const isVisible = box.style.display === 'block';
+      box.style.display = isVisible ? 'none' : 'block';
+      document.getElementById('adminGateMsg').textContent = '';
+      if (!isVisible) {
+        const input = document.getElementById('adminGatePasswordInput');
+        input.value = '';
+        input.focus();
+      }
+    }
+
+    function unlockAdminPanel() {
+      const input = document.getElementById('adminGatePasswordInput');
+      const msg = document.getElementById('adminGateMsg');
+      const val = input.value.trim();
+
+      if (val !== ADMIN_PASSWORD) {
+        msg.style.color = '#b91c1c';
+        msg.textContent = 'Sandi LPPM salah!';
+        input.focus();
+        return;
+      }
+
+      sessionStorage.setItem(ADMIN_SESSION_KEY, ADMIN_PASSWORD);
+      syncAdminVisibility();
+    }
+
+    function lockAdminPanel() {
+      sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      syncAdminVisibility();
+    }
 
     function toggleFlow() {
       document.getElementById('flowPanel').classList.toggle('active');
@@ -1444,7 +1594,7 @@
       }
     });
 
-    // FORM DINAMIS PANEL DOSEN (TANPA INPUT NAMA LEMBAGA MITRA KERJA SAMA)
+    // FORM DINAMIS PANEL DOSEN
     function renderDosenDynamicFields(existingAnggotaList = [], existingDetail = {}) {
       const mode = document.getElementById('dosenModeSelect').value;
       const container = document.getElementById('dosenDynamicContainer');
@@ -1548,7 +1698,9 @@
       document.getElementById('dosenKetuaInput').value = '';
       document.getElementById('dosenKeteranganInput').value = '';
       document.getElementById('updateBerkasFile').value = '';
-      document.getElementById('lppmPasswordInput').value = '';
+
+      // Sinkronkan status kunci panel admin saat membuka detail
+      syncAdminVisibility();
 
       // Render 5-Stage Progress Stepper
       const currentIdx = mapStageIndex(item.Tahapan);
@@ -1784,20 +1936,18 @@
       }
     }
 
-    // SUBMIT ADMIN LPPM
+    // SUBMIT ADMIN LPPM (TANPA INPUT SANDI SAAT SIMPAN — MENGGUNAKAN SESI ADMIN TERBUKA)
     async function submitAdminStageUpdate() {
       if (!selectedRecordId) return;
       const btn = document.getElementById('btnUpdateStage');
       const msg = document.getElementById('modalStatusMsg');
       const tahapanBaru = document.getElementById('updateTahapanSelect').value;
       const keteranganBaru = cleanKeterangan(document.getElementById('updateKeteranganInput').value);
-      const sandi = document.getElementById('lppmPasswordInput').value.trim();
       const adminFile = document.getElementById('updateBerkasFile').files?.[0] || null;
+      const sessionPassword = sessionStorage.getItem(ADMIN_SESSION_KEY) || '';
 
-      if (sandi !== 'lppm26') {
-        msg.style.color = '#b91c1c';
-        msg.textContent = 'Sandi LPPM salah! Hanya admin LPPM yang dapat mengubah tahapan.';
-        document.getElementById('lppmPasswordInput').focus();
+      if (sessionPassword !== ADMIN_PASSWORD) {
+        syncAdminVisibility();
         return;
       }
 
@@ -1814,7 +1964,7 @@
           tahapan: tahapanBaru,
           statusKeputusan: document.getElementById('updateStatusKeputusan').value,
           keterangan: keteranganBaru,
-          password: sandi,
+          password: sessionPassword,
           namaReviewer: document.getElementById('adminNamaReviewer').value.trim(),
           skReviewer: document.getElementById('adminSkReviewer').value.trim(),
           skorReview: document.getElementById('adminSkorReview').value.trim(),
@@ -1945,7 +2095,7 @@
     }
 
     // =========================================================================
-    // GENERATOR SURAT RESMI LPPM (TANPA BANNER PRATINJAU, MARGIN ATAS 1 CM, CAMBRIA)
+    // GENERATOR SURAT RESMI LPPM (MARGIN ATAS 1 CM, CAMBRIA, QR NUPTK DI TEMPAT TTD)
     // =========================================================================
     function openOfficialLetterWindow(title, bodyHtml) {
       const win = window.open('', '_blank');
