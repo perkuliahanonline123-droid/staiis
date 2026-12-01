@@ -39,7 +39,7 @@
 
     .container {
       width: 100%;
-      max-width: 920px;
+      max-width: 940px;
       margin: 0 auto;
       padding: 14px;
     }
@@ -140,7 +140,7 @@
       margin-top: 2px;
     }
 
-    /* Panel & Card */
+    /* Card */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -159,15 +159,16 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
-    /* Alur Proses 10 Tahap */
+    /* Alur Proses 5 Tahap */
     .flow-panel {
       display: none;
       background: var(--gold-soft);
       border: 1px solid #ead58b;
-      border-radius: 10px;
-      padding: 14px;
+      border-radius: 12px;
+      padding: 16px;
       margin-bottom: 16px;
     }
 
@@ -175,26 +176,75 @@
       display: block;
     }
 
-    .flow-steps {
+    .flow-steps-5 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
-      gap: 8px;
-      margin-top: 10px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-top: 12px;
     }
 
     .flow-step {
       background: #ffffff;
       border: 1px solid #e6d79c;
-      border-left: 3px solid var(--primary);
-      border-radius: 8px;
-      padding: 8px 10px;
+      border-left: 4px solid var(--primary);
+      border-radius: 9px;
+      padding: 10px 11px;
       font-size: 0.78rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
     .flow-step strong {
       display: block;
       color: var(--primary-deep);
-      margin-bottom: 2px;
+      font-size: 0.82rem;
+      margin-bottom: 4px;
+    }
+
+    .flow-step small {
+      display: block;
+      margin-top: 6px;
+      padding-top: 5px;
+      border-top: 1px dashed #e2e8f0;
+      color: #8a6908;
+      font-weight: 600;
+      font-size: 0.71rem;
+    }
+
+    /* Banner Panduan Tahap 1 */
+    .guide-banner {
+      background: var(--gold-soft);
+      border: 1px solid #ead58b;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .guide-banner-text {
+      font-size: 0.81rem;
+      color: #5c4504;
+    }
+
+    .btn-guide {
+      background: #ffffff;
+      color: var(--primary-deep);
+      border: 1px solid var(--primary);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-guide:hover {
+      background: var(--primary-light);
     }
 
     /* Form Grid */
@@ -246,10 +296,6 @@
       cursor: pointer;
     }
 
-    input[type="file"]::file-selector-button:hover {
-      background: #d7ede3;
-    }
-
     input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: var(--primary);
@@ -289,8 +335,25 @@
       background: var(--primary-deep);
     }
 
-    .btn-admin:hover {
-      background: #073322;
+    .btn-doc {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--gold-soft);
+      color: #6b5005;
+      border: 1px solid #d4af37;
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
+      margin-right: 6px;
+    }
+
+    .btn-doc:hover {
+      background: #fdf2c7;
     }
 
     .status-msg {
@@ -403,7 +466,7 @@
       inset: 0;
       background: rgba(15, 23, 42, 0.58);
       z-index: 50;
-      padding: 14px;
+      padding: 12px;
       align-items: center;
       justify-content: center;
     }
@@ -415,7 +478,7 @@
     .modal-box {
       background: #ffffff;
       width: 100%;
-      max-width: 560px;
+      max-width: 600px;
       border-radius: 14px;
       padding: 20px;
       max-height: 92vh;
@@ -439,6 +502,37 @@
       border-radius: 8px;
       font-weight: 700;
       cursor: pointer;
+    }
+
+    /* 5-Step Progress Bar inside Modal */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      margin-bottom: 14px;
+    }
+
+    .step-pill {
+      text-align: center;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 6px 4px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: var(--muted);
+      border: 1px solid #e2e8f0;
+    }
+
+    .step-pill.done {
+      background: var(--primary-light);
+      color: var(--primary-deep);
+      border-color: #b7dac9;
+    }
+
+    .step-pill.current {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary-deep);
     }
 
     .detail-table {
@@ -469,6 +563,22 @@
       color: var(--primary);
       font-weight: 700;
       text-decoration: underline;
+      margin-right: 12px;
+    }
+
+    .doc-box {
+      background: #fefdf6;
+      border: 1px solid #ead58b;
+      border-radius: 9px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+
+    .doc-box-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #6b5005;
+      margin-bottom: 4px;
     }
 
     .history-box {
@@ -506,7 +616,7 @@
       text-decoration: underline;
     }
 
-    /* Panel Khusus Dosen (Kirim Revisi) */
+    /* Panel Dosen & Panel Admin */
     .dosen-panel {
       background: #f0f8f4;
       padding: 14px;
@@ -526,7 +636,6 @@
       margin-bottom: 8px;
     }
 
-    /* Panel Khusus Admin LPPM */
     .admin-panel {
       background: #f8faf9;
       padding: 14px;
@@ -562,12 +671,53 @@
       margin-top: 4px;
     }
 
-    @media (max-width: 640px) {
+    /* Tabel Input Mahasiswa Terbimbing */
+    .mhs-row {
+      display: grid;
+      grid-template-columns: 1.1fr 1.5fr 1.5fr 0.7fr auto;
+      gap: 6px;
+      margin-bottom: 6px;
+      align-items: center;
+    }
+
+    .mhs-row input {
+      padding: 7px 8px;
+      font-size: 0.82rem;
+    }
+
+    .btn-mini {
+      background: #e2e8f0;
+      border: none;
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-mini-add {
+      background: var(--primary-light);
+      color: var(--primary-deep);
+      border: 1px solid #b7dac9;
+      margin-bottom: 8px;
+    }
+
+    @media (max-width: 720px) {
+      .flow-steps-5 {
+        grid-template-columns: 1fr;
+      }
+      .stepper {
+        grid-template-columns: 1fr;
+      }
       .form-grid, .filter-bar {
         grid-template-columns: 1fr;
       }
-      .hero h1 {
-        font-size: 1.1rem;
+      .mhs-row {
+        grid-template-columns: 1fr;
+        background: #ffffff;
+        padding: 8px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
       }
     }
   </style>
@@ -583,33 +733,58 @@
           <p>Lembaga Penelitian dan Pengabdian kepada Masyarakat &bull; HKI &amp; PBA</p>
         </div>
         <div class="hero-actions">
-          <button type="button" class="btn-ghost" onclick="toggleFlow()">Alur Proses</button>
+          <button type="button" class="btn-ghost" onclick="toggleFlow()">Alur 5 Tahap</button>
           <button type="button" class="btn-ghost" id="btnRefresh" onclick="loadData(true)">Muat Ulang</button>
         </div>
       </div>
     </header>
 
-    <!-- Panel Alur Proses LPPM -->
+    <!-- Panel Alur Proses 5 Tahap -->
     <section id="flowPanel" class="flow-panel">
       <div style="display:flex; justify-content:space-between; align-items:center;">
-        <strong style="color:var(--primary-deep); font-size:0.9rem;">Alur Pengelolaan Penelitian &amp; PkM STAI Imam Syafi'i Cianjur</strong>
+        <strong style="color:var(--primary-deep); font-size:0.92rem;">Alur Pengelolaan Penelitian &amp; PkM STAI Imam Syafi'i Cianjur (5 Tahap)</strong>
         <button type="button" class="btn-close" onclick="toggleFlow()">&times;</button>
       </div>
-      <div class="flow-steps">
-        <div class="flow-step"><strong>1. Pengajuan Proposal</strong>Unggah usulan penelitian/PkM</div>
-        <div class="flow-step"><strong>2. Desk Evaluation</strong>Evaluasi administrasi oleh LPPM</div>
-        <div class="flow-step"><strong>3. Review Proposal</strong>Penilaian kelayakan tim reviewer</div>
-        <div class="flow-step"><strong>4. Penetapan Penerimaan</strong>SK &amp; nilai dana disetujui</div>
-        <div class="flow-step"><strong>5. Tanda Tangan Kontrak</strong>Pencairan dana tahap I (70%)</div>
-        <div class="flow-step"><strong>6. Pelaksanaan Kegiatan</strong>Durasi pelaksanaan 3–4 bulan</div>
-        <div class="flow-step"><strong>7. Monev LPPM</strong>Monitoring &amp; tindak lanjut</div>
-        <div class="flow-step"><strong>8. Laporan Akhir</strong>Penyerahan laporan ke LPPM</div>
-        <div class="flow-step"><strong>9. Review Laporan Akhir</strong>Uji kelayakan luaran &amp; laporan</div>
-        <div class="flow-step"><strong>10. Berita Acara Laporan</strong>Pencairan sisa dana (30%)</div>
+      <div class="flow-steps-5">
+        <div class="flow-step">
+          <div>
+            <strong>1. Pengajuan Proposal</strong>
+            Dosen membaca pedoman &amp; mengunggah usulan proposal.
+          </div>
+          <small>Bukti: Pedoman &amp; Rubrik</small>
+        </div>
+        <div class="flow-step">
+          <div>
+            <strong>2. Review Proposal</strong>
+            Penilaian kelayakan oleh tim reviewer &amp; unggah revisi dosen.
+          </div>
+          <small>Bukti: SK Reviewer &amp; Lembar Nilai</small>
+        </div>
+        <div class="flow-step">
+          <div>
+            <strong>3. Penetapan Penerimaan</strong>
+            Input mahasiswa terbimbing (konversi SKS) &amp; MoU mitra.
+          </div>
+          <small>Bukti: SK &amp; Surat Tugas Otomatis</small>
+        </div>
+        <div class="flow-step">
+          <div>
+            <strong>4. Monev LPPM</strong>
+            Unggah laporan kemajuan &amp; logbook, lalu evaluasi Monev.
+          </div>
+          <small>Bukti: Berita Acara Monev (QR)</small>
+        </div>
+        <div class="flow-step">
+          <div>
+            <strong>5. Laporan Akhir</strong>
+            Unggah Laporan Akhir (PDF) &amp; dokumentasi luaran (DOI/LoA/HKI).
+          </div>
+          <small>Bukti: Laporan &amp; Metadata Luaran</small>
+        </div>
       </div>
     </section>
 
-    <!-- Ringkasan Statistik (Usulan Aktif Terbaru) -->
+    <!-- Ringkasan Statistik -->
     <section class="stats-grid">
       <div class="stat-box">
         <div class="stat-num" id="statTotal">0</div>
@@ -625,12 +800,21 @@
       </div>
     </section>
 
-    <!-- Form Pengajuan Proposal Baru -->
+    <!-- Form Tahap 1: Input Pengajuan Proposal Baru -->
     <section class="card">
       <div class="card-title">
-        <span>Input Pengajuan Proposal Baru</span>
+        <span>Tahap 1 &mdash; Input Pengajuan Proposal Baru</span>
         <small id="cacheInfo" style="font-weight:400; color:var(--muted); font-size:0.75rem;"></small>
       </div>
+
+      <!-- Tombol Unduh Buku Panduan & Rubrik Penilaian (Indikator 1) -->
+      <div class="guide-banner">
+        <div class="guide-banner-text">
+          <strong>Tata Cara Penilaian &amp; Review:</strong> Baca pedoman dan rubrik penilaian LPPM sebelum mengunggah proposal.
+        </div>
+        <button type="button" class="btn-guide" onclick="openPanduanRubrik()">Unduh Buku Panduan &amp; Rubrik Penilaian</button>
+      </div>
+
       <form id="lppmForm">
         <div class="form-grid">
           <div>
@@ -665,50 +849,44 @@
             <input type="text" id="dana" placeholder="Contoh: Rp 5.000.000" />
           </div>
           <div>
-            <label for="berkasFile">Upload Berkas Proposal (Opsional)</label>
-            <input type="file" id="berkasFile" accept=".pdf,.doc,.docx,.zip,.rar,.jpg,.jpeg,.png" />
-            <span class="field-subhint">PDF / Word / ZIP (maks. 15 MB). Otomatis tersimpan di Drive LPPM.</span>
+            <label for="berkasFile">Upload Berkas Proposal (PDF/Word)</label>
+            <input type="file" id="berkasFile" accept=".pdf,.doc,.docx,.zip,.rar" />
+            <span class="field-subhint">Maks. 15 MB. Otomatis tersimpan di Drive LPPM.</span>
           </div>
           <div class="form-full">
-            <label for="keterangan">Keterangan / Anggota Tim</label>
-            <textarea id="keterangan" rows="2" placeholder="Anggota dosen/mahasiswa atau catatan tambahan..."></textarea>
+            <label for="keterangan">Anggota Tim Dosen &amp; Ringkasan Usulan</label>
+            <textarea id="keterangan" rows="2" placeholder="Tuliskan nama anggota tim dosen/mahasiswa atau catatan usulan..."></textarea>
           </div>
           <div class="form-full">
-            <button type="submit" class="btn-primary" id="btnSubmit">Simpan Pengajuan ke Database LPPM</button>
+            <button type="submit" class="btn-primary" id="btnSubmit">Simpan Pengajuan Proposal ke LPPM</button>
             <div id="statusMsg" class="status-msg"></div>
           </div>
         </div>
       </form>
     </section>
 
-    <!-- Rekap & Monitoring Data (Hanya Tahap Terbaru) -->
+    <!-- Daftar Rekap & Monitoring 5 Tahap -->
     <section class="card">
       <div class="card-title">
         <span>Daftar Rekap Penelitian &amp; PkM</span>
-        <span style="font-size:0.76rem; font-weight:500; color:var(--muted);">Klik baris untuk kirim revisi &amp; tindak lanjut</span>
+        <span style="font-size:0.76rem; font-weight:500; color:var(--muted);">Klik baris untuk unduh SK/Dokumen, kirim revisi, &amp; update tahap</span>
       </div>
 
       <div class="filter-bar">
-        <input type="text" id="searchInput" placeholder="Cari judul, ketua, keterangan..." oninput="applyFilter()" />
+        <input type="text" id="searchInput" placeholder="Cari judul, ketua, nomor SK, reviewer..." oninput="applyFilter()" />
         <select id="filterJenis" onchange="applyFilter()">
           <option value="">Semua Jenis</option>
           <option value="Penelitian">Penelitian</option>
           <option value="PkM">PkM</option>
         </select>
         <select id="filterTahapan" onchange="applyFilter()">
-          <option value="">Semua Tahapan</option>
-          <option value="Pengajuan Proposal">Pengajuan Proposal</option>
-          <option value="Desk Evaluation">Desk Evaluation</option>
-          <option value="Review Proposal">Review Proposal</option>
-          <option value="Penetapan Penerimaan">Penetapan Penerimaan</option>
-          <option value="Tanda Tangan Kontrak (70%)">Tanda Tangan Kontrak (70%)</option>
-          <option value="Pelaksanaan Kegiatan">Pelaksanaan Kegiatan</option>
-          <option value="Monev LPPM">Monev LPPM</option>
-          <option value="Laporan Akhir">Laporan Akhir</option>
-          <option value="Review Laporan Akhir">Review Laporan Akhir</option>
-          <option value="Berita Acara Laporan (30%)">Berita Acara Laporan (30%)</option>
+          <option value="">Semua Tahapan (5 Tahap)</option>
+          <option value="Pengajuan Proposal">1. Pengajuan Proposal</option>
+          <option value="Review Proposal">2. Review Proposal</option>
+          <option value="Penetapan Penerimaan">3. Penetapan Penerimaan</option>
+          <option value="Monev LPPM">4. Monev LPPM</option>
+          <option value="Laporan Akhir">5. Laporan Akhir</option>
           <option value="Proposal Ditolak">Proposal Ditolak</option>
-          <option value="Laporan Akhir Ditolak">Laporan Akhir Ditolak</option>
         </select>
       </div>
 
@@ -718,88 +896,149 @@
     </section>
   </div>
 
-  <!-- Modal Detail & Aksi (Dosen Kirim Revisi & Admin LPPM) -->
+  <!-- Modal Detail, Unduh Dokumen Resmi, & Aksi Dosen/Admin -->
   <div id="detailModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event)">
     <div class="modal-box">
       <div class="modal-header">
-        <strong style="color:var(--primary-deep); font-size:1rem;">Detail Usulan &amp; Pengiriman Revisi</strong>
+        <strong style="color:var(--primary-deep); font-size:1rem;">Detail Usulan, Dokumen SK &amp; Tindak Lanjut</strong>
         <button type="button" class="btn-close" onclick="closeModal()">&times;</button>
       </div>
+
+      <!-- Indikator 5 Tahap -->
+      <div id="modalStepper" class="stepper"></div>
+
+      <!-- Rincian Metadata -->
       <div id="modalContent" class="detail-table"></div>
+
+      <!-- Kotak Unduh Dokumen Otomatis (Lembar Review / SK Penerimaan / Berita Acara Monev) -->
+      <div id="modalDocActions"></div>
+
+      <!-- Riwayat Tahap Sebelumnya -->
       <div id="modalHistoryBox"></div>
 
-      <!-- PANEL 1: KHUSUS DOSEN KIRIM REVISI (TANPA SANDI LPPM) -->
+      <!-- PANEL KHUSUS DOSEN (MENYESUAIKAN TAHAP AKTIF) -->
       <div class="dosen-panel">
         <span class="dosen-badge">UNTUK DOSEN / KETUA PENELITI</span>
-        <p class="admin-hint">
-          Kirimkan berkas hasil revisi Anda tanpa perlu sandi LPPM. Cukup ketik nama ketua peneliti untuk verifikasi.
+        <p class="admin-hint" id="dosenPanelHint">
+          Lengkapi berkas atau data sesuai tahapan usulan Anda saat ini.
         </p>
 
         <div class="field-space">
-          <label for="dosenKetuaInput">Verifikasi Nama Ketua Peneliti</label>
+          <label for="dosenModeSelect">Jenis Pengiriman Dosen</label>
+          <select id="dosenModeSelect" onchange="renderDosenDynamicFields()">
+            <option value="revisi">1. Kirim Berkas Revisi Proposal / Dokumen</option>
+            <option value="mahasiswa_mou">2. Tahap Penerimaan: Input Mahasiswa Terbimbing (SKS) &amp; MoU Mitra</option>
+            <option value="monev_logbook">3. Tahap Monev: Upload Laporan Kemajuan &amp; Logbook</option>
+            <option value="laporan_akhir">4. Tahap Laporan Akhir: Upload Laporan Akhir &amp; Bukti Luaran</option>
+          </select>
+        </div>
+
+        <div class="field-space">
+          <label for="dosenKetuaInput">Verifikasi Nama Ketua Peneliti (Wajib)</label>
           <input type="text" id="dosenKetuaInput" placeholder="Ketik persis nama ketua peneliti..." autocomplete="off" />
-          <span class="field-subhint">Harus sesuai dengan nama ketua pelaksana pada usulan di atas.</span>
         </div>
+
+        <!-- Kontainer Dinamis Sesuai Pilihan Dosen -->
+        <div id="dosenDynamicContainer"></div>
 
         <div class="field-space">
-          <label for="dosenKeteranganInput">Catatan Perbaikan / Revisi Dosen</label>
-          <input type="text" id="dosenKeteranganInput" placeholder="Contoh: Perbaikan metode penelitian sesuai catatan reviewer..." />
+          <label for="dosenKeteranganInput">Catatan / Keterangan Tambahan</label>
+          <input type="text" id="dosenKeteranganInput" placeholder="Catatan singkat pengiriman..." />
         </div>
 
-        <div class="field-space">
-          <label for="dosenBerkasFile">Upload Berkas Hasil Revisi (PDF / Word / ZIP)</label>
-          <input type="file" id="dosenBerkasFile" accept=".pdf,.doc,.docx,.zip,.rar,.jpg,.jpeg,.png" />
-          <span class="field-subhint">Maksimal 15 MB. Otomatis tersimpan ke folder Google Drive LPPM.</span>
-        </div>
-
-        <button type="button" class="btn-primary" id="btnSendRevision" onclick="submitDosenRevision()">Kirim Berkas Revisi ke LPPM</button>
+        <button type="button" class="btn-primary" id="btnSendDosen" onclick="submitDosenAction()">Kirim Data &amp; Berkas ke LPPM</button>
         <div id="dosenStatusMsg" class="status-msg"></div>
       </div>
 
-      <!-- PANEL 2: KHUSUS ADMIN LPPM (DENGAN SANDI) -->
+      <!-- PANEL KHUSUS ADMIN LPPM (SANDI lppm26) -->
       <div class="admin-panel">
-        <span class="admin-badge">KHUSUS ADMIN LPPM</span>
+        <span class="admin-badge">KHUSUS ADMIN LPPM (KELOLA TAHAP &amp; SK)</span>
         <p class="admin-hint">
-          Pembaruan tahapan oleh LPPM akan membuat <strong>riwayat data baru</strong> di Spreadsheet tanpa menghapus data awal.
+          Perubahan tahap akan membuat riwayat baru tanpa menghapus data pengajuan awal.
         </p>
 
         <div class="field-space">
           <label for="updateTahapanSelect">Tahapan Proses LPPM Baru</label>
-          <select id="updateTahapanSelect">
-            <option value="Desk Evaluation">2. Desk Evaluation</option>
-            <option value="Review Proposal">3. Review Proposal</option>
-            <option value="Penetapan Penerimaan">4. Penetapan Penerimaan</option>
-            <option value="Tanda Tangan Kontrak (70%)">5. Tanda Tangan Kontrak (70%)</option>
-            <option value="Pelaksanaan Kegiatan">6. Pelaksanaan Kegiatan (3–4 Bulan)</option>
-            <option value="Monev LPPM">7. Monev LPPM</option>
-            <option value="Laporan Akhir">8. Laporan Akhir</option>
-            <option value="Review Laporan Akhir">9. Review Laporan Akhir</option>
-            <option value="Berita Acara Laporan (30%)">10. Berita Acara Laporan (30%)</option>
+          <select id="updateTahapanSelect" onchange="toggleAdminStageFields()">
+            <option value="Pengajuan Proposal">1. Pengajuan Proposal</option>
+            <option value="Review Proposal">2. Review Proposal</option>
+            <option value="Penetapan Penerimaan">3. Penetapan Penerimaan (Otomatis Terbit SK)</option>
+            <option value="Monev LPPM">4. Monev LPPM (Berita Acara Monev)</option>
+            <option value="Laporan Akhir">5. Laporan Akhir</option>
             <option value="Proposal Ditolak">Proposal Ditolak</option>
-            <option value="Laporan Akhir Ditolak">Laporan Akhir Ditolak</option>
           </select>
+        </div>
+
+        <!-- Field Khusus Tahap 2: Review Proposal -->
+        <div id="adminReviewFields" style="display:none;">
+          <div class="form-grid field-space">
+            <div>
+              <label for="adminNamaReviewer">Nama Reviewer</label>
+              <input type="text" id="adminNamaReviewer" placeholder="Nama lengkap & gelar reviewer..." />
+            </div>
+            <div>
+              <label for="adminSkReviewer">Nomor SK Reviewer</label>
+              <input type="text" id="adminSkReviewer" placeholder="Contoh: 012/SK-REV/LPPM/2026" />
+            </div>
+          </div>
+          <div class="field-space">
+            <label for="adminSkorReview">Skor / Hasil Penilaian Reviewer</label>
+            <input type="text" id="adminSkorReview" placeholder="Contoh: 86,5 (Layak Didanai dengan Revisi Minor)" />
+          </div>
+        </div>
+
+        <!-- Field Khusus Tahap 3: Penetapan Penerimaan (SK Otomatis) -->
+        <div id="adminSkFields" style="display:none;">
+          <div class="form-grid field-space">
+            <div>
+              <label for="adminNomorSK">Nomor SK Penerimaan (Kosongkan = Otomatis)</label>
+              <input type="text" id="adminNomorSK" placeholder="Otomatis terbit saat disimpan..." />
+            </div>
+            <div>
+              <label for="adminDanaDisetujui">Nilai Dana Disetujui</label>
+              <input type="text" id="adminDanaDisetujui" placeholder="Contoh: Rp 5.000.000" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Field Khusus Tahap 4: Monev LPPM (Berita Acara Monev) -->
+        <div id="adminMonevFields" style="display:none;">
+          <div class="form-grid field-space">
+            <div>
+              <label for="adminHasilMonev">Status Hasil Monev</label>
+              <select id="adminHasilMonev">
+                <option value="">-- Belum Dinilai --</option>
+                <option value="Sangat Baik / Sesuai Target">Sangat Baik / Sesuai Target</option>
+                <option value="Baik / Lanjut Penyelesaian">Baik / Lanjut Penyelesaian</option>
+                <option value="Perlu Percepatan Luaran">Perlu Percepatan Luaran</option>
+              </select>
+            </div>
+            <div>
+              <label for="adminSkorMonev">Skor / Capaian Kemajuan (%)</label>
+              <input type="text" id="adminSkorMonev" placeholder="Contoh: 85% (Sesuai Logbook)" />
+            </div>
+          </div>
         </div>
 
         <div class="field-space">
           <label for="updateStatusKeputusan">Status Evaluasi / Keputusan</label>
           <select id="updateStatusKeputusan" onchange="applyStatusPrefix()">
-            <option value="Diterima">Diterima (Lanjut Tahap Berikutnya)</option>
+            <option value="Diterima">Diterima</option>
             <option value="Revisi Minor">Revisi Minor</option>
             <option value="Revisi Mayor">Revisi Mayor</option>
             <option value="Ditolak">Ditolak</option>
-            <option value="Dalam Proses">Dalam Proses / Monitoring</option>
+            <option value="Dalam Proses">Dalam Proses</option>
           </select>
         </div>
 
         <div class="field-space">
-          <label for="updateKeteranganInput">Keterangan Pembaruan / Catatan LPPM</label>
-          <textarea id="updateKeteranganInput" rows="3" placeholder="Tuliskan hasil evaluasi, catatan revisi, atau keterangan tindak lanjut..."></textarea>
+          <label for="updateKeteranganInput">Catatan / Komentar Evaluasi LPPM</label>
+          <textarea id="updateKeteranganInput" rows="2" placeholder="Tuliskan catatan penilaian, revisi, atau arahan LPPM..."></textarea>
         </div>
 
         <div class="field-space">
-          <label for="updateBerkasFile">Upload Berkas SK / Lampiran LPPM (Opsional)</label>
-          <input type="file" id="updateBerkasFile" accept=".pdf,.doc,.docx,.zip,.rar,.jpg,.jpeg,.png" />
-          <span class="field-subhint">Opsional (maks. 15 MB). Jika dikosongkan, sistem tetap mempertahankan berkas terakhir.</span>
+          <label for="updateBerkasFile">Upload Lampiran LPPM (Opsional)</label>
+          <input type="file" id="updateBerkasFile" accept=".pdf,.doc,.docx,.zip,.rar" />
         </div>
 
         <div class="field-space">
@@ -807,7 +1046,7 @@
           <input type="password" id="lppmPasswordInput" placeholder="Masukkan sandi LPPM..." autocomplete="off" />
         </div>
 
-        <button type="button" class="btn-primary btn-admin" id="btnUpdateStage" onclick="submitAdminStageUpdate()">Simpan Data Tahapan Baru (Admin)</button>
+        <button type="button" class="btn-primary btn-admin" id="btnUpdateStage" onclick="submitAdminStageUpdate()">Simpan Perubahan Tahap (Admin)</button>
         <div id="modalStatusMsg" class="status-msg"></div>
       </div>
     </div>
@@ -815,21 +1054,16 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbz730B9Zc3j1GnPyacj2uYrsbZI4Bjz6vtn3uhDQavSdcgooCk9p8Fq86u_mruoEfct/exec';
-    const CACHE_KEY = 'staiis_lppm_cache_v5';
-    const CACHE_TTL_MS = 365 * 24 * 60 * 60 * 1000; // 1 tahun
-    const MAX_FILE_SIZE_BYTES = 15 * 1024 * 1024; // 15 MB
+    const CACHE_KEY = 'staiis_lppm_cache_v6';
+    const CACHE_TTL_MS = 365 * 24 * 60 * 60 * 1000;
+    const MAX_FILE_SIZE_BYTES = 15 * 1024 * 1024;
 
-    const STAGE_FLOW = [
+    const STAGES_5 = [
       'Pengajuan Proposal',
-      'Desk Evaluation',
       'Review Proposal',
       'Penetapan Penerimaan',
-      'Tanda Tangan Kontrak (70%)',
-      'Pelaksanaan Kegiatan',
       'Monev LPPM',
-      'Laporan Akhir',
-      'Review Laporan Akhir',
-      'Berita Acara Laporan (30%)'
+      'Laporan Akhir'
     ];
 
     let allRecords = [];
@@ -847,6 +1081,27 @@
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
+    }
+
+    function parseDetail(item) {
+      if (!item || !item.DetailJSON) return {};
+      try {
+        const obj = JSON.parse(item.DetailJSON);
+        return obj && typeof obj === 'object' ? obj : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function mapStageIndex(stageName) {
+      const s = String(stageName || '').trim();
+      const idx = STAGES_5.indexOf(s);
+      if (idx >= 0) return idx;
+      // Pemetaan kompatibilitas jika ada data lama
+      if (s === 'Desk Evaluation') return 1;
+      if (s.includes('Kontrak') || s.includes('Pelaksanaan')) return 2;
+      if (s.includes('Review Laporan') || s.includes('Berita Acara')) return 4;
+      return 0;
     }
 
     function readFileAsBase64(file) {
@@ -912,7 +1167,7 @@
             processRecords(parsed.data || []);
             updateStats();
             applyFilter();
-            cacheInfo.textContent = 'Versi cache: ' + (parsed.version || 'v5');
+            cacheInfo.textContent = 'Versi cache: ' + (parsed.version || 'v6');
           }
         }
       } catch (e) {
@@ -925,7 +1180,7 @@
         const json = await res.json();
 
         if (json.status === 'success') {
-          const serverVersion = json.version || 'v5';
+          const serverVersion = json.version || 'v6';
           const isVersionChanged = !cachedObj || cachedObj.version !== serverVersion;
 
           if (forceRefresh || isVersionChanged || JSON.stringify(cachedObj.data) !== JSON.stringify(json.data)) {
@@ -951,13 +1206,9 @@
     }
 
     function updateStats() {
-      const total = latestRecords.length;
-      const penelitian = latestRecords.filter(r => r.Jenis === 'Penelitian').length;
-      const pkm = latestRecords.filter(r => r.Jenis === 'PkM').length;
-
-      document.getElementById('statTotal').textContent = total;
-      document.getElementById('statPenelitian').textContent = penelitian;
-      document.getElementById('statPkm').textContent = pkm;
+      document.getElementById('statTotal').textContent = latestRecords.length;
+      document.getElementById('statPenelitian').textContent = latestRecords.filter(r => r.Jenis === 'Penelitian').length;
+      document.getElementById('statPkm').textContent = latestRecords.filter(r => r.Jenis === 'PkM').length;
     }
 
     function applyFilter() {
@@ -972,7 +1223,8 @@
           (item.Judul || '').toLowerCase().includes(q) ||
           (item.Ketua || '').toLowerCase().includes(q) ||
           (item.ID || '').toLowerCase().includes(q) ||
-          (item.Prodi || '').toLowerCase().includes(q) ||
+          (item.NomorSK || '').toLowerCase().includes(q) ||
+          (item.Reviewer || '').toLowerCase().includes(q) ||
           (item.Keterangan || '').toLowerCase().includes(q);
         return matchJenis && matchTahap && matchQuery;
       });
@@ -998,6 +1250,8 @@
         else if (isRevisi) badgeClass = 'badge badge-warn';
         else if (item.Jenis === 'PkM') badgeClass = 'badge badge-pkm';
 
+        const skInfo = item.NomorSK ? ` &bull; SK: ${escapeHtml(item.NomorSK)}` : '';
+
         return `
           <div class="row-item" onclick="openDetail('${escapeHtml(item.ID)}')">
             <div class="row-line">
@@ -1005,7 +1259,7 @@
               <span class="${badgeClass}">${escapeHtml(item.Tahapan)}</span>
             </div>
             <div class="row-sub">
-              <strong>${escapeHtml(item.Jenis)}</strong> &bull; ${escapeHtml(item.Ketua)} (${escapeHtml(item.Prodi)}) &bull; ${escapeHtml(item.Waktu)}
+              <strong>${escapeHtml(item.Jenis)}</strong> &bull; ${escapeHtml(item.Ketua)} (${escapeHtml(item.Prodi)})${skInfo} &bull; ${escapeHtml(item.Waktu)}
             </div>
             ${item.Keterangan ? `<div class="row-note">Keterangan: ${escapeHtml(item.Keterangan)}</div>` : ''}
           </div>
@@ -1013,7 +1267,7 @@
       }).join('');
     }
 
-    // SUBMIT 1: PENGAJUAN PROPOSAL BARU
+    // TAHAP 1: SUBMIT PENGAJUAN PROPOSAL BARU
     document.getElementById('lppmForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = document.getElementById('btnSubmit');
@@ -1022,30 +1276,28 @@
       const selectedFile = fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
 
       btn.disabled = true;
-      btn.textContent = selectedFile ? 'Mengunggah Berkas ke Drive...' : 'Menyimpan ke Spreadsheet...';
+      btn.textContent = selectedFile ? 'Mengunggah Proposal ke Drive...' : 'Menyimpan Pengajuan...';
       msg.textContent = '';
 
       try {
         const fileData = await readFileAsBase64(selectedFile);
 
-        const payload = {
-          action: 'create',
-          jenis: document.getElementById('jenis').value,
-          prodi: document.getElementById('prodi').value,
-          ketua: document.getElementById('ketua').value.trim(),
-          tahapan: 'Pengajuan Proposal',
-          judul: document.getElementById('judul').value.trim(),
-          dana: document.getElementById('dana').value.trim(),
-          keterangan: document.getElementById('keterangan').value.trim(),
-          fileBase64: fileData ? fileData.fileBase64 : '',
-          fileName: fileData ? fileData.fileName : '',
-          fileMimeType: fileData ? fileData.fileMimeType : ''
-        };
-
         const res = await fetch(API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
+          body: JSON.stringify({
+            action: 'create',
+            jenis: document.getElementById('jenis').value,
+            prodi: document.getElementById('prodi').value,
+            ketua: document.getElementById('ketua').value.trim(),
+            tahapan: 'Pengajuan Proposal',
+            judul: document.getElementById('judul').value.trim(),
+            dana: document.getElementById('dana').value.trim(),
+            keterangan: document.getElementById('keterangan').value.trim(),
+            fileBase64: fileData ? fileData.fileBase64 : '',
+            fileName: fileData ? fileData.fileName : '',
+            fileMimeType: fileData ? fileData.fileMimeType : ''
+          })
         });
         const result = await res.json();
 
@@ -1063,9 +1315,104 @@
         msg.textContent = 'Gagal menyimpan: ' + err.message;
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Simpan Pengajuan ke Database LPPM';
+        btn.textContent = 'Simpan Pengajuan Proposal ke LPPM';
       }
     });
+
+    // FORM DINAMIS PANEL DOSEN (REVISI / MAHASISWA & MOU / MONEV LOGBOOK / LAPORAN AKHIR & LUARAN)
+    function renderDosenDynamicFields(existingMhsList = []) {
+      const mode = document.getElementById('dosenModeSelect').value;
+      const container = document.getElementById('dosenDynamicContainer');
+
+      if (mode === 'revisi') {
+        container.innerHTML = `
+          <div class="field-space">
+            <label for="dosenFilePrimary">Upload Berkas Revisi (PDF / Word / ZIP)</label>
+            <input type="file" id="dosenFilePrimary" accept=".pdf,.doc,.docx,.zip,.rar" />
+            <span class="field-subhint">Maks. 15 MB. Otomatis tersimpan di folder Google Drive LPPM.</span>
+          </div>
+        `;
+      } else if (mode === 'mahasiswa_mou') {
+        container.innerHTML = `
+          <div class="field-space">
+            <label>Data Mahasiswa Terbimbing &amp; Konversi SKS (Untuk SK / Surat Tugas)</label>
+            <div id="mhsListWrapper"></div>
+            <button type="button" class="btn-mini btn-mini-add" onclick="addMahasiswaRow()">+ Tambah Mahasiswa</button>
+          </div>
+          <div class="field-space">
+            <label for="dosenNamaMitra">Nama Lembaga / Instansi Mitra Kerja Sama</label>
+            <input type="text" id="dosenNamaMitra" placeholder="Contoh: KUA Kec. Cianjur / Madrasah Aliyah..." />
+          </div>
+          <div class="field-space">
+            <label for="dosenFileMoU">Upload MoU / Surat Kerja Sama Mitra (PDF/Gambar)</label>
+            <input type="file" id="dosenFileMoU" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" />
+          </div>
+        `;
+        if (existingMhsList && existingMhsList.length > 0) {
+          existingMhsList.forEach(m => addMahasiswaRow(m));
+        } else {
+          addMahasiswaRow();
+        }
+      } else if (mode === 'monev_logbook') {
+        container.innerHTML = `
+          <div class="field-space">
+            <label for="dosenFilePrimary">Upload Laporan Kemajuan &amp; Logbook Kegiatan (PDF/Word)</label>
+            <input type="file" id="dosenFilePrimary" accept=".pdf,.doc,.docx,.zip,.rar" />
+            <span class="field-subhint">Unggah laporan kemajuan &amp; catatan logbook sebelum penilaian Monev LPPM.</span>
+          </div>
+        `;
+      } else if (mode === 'laporan_akhir') {
+        container.innerHTML = `
+          <div class="field-space">
+            <label for="dosenFilePrimary">1. Upload Berkas Laporan Akhir (PDF)</label>
+            <input type="file" id="dosenFilePrimary" accept=".pdf,.doc,.docx" />
+            <span class="field-subhint">Dokumen lengkap Laporan Akhir Penelitian / PkM.</span>
+          </div>
+          <div class="field-space">
+            <label for="dosenJenisLuaran">2. Jenis Luaran Penelitian / PkM</label>
+            <select id="dosenJenisLuaran">
+              <option value="Artikel Jurnal Nasional Terakreditasi (SINTA)">Artikel Jurnal Nasional Terakreditasi (SINTA)</option>
+              <option value="Artikel Jurnal Internasional">Artikel Jurnal Internasional</option>
+              <option value="Artikel Jurnal Nasional Ber-ISSN">Artikel Jurnal Nasional Ber-ISSN</option>
+              <option value="Prosiding Seminar Nasional/Internasional">Prosiding Seminar Nasional/Internasional</option>
+              <option value="Buku Ajar / Monograf / Referensi">Buku Ajar / Monograf / Referensi</option>
+              <option value="Sertifikat HKI / Hak Cipta">Sertifikat HKI / Hak Cipta</option>
+              <option value="Dokumentasi Produk / Teknologi Tepat Guna">Dokumentasi Produk / Teknologi Tepat Guna</option>
+            </select>
+          </div>
+          <div class="field-space">
+            <label for="dosenLinkDOI">3. Tautan DOI / URL Jurnal / Repositori Luaran</label>
+            <input type="url" id="dosenLinkDOI" placeholder="https://doi.org/10.... atau tautan artikel terbit" />
+          </div>
+          <div class="field-space">
+            <label for="dosenFileLuaran">4. Upload Bukti Luaran (PDF LoA / Published / Sertifikat HKI / Produk)</label>
+            <input type="file" id="dosenFileLuaran" accept=".pdf,.jpg,.jpeg,.png,.zip" />
+          </div>
+        `;
+      }
+    }
+
+    function addMahasiswaRow(data = {}) {
+      const wrapper = document.getElementById('mhsListWrapper');
+      if (!wrapper) return;
+      const div = document.createElement('div');
+      div.className = 'mhs-row';
+      div.innerHTML = `
+        <input type="text" class="mhs-nim" placeholder="NIM" value="${escapeHtml(data.nim || '')}" />
+        <input type="text" class="mhs-nama" placeholder="Nama Mahasiswa" value="${escapeHtml(data.nama || '')}" />
+        <input type="text" class="mhs-mk" placeholder="Mata Kuliah Konversi" value="${escapeHtml(data.mk || '')}" />
+        <input type="text" class="mhs-sks" placeholder="SKS" value="${escapeHtml(data.sks || '')}" />
+        <button type="button" class="btn-mini" onclick="this.parentElement.remove()" title="Hapus baris">&times;</button>
+      `;
+      wrapper.appendChild(div);
+    }
+
+    function toggleAdminStageFields() {
+      const stage = document.getElementById('updateTahapanSelect').value;
+      document.getElementById('adminReviewFields').style.display = stage === 'Review Proposal' ? 'block' : 'none';
+      document.getElementById('adminSkFields').style.display = stage === 'Penetapan Penerimaan' ? 'block' : 'none';
+      document.getElementById('adminMonevFields').style.display = stage === 'Monev LPPM' ? 'block' : 'none';
+    }
 
     function applyStatusPrefix() {
       const status = document.getElementById('updateStatusKeputusan').value;
@@ -1086,48 +1433,122 @@
       if (!item) return;
 
       selectedRecordId = item.ID;
+      const detail = parseDetail(item);
 
-      // Reset input modal
+      // Reset status & input
       document.getElementById('dosenStatusMsg').textContent = '';
       document.getElementById('modalStatusMsg').textContent = '';
       document.getElementById('dosenKetuaInput').value = '';
       document.getElementById('dosenKeteranganInput').value = '';
-      document.getElementById('dosenBerkasFile').value = '';
       document.getElementById('updateBerkasFile').value = '';
       document.getElementById('lppmPasswordInput').value = '';
 
-      // Sarankan tahap berikutnya secara otomatis pada panel admin
-      const tahapSelect = document.getElementById('updateTahapanSelect');
-      const currentIdx = STAGE_FLOW.indexOf(item.Tahapan);
-      if (currentIdx >= 0 && currentIdx < STAGE_FLOW.length - 1) {
-        const nextStage = STAGE_FLOW[currentIdx + 1];
-        if (tahapSelect.querySelector(`option[value="${nextStage}"]`)) {
-          tahapSelect.value = nextStage;
+      // Render 5-Stage Progress Stepper
+      const currentIdx = mapStageIndex(item.Tahapan);
+      document.getElementById('modalStepper').innerHTML = STAGES_5.map((st, idx) => {
+        let cls = 'step-pill';
+        if (idx < currentIdx) cls += ' done';
+        else if (idx === currentIdx) cls += ' current';
+        return `<div class="${cls}">${idx + 1}. ${st}</div>`;
+      }).join('');
+
+      // Otomatis pilih mode formulir dosen sesuai tahapan saat ini
+      const dosenMode = document.getElementById('dosenModeSelect');
+      if (item.Tahapan === 'Penetapan Penerimaan') dosenMode.value = 'mahasiswa_mou';
+      else if (item.Tahapan === 'Monev LPPM') dosenMode.value = 'monev_logbook';
+      else if (item.Tahapan === 'Laporan Akhir') dosenMode.value = 'laporan_akhir';
+      else dosenMode.value = 'revisi';
+
+      renderDosenDynamicFields(detail.mahasiswaList || []);
+      if (dosenMode.value === 'mahasiswa_mou' && detail.namaMitra) {
+        const mitraEl = document.getElementById('dosenNamaMitra');
+        if (mitraEl) mitraEl.value = detail.namaMitra;
+      }
+      if (dosenMode.value === 'laporan_akhir') {
+        if (detail.linkDOI && document.getElementById('dosenLinkDOI')) {
+          document.getElementById('dosenLinkDOI').value = detail.linkDOI;
         }
-      } else if (tahapSelect.querySelector(`option[value="${item.Tahapan}"]`)) {
-        tahapSelect.value = item.Tahapan;
-      } else {
-        tahapSelect.value = 'Desk Evaluation';
+        if (detail.jenisLuaran && document.getElementById('dosenJenisLuaran')) {
+          document.getElementById('dosenJenisLuaran').value = detail.jenisLuaran;
+        }
       }
 
+      // Otomatis sarankan tahap berikutnya pada Panel Admin
+      const tahapSelect = document.getElementById('updateTahapanSelect');
+      if (currentIdx >= 0 && currentIdx < STAGES_5.length - 1) {
+        tahapSelect.value = STAGES_5[currentIdx + 1];
+      } else {
+        tahapSelect.value = STAGES_5[currentIdx] || 'Review Proposal';
+      }
+      toggleAdminStageFields();
+
+      document.getElementById('adminNamaReviewer').value = detail.namaReviewer || '';
+      document.getElementById('adminSkReviewer').value = detail.skReviewer || '';
+      document.getElementById('adminSkorReview').value = detail.skorReview || '';
+      document.getElementById('adminNomorSK').value = detail.nomorSK || item.NomorSK || '';
+      document.getElementById('adminDanaDisetujui').value = item.Dana || '';
+      document.getElementById('adminHasilMonev').value = detail.hasilMonev || '';
+      document.getElementById('adminSkorMonev').value = detail.skorMonev || '';
       document.getElementById('updateStatusKeputusan').value = 'Diterima';
       document.getElementById('updateKeteranganInput').value = `[Diterima] Hasil ${tahapSelect.value}: `;
 
-      const linkHtml = item.Tautan
-        ? `<a href="${escapeHtml(item.Tautan)}" target="_blank" rel="noopener" class="link-btn">Buka Berkas di Google Drive &rarr;</a>`
-        : '<strong>-</strong>';
+      // Rincian Tautan Berkas
+      let linksHtml = '';
+      if (item.Tautan) {
+        linksHtml += `<a href="${escapeHtml(item.Tautan)}" target="_blank" rel="noopener" class="link-btn">Berkas Utama / Laporan &rarr;</a>`;
+      }
+      if (detail.tautanMoU) {
+        linksHtml += `<a href="${escapeHtml(detail.tautanMoU)}" target="_blank" rel="noopener" class="link-btn">Berkas MoU Mitra &rarr;</a>`;
+      }
+      if (detail.tautanLogbook) {
+        linksHtml += `<a href="${escapeHtml(detail.tautanLogbook)}" target="_blank" rel="noopener" class="link-btn">Logbook Monev &rarr;</a>`;
+      }
+      if (item.TautanLuaran || detail.tautanLuaran) {
+        const uLuaran = item.TautanLuaran || detail.tautanLuaran;
+        linksHtml += `<a href="${escapeHtml(uLuaran)}" target="_blank" rel="noopener" class="link-btn">Bukti Luaran (PDF/LoA/HKI) &rarr;</a>`;
+      }
+      if (item.LinkDOI || detail.linkDOI) {
+        const uDoi = item.LinkDOI || detail.linkDOI;
+        linksHtml += `<a href="${escapeHtml(uDoi)}" target="_blank" rel="noopener" class="link-btn">Tautan DOI / Jurnal &nearr;</a>`;
+      }
+      if (!linksHtml) linksHtml = '<strong>-</strong>';
+
+      const mhsSummary = (detail.mahasiswaList && detail.mahasiswaList.length > 0)
+        ? detail.mahasiswaList.map(m => `${m.nama} (${m.nim}) &rarr; ${m.mk} [${m.sks} SKS]`).join('<br/>')
+        : '-';
 
       document.getElementById('modalContent').innerHTML = `
-        <div class="detail-row"><span>ID &amp; Waktu Tahap Terbaru</span><strong>${escapeHtml(item.ID)} &bull; ${escapeHtml(item.Waktu)}</strong></div>
+        <div class="detail-row"><span>ID &amp; Tahapan Saat Ini</span><strong>${escapeHtml(item.ID)} &bull; ${escapeHtml(item.Tahapan)}</strong></div>
         <div class="detail-row"><span>Jenis &amp; Program Studi</span><strong>${escapeHtml(item.Jenis)} &mdash; ${escapeHtml(item.Prodi)}</strong></div>
         <div class="detail-row"><span>Ketua Pelaksana</span><strong>${escapeHtml(item.Ketua)}</strong></div>
         <div class="detail-row"><span>Judul Kegiatan</span><strong>${escapeHtml(item.Judul)}</strong></div>
-        <div class="detail-row"><span>Tahapan Saat Ini</span><strong>${escapeHtml(item.Tahapan)}</strong></div>
-        <div class="detail-row"><span>Anggaran / Nilai Dana</span><strong>${escapeHtml(item.Dana || '-')}</strong></div>
-        <div class="detail-row"><span>Berkas Google Drive Saat Ini</span>${linkHtml}</div>
-        <div class="detail-row"><span>Keterangan / Catatan Terakhir</span><strong>${escapeHtml(item.Keterangan || '-')}</strong></div>
+        ${detail.namaReviewer ? `<div class="detail-row"><span>Reviewer &amp; SK Penugasan</span><strong>${escapeHtml(detail.namaReviewer)} (SK: ${escapeHtml(detail.skReviewer || '-')}) &bull; Nilai: ${escapeHtml(detail.skorReview || '-')}</strong></div>` : ''}
+        ${(item.NomorSK || detail.nomorSK) ? `<div class="detail-row"><span>Nomor SK Penerimaan &amp; Dana</span><strong>${escapeHtml(item.NomorSK || detail.nomorSK)} &bull; ${escapeHtml(item.Dana || '-')}</strong></div>` : `<div class="detail-row"><span>Anggaran / Nilai Dana</span><strong>${escapeHtml(item.Dana || '-')}</strong></div>`}
+        ${mhsSummary !== '-' ? `<div class="detail-row"><span>Mahasiswa Terbimbing &amp; Konversi SKS</span><strong>${mhsSummary}</strong></div>` : ''}
+        <div class="detail-row"><span>Berkas &amp; Dokumentasi Tersimpan</span><div>${linksHtml}</div></div>
+        <div class="detail-row"><span>Keterangan Terakhir</span><strong>${escapeHtml(item.Keterangan || '-')}</strong></div>
       `;
 
+      // Kotak Unduh Dokumen Resmi Otomatis (SK Penerimaan, Lembar Review, Berita Acara Monev)
+      const docButtons = [];
+      if (detail.namaReviewer || detail.skorReview || currentIdx >= 1) {
+        docButtons.push(`<button type="button" class="btn-doc" onclick="printLembarReview('${escapeHtml(item.ID)}')">Unduh Lembar Hasil Review</button>`);
+      }
+      if (item.NomorSK || detail.nomorSK || currentIdx >= 2) {
+        docButtons.push(`<button type="button" class="btn-doc" onclick="printSKPenerimaan('${escapeHtml(item.ID)}')">Unduh SK Penerimaan &amp; Surat Tugas</button>`);
+      }
+      if (detail.hasilMonev || currentIdx >= 3) {
+        docButtons.push(`<button type="button" class="btn-doc" onclick="printBeritaAcaraMonev('${escapeHtml(item.ID)}')">Unduh Berita Acara Monev (QR)</button>`);
+      }
+
+      document.getElementById('modalDocActions').innerHTML = docButtons.length > 0 ? `
+        <div class="doc-box">
+          <div class="doc-box-title">Dokumen Legalitas &amp; Bukti Fisik Otomatis (Siap Cetak / Simpan PDF)</div>
+          <div>${docButtons.join('')}</div>
+        </div>
+      ` : '';
+
+      // Riwayat Tahap Sebelumnya
       const key = getProposalKey(item);
       const historyList = (historyByKey[key] || []).filter(h => h.ID !== item.ID);
       const historyContainer = document.getElementById('modalHistoryBox');
@@ -1161,15 +1582,14 @@
       if (e.target.id === 'detailModal') closeModal();
     }
 
-    // SUBMIT 2: DOSEN KIRIM BERKAS REVISI (TANPA SANDI, VERIFIKASI NAMA KETUA)
-    async function submitDosenRevision() {
+    // SUBMIT DOSEN (REVISI / MAHASISWA & MOU / MONEV LOGBOOK / LAPORAN AKHIR & LUARAN)
+    async function submitDosenAction() {
       if (!selectedRecordId) return;
-      const btn = document.getElementById('btnSendRevision');
+      const btn = document.getElementById('btnSendDosen');
       const msg = document.getElementById('dosenStatusMsg');
+      const mode = document.getElementById('dosenModeSelect').value;
       const ketuaInput = document.getElementById('dosenKetuaInput').value.trim();
       const ketInput = document.getElementById('dosenKeteranganInput').value.trim();
-      const fileInput = document.getElementById('dosenBerkasFile');
-      const file = fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
 
       if (!ketuaInput) {
         msg.style.color = '#b91c1c';
@@ -1178,31 +1598,66 @@
         return;
       }
 
-      if (!file) {
-        msg.style.color = '#b91c1c';
-        msg.textContent = 'Pilih berkas revisi yang ingin diunggah.';
-        return;
-      }
-
       btn.disabled = true;
-      btn.textContent = 'Mengunggah Berkas Revisi...';
+      btn.textContent = 'Mengunggah & Menyimpan Data...';
       msg.textContent = '';
 
       try {
-        const fileData = await readFileAsBase64(file);
+        const payload = {
+          action: 'dosenUpdate',
+          dosenMode: mode,
+          sourceId: selectedRecordId,
+          ketuaVerifikasi: ketuaInput,
+          keterangan: ketInput
+        };
+
+        if (mode === 'revisi' || mode === 'monev_logbook') {
+          const fEl = document.getElementById('dosenFilePrimary');
+          const file = fEl && fEl.files ? fEl.files[0] : null;
+          if (!file) throw new Error('Pilih berkas yang akan diunggah terlebih dahulu.');
+          const fileData = await readFileAsBase64(file);
+          Object.assign(payload, fileData);
+        } else if (mode === 'mahasiswa_mou') {
+          const rows = Array.from(document.querySelectorAll('#mhsListWrapper .mhs-row'));
+          const mhsList = rows.map(r => ({
+            nim: r.querySelector('.mhs-nim').value.trim(),
+            nama: r.querySelector('.mhs-nama').value.trim(),
+            mk: r.querySelector('.mhs-mk').value.trim(),
+            sks: r.querySelector('.mhs-sks').value.trim()
+          })).filter(m => m.nim || m.nama);
+
+          payload.mahasiswaList = mhsList;
+          payload.namaMitra = (document.getElementById('dosenNamaMitra')?.value || '').trim();
+
+          const fMoU = document.getElementById('dosenFileMoU')?.files?.[0] || null;
+          if (fMoU) {
+            const mouData = await readFileAsBase64(fMoU);
+            payload.fileMoUBase64 = mouData.fileBase64;
+            payload.fileMoUName = mouData.fileName;
+            payload.fileMoUMimeType = mouData.fileMimeType;
+          }
+        } else if (mode === 'laporan_akhir') {
+          const fLap = document.getElementById('dosenFilePrimary')?.files?.[0] || null;
+          const fLuar = document.getElementById('dosenFileLuaran')?.files?.[0] || null;
+          payload.jenisLuaran = document.getElementById('dosenJenisLuaran')?.value || '';
+          payload.linkDOI = (document.getElementById('dosenLinkDOI')?.value || '').trim();
+
+          if (fLap) {
+            const lapData = await readFileAsBase64(fLap);
+            Object.assign(payload, lapData);
+          }
+          if (fLuar) {
+            const luarData = await readFileAsBase64(fLuar);
+            payload.fileLuaranBase64 = luarData.fileBase64;
+            payload.fileLuaranName = luarData.fileName;
+            payload.fileLuaranMimeType = luarData.fileMimeType;
+          }
+        }
 
         const res = await fetch(API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: 'submitRevision',
-            sourceId: selectedRecordId,
-            ketuaVerifikasi: ketuaInput,
-            keterangan: ketInput,
-            fileBase64: fileData.fileBase64,
-            fileName: fileData.fileName,
-            fileMimeType: fileData.fileMimeType
-          })
+          body: JSON.stringify(payload)
         });
         const result = await res.json();
 
@@ -1219,11 +1674,11 @@
         msg.textContent = err.message;
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Kirim Berkas Revisi ke LPPM';
+        btn.textContent = 'Kirim Data & Berkas ke LPPM';
       }
     }
 
-    // SUBMIT 3: ADMIN LPPM PERBARUI TAHAPAN (DENGAN SANDI)
+    // SUBMIT ADMIN LPPM (PERBARUI TAHAP, REVIEWER, SK OTOMATIS, PENILAIAN MONEV)
     async function submitAdminStageUpdate() {
       if (!selectedRecordId) return;
       const btn = document.getElementById('btnUpdateStage');
@@ -1231,19 +1686,11 @@
       const tahapanBaru = document.getElementById('updateTahapanSelect').value;
       const keteranganBaru = document.getElementById('updateKeteranganInput').value.trim();
       const sandi = document.getElementById('lppmPasswordInput').value.trim();
-      const updateFileInput = document.getElementById('updateBerkasFile');
-      const adminFile = updateFileInput.files && updateFileInput.files[0] ? updateFileInput.files[0] : null;
+      const adminFile = document.getElementById('updateBerkasFile').files?.[0] || null;
 
       if (!keteranganBaru) {
         msg.style.color = '#b91c1c';
-        msg.textContent = 'Harap isi keterangan pembaruan / hasil evaluasi LPPM.';
-        return;
-      }
-
-      if (!sandi) {
-        msg.style.color = '#b91c1c';
-        msg.textContent = 'Masukkan sandi LPPM terlebih dahulu.';
-        document.getElementById('lppmPasswordInput').focus();
+        msg.textContent = 'Harap isi catatan evaluasi LPPM.';
         return;
       }
 
@@ -1255,25 +1702,34 @@
       }
 
       btn.disabled = true;
-      btn.textContent = adminFile ? 'Mengunggah Berkas & Menyimpan...' : 'Menyimpan Riwayat Baru...';
+      btn.textContent = 'Menyimpan Perubahan Tahap...';
       msg.textContent = '';
 
       try {
         const fileData = await readFileAsBase64(adminFile);
 
+        const payload = {
+          action: 'updateStatus',
+          sourceId: selectedRecordId,
+          tahapan: tahapanBaru,
+          keterangan: keteranganBaru,
+          password: sandi,
+          namaReviewer: document.getElementById('adminNamaReviewer').value.trim(),
+          skReviewer: document.getElementById('adminSkReviewer').value.trim(),
+          skorReview: document.getElementById('adminSkorReview').value.trim(),
+          nomorSK: document.getElementById('adminNomorSK').value.trim(),
+          dana: document.getElementById('adminDanaDisetujui').value.trim(),
+          hasilMonev: document.getElementById('adminHasilMonev').value,
+          skorMonev: document.getElementById('adminSkorMonev').value.trim(),
+          fileBase64: fileData ? fileData.fileBase64 : '',
+          fileName: fileData ? fileData.fileName : '',
+          fileMimeType: fileData ? fileData.fileMimeType : ''
+        };
+
         const res = await fetch(API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: 'updateStatus',
-            sourceId: selectedRecordId,
-            tahapan: tahapanBaru,
-            keterangan: keteranganBaru,
-            password: sandi,
-            fileBase64: fileData ? fileData.fileBase64 : '',
-            fileName: fileData ? fileData.fileName : '',
-            fileMimeType: fileData ? fileData.fileMimeType : ''
-          })
+          body: JSON.stringify(payload)
         });
         const result = await res.json();
 
@@ -1281,7 +1737,7 @@
           msg.style.color = '#14724e';
           msg.textContent = result.message;
           await loadData(true);
-          setTimeout(() => closeModal(), 800);
+          setTimeout(() => closeModal(), 900);
         } else {
           throw new Error(result.message);
         }
@@ -1290,8 +1746,285 @@
         msg.textContent = err.message;
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Simpan Data Tahapan Baru (Admin)';
+        btn.textContent = 'Simpan Perubahan Tahap (Admin)';
       }
+    }
+
+    // =========================================================================
+    // GENERATOR DOKUMEN RESMI OTOMATIS (SIAP CETAK / SIMPAN PDF)
+    // =========================================================================
+    function openPrintWindow(title, bodyHtml) {
+      const win = window.open('', '_blank');
+      if (!win) {
+        alert('Izinkan pop-up browser untuk mengunduh/mencetak dokumen PDF.');
+        return;
+      }
+      win.document.write(`
+        <!DOCTYPE html>
+        <html lang="id">
+        <head>
+          <meta charset="UTF-8" />
+          <title>${escapeHtml(title)}</title>
+          <style>
+            @page { size: A4; margin: 18mm 20mm; }
+            body { font-family: 'Times New Roman', Times, serif; color: #111; line-height: 1.5; font-size: 12pt; }
+            .no-print {
+              background: #14724e; color: #fff; padding: 10px 16px; border-radius: 8px;
+              margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center;
+              font-family: system-ui, sans-serif; font-size: 13px;
+            }
+            .no-print button {
+              background: #d4af37; color: #0b4630; border: none; padding: 8px 16px;
+              border-radius: 6px; font-weight: 700; cursor: pointer;
+            }
+            @media print { .no-print { display: none !important; } }
+            .kop {
+              text-align: center; border-bottom: 3px double #14724e; padding-bottom: 10px; margin-bottom: 18px;
+            }
+            .kop h2 { margin: 0; font-size: 14pt; color: #0b4630; text-transform: uppercase; }
+            .kop h3 { margin: 2px 0; font-size: 12.5pt; color: #14724e; }
+            .kop p { margin: 2px 0 0; font-size: 9.5pt; color: #333; }
+            .doc-title { text-align: center; margin: 14px 0 16px; }
+            .doc-title h4 { margin: 0; font-size: 12.5pt; text-decoration: underline; text-transform: uppercase; }
+            .doc-title span { font-size: 10.5pt; }
+            table.meta { width: 100%; border-collapse: collapse; margin: 10px 0 14px; }
+            table.meta td { padding: 4px 6px; vertical-align: top; }
+            table.grid { width: 100%; border-collapse: collapse; margin: 10px 0 16px; font-size: 10.5pt; }
+            table.grid th, table.grid td { border: 1px solid #333; padding: 6px 8px; text-align: left; }
+            table.grid th { background: #e8f5ef; }
+            .ttd-wrap { margin-top: 26px; display: flex; justify-content: space-between; align-items: flex-end; }
+            .qr-box { font-family: system-ui, sans-serif; font-size: 8.5pt; color: #444; }
+            .ttd-box { text-align: left; width: 260px; }
+          </style>
+        </head>
+        <body>
+          <div class="no-print">
+            <span>Pratinjau Dokumen Resmi LPPM STAI Imam Syafi'i Cianjur</span>
+            <button onclick="window.print()">Cetak / Simpan sebagai PDF</button>
+          </div>
+          <div class="kop">
+            <h2>Sekolah Tinggi Agama Islam (STAI) Imam Syafi'i Cianjur</h2>
+            <h3>Lembaga Penelitian dan Pengabdian kepada Masyarakat (LPPM)</h3>
+            <p>Kabupaten Cianjur, Provinsi Jawa Barat &bull; Laman: https://staiis.vercel.app</p>
+          </div>
+          ${bodyHtml}
+        </body>
+        </html>
+      `);
+      win.document.close();
+    }
+
+    function getQrHtml(verifyCode) {
+      const verifyUrl = encodeURIComponent('https://staiis.vercel.app/lppm.html?verify=' + verifyCode);
+      return `
+        <div class="qr-box">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=92x92&data=${verifyUrl}" alt="QR Verifikasi" width="84" height="84" style="border:1px solid #ccc; padding:2px;" /><br/>
+          Verifikasi Digital: <strong>${escapeHtml(verifyCode)}</strong>
+        </div>
+      `;
+    }
+
+    // 1. DOKUMEN TAHAP 1: BUKU PANDUAN & RUBRIK PENILAIAN
+    function openPanduanRubrik() {
+      const html = `
+        <div class="doc-title">
+          <h4>Buku Panduan &amp; Rubrik Penilaian Penelitian dan PkM</h4>
+          <span>LPPM STAI Imam Syafi'i Cianjur &mdash; Tahun Akademik 2026/2027</span>
+        </div>
+        <p><strong>A. Alur Pengelolaan Penelitian &amp; Pengabdian kepada Masyarakat (5 Tahap):</strong></p>
+        <ol>
+          <li><strong>Pengajuan Proposal:</strong> Ketua peneliti/pelaksana mengunggah proposal dalam format PDF melalui portal LPPM.</li>
+          <li><strong>Review Proposal:</strong> Tim reviewer yang ditetapkan berdasarkan SK Ketua LPPM melakukan penilaian substansi dan metodologi.</li>
+          <li><strong>Penetapan Penerimaan:</strong> LPPM menerbitkan Surat Keputusan (SK) Penerimaan dan Surat Tugas setelah dosen melengkapi data mahasiswa terbimbing (konversi SKS) serta MoU mitra.</li>
+          <li><strong>Monitoring &amp; Evaluasi (Monev):</strong> Dosen mengunggah laporan kemajuan dan logbook; LPPM menerbitkan Berita Acara Monev.</li>
+          <li><strong>Laporan Akhir &amp; Luaran:</strong> Dosen mengunggah Laporan Akhir lengkap beserta bukti luaran (artikel jurnal ber-DOI/LoA, buku, sertifikat HKI, atau dokumentasi produk).</li>
+        </ol>
+        <p><strong>B. Rubrik Penilaian Proposal Penelitian &amp; PkM:</strong></p>
+        <table class="grid">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Komponen Penilaian</th>
+              <th>Indikator Utama</th>
+              <th>Bobot</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>Perumusan Masalah &amp; Urgensi</td>
+              <td>Ketajaman latar belakang, rumusan masalah, dan kontribusi keilmuan/masyarakat.</td>
+              <td>25%</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Tinjauan Pustaka &amp; Orisinalitas</td>
+              <td>Kemutakhiran referensi, kebaruan (novelty), dan kesesuaian dengan peta jalan LPPM.</td>
+              <td>20%</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>Metode Pelaksanaan</td>
+              <td>Ketepatan pendekatan, instrumen pengumpulan data, atau tahapan pemberdayaan mitra.</td>
+              <td>25%</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>Keterlibatan Mahasiswa &amp; Konversi SKS</td>
+              <td>Integrasi kegiatan dengan pembelajaran dan rekam jejak mahasiswa terbimbing.</td>
+              <td>15%</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>Target Luaran &amp; Kewajaran RAB</td>
+              <td>Kejelasan luaran wajib (jurnal/HKI/produk) dan rasionalitas rencana anggaran biaya.</td>
+              <td>15%</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="ttd-wrap">
+          ${getQrHtml('PEDOMAN-LPPM-STAIIS-2026')}
+          <div class="ttd-box">
+            Cianjur, 2026<br/>
+            Ketua LPPM STAI Imam Syafi'i Cianjur,<br/><br/><br/><br/>
+            <strong><u>Moh. Ahsin, S.H.I., M.H.</u></strong>
+          </div>
+        </div>
+      `;
+      openPrintWindow('Buku Panduan & Rubrik Penilaian LPPM STAIIS', html);
+    }
+
+    // 2. DOKUMEN TAHAP 2: LEMBAR HASIL PENILAIAN & REVIEW PROPOSAL
+    function printLembarReview(id) {
+      const item = latestRecords.find(r => r.ID === id) || allRecords.find(r => r.ID === id);
+      if (!item) return;
+      const d = parseDetail(item);
+      const html = `
+        <div class="doc-title">
+          <h4>Lembar Hasil Penilaian &amp; Review Proposal ${escapeHtml(item.Jenis)}</h4>
+          <span>Nomor SK Reviewer: ${escapeHtml(d.skReviewer || '-')}</span>
+        </div>
+        <table class="meta">
+          <tr><td width="190">ID Usulan</td><td>: <strong>${escapeHtml(item.ID)}</strong></td></tr>
+          <tr><td>Jenis / Program Studi</td><td>: ${escapeHtml(item.Jenis)} &mdash; ${escapeHtml(item.Prodi)}</td></tr>
+          <tr><td>Ketua Pelaksana</td><td>: ${escapeHtml(item.Ketua)}</td></tr>
+          <tr><td>Judul Usulan</td><td>: <strong>${escapeHtml(item.Judul)}</strong></td></tr>
+          <tr><td>Nama Reviewer</td><td>: <strong>${escapeHtml(d.namaReviewer || 'Tim Reviewer LPPM STAIIS')}</strong></td></tr>
+          <tr><td>Skor / Hasil Penilaian</td><td>: <strong>${escapeHtml(d.skorReview || '-')}</strong></td></tr>
+        </table>
+        <p><strong>Catatan &amp; Rekomendasi Hasil Review:</strong></p>
+        <div style="border:1px solid #333; padding:12px; min-height:90px; margin-bottom:16px;">
+          ${escapeHtml(item.Keterangan || '-')}
+        </div>
+        <div class="ttd-wrap">
+          ${getQrHtml('REV-' + item.ID)}
+          <div class="ttd-box">
+            Cianjur, ${escapeHtml(item.Waktu.split(' ')[0])}<br/>
+            Reviewer / Ketua LPPM,<br/><br/><br/><br/>
+            <strong><u>${escapeHtml(d.namaReviewer || 'Moh. Ahsin, S.H.I., M.H.')}</u></strong>
+          </div>
+        </div>
+      `;
+      openPrintWindow('Lembar Hasil Review - ' + item.Ketua, html);
+    }
+
+    // 3. DOKUMEN TAHAP 3: SK PENERIMAAN & SURAT TUGAS OTOMATIS
+    function printSKPenerimaan(id) {
+      const item = latestRecords.find(r => r.ID === id) || allRecords.find(r => r.ID === id);
+      if (!item) return;
+      const d = parseDetail(item);
+      const noSK = item.NomorSK || d.nomorSK || '.../SK-LPPM/STAIIS/2026';
+      const tglSK = d.tanggalSK || item.Waktu.split(' ')[0];
+      const mhsList = d.mahasiswaList || [];
+
+      const mhsRowsHtml = mhsList.length > 0
+        ? mhsList.map((m, i) => `
+            <tr>
+              <td>${i + 1}</td>
+              <td>${escapeHtml(m.nim)}</td>
+              <td>${escapeHtml(m.nama)}</td>
+              <td>${escapeHtml(m.mk)}</td>
+              <td>${escapeHtml(m.sks)} SKS</td>
+            </tr>
+          `).join('')
+        : `<tr><td colspan="5" style="text-align:center;">Tidak ada data mahasiswa terbimbing yang dicantumkan.</td></tr>`;
+
+      const html = `
+        <div class="doc-title">
+          <h4>Surat Keputusan &amp; Surat Tugas Pelaksanaan ${escapeHtml(item.Jenis)}</h4>
+          <span>Nomor: <strong>${escapeHtml(noSK)}</strong></span>
+        </div>
+        <p>Ketua Lembaga Penelitian dan Pengabdian kepada Masyarakat (LPPM) STAI Imam Syafi'i Cianjur menugaskan dan menetapkan penerimaan pendanaan kegiatan ${escapeHtml(item.Jenis)} kepada:</p>
+        <table class="meta">
+          <tr><td width="190">Ketua Pelaksana</td><td>: <strong>${escapeHtml(item.Ketua)}</strong></td></tr>
+          <tr><td>Program Studi</td><td>: ${escapeHtml(item.Prodi)}</td></tr>
+          <tr><td>Judul Kegiatan</td><td>: <strong>${escapeHtml(item.Judul)}</strong></td></tr>
+          <tr><td>Dana Disetujui</td><td>: <strong>${escapeHtml(item.Dana || '-')}</strong></td></tr>
+          ${d.namaMitra ? `<tr><td>Mitra Kerja Sama</td><td>: ${escapeHtml(d.namaMitra)}</td></tr>` : ''}
+        </table>
+        <p><strong>Daftar Mahasiswa Terbimbing &amp; Konversi SKS Mata Kuliah:</strong></p>
+        <table class="grid">
+          <thead>
+            <tr>
+              <th width="35">No</th>
+              <th width="110">NIM</th>
+              <th>Nama Mahasiswa</th>
+              <th>Mata Kuliah Konversi</th>
+              <th width="70">Bobot</th>
+            </tr>
+          </thead>
+          <tbody>${mhsRowsHtml}</tbody>
+        </table>
+        <p>Demikian Surat Keputusan dan Surat Tugas ini diterbitkan untuk dilaksanakan dengan penuh tanggung jawab dan dilaporkan sesuai ketentuan LPPM STAI Imam Syafi'i Cianjur.</p>
+        <div class="ttd-wrap">
+          ${getQrHtml(noSK)}
+          <div class="ttd-box">
+            Ditetapkan di: Cianjur<br/>
+            Pada Tanggal: ${escapeHtml(tglSK)}<br/>
+            Ketua LPPM STAI Imam Syafi'i Cianjur,<br/><br/><br/><br/>
+            <strong><u>Moh. Ahsin, S.H.I., M.H.</u></strong>
+          </div>
+        </div>
+      `;
+      openPrintWindow('SK Penerimaan & Surat Tugas - ' + item.Ketua, html);
+    }
+
+    // 4. DOKUMEN TAHAP 4: BERITA ACARA MONEV BERTANDA TANGAN DIGITAL / QR
+    function printBeritaAcaraMonev(id) {
+      const item = latestRecords.find(r => r.ID === id) || allRecords.find(r => r.ID === id);
+      if (!item) return;
+      const d = parseDetail(item);
+      const noBA = d.nomorBAMonev || ('BA-MONEV/' + item.ID);
+      const tglMonev = d.tanggalMonev || item.Waktu.split(' ')[0];
+
+      const html = `
+        <div class="doc-title">
+          <h4>Berita Acara Monitoring dan Evaluasi (Monev) ${escapeHtml(item.Jenis)}</h4>
+          <span>Nomor: <strong>${escapeHtml(noBA)}</strong></span>
+        </div>
+        <p>Pada hari/tanggal ${escapeHtml(tglMonev)}, telah dilaksanakan Monitoring dan Evaluasi (Monev) terhadap pelaksanaan kegiatan ${escapeHtml(item.Jenis)} pada LPPM STAI Imam Syafi'i Cianjur dengan rincian sebagai berikut:</p>
+        <table class="meta">
+          <tr><td width="190">ID / Nomor SK</td><td>: ${escapeHtml(item.ID)} / ${escapeHtml(item.NomorSK || d.nomorSK || '-')}</td></tr>
+          <tr><td>Ketua Pelaksana</td><td>: <strong>${escapeHtml(item.Ketua)}</strong></td></tr>
+          <tr><td>Program Studi</td><td>: ${escapeHtml(item.Prodi)}</td></tr>
+          <tr><td>Judul Kegiatan</td><td>: <strong>${escapeHtml(item.Judul)}</strong></td></tr>
+          <tr><td>Capaian Kemajuan</td><td>: <strong>${escapeHtml(d.skorMonev || '-')}</strong></td></tr>
+          <tr><td>Hasil Evaluasi Monev</td><td>: <strong>${escapeHtml(d.hasilMonev || 'Telah Dimonev')}</strong></td></tr>
+        </table>
+        <p><strong>Catatan &amp; Rekomendasi Tindak Lanjut Monev:</strong></p>
+        <div style="border:1px solid #333; padding:12px; min-height:80px; margin-bottom:16px;">
+          ${escapeHtml(item.Keterangan || '-')}
+        </div>
+        <div class="ttd-wrap">
+          ${getQrHtml(noBA)}
+          <div class="ttd-box">
+            Cianjur, ${escapeHtml(tglMonev)}<br/>
+            Ketua LPPM STAI Imam Syafi'i Cianjur,<br/><br/><br/><br/>
+            <strong><u>Moh. Ahsin, S.H.I., M.H.</u></strong>
+          </div>
+        </div>
+      `;
+      openPrintWindow('Berita Acara Monev - ' + item.Ketua, html);
     }
 
     loadData();
