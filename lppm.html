@@ -212,7 +212,7 @@
       font-size: 0.71rem;
     }
 
-    /* Banner Panduan Tahap 1 */
+    /* Banner Panduan & Template Tahap 1 */
     .guide-banner {
       background: var(--gold-soft);
       border: 1px solid #ead58b;
@@ -231,7 +231,16 @@
       color: #5c4504;
     }
 
+    .guide-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .btn-guide {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       background: #ffffff;
       color: var(--primary-deep);
       border: 1px solid var(--primary);
@@ -239,8 +248,10 @@
       border-radius: 8px;
       font-size: 0.8rem;
       font-weight: 700;
+      text-decoration: none;
       cursor: pointer;
       white-space: nowrap;
+      transition: background 0.2s;
     }
 
     .btn-guide:hover {
@@ -888,12 +899,16 @@
         <small id="cacheInfo" style="font-weight:400; color:var(--muted); font-size:0.75rem;"></small>
       </div>
 
-      <!-- Tombol Unduh Buku Panduan & Rubrik Penilaian -->
+      <!-- Tombol Unduh Buku Panduan & Template Proposal -->
       <div class="guide-banner">
         <div class="guide-banner-text">
-          <strong>Tata Cara Penilaian &amp; Review:</strong> Baca pedoman dan rubrik penilaian LPPM sebelum mengunggah proposal.
+          <strong>Tata Cara Penilaian &amp; Template Proposal:</strong> Baca pedoman dan gunakan template resmi LPPM sebelum mengunggah proposal.
         </div>
-        <button type="button" class="btn-guide" onclick="openPanduanRubrik()">Unduh Buku Panduan &amp; Rubrik Penilaian</button>
+        <div class="guide-actions">
+          <button type="button" class="btn-guide" onclick="openPanduanRubrik()">Unduh Buku Panduan &amp; Rubrik Penilaian</button>
+          <a href="https://docs.google.com/document/d/1mbrDcEP6orvjYZGfiiN04Fk4ShhIUI8LEXhcArtXvKM/edit?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn-guide">Template Proposal Penelitian</a>
+          <a href="https://docs.google.com/document/d/1IKDEixLHqfpZnImXvnhXKdIBezlgRQ3NRXSFEc84pRA/edit?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn-guide">Template Proposal PkM</a>
+        </div>
       </div>
 
       <form id="lppmForm">
