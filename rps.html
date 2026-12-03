@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#065f46">
+    <title>Sistem Informasi RPS</title>
+    
+    <!-- Tailwind & Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Outfit', 'sans-serif'], serif: ['Playfair Display', 'serif'] },
+                    boxShadow: { 'timbul': '0 10px 25px -5px rgba(0, 0, 0, 0.05)' }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #f8fafc; -webkit-tap-highlight-color: transparent; }
+        .custom-scrollbar::-webkit-scrollbar { height: 6px; width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        
+        .a4-container {
+            width: 297mm; /* Landscape A4 */
+            max-width: 100%;
+            padding: 20mm;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            box-sizing: border-box;
+            overflow-x: auto;
+        }
+
+        .table-web { width: 100%; border-collapse: collapse; margin-bottom: 1rem; }
+        .table-web th, .table-web td { border: 1px solid #e2e8f0; padding: 12px; text-align: left; }
+        .table-web th { background-color: #f8fafc; font-weight: 600; color: #475569; }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen text-slate-800 font-sans antialiased bg-slate-50">
+
+    <!-- HEADER UTAMA -->
+    <header class="w-full bg-emerald-800 text-white px-6 md:px-10 py-10 rounded-b-[1.5rem] shadow-timbul relative z-10">
+        <div class="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6 w-full mx-auto">
+            <div>
+                <span class="text-sm md:text-base font-bold tracking-[0.2em] text-emerald-300 uppercase mb-3 block">Dashboard Dosen</span>
+                <h1 class="font-serif text-4xl md:text-5xl lg:text-6xl font-bold leading-tight tracking-wide text-white">Sistem Informasi RPS</h1>
+                <p class="text-emerald-100 text-base md:text-lg mt-2 max-w-2xl">Lihat dan unduh RPS sesuai format standar STAI Imam Syafi'i Cianjur.</p>
+            </div>
+            
+            <!-- Navigasi Desktop -->
+            <nav class="hidden md:flex flex-wrap items-center gap-6 text-sm font-bold tracking-wide uppercase">
+                <a href="index.html" class="text-emerald-300 hover:text-white transition-colors">
+                    LKD
+                </a>
+                <a href="publikasi.html" class="text-emerald-300 hover:text-white transition-colors">
+                    Publikasi
+                </a>
+                <a href="rps.html" class="text-white">
+                    RPS
+                </a>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- BOTTOM NAVIGATION BAR (Khusus HP) -->
+    <nav class="fixed bottom-0 left-0 z-50 w-full h-[72px] bg-white border-t border-gray-100 shadow-[0_-4px_10px_rgba(0,0,0,0.05)] md:hidden flex justify-around items-center text-[10px] font-bold tracking-widest uppercase pb-1">
+        
+        <!-- Menu 1: LKD -->
+        <a href="index.html" class="flex flex-col items-center justify-center w-full h-full text-slate-400 hover:text-emerald-600 transition-colors">
+            <svg class="w-6 h-6 mb-1.5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+            </svg>
+            <span>LKD</span>
+        </a>
+    
+        <!-- Menu 2: PUBLIKASI -->
+        <a href="publikasi.html" class="flex flex-col items-center justify-center w-full h-full text-slate-400 hover:text-emerald-600 transition-colors">
+            <svg class="w-6 h-6 mb-1.5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+            </svg>
+            <span>Publikasi</span>
+        </a>
+    
+        <!-- Menu 3: RPS (Aktif) -->
+        <a href="rps.html" class="flex flex-col items-center justify-center w-full h-full text-emerald-600">
+            <svg class="w-6 h-6 mb-1.5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M11.99 18.54l-7.37-5.73L3 14.07l9 7 9-7-1.63-1.27-7.38 5.74zM12 16l7.36-5.73L21 9l-9-7-9 7 1.63 1.27L12 16z"/>
+            </svg>
+            <span>RPS</span>
+        </a>
+        
+    </nav>
+    <main class="w-full mx-auto px-6 md:px-10 mt-8 pb-12 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8 items-start">
+        
+        <!-- KOLOM KIRI: TAMPILAN DETAIL -->
+        <div class="lg:col-span-8 bg-white rounded-xl shadow-timbul border border-slate-200 p-6 md:p-8 w-full flex flex-col">
+            <div id="loadingIndicator" class="hidden text-center py-10 text-slate-500">
+                <i class="fas fa-spinner fa-spin text-emerald-600 text-3xl mb-3"></i>
+                <p class="text-sm font-bold tracking-wide uppercase">Mengambil data dari server...</p>
+            </div>
+
+            <div id="welcomeMessage" class="text-center py-12 text-slate-400">
+                <i class="fas fa-book-open text-5xl mb-4 opacity-50"></i>
+                <p class="text-sm font-medium">Pilih mata kuliah pada daftar di samping untuk melihat detail RPS.</p>
+            </div>
+
+            <div id="resultContainer" class="hidden animate-[fadeIn_0.3s_ease-in-out]">
+                <!-- Header: Nama MK, Kode, dan Tombol -->
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8 border-b border-slate-200 pb-4">
+                    <div>
+                        <h2 id="view-namamk" class="text-2xl font-black text-slate-800">Nama Mata Kuliah</h2>
+                        <p id="view-kodemk" class="text-sm font-bold text-emerald-600 tracking-wider">KODE MK</p>
+                    </div>
+                    <button onclick="bukaModal()" class="text-white bg-emerald-600 hover:bg-emerald-700 font-bold rounded-lg text-xs uppercase px-5 py-2.5 flex items-center gap-2 shadow-sm transition-colors whitespace-nowrap shrink-0">
+                        <i class="fas fa-eye"></i> Pratinjau & Unduh
+                    </button>
+                </div>
+
+                <!-- Konten Detail Mata Kuliah -->
+                <div class="space-y-6">
+                    
+                    <!-- Dosen Pengampu -->
+                    <div>
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Dosen Pengampu</h3>
+                        <div id="view-dosen" class="text-sm font-semibold text-slate-800">-</div>
+                    </div>
+
+                    <!-- CPL, CPMK, Sub-CPMK (Dibuat sejajar ke samping dengan Grid) -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div>
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">CPL</h3>
+                            <div id="view-cpl" class="text-sm text-slate-700 bg-slate-50 p-3 rounded-lg border border-slate-100 whitespace-pre-wrap h-full break-words">-</div>
+                        </div>
+                        <div>
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">CPMK</h3>
+                            <div id="view-cpmk" class="text-sm text-slate-700 bg-slate-50 p-3 rounded-lg border border-slate-100 whitespace-pre-wrap h-full break-words">-</div>
+                        </div>
+                        <div>
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Sub-CPMK</h3>
+                            <div id="view-subcpmk" class="text-sm text-slate-700 bg-slate-50 p-3 rounded-lg border border-slate-100 whitespace-pre-wrap h-full break-words">-</div>
+                        </div>
+                    </div>
+
+                    <!-- Deskripsi Singkat MK -->
+                    <div>
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Deskripsi Singkat MK</h3>
+                        <div id="view-deskripsi" class="text-sm text-slate-700 bg-slate-50 p-4 rounded-lg border border-slate-200 whitespace-pre-wrap leading-relaxed">-</div>
+                    </div>
+
+                    <!-- Integrasi Keilmuan -->
+                    <div>
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Integrasi Keilmuan</h3>
+                        <div id="view-integrasi" class="text-sm text-slate-700 bg-slate-50 p-4 rounded-lg border border-slate-200 whitespace-pre-wrap leading-relaxed">-</div>
+                    </div>
+
+                    <!-- Bahan Kajian / Materi Pembelajaran -->
+                    <div>
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Bahan Kajian / Materi Pembelajaran</h3>
+                        <div id="view-materi" class="text-sm text-slate-700 bg-slate-50 p-4 rounded-lg border border-slate-200 whitespace-pre-wrap leading-relaxed">-</div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        
+        <!-- KOLOM KANAN: DAFTAR MATA KULIAH & KARTU -->
+        <div class="lg:col-span-4 flex flex-col gap-5 sticky top-8 self-start" style="max-height: calc(100vh - 150px);">
+            
+            <!-- KARTU TEMPLATE & CONTOH (Grid 2 Kolom agar sejajar di PC) -->
+            <div class="grid grid-cols-2 gap-4 shrink-0">
+                <a href="https://docs.google.com/document/d/1skFjQf8rY-ywI4L_A5xfQXbl9Ntg7LIr/edit?usp=sharing&ouid=109961524026816441622&rtpof=true&sd=true" 
+                   target="_blank" 
+                   class="flex items-center justify-center gap-2 p-4 bg-white rounded-xl shadow-timbul border border-slate-200 text-slate-700 font-semibold text-xs lg:text-sm hover:-translate-y-1 hover:shadow-[0_12px_24px_rgba(0,0,0,0.1)] hover:text-emerald-700 hover:border-emerald-200 transition-all duration-300">
+                    <span class="text-lg">📄</span> TEMPLATE
+                </a>
+                <a href="https://drive.google.com/file/d/15gZwptY3biQkBreCPQKECRR5uMe1BrVm/view?usp=sharing" 
+                   target="_blank" 
+                   class="flex items-center justify-center gap-2 p-4 bg-white rounded-xl shadow-timbul border border-slate-200 text-slate-700 font-semibold text-xs lg:text-sm hover:-translate-y-1 hover:shadow-[0_12px_24px_rgba(0,0,0,0.1)] hover:text-emerald-700 hover:border-emerald-200 transition-all duration-300">
+                    <span class="text-lg">📁</span> CONTOH RPS
+                </a>
+            </div>
+
+            <!-- CONTAINER DAFTAR MATA KULIAH -->
+            <div class="bg-white rounded-xl shadow-timbul border border-slate-200 overflow-hidden flex flex-col flex-1">
+                <div class="bg-slate-50 px-6 py-5 border-b border-slate-200 shrink-0">
+                    <!-- Judul & Refresh -->
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="font-bold text-sm tracking-widest text-slate-700 uppercase leading-none"><i class="fas fa-list mr-2 text-emerald-600"></i> Daftar Mata Kuliah</h2>
+                        <button type="button" onclick="loadDropdown(true)" class="text-slate-400 hover:text-emerald-600 transition outline-none" title="Segarkan Data (Hapus Cache)">
+                            <i class="fas fa-sync-alt" id="refresh-icon"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- Kotak Pencarian Baru -->
+                    <div class="relative">
+                        <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                        <input type="text" id="searchInput" onkeyup="filterMataKuliah()" placeholder="Cari mata kuliah..." class="w-full bg-white border border-slate-200 rounded-lg pl-9 pr-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all text-slate-600">
+                    </div>
+                </div> 
+                
+                <div id="quickListContainer" class="overflow-y-auto flex-1 custom-scrollbar bg-white p-2">
+                    <div id="quickListBody" class="flex flex-col gap-1">
+                        <div class="p-4 text-center text-xs text-slate-500"><i class="fas fa-spinner fa-spin mr-2"></i>Memuat daftar...</div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </main>
+
+    <!-- MODAL PRATINJAU -->
+    <div id="modalPratinjau" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex justify-center items-center p-4 md:p-8 transition-opacity">
+        <div class="bg-slate-200 rounded-xl shadow-2xl w-full max-w-[95vw] max-h-full flex flex-col overflow-hidden">
+            <div class="bg-white px-6 py-4 border-b border-slate-200 flex justify-between items-center z-10">
+                <h3 class="font-bold text-slate-700 text-sm tracking-wide uppercase"><i class="fas fa-file-word mr-2 text-blue-600"></i> Pratinjau Dokumen RPS</h3>
+                <div class="flex items-center gap-3">
+                    <button onclick="tutupModal()" class="px-5 py-2.5 text-xs font-bold text-slate-600 bg-white hover:bg-slate-100 rounded-lg border border-slate-300 transition-colors uppercase">Tutup</button>
+                    <button id="btn-cetak" onclick="cetakWord()" class="px-5 py-2.5 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors uppercase flex items-center gap-2">
+                        <i class="fas fa-download"></i> Unduh ke Word
+                    </button>
+                </div>
+            </div>
+            
+            <div class="flex-1 overflow-y-auto p-4 md:p-8 flex justify-center bg-slate-200 custom-scrollbar">
+                <div id="areaCetakWord" class="a4-container bg-white">
+                    <div id="kontenPratinjauDinamis">
+                        <!-- Konten akan di-generate oleh JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = "https://script.google.com/macros/s/AKfycbyg_PSTOgxmDAx-5AOaKsMk8zzr2W8TW5X9T_zmgy7pHeyWeiigUPk5VRzkqlEc77Frgg/exec";
+    
+        const loadingIndicator = document.getElementById('loadingIndicator');
+        const resultContainer = document.getElementById('resultContainer');
+        const welcomeMessage = document.getElementById('welcomeMessage');
+        const quickListBody = document.getElementById('quickListBody');
+        
+        let activeMKName = null; // Menyimpan nama MK yang sedang aktif
+        let mkCache = {};
+    
+        function bukaModal() { document.getElementById('modalPratinjau').classList.remove('hidden'); }
+        function tutupModal() { document.getElementById('modalPratinjau').classList.add('hidden'); }
+        
+        function cetakWord() {
+        const content = document.getElementById('areaCetakWord').innerHTML;
+        
+        // PERBAIKAN: Menambahkan CSS khusus Microsoft Word (@page) untuk memaksa orientasi Landscape
+        const header = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office' 
+              xmlns:w='urn:schemas-microsoft-com:office:word' 
+              xmlns='http://www.w3.org/TR/REC-html40'>
+        <head>
+            <meta charset='utf-8'>
+            <title>RPS</title>
+            <style>
+                /* Konfigurasi Halaman Khusus MS Word */
+                @page Section1 {
+                    size: 841.9pt 595.3pt; /* Ukuran A4 Landscape dalam satuan point (29.7cm x 21cm) */
+                    mso-page-orientation: landscape;
+                    margin: 2cm 2cm 2cm 2cm;
+                    mso-header-margin: 35.4pt;
+                    mso-footer-margin: 35.4pt;
+                    mso-paper-source: 0;
+                }
+                div.Section1 {
+                    page: Section1;
+                }
+                
+                /* Memastikan tabel Word tidak melewati batas margin */
+                table {
+                    width: 100%;
+                    border-collapse: collapse;
+                    mso-table-layout-alt: fixed;
+                }
+            </style>
+        </head>
+        <body>
+            <div class="Section1">
+        `;
+        
+        const footer = "</div></body></html>";
+        const sourceHTML = header + content + footer;
+        
+        const source = 'data:application/vnd.ms-word;charset=utf-8,' + encodeURIComponent(sourceHTML);
+        const fileDownload = document.createElement("a");
+        document.body.appendChild(fileDownload);
+        fileDownload.href = source;
+        fileDownload.download = 'RPS_' + (activeMKName ? activeMKName.replace(/[^a-zA-Z0-9]/g, '_') : 'Dokumen') + '.doc';
+        fileDownload.click();
+        document.body.removeChild(fileDownload);
+    }
+    
+        async function loadDropdown(forceRefresh = false) {
+            const refreshIcon = document.getElementById('refresh-icon');
+            if(refreshIcon) refreshIcon.classList.add('fa-spin');
+            
+            if (!forceRefresh && sessionStorage.getItem('mkList')) {
+                renderDropdown(JSON.parse(sessionStorage.getItem('mkList')));
+                if(refreshIcon) refreshIcon.classList.remove('fa-spin');
+                return;
+            }
+    
+            quickListBody.innerHTML = '<div class="p-4 text-center text-xs text-slate-500"><i class="fas fa-spinner fa-spin mr-2"></i>Memuat daftar dari server...</div>';
+    
+            try {
+                const response = await fetch(`${API_URL}?action=getDropdown`);
+                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                const json = await response.json();
+    
+                if (json.status === 'success') {
+                    sessionStorage.setItem('mkList', JSON.stringify(json.data));
+                    renderDropdown(json.data);
+                } else {
+                    throw new Error("API Status Error");
+                }
+            } catch (error) {
+                console.error("Fetch Error:", error);
+                quickListBody.innerHTML = '<div class="p-4 text-center text-xs text-red-500">Koneksi ke server gagal.</div>';
+            } finally {
+                if(refreshIcon) refreshIcon.classList.remove('fa-spin');
+            }
+        }
+    
+        function renderDropdown(dataList) {
+            if (dataList && dataList.length > 0) {
+                let listHTML = '';
+    
+                dataList.forEach(mk => {
+                    const safeMK = mk.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+                    // Tambahan: class "mk-item" dan "border-l-4" untuk mengatur indikator menu aktif
+                    listHTML += `
+                        <button onclick="pilihDariDaftar(this, this.dataset.mk)" data-mk="${safeMK}" class="mk-item text-left p-4 text-sm font-semibold text-slate-700 hover:bg-emerald-50 transition-colors border-b border-slate-100 flex items-center justify-between group last:border-0 w-full border-l-4 border-transparent">
+                            <span class="truncate pr-2">${mk}</span>
+                            <i class="fas fa-chevron-right text-[10px] text-slate-300 transition-colors"></i>
+                        </button>`;
+                });
+    
+                quickListBody.innerHTML = listHTML;
+
+                // FITUR AUTO-LOAD: Buka otomatis mata kuliah pertama jika belum ada yang terbuka
+                if (!activeMKName) {
+                    const firstBtn = quickListBody.querySelector('.mk-item');
+                    if (firstBtn) firstBtn.click();
+                }
+
+            } else {
+                quickListBody.innerHTML = '<div class="p-4 text-center text-xs text-red-500">Data mata kuliah kosong.</div>';
+            }
+        }
+
+        // FITUR PENCARIAN
+        function filterMataKuliah() {
+            const input = document.getElementById('searchInput');
+            const filter = input.value.toLowerCase();
+            const items = document.querySelectorAll('.mk-item');
+
+            items.forEach(item => {
+                const mkName = item.dataset.mk.toLowerCase();
+                if (mkName.includes(filter)) {
+                    item.style.display = ""; // Tampilkan jika cocok
+                } else {
+                    item.style.display = "none"; // Sembunyikan jika tidak cocok
+                }
+            });
+        }
+    
+        function pilihDariDaftar(element, mk) {
+            // Mengatur style menu yang aktif
+            document.querySelectorAll('.mk-item').forEach(el => {
+                el.classList.remove('bg-emerald-50', 'border-emerald-500', 'text-emerald-700');
+                el.classList.add('border-transparent');
+                const icon = el.querySelector('i');
+                if(icon) { icon.classList.remove('text-emerald-500'); icon.classList.add('text-slate-300'); }
+            });
+
+            // Beri warna hijau ke menu yang sedang di-klik
+            element.classList.remove('border-transparent');
+            element.classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-700');
+            const activeIcon = element.querySelector('i');
+            if(activeIcon) { activeIcon.classList.remove('text-slate-300'); activeIcon.classList.add('text-emerald-500'); }
+
+            fetchDetailMK(mk);
+        }
+    
+        async function fetchDetailMK(selectedMK) {
+            if (!selectedMK) {
+                resultContainer.classList.add('hidden');
+                welcomeMessage.classList.remove('hidden');
+                return;
+            }
+            
+            activeMKName = selectedMK; // Set active MK
+            welcomeMessage.classList.add('hidden');
+            resultContainer.classList.add('hidden');
+            loadingIndicator.classList.remove('hidden');
+    
+            if (mkCache[selectedMK]) {
+                tampilkanDetail(mkCache[selectedMK]);
+                return;
+            }
+    
+            try {
+                const response = await fetch(`${API_URL}?action=getDetails&mk=${encodeURIComponent(selectedMK)}`);
+                const json = await response.json();
+    
+                if (json.status === 'success' && json.data) {
+                    mkCache[selectedMK] = json.data;
+                    tampilkanDetail(json.data);
+                } else {
+                    loadingIndicator.innerHTML = '<p class="text-red-500">Gagal memuat detail mata kuliah.</p>';
+                }
+            } catch (error) {
+                console.error("Error fetching details:", error);
+                loadingIndicator.innerHTML = '<p class="text-red-500">Koneksi terputus saat mengambil detail.</p>';
+            }
+        }
+    
+        // Fungsi Global Pembacaan Key Dinamis (Mengatasi Perbedaan Penamaan Kolom/Key)
+        const getValDinamis = (obj, targetKeys) => {
+            if (!obj) return undefined;
+            const objKeys = Object.keys(obj);
+            for (let target of targetKeys) {
+                const normalizedTarget = target.toLowerCase().replace(/[^a-z0-9]/g, '');
+                const match = objKeys.find(k => k.toLowerCase().replace(/[^a-z0-9]/g, '') === normalizedTarget);
+                if (match) return obj[match];
+            }
+            return undefined;
+        };
+    
+        function tampilkanDetail(data) {
+            let namaMk = getValDinamis(data, ['matakuliah', 'namamk', 'mata_kuliah', 'nama_mata_kuliah']) || '-';
+            let kodeMk = getValDinamis(data, ['kode', 'kodemk', 'kode_mk', 'kode_mata_kuliah']) || '-';
+            let deskripsiMk = getValDinamis(data, ['deskripsimk', 'deskripsi', 'deskripsi_mk']) || '-';
+            let dosenPengampu = getValDinamis(data, ['dosen_pengampu', 'dosenpengampu']) || '-';
+            let integrasi = getValDinamis(data, ['integrasi_keilmuan', 'integrasi']) || '-';
+            let bahanKajian = getValDinamis(data, ['bahan_kajian', 'bahankajian']) || '-';
+    
+            // Memasukkan teks dasar
+            document.getElementById('view-namamk').textContent = namaMk;
+            document.getElementById('view-kodemk').textContent = kodeMk;
+            document.getElementById('view-dosen').textContent = dosenPengampu;
+            
+            // Memasukkan teks panjang (konversi enter menjadi <br>)
+            const formatText = (text) => String(text).replace(/(?:\r\n|\r|\n)+/g, '<br>');
+            document.getElementById('view-deskripsi').innerHTML = formatText(deskripsiMk);
+            document.getElementById('view-integrasi').innerHTML = formatText(integrasi);
+            document.getElementById('view-materi').innerHTML = formatText(bahanKajian);
+
+            // Helper untuk CPL, CPMK, dan Sub-CPMK ke tampilan HTML Kiri
+            const formatListUntukView = (arr, keysKode, keysDeskripsi) => {
+                if (!arr || arr.length === 0) return '-';
+                return arr.map(item => {
+                    let kode = getValDinamis(item, keysKode) || item[Object.keys(item)[0]] || '-';
+                    let deskripsi = getValDinamis(item, keysDeskripsi) || item[Object.keys(item)[1]] || '-';
+                    return `<div class="mb-3"><span class="font-bold text-slate-800">${kode}</span><br>${deskripsi}</div>`;
+                }).join('');
+            };
+
+            // Memasukkan list ke dalam elemen CPL, CPMK, Sub-CPMK
+            document.getElementById('view-cpl').innerHTML = Array.isArray(data.cpl) 
+                ? formatListUntukView(data.cpl, ['kode_cpl', 'kodecpl'], ['deskripsi_cpl', 'deskripsi']) 
+                : (data.cpl || '-');
+                
+            document.getElementById('view-cpmk').innerHTML = Array.isArray(data.cpmk) 
+                ? formatListUntukView(data.cpmk, ['kode_cpmk', 'kodecpmk'], ['deskripsi_cpmk', 'deskripsi']) 
+                : (data.cpmk || '-');
+                
+            document.getElementById('view-subcpmk').innerHTML = Array.isArray(data.sub_cpmk) 
+                ? formatListUntukView(data.sub_cpmk, ['kode_subcpmk', 'kodesubcpmk'], ['deskripsi_subcpmk', 'deskripsi']) 
+                : (data.sub_cpmk || '-');
+            
+            // Build ke Word Modal
+            buildWordHTML(data, kodeMk); 
+            
+            // Sembunyikan Loading, Tampilkan Hasil
+            loadingIndicator.classList.add('hidden');
+            resultContainer.classList.remove('hidden');
+        }
+        
+        function buildWordHTML(data, validKodeMk) {
+            // Pemetaan List khusus untuk CPL, CPMK, Sub-CPMK
+            const mapList = (arr, keysKode, keysDeskripsi) => {
+                if (!arr || arr.length === 0) return `<tr><td style="padding: 3px 5px; border-bottom: 1px solid #ccc; width: 15%; border-right: 1px solid black;">-</td><td style="padding: 3px 5px; border-bottom: 1px solid #ccc;">-</td></tr>`;
+                
+                return arr.map(item => {
+                    // Coba mencari berdasarkan Key Target, jika gagal ambil kolom index 0 dan 1.
+                    let kode = getValDinamis(item, keysKode) || item[Object.keys(item)[0]] || '-';
+                    let deskripsi = getValDinamis(item, keysDeskripsi) || item[Object.keys(item)[1]] || '-';
+                    
+                    return `
+                    <tr>
+                        <td style="padding: 3px 5px; border-bottom: 1px solid #ccc; width: 15%; border-right: 1px solid black; vertical-align: top;">${kode}</td>
+                        <td style="padding: 3px 5px; border-bottom: 1px solid #ccc; vertical-align: top; text-align: justify;">${deskripsi}</td>
+                    </tr>
+                    `;
+                }).join('');
+            };
+    
+            // Menarik Data Sesuai Header pada Sheet "DATA KURIKULUM"
+            let kodeMKValue = data['Kode MK'] || data.kode_mk || data.Kode_MK || validKodeMk || '-';
+            let mataKuliahValue = data['Mata Kuliah'] || data.mata_kuliah || '-';
+            let sksValue = data['SKS'] || data.sks || '2';
+            let semesterValue = data['Semester'] || data.semester || '4';
+            let dosenPengampuValue = data['Nama Dosen Pengampu'] || data.dosen_pengampu || '-';
+            let kaprodiValue = data['Kaprodi'] || data.kaprodi || '-';
+            
+            let bahanKajianTeks = data.bahan_kajian ? String(data.bahan_kajian).replace(/(?:\r\n|\r|\n)+/g, '<br>') : '-';
+    
+            // Membangun HTML Word
+            let htmlDoc = `
+                <div style="font-family: 'Times New Roman', Times, serif; color: #000; font-size: 10pt; line-height: 1.3;">
+                    
+                    <!-- TABEL 1: INFORMASI UMUM & IDENTITAS -->
+                    <table style="width: 100%; border-collapse: collapse; border: 1px solid black; margin-bottom: 20px;">
+                        <tr>
+                            <td style="border: 1px solid black; text-align: center; padding: 10px;" colspan="6">
+                                <div style="font-size: 14pt; font-weight: bold;">STAI IMAM SYAFI'I CIANJUR</div>
+                                <div style="font-size: 12pt; font-weight: bold; margin: 4px 0;">HUKUM KELUARGA ISLAM</div>
+                                <div style="font-size: 9pt;">Jl. Sarongge No. 16 RT.01/RW. 04 Desa Ciputri Kec. Pacet Kab. Cianjur - Jawa Barat 43253. Email: <a href="mailto:admin@stai-imamsyafii.ac.id" style="color: blue;">admin@stai-imamsyafii.ac.id</a>.</div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="6" style="border: 1px solid black; text-align: center; font-weight: bold; background-color: #d9d9d9; padding: 5px; font-size: 11pt;">
+                                RENCANA PEMBELAJARAN SEMESTER
+                            </td>
+                        </tr>
+                        
+                        <!-- IDENTITAS MK -->
+                        <tr style="text-align: center; font-weight: bold; background-color: #f2f2f2;">
+                            <td style="border: 1px solid black; padding: 5px; width: 25%;">Mata kuliah (MK)</td>
+                            <td style="border: 1px solid black; padding: 5px; width: 15%;">Kode</td>
+                            <td style="border: 1px solid black; padding: 5px; width: 20%;">Rumpun MK</td>
+                            <td style="border: 1px solid black; padding: 5px; width: 15%;">Bobot (sks)</td>
+                            <td style="border: 1px solid black; padding: 5px; width: 10%;">Semester</td>
+                            <td style="border: 1px solid black; padding: 5px; width: 15%;">Tanggal Penyusunan</td>
+                        </tr>
+                        <tr style="text-align: center;">
+                            <td style="border: 1px solid black; padding: 5px;">${mataKuliahValue}</td>
+                            <td style="border: 1px solid black; padding: 5px;">${kodeMKValue}</td>
+                            <td style="border: 1px solid black; padding: 5px;">Rumpun Ilmu Sosial</td>
+                            <td style="border: 1px solid black; padding: 2px;">Teori: ${sksValue} sks<br>Praktik: 0 sks<br>Jumlah: ${sksValue} sks</td>
+                            <td style="border: 1px solid black; padding: 5px;">${semesterValue}</td>
+                            <td style="border: 1px solid black; padding: 5px;">${new Date().toLocaleDateString('id-ID', {day: 'numeric', month: 'long', year: 'numeric'})}</td>
+                        </tr>
+    
+                        <!-- OTORISASI -->
+                        <tr>
+                            <td style="border: 1px solid black; padding: 5px; width: 25%; vertical-align: middle; background-color: #f2f2f2; text-align: center; font-weight: bold;">
+                                Otorisasi<br>Ketua Program Studi
+                            </td>
+                            <td colspan="5" style="border: 1px solid black; padding: 0; vertical-align: top;">
+                                <table style="width: 100%; border-collapse: collapse; text-align: center; font-weight: bold; height: 100%;">
+                                    <tr style="background-color: #f2f2f2;">
+                                        <td style="border-right: 1px solid black; border-bottom: 1px solid black; width: 33.33%; padding: 5px;">Pengembang RPS</td>
+                                        <td style="border-right: 1px solid black; border-bottom: 1px solid black; width: 33.33%; padding: 5px;">Koordinator RMK</td>
+                                        <td style="border-bottom: 1px solid black; width: 33.33%; padding: 5px;">Ketua Program Studi</td>
+                                    </tr>
+                                    <tr style="background-color: #ffffff;">
+                                        <td style="border-right: 1px solid black; padding: 15px 5px;">${dosenPengampuValue}</td>
+                                        <td style="border-right: 1px solid black; padding: 15px 5px;">Abdul Wahid, M.H.</td>
+                                        <td style="padding: 15px 5px;">${kaprodiValue}</td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+    
+                                <!-- CAPAIAN PEMBELAJARAN (CP) -->
+                                <tr>
+                                    <td style="border: 1px solid black; padding: 5px; vertical-align: top;">
+                                        <b>Capaian Pembelajaran (CP)</b><br>
+                                        - Sikap (S)<br>
+                                        - Pengetahuan (P)<br>
+                                        - Keterampilan Umum (KU)<br>
+                                        - Keterampilan Khusus (KK)
+                                    </td>
+                                    <td colspan="5" style="border: 1px solid black; padding: 0; vertical-align: top;">
+                                        <table style="width: 100%; border-collapse: collapse; border: none;">
+                                            <tr><td colspan="2" style="background-color: #d9d9d9; padding: 3px 5px; font-weight: bold; border-bottom: 1px solid black;">CPL-PRODI (Capaian Pembelajaran Lulusan Program Studi) yang Dibebankan pada Mata Kuliah</td></tr>
+                                            
+                                            ${data.cpl ? mapList(data.cpl, ['cpl', 'kodecpl', 'CPL'], ['deskripsicpl', 'deskripsi', 'Deskripsi CPL']) : `<tr><td colspan="2" style="padding: 3px 5px;">-</td></tr>`}
+    
+                                            <tr><td colspan="2" style="background-color: #d9d9d9; padding: 3px 5px; font-weight: bold; border-top: 1px solid black; border-bottom: 1px solid black;">CPMK (Capaian Pembelajaran Mata Kuliah)</td></tr>
+                                            
+                                            ${data.cpmk ? mapList(data.cpmk, ['kodecpmk', 'cpmk'], ['deskripsicpmk', 'deskripsi']) : `<tr><td colspan="2" style="padding: 3px 5px;">-</td></tr>`}
+    
+                                            <tr><td colspan="2" style="background-color: #d9d9d9; padding: 3px 5px; font-weight: bold; border-top: 1px solid black; border-bottom: 1px solid black;">Kemampuan Akhir Tiap Tahapan Belajar (Sub-CPMK)</td></tr>
+                                            
+                                            ${data.sub_cpmk ? mapList(data.sub_cpmk, ['kodesubcpmk', 'subcpmk', 'kodesub'], ['deskripsisubcpmk', 'deskripsisub', 'deskripsi']) : `<tr><td colspan="2" style="padding: 3px 5px;">-</td></tr>`}
+                                        </table>
+                                    </td>
+                                </tr>
+                                <!-- DESKRIPSI MK -->
+                                <tr>
+                                    <td style="border: 1px solid black; padding: 5px; font-weight: bold; vertical-align: top;">Deskripsi Singkat MK</td>
+                                    <td colspan="5" style="border: 1px solid black; padding: 5px; text-align: justify; vertical-align: top;">${data.deskripsi_mk || '-'}</td>
+                                </tr>
+    
+                                <!-- INTEGRASI KEILMUAN -->
+                                <tr>
+                                    <td style="border: 1px solid black; padding: 5px; font-weight: bold; vertical-align: top;">Integrasi Keilmuan</td>
+                                    <td colspan="5" style="border: 1px solid black; padding: 5px; text-align: justify; vertical-align: top;">${data.integrasi_keilmuan || '-'}</td>
+                                </tr>
+    
+                                <!-- INTEGRASI PENELITIAN -->
+                                <tr>
+                                    <td style="border: 1px solid black; padding: 5px; font-weight: bold; vertical-align: top;">Integrasi Penelitian dan/atau pengabdian Masyarakat</td>
+                                    <td colspan="5" style="border: 1px solid black; padding: 5px; text-align: justify; vertical-align: top;">
+                                        <b>Integrasi Penelitian</b><br>
+                                        ${data.integrasi_penelitian || '-'}<br><br>
+                                        <b>Integrasi Pengabdian pada Masyarakat</b><br>
+                                        ${data.integrasi_pengabdian || '-'}
+                                    </td>
+                                </tr>
+    
+                                <!-- BAHAN KAJIAN -->
+                                <tr>
+                                    <td style="border: 1px solid black; padding: 5px; font-weight: bold; vertical-align: top;">Bahan Kajian/ Materi Pembelajaran</td>
+                                    <td colspan="5" style="border: 1px solid black; padding: 5px; vertical-align: top;">${bahanKajianTeks}</td>
+                                </tr>
+    
+                                <!-- REFERENSI -->
+                                <tr>
+                                    <td style="border: 1px solid black; padding: 5px; font-weight: bold; vertical-align: top;">Daftar Referensi</td>
+                                    <td colspan="5" style="border: 1px solid black; padding: 5px; vertical-align: top;">
+                                        <b>Utama:</b><br>
+                                        ${data.referensi_utama || '-'}<br>
+                                        <b>Pendukung:</b><br>
+                                        ${data.referensi_pendukung || '-'}
+                                    </td>
+                                </tr>
+    
+                                <!-- METODE PEMBELAJARAN -->
+                                <tr>
+                                    <td style="border: 1px solid black; font-weight: bold; padding: 5px; vertical-align: top;">Metode Pembelajaran</td>
+                                    <td colspan="5" style="border: 1px solid black; padding: 5px; text-align: justify; vertical-align: top;">
+                                        <ol class="list-decimal" style="list-style-type: decimal; margin-top: 0; margin-bottom: 0; padding-left: 20px;">
+                                            <li style="margin-bottom: 4px;">Pada pertemuan awal dilakukan Need Assessment untuk “kontrak belajar” menyepakati beberapa aturan yang harus ditaati selama perkuliahan;</li>
+                                            <li style="margin-bottom: 4px;">Untuk pengenalan konsep baru dilakukan dengan metode:
+                                                <ol type="a" class="list-[lower-alpha]" style="list-style-type: lower-alpha; margin-top: 4px; margin-bottom: 4px; padding-left: 20px;">
+                                                    <li>Brain Storming, untuk konsep yang diperkirakan tidak asing bagi mahasiswa</li>
+                                                    <li>Interactive Lecturing, untuk konsep yang sama sekali baru</li>
+                                                    <li>Concept map, untuk pemetaan konsep-konsep utama yang menjadi bagian dari materi perkuliahan.</li>
+                                                </ol>
+                                            </li>
+                                            <li style="margin-bottom: 4px;">Untuk pendalaman materi dilakukan dengan metode:
+                                                <ol type="a" class="list-[lower-alpha]" style="list-style-type: lower-alpha; margin-top: 4px; margin-bottom: 4px; padding-left: 20px;">
+                                                    <li>Forum-group discussion</li>
+                                                    <li>Information Search</li>
+                                                    <li>Guided reading/writing</li>
+                                                    <li>Group resume</li>
+                                                    <li>Presentation</li>
+                                                    <li>Critical incident</li>
+                                                </ol>
+                                            </li>
+                                            <li style="margin-bottom: 4px;">Untuk pengembangan dan aplikasi teori dilakukan kajian dan analisis kasus-kasus hukum yang terjadi di masyarakat, terutama yang berkaitan dengan problem praksis adat dan kebiasaan.</li>
+                                            <li>Untuk penerapan metode-metode perkuliahan tersebut perlu dilakukan secara affirmative action, yaitu memberi perhatian secara khusus dengan memberi dorongan kepada mahasiswa yang kurang/tidak aktif untuk secara bersama-sama terlibat aktif dalam setiap proses perkuliahan. Tindakan ini dilakukan semata-mata untuk mencapai proses perkuliahan yang berkesetaraan gender. Oleh karena itu perlu dihindari terjadinya hal-hal yang bias gender, baik berupa tindakan, pilihan penggunaan bahasa, penataan ruang dan perhatian kepada mahasiswa secara adil.</li>
+                                        </ol>
+                                    </td>
+                                </tr>
+                                
+                                <!-- MEDIA PEMBELAJARAN -->
+                                <tr>
+                                    <td style="border: 1px solid black; padding: 5px; font-weight: bold; vertical-align: top;">Media Pembelajaran</td>
+                                    <td colspan="5" style="border: 1px solid black; padding: 5px; vertical-align: top;">Whiteboard, Ballpoint, Markers, LCD Projector, Slide, dan Notebook</td>
+                                </tr>
+                                <!-- DOSEN PENGAMPU -->
+                                <tr>
+                                    <td style="border: 1px solid black; padding: 5px; font-weight: bold; vertical-align: top;">Dosen Pengampu</td>
+                                    <td colspan="5" style="border: 1px solid black; padding: 5px; vertical-align: top;">${data.dosen_pengampu || '-'}</td>
+                                </tr>
+    
+                                <!-- MATA KULIAH SYARAT -->
+                                <tr>
+                                    <td style="border: 1px solid black; padding: 5px; font-weight: bold; vertical-align: top;">Mata Kuliah Syarat</td>
+                                    <td colspan="5" style="border: 1px solid black; padding: 5px; vertical-align: top;">${data.mk_syarat || '-'}</td>
+                                </tr>
+                        </table>
+                        
+                        <br>
+    
+                        <!-- TABEL 2: RINCIAN KEGIATAN PERKULIAHAN -->
+                        <table style="width: 100%; border-collapse: collapse; border: 1px solid black; text-align: left;">
+                            <thead>
+                                <tr>
+                                    <th colspan="8" style="padding: 5px; border: 1px solid black; background-color: #d9d9d9; text-align: center; font-size: 12pt; font-weight: bold;">
+                                        RINCIAN KEGIATAN PERKULIAHAN
+                                    </th>
+                                </tr>
+                                <tr style="background-color: #f2f2f2; text-align: center; vertical-align: middle;">
+                                    <th rowspan="2" style="padding: 5px; border: 1px solid black; width: 4%;">Mg ke-</th>
+                                    <th rowspan="2" style="padding: 5px; border: 1px solid black; width: 20%;">Kemampuan Akhir yang Diharapkan (Sub-CPMK)</th>
+                                    <th colspan="2" style="padding: 5px; border: 1px solid black;">Penilaian</th>
+                                    <th colspan="2" style="padding: 5px; border: 1px solid black;">Bentuk Pembelajaran, Metode Pembelajaran, Penugasan Mahasiswa<br><span style="color:blue;">[Estimasi Waktu]</span></th>
+                                    <th rowspan="2" style="padding: 5px; border: 1px solid black; width: 15%;">Materi Pembelajaran<br><span style="color:blue;">[Pustaka]</span></th>
+                                    <th rowspan="2" style="padding: 5px; border: 1px solid black; width: 5%;">Bobot Penilaian (%)</th>
+                                </tr>
+                                <tr style="background-color: #f2f2f2; text-align: center; vertical-align: middle;">
+                                    <th style="padding: 5px; border: 1px solid black;">Indikator</th>
+                                    <th style="padding: 5px; border: 1px solid black;">Kriteria & Teknik</th>
+                                    <th style="padding: 5px; border: 1px solid black;">Luring</th>
+                                    <th style="padding: 5px; border: 1px solid black;">Daring</th>
+                                </tr>
+                                <tr style="background-color: #f2f2f2; text-align: center; font-weight: normal;">
+                                    <th style="padding: 2px; border: 1px solid black;">(1)</th>
+                                    <th style="padding: 2px; border: 1px solid black;">(2)</th>
+                                    <th style="padding: 2px; border: 1px solid black;">(3)</th>
+                                    <th style="padding: 2px; border: 1px solid black;">(4)</th>
+                                    <th style="padding: 2px; border: 1px solid black;">(5)</th>
+                                    <th style="padding: 2px; border: 1px solid black;">(6)</th>
+                                    <th style="padding: 2px; border: 1px solid black;">(7)</th>
+                                    <th style="padding: 2px; border: 1px solid black;">(8)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="8" style="padding: 15px; border: 1px solid black; text-align: center; color: #666;">
+                                        <i>Data rincian pertemuan belum tersedia di sistem.</i>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+            document.getElementById('kontenPratinjauDinamis').innerHTML = htmlDoc;
+        }
+    
+        // Panggil fungsi secara otomatis ketika halaman dimuat
+        document.addEventListener('DOMContentLoaded', () => {
+            loadDropdown();
+        });
+    </script>
+</body>
+</html>
