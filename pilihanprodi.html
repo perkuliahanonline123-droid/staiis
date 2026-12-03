@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Formulir Pemilihan Prodi - STAIIS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- LIBRARY HTML2PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <style>
+        * { box-sizing: border-box; font-family: 'Plus Jakarta Sans', Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+        body { background-color: #f4f7f6; background-image: radial-gradient(#cbd5e1 1px, transparent 1px); background-size: 24px 24px; color: #333; min-height: 100vh; padding-bottom: 40px;}
+        .glass-header { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(226, 232, 240, 0.8); }
+        .card { background: #ffffff; border-radius: 16px; padding: 28px; margin-bottom: 24px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03); border: 1px solid #edf2f7; }
+        .form-group label { display: block; font-weight: 700; font-size: 13px; color: #045844; margin-bottom: 6px; }
+        .custom-input { width: 100%; padding: 10px 14px; border-radius: 10px; border: 2px solid #e2e8f0; background: #f8fafc; font-size: 14px; font-weight: 600; color: #1e293b; outline: none; transition: all 0.3s ease; }
+        .custom-input:focus { border-color: #0ba97b; background: #ffffff; box-shadow: 0 0 0 4px rgba(11, 169, 123, 0.1); }
+        select.custom-input { cursor: pointer; appearance: none; background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e"); background-repeat: no-repeat; background-position: right 12px center; background-size: 16px; padding-right: 40px; }
+        .btn-main { width: 100%; padding: 16px; background-color: #045844; color: white; border: none; border-radius: 12px; cursor: pointer; font-weight: 700; font-size: 16px; transition: all 0.2s; box-shadow: 0 8px 16px rgba(4, 88, 68, 0.2); display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .btn-main:hover { background-color: #034233; transform: translateY(-2px); }
+        .btn-main:disabled { background-color: #94a3b8; box-shadow: none; cursor: not-allowed; transform: none; }
+        input[type="file"]::file-selector-button { background-color: #0ba97b; color: white; border: none; padding: 6px 12px; border-radius: 8px; font-weight: 700; cursor: pointer; margin-right: 12px; transition: all 0.2s; }
+        input[type="file"]::file-selector-button:hover { background-color: #045844; }
+        .section-title { font-size: 18px; font-weight: 800; color: #0f172a; margin-bottom: 20px; display: flex; align-items: center; gap: 8px; padding-bottom: 12px; border-bottom: 2px dashed #e2e8f0; }
+        #overlay-loading { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.95); z-index: 50; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        .loader { border: 4px solid #f3f3f3; border-top: 4px solid #0ba97b; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* =========================================================
+           TAMPILAN KERTAS PRATINJAU (PREVIEW) DI LAYAR
+           ========================================================= */
+        #cetakArea { display: none; background-color: #cbd5e1; min-height: 100vh; padding-bottom: 40px; }
+        .action-bar { position: sticky; top: 0; background: white; padding: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); display: flex; justify-content: center; gap: 10px; z-index: 100; }
+        
+        .btn-download-pdf { background-color: #ef4444; color: white; padding: 10px 20px; border-radius: 8px; font-weight: bold; font-size: 14px; border: none; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: 0.2s; }
+        .btn-download-pdf:hover { background-color: #dc2626; }
+        .btn-download-pdf:disabled { background-color: #fca5a5; cursor: not-allowed; }
+
+        .kertas-wrapper { overflow-x: auto; width: 100%; padding: 15px; }
+        .kertas-a4 { background: white; width: 210mm; min-height: 297mm; margin: 0 auto; box-shadow: 0 10px 25px rgba(0,0,0,0.15); font-family: 'Times New Roman', Times, serif; color: #000; overflow: hidden;}
+    </style>
+</head>
+<body>
+
+    <!-- WADAH TOAST NOTIFICATION POSISI ATAS TENGAH -->
+    <div id="toast-container" class="fixed top-6 inset-x-0 z-[9999] flex flex-col items-center gap-3 pointer-events-none px-4"></div>
+
+    <div id="overlay-loading">
+        <div class="loader mb-4"></div>
+        <p id="loading-text" class="text-gray-800 font-bold text-lg">Mohon tunggu sebentar...</p>
+    </div>
+
+    <!-- Header Web -->
+    <header id="web-header" class="glass-header sticky top-0 z-40 w-full px-6 py-4 flex justify-center shadow-sm">
+        <div class="max-w-4xl w-full flex items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+                <img src="https://i.ibb.co.com/fGv3qQ11/logo-staiis.webp" alt="Logo STAIIS" class="w-10 h-10 object-contain drop-shadow-sm">
+                <div>
+                    <h1 class="font-extrabold text-[#045844] text-base md:text-lg leading-tight tracking-tight">FORMULIR PEMILIHAN PROGRAM STUDI</h1>
+                    <p class="text-[10px] font-bold text-emerald-600 uppercase tracking-[0.2em]">STAI Imam Syafi'i Cianjur</p>
+                </div>
+            </div>
+
+            <!-- TOMBOL PEMBARUAN DATA GLOBAL -->
+            <button id="btnRefresh" onclick="refreshData()" class="flex items-center justify-center w-10 h-10 rounded-full bg-white border border-slate-200 text-slate-500 hover:text-[#045844] hover:border-emerald-300 hover:bg-emerald-50 transition-all shadow-sm group shrink-0" title="Perbarui Data dari Server (Semua Perangkat)">
+                <i class="fa-solid fa-rotate group-hover:rotate-180 transition-transform duration-500"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Konten Utama Web -->
+    <main id="mainContent" class="max-w-4xl mx-auto px-4 mt-8 hidden">
+        <div id="alertBox" class="hidden p-4 rounded-xl text-sm font-bold transition-all mb-6 flex items-center gap-3"></div>
+        <form id="pmbForm" class="space-y-6">
+            
+            <!-- KARTU 1: Data Diri -->
+            <div class="card border-t-4 border-t-[#0ba97b]">
+                <h2 class="section-title text-[#0ba97b] border-b-[#bceadd]"><i class="fa-solid fa-id-card"></i> Data Diri Mahasiswa</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div class="form-group">
+                        <label>Nama Lengkap (Sesuai Ijazah) <span class="text-red-500">*</span></label>
+                        <input type="text" id="namaLengkap" class="custom-input" style="text-transform: uppercase;" oninput="this.value = this.value.toUpperCase()" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Jenis Kelamin <span class="text-red-500">*</span></label>
+                        <select id="jenisKelamin" class="custom-input bg-[#f0fdf4]" required>
+                            <option value="" disabled selected>-- Pilihan Gender --</option>
+                            <option value="Laki-laki">Laki-laki</option>
+                            <option value="Perempuan">Perempuan</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label>Tempat Lahir <span class="text-red-500">*</span></label><input type="text" id="tempatLahir" class="custom-input" required></div>
+                    <div class="form-group"><label>Tanggal Lahir <span class="text-red-500">*</span></label><input type="date" id="tglLahir" class="custom-input" required></div>
+                    <div class="form-group"><label>NIK <span class="text-red-500">*</span></label><input type="number" id="nik" class="custom-input" required></div>
+                    <div class="form-group"><label>NISN <span class="text-red-500">*</span></label><input type="number" id="nisn" class="custom-input" required></div>
+                    <div class="form-group"><label>Kewarganegaraan <span class="text-red-500">*</span></label><input type="text" id="kewarganegaraan" class="custom-input" placeholder="Indonesia / WNA (Tulis nama negara)" required></div>
+                    <div class="form-group"><label>Nomor WhatsApp / Telepon <span class="text-red-500">*</span></label><input type="number" id="noTelepon" class="custom-input" placeholder="08..." required></div>
+                    <div class="form-group md:col-span-2"><label>Alamat Email Aktif <span class="text-red-500">*</span></label><input type="email" id="email" class="custom-input" required></div>
+                    <div class="form-group md:col-span-2"><label>Alamat Lengkap (Sesuai KTP) <span class="text-red-500">*</span></label><textarea id="alamatLengkap" rows="3" class="custom-input" required></textarea></div>
+                </div>
+            </div>
+
+            <!-- KARTU 2: Pilihan Prodi & Berkas -->
+            <div class="card">
+                <h2 class="section-title"><i class="fa-solid fa-graduation-cap"></i> Pemilihan Program Studi & Berkas</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="form-group md:col-span-2 bg-[#f8fafc] p-4 rounded-xl border border-slate-200">
+                        <label>Program Studi Pilihan <span class="text-red-500">*</span></label>
+                        <select id="prodiPilihan" class="custom-input bg-white" required>
+                            <option value="" disabled selected>-- Pilihan Program Studi --</option>
+                            <option value="Ahwal Al-Syakhshiyyah" id="optAhwal" disabled>Ahwal Al-Syakhshiyyah (Hukum Keluarga Islam)</option>
+                            <option value="Pendidikan Bahasa Arab" id="optPBA" disabled>Pendidikan Bahasa Arab</option>
+                        </select>
+                        <p class="text-[11px] font-semibold text-slate-500 mt-2"><i class="fa-solid fa-circle-info mr-1 text-emerald-600"></i> Pemilihan program studi disesuaikan dengan kuota yang tersedia.</p>
+                    </div>
+                    <div class="form-group md:col-span-2">
+                        <label>Upload Ijazah SMA/Sederajat (PDF/JPG/PNG) <span class="text-red-500">*</span></label>
+                        <div class="border-2 border-dashed border-slate-300 rounded-xl p-4 text-center bg-slate-50 hover:bg-slate-100 transition">
+                            <input type="file" id="fileIjazah" accept=".pdf,.jpg,.jpeg,.png" required class="w-full text-sm font-semibold text-slate-600 outline-none cursor-pointer">
+                            <p class="text-[11px] text-slate-400 mt-2">Maksimal ukuran file 5 MB.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KARTU 3: Data Orang Tua -->
+            <div class="card">
+                <h2 class="section-title"><i class="fa-solid fa-users"></i> Data Orang Tua (Ayah & Ibu)</h2>
+                <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 mb-6">
+                    <h3 class="font-bold text-slate-700 mb-4 border-b border-slate-200 pb-2">DATA AYAH</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="form-group"><label>Nama Ayah <span class="text-red-500">*</span></label><input type="text" id="namaAyah" class="custom-input" required></div>
+                        <div class="form-group"><label>NIK Ayah <span class="text-red-500">*</span></label><input type="number" id="nikAyah" class="custom-input" required></div>
+                        <div class="form-group"><label>Tanggal Lahir Ayah <span class="text-red-500">*</span></label><input type="date" id="tglLahirAyah" class="custom-input" required></div>
+                        <div class="form-group"><label>Pekerjaan Ayah <span class="text-red-500">*</span></label><input type="text" id="pekerjaanAyah" class="custom-input" required></div>
+                        <div class="form-group">
+                            <label>Pendidikan Ayah <span class="text-red-500">*</span></label>
+                            <select id="pendidikanAyah" class="custom-input" required>
+                                <option value="" disabled selected>-- Pilih Pendidikan --</option>
+                                <option value="Tidak/Belum Sekolah">Tidak/Belum Sekolah</option><option value="SD/Sederajat">SD/Sederajat</option>
+                                <option value="SMP/Sederajat">SMP/Sederajat</option><option value="SMA/Sederajat">SMA/Sederajat</option>
+                                <option value="D1/D2/D3">D1/D2/D3</option><option value="S1">S1</option><option value="S2">S2</option><option value="S3">S3</option>
+                            </select>
+                        </div>
+                        <div class="form-group"><label>Penghasilan Ayah <span class="text-red-500">*</span></label><select id="penghasilanAyah" class="custom-input" required></select></div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                    <h3 class="font-bold text-slate-700 mb-4 border-b border-slate-200 pb-2">DATA IBU</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="form-group"><label>Nama Ibu <span class="text-red-500">*</span></label><input type="text" id="namaIbu" class="custom-input" required></div>
+                        <div class="form-group"><label>NIK Ibu <span class="text-red-500">*</span></label><input type="number" id="nikIbu" class="custom-input" required></div>
+                        <div class="form-group"><label>Tanggal Lahir Ibu <span class="text-red-500">*</span></label><input type="date" id="tglLahirIbu" class="custom-input" required></div>
+                        <div class="form-group"><label>Pekerjaan Ibu <span class="text-red-500">*</span></label><input type="text" id="pekerjaanIbu" class="custom-input" required></div>
+                        <div class="form-group">
+                            <label>Pendidikan Ibu <span class="text-red-500">*</span></label>
+                            <select id="pendidikanIbu" class="custom-input" required>
+                                <option value="" disabled selected>-- Pilih Pendidikan --</option>
+                                <option value="Tidak/Belum Sekolah">Tidak/Belum Sekolah</option><option value="SD/Sederajat">SD/Sederajat</option>
+                                <option value="SMP/Sederajat">SMP/Sederajat</option><option value="SMA/Sederajat">SMA/Sederajat</option>
+                                <option value="D1/D2/D3">D1/D2/D3</option><option value="S1">S1</option><option value="S2">S2</option><option value="S3">S3</option>
+                            </select>
+                        </div>
+                        <div class="form-group"><label>Penghasilan Ibu <span class="text-red-500">*</span></label><select id="penghasilanIbu" class="custom-input" required></select></div>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" id="btnSubmit" class="btn-main">
+                <i class="fa-solid fa-paper-plane"></i> Kirim Formulir
+            </button>
+        </form>
+    </main>
+
+    <!-- UI PESAN FORM TUTUP -->
+    <div id="closedMessage" class="hidden flex-col items-center justify-center min-h-[70vh] px-4 text-center mt-8">
+        <div class="bg-white p-8 md:p-12 rounded-3xl shadow-xl max-w-lg border border-slate-100 w-full">
+            <div class="w-20 h-20 bg-red-100 text-red-500 rounded-full flex items-center justify-center text-4xl mx-auto mb-6">
+                <i class="fa-solid fa-lock"></i>
+            </div>
+            <h2 class="text-2xl font-black text-slate-800 mb-3 tracking-tight">Jadwal Pengisian Formulir</h2>
+            <p id="closedMessageText" class="text-slate-600 font-medium leading-relaxed mb-4"></p>
+            <div id="countdownContainer"></div>
+        </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- HALAMAN PRATINJAU (PREVIEW) UNTUK DIUBAH KE PDF MENGGUNAKAN HTML2PDF      -->
+    <!-- ========================================================================= -->
+    <div id="cetakArea">
+        
+        <!-- Tombol Aksi Pratinjau -->
+        <div class="action-bar">
+            <button id="btnDownloadPdf" onclick="unduhPDF()" class="btn-download-pdf">
+                <i class="fa-solid fa-file-pdf"></i> Download PDF
+            </button>
+            <button onclick="location.reload()" style="background-color: #64748b; color: white; padding: 10px 20px; border-radius: 8px; font-weight: bold; font-size: 14px; border: none; cursor: pointer;">
+                Kembali
+            </button>
+        </div>
+
+        <!-- Wadah Kertas -->
+        <div class="kertas-wrapper">
+            <div class="kertas-a4" id="kertas-target" style="padding: 10mm 20mm;">
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPT DIMULAI DI SINI -->
+    <script>
+        const API_URL = 'https://script.google.com/macros/s/AKfycbx-05Hxhfk5QdtQbDQfCpUISTcZwiubpludYX2pHcCVowL6JHtCEgbzCILvJ2uAbJ-V/exec'; 
+
+        let globalSisaLaki = 20;
+        let countdownTimerInterval = null;
+        const currentYear = new Date().getFullYear();
+
+        // ====================================================================
+        // KONSTANTA & FUNGSI CACHE (DURASI 1 TAHUN & VERSI CACHE GLOBAL)
+        // ====================================================================
+        const CACHE_DURATION = 365 * 24 * 60 * 60 * 1000; // 1 Tahun
+        const KEY_DATA_CACHE = 'staiis_pilihanprodi_data';
+        const KEY_TIME_CACHE = 'staiis_pilihanprodi_time';
+        const KEY_VERSION_CACHE = 'staiis_pilihanprodi_version';
+
+        function showToast(type, message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const isSuccess = type === 'success';
+            const iconClass = isSuccess ? 'fa-circle-check text-emerald-600 bg-emerald-50 border-emerald-200' : 'fa-circle-xmark text-red-600 bg-red-50 border-red-200';
+            const titleText = isSuccess ? 'Berhasil' : 'Peringatan';
+
+            toast.className = 'flex items-start gap-3.5 p-4 rounded-2xl shadow-xl border border-slate-100 bg-white transform transition-all duration-300 -translate-y-8 scale-95 opacity-0 max-w-sm w-full pointer-events-auto';
+            toast.innerHTML = `
+                <div class="w-9 h-9 rounded-full flex items-center justify-center border shrink-0 ${iconClass}">
+                    <i class="fa-solid ${iconClass.split(' ')[0]} text-base"></i>
+                </div>
+                <div class="flex-1 pt-0.5">
+                    <p class="font-extrabold text-slate-800 text-xs uppercase tracking-wider">${titleText}</p>
+                    <p class="text-slate-600 text-xs font-semibold mt-0.5 leading-relaxed">${message}</p>
+                </div>
+            `;
+
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.remove('-translate-y-8', 'scale-95', 'opacity-0');
+                toast.classList.add('translate-y-0', 'scale-100', 'opacity-100');
+            }, 10);
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'scale-100', 'opacity-100');
+                toast.classList.add('-translate-y-8', 'scale-95', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        function simpanCacheLokal(result, versionOverride = null) {
+            const now = new Date().getTime().toString();
+            const version = versionOverride || result.cacheVersion || now;
+            try {
+                localStorage.setItem(KEY_DATA_CACHE, JSON.stringify(result));
+                localStorage.setItem(KEY_TIME_CACHE, now);
+                localStorage.setItem(KEY_VERSION_CACHE, version.toString());
+            } catch (e) {
+                console.error("Gagal menyimpan cache lokal:", e);
+            }
+        }
+
+        function hapusCacheLokal() {
+            localStorage.removeItem(KEY_DATA_CACHE);
+            localStorage.removeItem(KEY_TIME_CACHE);
+            localStorage.removeItem(KEY_VERSION_CACHE);
+        }
+
+        const penghasilanOptions = [
+            "-- Pilih Rentang Penghasilan --",
+            "1. Tidak punya penghasilan", "2. < Rp500.000", "3. Rp500.000 - Rp1.000.000",
+            "4. Rp1.000.001 - Rp1.500.000", "5. Rp1.500.001 - Rp2.000.000", "6. Rp2.000.001 - Rp2.500.000",
+            "7. Rp2.500.001 - Rp3.000.000", "8. Rp3.000.001 - Rp4.000.000", "9. Rp4.000.001 - Rp5.000.000",
+            "10. Rp5.000.001 - Rp7.500.000", "11. Rp7.500.001 - Rp10.000.000", "12. Rp10.000.001 - Rp15.000.000",
+            "13. Rp15.000.001 - Rp20.000.000", "14. Rp20.000.001 - Rp25.000.000", "15. > Rp25.000.000"
+        ];
+
+        // Fungsi untuk memperbarui teks dropdown Prodi sesuai kuota terbaru
+        function perbaruiOpsiProdiGender() {
+            const jk = document.getElementById('jenisKelamin').value;
+            const prodiSelect = document.getElementById('prodiPilihan');
+            const optAhwal = document.getElementById('optAhwal');
+            const optPBA = document.getElementById('optPBA');
+            
+            if (jk === 'Perempuan') {
+                optAhwal.disabled = true;
+                optPBA.disabled = false;
+                optPBA.text = "Pendidikan Bahasa Arab";
+                prodiSelect.value = 'Pendidikan Bahasa Arab';
+            } else if (jk === 'Laki-laki') {
+                optAhwal.disabled = false;
+                if (globalSisaLaki <= 0) {
+                    optPBA.disabled = true;
+                    optPBA.text = "Pendidikan Bahasa Arab (KUOTA LAKI-LAKI PENUH)";
+                    if (prodiSelect.value === 'Pendidikan Bahasa Arab') prodiSelect.value = ""; 
+                } else {
+                    optPBA.disabled = false;
+                    optPBA.text = `Pendidikan Bahasa Arab (Sisa Kuota Laki-laki: ${globalSisaLaki})`;
+                }
+            }
+        }
+
+        // LOGIKA KONTROL PRODI BERDASARKAN GENDER
+        document.getElementById('jenisKelamin').addEventListener('change', function() {
+            document.getElementById('prodiPilihan').value = "";
+            perbaruiOpsiProdiGender();
+        });
+
+        // FUNGSI HITUNG MUNDUR
+        function startCountdown(targetTime) {
+            if (countdownTimerInterval) clearInterval(countdownTimerInterval);
+
+            const container = document.getElementById('countdownContainer');
+            container.innerHTML = `
+                <div class="flex items-center justify-center gap-2 md:gap-4 mt-6">
+                    <div class="flex flex-col items-center">
+                        <div class="w-14 h-14 md:w-16 md:h-16 bg-red-50 text-red-600 flex items-center justify-center rounded-xl md:rounded-2xl text-2xl font-black shadow-sm border border-red-100" id="cdDays">00</div>
+                        <span class="text-[10px] font-bold text-slate-400 mt-2 uppercase tracking-widest">Hari</span>
+                    </div>
+                    <div class="text-2xl font-black text-slate-300 -mt-6 md:-mt-8">:</div>
+                    <div class="flex flex-col items-center">
+                        <div class="w-14 h-14 md:w-16 md:h-16 bg-red-50 text-red-600 flex items-center justify-center rounded-xl md:rounded-2xl text-2xl font-black shadow-sm border border-red-100" id="cdHours">00</div>
+                        <span class="text-[10px] font-bold text-slate-400 mt-2 uppercase tracking-widest">Jam</span>
+                    </div>
+                    <div class="text-2xl font-black text-slate-300 -mt-6 md:-mt-8">:</div>
+                    <div class="flex flex-col items-center">
+                        <div class="w-14 h-14 md:w-16 md:h-16 bg-red-50 text-red-600 flex items-center justify-center rounded-xl md:rounded-2xl text-2xl font-black shadow-sm border border-red-100" id="cdMins">00</div>
+                        <span class="text-[10px] font-bold text-slate-400 mt-2 uppercase tracking-widest">Menit</span>
+                    </div>
+                    <div class="text-2xl font-black text-slate-300 -mt-6 md:-mt-8">:</div>
+                    <div class="flex flex-col items-center">
+                        <div class="w-14 h-14 md:w-16 md:h-16 bg-red-50 text-red-600 flex items-center justify-center rounded-xl md:rounded-2xl text-2xl font-black shadow-sm border border-red-100" id="cdSecs">00</div>
+                        <span class="text-[10px] font-bold text-slate-400 mt-2 uppercase tracking-widest">Detik</span>
+                    </div>
+                </div>
+            `;
+            
+            const updateTimer = () => {
+                const now = new Date().getTime();
+                const distance = targetTime - now;
+                
+                if (distance < 0) {
+                    clearInterval(countdownTimerInterval);
+                    container.innerHTML = `
+                        <button onclick=" location.reload()" class="mt-8 bg-[#045844] hover:bg-[#034233] text-white px-8 py-3.5 rounded-xl font-bold transition-all shadow-md w-full md:w-auto">
+                            <i class="fa-solid fa-rotate-right mr-2"></i> Formulir Telah Dibuka!
+                        </button>
+                    `;
+                    return;
+                }
+                
+                const d = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const s = Math.floor((distance % (1000 * 60)) / 1000);
+                
+                const elD = document.getElementById('cdDays');
+                if (elD) {
+                    elD.innerText = d.toString().padStart(2, '0');
+                    document.getElementById('cdHours').innerText = h.toString().padStart(2, '0');
+                    document.getElementById('cdMins').innerText = m.toString().padStart(2, '0');
+                    document.getElementById('cdSecs').innerText = s.toString().padStart(2, '0');
+                }
+            };
+
+            updateTimer();
+            countdownTimerInterval = setInterval(updateTimer, 1000);
+        }
+
+        // Fungsi menerapkan data kuota & jadwal ke tampilan (mendukung evaluasi waktu real-time dari cache)
+        function terapkanDataKuota(result) {
+            if (countdownTimerInterval) clearInterval(countdownTimerInterval);
+
+            let isOpen = result.isOpen;
+            let statusType = result.statusType;
+            let statusMessage = result.statusMessage;
+            let targetTime = result.targetTime;
+
+            // Evaluasi ulang terhadap jam perangkat saat ini jika bukaTime & tutupTime tersedia di cache
+            if (result.bukaTime && result.tutupTime) {
+                const now = new Date().getTime();
+                if (now < result.bukaTime) {
+                    isOpen = false;
+                    statusType = 'before';
+                    targetTime = result.bukaTime;
+                    statusMessage = `Formulir pemilihan program studi belum dibuka.<br>Jadwal pengisian dimulai pada <b>${result.bukaStr}</b>.`;
+                } else if (now > result.tutupTime) {
+                    isOpen = false;
+                    statusType = 'after';
+                    targetTime = null;
+                    statusMessage = `Mohon maaf, formulir telah ditutup sejak tanggal <b>${result.tutupStr}</b>.`;
+                } else {
+                    isOpen = true;
+                    statusType = 'open';
+                    targetTime = result.tutupTime;
+                    statusMessage = "";
+                }
+            }
+
+            const terisi = parseInt(result.count, 10) || 0;
+            globalSisaLaki = 20 - terisi;
+            perbaruiOpsiProdiGender();
+
+            if (isOpen === false) {
+                document.getElementById('closedMessageText').innerHTML = statusMessage;
+                document.getElementById('closedMessage').style.display = 'flex';
+                document.getElementById('mainContent').style.display = 'none';
+                
+                if (statusType === 'before' && targetTime) {
+                    startCountdown(targetTime);
+                } else {
+                    document.getElementById('countdownContainer').innerHTML = `
+                        <div class="mt-6 inline-flex bg-slate-100 text-slate-500 font-bold px-6 py-2 rounded-full text-sm">
+                            <i class="fa-solid fa-ban mr-2 mt-0.5"></i> Pengisian Formulir Ditutup
+                        </div>
+                    `;
+                }
+            } else {
+                document.getElementById('closedMessage').style.display = 'none';
+                document.getElementById('mainContent').style.display = 'block';
+            }
+        }
+
+        // ====================================================================
+        // FUNGSI TOMBOL PERBARUI DATA DARI SERVER (BERLAKU SEMUA PERANGKAT)
+        // ====================================================================
+        async function refreshData() {
+            const btnRefresh = document.getElementById('btnRefresh');
+            const icon = btnRefresh.querySelector('i');
+
+            icon.classList.remove('group-hover:rotate-180');
+            icon.classList.add('fa-spin', 'text-[#045844]');
+            btnRefresh.disabled = true;
+
+            try {
+                // 1. Hapus cache lama di perangkat ini
+                hapusCacheLokal();
+
+                // 2. Kirim forceRefresh=true ke server untuk mereset cache global semua perangkat
+                const response = await fetch(`${API_URL}?action=checkQuota&forceRefresh=true&t=${new Date().getTime()}`, {
+                    cache: 'no-store'
+                });
+                const result = await response.json();
+
+                if (result.status === 'success') {
+                    simpanCacheLokal(result);
+                    terapkanDataKuota(result);
+                    showToast('success', 'Data berhasil diperbarui dari server dan berlaku untuk semua perangkat!');
+                } else {
+                    throw new Error(result.message || 'Gagal memuat data');
+                }
+            } catch (error) {
+                showToast('error', 'Gagal memperbarui data dari server. Periksa koneksi internet Anda.');
+            } finally {
+                icon.classList.remove('fa-spin', 'text-[#045844]');
+                icon.classList.add('group-hover:rotate-180');
+                btnRefresh.disabled = false;
+            }
+        }
+
+        // ====================================================================
+        // FUNGSI CEK SINKRONISASI VERSI CACHE OTOMATIS ANTARPERANGKAT
+        // ====================================================================
+        async function cekSinkronisasiServer() {
+            const localVersion = localStorage.getItem(KEY_VERSION_CACHE);
+            if (!localVersion) return;
+
+            try {
+                const res = await fetch(`${API_URL}?action=cek_versi&t=${new Date().getTime()}`, {
+                    cache: 'no-store'
+                });
+                const info = await res.json();
+
+                // Jika versi di server berubah karena perangkat lain menekan tombol Refresh atau ada pendaftar baru
+                if (info.status === 'success' && info.cacheVersion && info.cacheVersion.toString() !== localVersion.toString()) {
+                    hapusCacheLokal();
+
+                    const response = await fetch(`${API_URL}?action=checkQuota&t=${new Date().getTime()}`, {
+                        cache: 'no-store'
+                    });
+                    const result = await response.json();
+
+                    if (result.status === 'success') {
+                        simpanCacheLokal(result, info.cacheVersion);
+                        terapkanDataKuota(result);
+                        showToast('success', 'Data kuota & jadwal otomatis diperbarui dari server!');
+                    }
+                }
+            } catch (e) {
+                // Abaikan jika offline, tetap gunakan cache yang ada
+            }
+        }
+
+        async function loadInitialData() {
+            const cachedDataStr = localStorage.getItem(KEY_DATA_CACHE);
+            const cacheTimeStr = localStorage.getItem(KEY_TIME_CACHE);
+            const now = new Date().getTime();
+
+            // 1. Gunakan cache lokal (1 Tahun) jika tersedia, lalu cek versi terbaru di latar belakang
+            if (cachedDataStr && cacheTimeStr && (now - parseInt(cacheTimeStr, 10) < CACHE_DURATION)) {
+                try {
+                    const cachedResult = JSON.parse(cachedDataStr);
+                    document.getElementById('overlay-loading').style.display = 'none';
+                    terapkanDataKuota(cachedResult);
+                    cekSinkronisasiServer();
+                    return;
+                } catch (e) {
+                    hapusCacheLokal();
+                }
+            }
+
+            // 2. Jika belum ada cache lokal, ambil dari server
+            try {
+                const response = await fetch(`${API_URL}?action=checkQuota&t=${now}`, {
+                    cache: 'no-store'
+                });
+                const result = await response.json();
+                
+                document.getElementById('overlay-loading').style.display = 'none';
+
+                if (result.status === 'success') {
+                    simpanCacheLokal(result);
+                    terapkanDataKuota(result);
+                } else {
+                    throw new Error("Respon server gagal");
+                }
+            } catch (error) {
+                if (cachedDataStr) {
+                    try {
+                        const cachedResult = JSON.parse(cachedDataStr);
+                        document.getElementById('overlay-loading').style.display = 'none';
+                        terapkanDataKuota(cachedResult);
+                        return;
+                    } catch (e) {}
+                }
+                document.getElementById('loading-text').innerText = "Gagal terhubung ke database. Muat ulang halaman.";
+                document.getElementById('loading-text').classList.add('text-red-600');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const selectAyah = document.getElementById('penghasilanAyah');
+            const selectIbu = document.getElementById('penghasilanIbu');
+            
+            penghasilanOptions.forEach((opt, idx) => {
+                const el1 = new Option(opt, idx===0 ? "" : opt);
+                if (idx===0) { el1.disabled = true; el1.selected = true; } 
+                selectAyah.add(el1);
+
+                const el2 = new Option(opt, idx===0 ? "" : opt);
+                if (idx===0) { el2.disabled = true; el2.selected = true; } 
+                selectIbu.add(el2);
+            });
+
+            loadInitialData();
+        });
+
+        // Otomatis cek pembaruan saat user membuka kembali tab/aplikasi
+        document.addEventListener('visibilitychange', function() {
+            if (document.visibilityState === 'visible') {
+                cekSinkronisasiServer();
+            }
+        });
+
+        const getBase64 = (file) => new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.readAsDataURL(file);
+            reader.onload = () => resolve(reader.result.split(',')[1]);
+            reader.onerror = error => reject(error);
+        });
+
+        function formatDateIndo(dateString) {
+            if(!dateString) return "-";
+            const parts = dateString.split("-");
+            const months = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+            return `${parts[2]} ${months[parseInt(parts[1])-1]} ${parts[0]}`;
+        }
+
+        document.getElementById('pmbForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const file = document.getElementById('fileIjazah').files[0];
+            if(file.size > 5242880) return showAlert('Ukuran Ijazah maksimal 5MB!', 'error');
+            
+            const btnSubmit = document.getElementById('btnSubmit');
+            btnSubmit.disabled = true; 
+            btnSubmit.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Memproses Data...';
+            document.getElementById('alertBox').classList.add('hidden');
+            
+            try {
+                const base64Data = await getBase64(file);
+                const payloadJSON = {
+                    namaLengkap: document.getElementById('namaLengkap').value.trim(),
+                    jenisKelamin: document.getElementById('jenisKelamin').value,
+                    tglLahir: document.getElementById('tglLahir').value,
+                    tempatLahir: document.getElementById('tempatLahir').value.trim(),
+                    kewarganegaraan: document.getElementById('kewarganegaraan').value.trim(),
+                    nisn: document.getElementById('nisn').value,
+                    alamatLengkap: document.getElementById('alamatLengkap').value.trim(),
+                    nik: document.getElementById('nik').value,
+                    email: document.getElementById('email').value.trim(),
+                    noTelepon: document.getElementById('noTelepon').value,
+                    prodiPilihan: document.getElementById('prodiPilihan').value,
+                    namaAyah: document.getElementById('namaAyah').value.trim(),
+                    nikAyah: document.getElementById('nikAyah').value,
+                    tglLahirAyah: document.getElementById('tglLahirAyah').value,
+                    pendidikanAyah: document.getElementById('pendidikanAyah').value,
+                    pekerjaanAyah: document.getElementById('pekerjaanAyah').value.trim(),
+                    penghasilanAyah: document.getElementById('penghasilanAyah').value,
+                    namaIbu: document.getElementById('namaIbu').value.trim(),
+                    nikIbu: document.getElementById('nikIbu').value,
+                    tglLahirIbu: document.getElementById('tglLahirIbu').value,
+                    pendidikanIbu: document.getElementById('pendidikanIbu').value,
+                    pekerjaanIbu: document.getElementById('pekerjaanIbu').value.trim(),
+                    penghasilanIbu: document.getElementById('penghasilanIbu').value,
+                    fileName: file.name,
+                    mimeType: file.type || "application/octet-stream",
+                    fileData: base64Data
+                };
+                
+                const response = await fetch(API_URL, {
+                    method: 'POST', 
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payloadJSON)
+                });
+                
+                const result = await response.json();
+                
+                if (result.status === 'success') {
+                    // Hapus cache lokal agar kuota terbaru ditarik saat halaman dimuat ulang
+                    hapusCacheLokal();
+                    showAlert('Berhasil! Menyiapkan dokumen pendaftaran...', 'success');
+
+                    const todayDate = new Date();
+                    const tglCetak = formatDateIndo(todayDate.toISOString().split('T')[0]);
+                    
+                    const cetakHTML = `
+                        <!-- KOP SURAT -->
+                        <div style="text-align: center; line-height: 1.05;">
+                            <div style="font-size: 13pt; font-weight: bold; letter-spacing: 1px;">PUSAT ILMU KEISLAMAN INTERNASIONAL</div>
+                            <div style="font-size: 15pt; font-weight: bold; letter-spacing: 1px;">SEKOLAH TINGGI AGAMA ISLAM (STAI) IMAM SYAFI’I CIANJUR</div>
+                            <div style="font-size: 20pt; font-weight: bold; margin: 2px 0;">جامعة&nbsp;الإمام&nbsp;الشافعي</div>
+                            <div style="font-size: 10pt; margin-top: 2px;">Jl. Sarongge No. 16, RT 01/RW 04, Desa Ciputri, Kec. Pacet, Cianjur, Jawa Barat</div>
+                            <div style="font-size: 10pt;">Telp.: +62 851-1145-0055 | Email: staiis_cianjur@yahoo.com</div>
+                        </div>
+                        
+                        <div style="margin-top: 8px; margin-bottom: 2px; border-bottom: 3px solid black;"></div>
+                        <div style="margin-bottom: 10px; border-bottom: 1px solid black;"></div>
+
+                        <h2 style="text-align: center; font-size: 12pt; font-weight: bold; margin-bottom: 10px;">FORMULIR PEMILIHAN PROGRAM STUDI</h2>
+
+                        <!-- A. DATA DIRI (1 KOLOM) -->
+                        <div style="font-weight: bold; padding-top: 2px; padding-bottom: 2px; border-bottom: 1px solid #000; margin-bottom: 4px; font-size: 11pt;">A. DATA DIRI MAHASISWA</div>
+                        <table style="width: 100%; border-collapse: collapse; font-size: 10.5pt; line-height: 1.15;">
+                            <tr><td style="width: 25%; padding: 2px 0;">Nama Lengkap</td><td style="width: 2%;">:</td><td style="font-weight:bold;">${payloadJSON.namaLengkap}</td></tr>
+                            <tr><td style="padding: 2px 0;">Jenis Kelamin</td><td>:</td><td>${payloadJSON.jenisKelamin}</td></tr>
+                            <tr><td style="padding: 2px 0;">Tempat Lahir</td><td>:</td><td>${payloadJSON.tempatLahir}</td></tr>
+                            <tr><td style="padding: 2px 0;">Tanggal Lahir</td><td>:</td><td>${formatDateIndo(payloadJSON.tglLahir)}</td></tr>
+                            <tr><td style="padding: 2px 0;">NIK</td><td>:</td><td>${payloadJSON.nik}</td></tr>
+                            <tr><td style="padding: 2px 0;">NISN</td><td>:</td><td>${payloadJSON.nisn}</td></tr>
+                            <tr><td style="padding: 2px 0;">Kewarganegaraan</td><td>:</td><td>${payloadJSON.kewarganegaraan}</td></tr>
+                            <tr><td style="padding: 2px 0;">Agama</td><td>:</td><td>Islam</td></tr>
+                            <tr><td style="padding: 2px 0;">Nomor Telepon</td><td>:</td><td>${payloadJSON.noTelepon}</td></tr>
+                            <tr><td style="padding: 2px 0;">Alamat Email</td><td>:</td><td>${payloadJSON.email}</td></tr>
+                            <tr><td style="padding: 2px 0; vertical-align: top;">Alamat Lengkap</td><td style="vertical-align: top;">:</td><td style="line-height: 1.1;">${payloadJSON.alamatLengkap}</td></tr>
+                            <tr><td style="padding: 2px 0;">Penerima KPS</td><td>:</td><td>Tidak</td></tr>
+                        </table>
+
+                        <!-- B. PRODI (1 KOLOM) -->
+                        <div style="font-weight: bold; padding-top: 8px; padding-bottom: 2px; border-bottom: 1px solid #000; margin-bottom: 4px; font-size: 11pt;">B. PEMILIHAN PROGRAM STUDI</div>
+                        <table style="width: 100%; border-collapse: collapse; font-size: 10.5pt; line-height: 1.15;">
+                            <tr><td style="width: 25%; padding: 2px 0;">Program Studi Pilihan</td><td style="width: 2%;">:</td><td style="font-weight: bold;">${payloadJSON.prodiPilihan}</td></tr>
+                            <tr><td style="padding: 2px 0;">Status Masuk</td><td>:</td><td>Mahasiswa Baru</td></tr>
+                            <tr><td style="padding: 2px 0;">Tahun Masuk</td><td>:</td><td>${currentYear}</td></tr>
+                            <tr><td style="padding: 2px 0;">Semester Masuk</td><td>:</td><td>Ganjil</td></tr>
+                            <tr><td style="padding: 2px 0;">Tanggal Masuk</td><td>:</td><td>1 September ${currentYear}</td></tr>
+                        </table>
+
+                        <!-- C. ORANG TUA (2 KOLOM) -->
+                        <div style="font-weight: bold; padding-top: 8px; padding-bottom: 2px; border-bottom: 1px solid #000; margin-bottom: 4px; font-size: 11pt;">C. DATA ORANG TUA</div>
+                        <table style="width: 100%; border-collapse: collapse; font-size: 10.5pt; line-height: 1.15;">
+                            <tr>
+                                <td colspan="3" style="font-weight: bold; font-style: italic; padding-bottom: 3px; width: 50%;">Data Ayah</td>
+                                <td colspan="3" style="font-weight: bold; font-style: italic; padding-bottom: 3px; width: 50%;">Data Ibu</td>
+                            </tr>
+                            <tr>
+                                <td style="width: 18%; padding: 2px 0;">Nama Ayah</td><td style="width: 2%;">:</td><td style="width: 30%;">${payloadJSON.namaAyah}</td>
+                                <td style="width: 18%; padding: 2px 0;">Nama Ibu</td><td style="width: 2%;">:</td><td style="width: 30%;">${payloadJSON.namaIbu}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 2px 0;">NIK Ayah</td><td>:</td><td>${payloadJSON.nikAyah}</td>
+                                <td style="padding: 2px 0;">NIK Ibu</td><td>:</td><td>${payloadJSON.nikIbu}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 2px 0;">Tanggal Lahir</td><td>:</td><td>${formatDateIndo(payloadJSON.tglLahirAyah)}</td>
+                                <td style="padding: 2px 0;">Tanggal Lahir</td><td>:</td><td>${formatDateIndo(payloadJSON.tglLahirIbu)}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 2px 0;">Pendidikan</td><td>:</td><td>${payloadJSON.pendidikanAyah}</td>
+                                <td style="padding: 2px 0;">Pendidikan</td><td>:</td><td>${payloadJSON.pendidikanIbu}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 2px 0;">Pekerjaan</td><td>:</td><td>${payloadJSON.pekerjaanAyah}</td>
+                                <td style="padding: 2px 0;">Pekerjaan</td><td>:</td><td>${payloadJSON.pekerjaanIbu}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 2px 0;">Penghasilan</td><td>:</td><td>${payloadJSON.penghasilanAyah.substring(3)}</td>
+                                <td style="padding: 2px 0;">Penghasilan</td><td>:</td><td>${payloadJSON.penghasilanIbu.substring(3)}</td>
+                            </tr>
+                        </table>
+
+                        <div style="margin-top: 15px; text-align: right; margin-right: 15px; font-size: 11pt;">
+                            <p>Cianjur, ${tglCetak}</p>
+                            <p>Pendaftar,</p>
+                            <br><br>
+                            <p style="font-weight: bold; text-decoration: underline;" id="nama-pendaftar-pdf">${payloadJSON.namaLengkap}</p>
+                        </div>
+                    `;
+
+                    document.getElementById('kertas-target').innerHTML = cetakHTML;
+                    document.title = 'Formulir_Pemilihan_Prodi_' + payloadJSON.namaLengkap.replace(/\s+/g, '_');
+
+                    document.getElementById('web-header').style.display = 'none';
+                    document.getElementById('mainContent').style.display = 'none';
+                    document.getElementById('cetakArea').style.display = 'block';
+                    window.scrollTo(0, 0);
+
+                } else {
+                    showAlert('Gagal: ' + result.message, 'error');
+                    btnSubmit.disabled = false; 
+                    btnSubmit.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Kirim Formulir';
+                }
+            } catch (error) {
+                showAlert('Gagal terhubung ke Database. Periksa koneksi internet Anda.', 'error');
+                btnSubmit.disabled = false; 
+                btnSubmit.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Kirim Formulir';
+            } 
+        });
+
+        // FUNGSI UNTUK MENDOWNLOAD PDF
+        function unduhPDF() {
+            const element = document.getElementById('kertas-target');
+            const nama = document.getElementById('nama-pendaftar-pdf').innerText;
+            const btn = document.getElementById('btnDownloadPdf');
+            
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sedang Mengunduh...';
+            btn.disabled = true;
+
+            window.scrollTo(0, 0);
+
+            const originalMinHeight = element.style.minHeight;
+            element.style.minHeight = 'auto'; 
+
+            const opt = {
+                margin:       0, 
+                filename:     'Formulir_Pemilihan_Prodi_' + nama.replace(/\s+/g, '_') + '.pdf',
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { 
+                    scale: 2, 
+                    useCORS: true,
+                    scrollY: 0
+                },
+                jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+
+            html2pdf().set(opt).from(element).save().then(() => {
+                element.style.minHeight = originalMinHeight;
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            });
+        }
+
+        function showAlert(message, type) {
+            const box = document.getElementById('alertBox');
+            box.className = `p-4 rounded-xl text-sm font-bold transition-all mb-6 flex items-center gap-3 ${type === 'success' ? 'bg-[#f0fdf4] text-[#045844] border border-[#bceadd]' : 'bg-red-50 text-red-700 border border-red-200'}`;
+            box.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-circle-check text-xl' : 'fa-triangle-exclamation text-xl'}"></i> ${message}`;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
