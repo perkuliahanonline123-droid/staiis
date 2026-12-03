@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cetak KHS & Transkrip - Dasbor Premium</title>
+  <meta name="theme-color" content="#064e3b">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Outfit', 'sans-serif'] },
+          colors: { 
+            brand: { 900: '#064e3b', 800: '#065f46', 600: '#059669', 500: '#10b981', 100: '#d1fae5', 50: '#ecfdf5' } 
+          },
+          boxShadow: {
+            'soft': '0 10px 40px -10px rgba(0,0,0,0.05)',
+            'up': '0 -4px 20px rgba(0,0,0,0.05)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body { background-color: #f3f4f6; background-image: radial-gradient(#e5e7eb 1px, transparent 1px); background-size: 20px 20px; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    
+    .glass-panel { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.4); }
+    .animate-slide-up { animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+    .tab-active { background: linear-gradient(135deg, #059669 0%, #047857 100%); color: white; box-shadow: 0 4px 15px rgba(5, 150, 105, 0.3); transform: scale(1.02);}
+    .tab-inactive { color: #94a3b8; background: transparent; }
+    .tab-inactive:hover { color: white; background: rgba(255,255,255,0.1); transform: translateX(5px); }
+
+    .custom-scrollbar::-webkit-scrollbar { width: 4px; height: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #fda4af; }
+
+    /* Toast Notifikasi Pencatatan */
+    #toastKhs {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #064e3b;
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+    }
+    #toastKhs.show { opacity: 1; transform: translateY(0); }
+    #toastKhs.error { background: #dc2626; }
+
+    /* DESAIN CSS KHUSUS CETAK KHS & TRANSKRIP */
+    #cetakArea { display: none; margin-top: 20px; background: #fff; padding: 40px; color: #000; border-radius: 1.5rem; }
+    .judul-dokumen { text-align: center; font-size: 18px; font-weight: bold; margin-bottom: 20px; color: #000; }
+    
+    .info-table-container { padding-bottom: 5px; margin-bottom: 15px; }
+    .info-table { width: 100%; border-collapse: collapse; font-size: 14px; font-weight: bold; }
+    .info-table td { padding: 4px 8px; vertical-align: top; border: none; }
+    .info-table td:nth-child(2), .info-table td:nth-child(5) { width: 10px; }
+    .label-nowrap { white-space: nowrap; }
+
+    .data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .data-table th, .data-table td { border: 1px solid #000; padding: 6px 8px; }
+    .data-table th { background-color: #8c8c8c !important; color: #000 !important; font-weight: bold; text-align: center; vertical-align: middle; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .data-table tbody td { color: #000; }
+    
+    @media print {
+        body, html { background: #fff !important; padding: 0 !important; margin: 0 !important; height: auto !important; overflow: visible !important; }
+        
+        /* SEMBUNYIKAN SEMUA ELEMEN DASHBOARD SAAT PRINT */
+        aside, header, nav, .md\:hidden, #khs-controls, #status-msg-khs, #printBtn, #toastKhs, footer { display: none !important; }
+        
+        main { display: block !important; padding: 0 !important; overflow: visible !important; height: auto !important; }
+        
+        #cetakArea { display: block !important; margin: 0 !important; padding: 0 !important; border-radius: 0 !important; box-shadow: none !important; border: none !important; width: 100% !important; max-width: none !important;}
+        
+        thead { display: table-row-group; }
+    }
+  </style>
+</head>
+<body class="flex h-screen overflow-hidden text-slate-800 font-sans">
+
+  <!-- SIDEBAR DESKTOP -->
+  <aside class="w-72 bg-gradient-to-br from-brand-900 via-brand-800 to-emerald-900 text-white flex flex-col shadow-2xl z-30 hidden md:flex shrink-0 relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full blur-2xl transform translate-x-10 -translate-y-10"></div>
+    <div class="absolute bottom-0 left-0 w-40 h-40 bg-brand-500/10 rounded-full blur-3xl transform -translate-x-10 translate-y-10"></div>
+
+    <div class="flex items-center gap-4 p-8 border-b border-white/10 relative z-10 group cursor-default">
+      <div class="relative flex-shrink-0">
+        <div class="absolute inset-0 bg-white/20 rounded-full blur-md opacity-40 group-hover:opacity-80 transition duration-500 animate-pulse"></div>
+        <img src="https://i.ibb.co.com/fGv3qQ11/logo-staiis.webp" alt="Logo STAIIS" class="w-14 h-14 relative object-contain drop-shadow-[0_0_10px_rgba(255,255,255,0.4)] transform transition-all duration-300 group-hover:scale-110 group-hover:-rotate-3">
+      </div>
+      <div class="text-left flex flex-col justify-center">
+        <h1 class="font-black text-[26px] tracking-tight leading-none text-transparent bg-clip-text bg-gradient-to-b from-white to-emerald-100 drop-shadow-md">AKADEMIK</h1>
+        <div class="flex items-center gap-1.5 mt-1.5">
+          <div class="relative flex h-1.5 w-1.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-400"></span>
+          </div>
+          <p class="text-[9.5px] text-brand-100 font-black tracking-[0.25em] uppercase opacity-90 drop-shadow-sm">STAIIS CIANJUR</p>
+        </div>
+      </div>
+    </div>
+    
+    <nav class="flex-1 p-6 space-y-4 relative z-10 mt-2 overflow-y-auto">
+      <a href="jurnal.html" class="w-full text-left px-5 py-4 rounded-2xl font-bold tab-inactive transition-all duration-300 flex items-center gap-4 group">
+        <div class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-white/20 transition-all"><i class="fas fa-layer-group text-sm"></i></div>
+        Riwayat Jurnal
+      </a>
+      <a href="presensi.html" class="w-full text-left px-5 py-4 rounded-2xl font-bold tab-inactive transition-all duration-300 flex items-center gap-4 group">
+        <div class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-white/20 transition-all"><i class="fas fa-user-shield text-sm"></i></div>
+        Presensi Mahasiswa
+      </a>
+      <a href="evaluasi.html" class="w-full text-left px-5 py-4 rounded-2xl font-bold tab-inactive transition-all duration-300 flex items-center gap-4 group">
+        <div class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-white/20 transition-all"><i class="fas fa-user-times text-sm"></i></div>
+        Evaluasi Akademik
+      </a>
+      <!-- MENU AKTIF -->
+      <a href="khs.html" class="w-full text-left px-5 py-4 rounded-2xl font-bold tab-active transition-all duration-300 flex items-center gap-4">
+        <div class="w-8 h-8 rounded-lg bg-white/20 flex items-center justify-center backdrop-blur-sm"><i class="fas fa-graduation-cap text-white text-sm"></i></div>
+        Hasil Studi
+      </a>
+    </nav>
+  </aside>
+
+  <main class="flex-1 flex flex-col h-screen overflow-y-auto relative pb-24 md:pb-0 print:h-auto print:overflow-visible">
+    
+    <header class="glass-panel px-6 md:px-10 py-5 md:py-6 flex flex-col xl:flex-row justify-between items-start xl:items-center sticky top-0 z-20 shadow-sm gap-4">
+      <div>
+        <h2 class="text-xl md:text-2xl font-black text-slate-800 tracking-tight">Cetak KHS & Transkrip</h2>
+        <p class="text-xs md:text-sm font-medium text-slate-500 mt-0.5">Sistem Pencetakan Hasil Studi Mahasiswa</p>
+      </div>
+      
+      <div class="flex flex-col gap-3 w-full xl:w-auto items-start xl:items-end">
+        <div class="hidden lg:flex text-sm font-bold text-brand-800 bg-brand-50 px-5 py-2.5 rounded-full border border-brand-100 items-center gap-3 shadow-sm shrink-0 w-fit">
+          <div class="w-2 h-2 rounded-full bg-brand-500 animate-ping absolute"></div>
+          <div class="w-2 h-2 rounded-full bg-brand-500 relative"></div>
+          <span id="realtimeClock" class="tracking-wide">Memuat waktu...</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="p-4 md:p-8 lg:p-10 w-full max-w-7xl mx-auto print:p-0 print:max-w-none">
+
+      <!-- ==============================================
+           KONTEN UTAMA KHS 
+           ============================================== -->
+      <div id="tab-khs" class="space-y-6 animate-slide-up">
+          
+          <div id="khs-controls" class="bg-white p-4 md:p-6 rounded-[1.5rem] shadow-soft border border-slate-100 flex flex-col md:flex-row gap-4 items-center justify-between">
+              
+              <div class="flex-1 w-full relative z-50">
+                  <div class="bg-slate-50 p-2 rounded-xl border border-slate-200 flex items-center gap-3 focus-within:ring-2 focus-within:ring-brand-500/30 focus-within:border-brand-400 transition-all">
+                      <div class="w-10 h-10 rounded-lg bg-white flex items-center justify-center text-slate-400 shrink-0 shadow-sm">
+                          <i class="fas fa-search text-base"></i>
+                      </div>
+                      <input type="text" id="searchKHSInput" placeholder="Ketik Nama Mahasiswa (min. 3 huruf)" autocomplete="off" oninput="handleInputKHS(event)" onkeypress="handleEnterKHS(event)" class="w-full bg-transparent outline-none font-bold text-slate-700 placeholder-slate-400 text-sm md:text-base">
+                  </div>
+                  <!-- CUSTOM DROPDOWN -->
+                  <div id="customDropdownKHS" class="absolute left-0 right-0 top-full mt-2 bg-white rounded-xl shadow-[0_10px_25px_-5px_rgba(0,0,0,0.1),0_8px_10px_-6px_rgba(0,0,0,0.1)] border border-slate-100 max-h-[300px] overflow-y-auto hidden custom-scrollbar">
+                  </div>
+              </div>
+
+              <select id="jenisCetak" onchange="if(document.getElementById('searchKHSInput').value.trim() !== '') cariKHS()" class="w-full md:w-auto bg-white px-5 py-3.5 rounded-xl border-2 border-brand-600 font-bold text-slate-700 outline-none focus:ring-2 focus:ring-brand-500/50 shadow-sm cursor-pointer text-sm hover:bg-slate-50 transition-all appearance-none md:min-w-[280px]">
+                  <option value="all">Transkrip Nilai (Semua Semester)</option>
+                  <option value="1">KHS Semester 1</option>
+                  <option value="2">KHS Semester 2</option>
+                  <option value="3">KHS Semester 3</option>
+                  <option value="4">KHS Semester 4</option>
+                  <option value="5">KHS Semester 5</option>
+                  <option value="6">KHS Semester 6</option>
+                  <option value="7">KHS Semester 7</option>
+                  <option value="8">KHS Semester 8</option>
+              </select>
+          </div>
+          
+          <div id="status-msg-khs" class="text-center font-bold text-e67e22 hidden bg-amber-50 text-amber-600 p-4 rounded-xl border border-amber-200"></div>
+
+          <!-- AREA YANG AKAN DICETAK -->
+          <div id="cetakArea" class="shadow-soft border border-slate-100 relative z-10">
+              
+              <div id="kopSurat">
+                  <div style="text-align: center; line-height: 1.15;">
+                      <div style="font-size: 14px; font-weight: bold; letter-spacing: 1px;">PUSAT ILMU KEISLAMAN INTERNASIONAL</div>
+                      <div style="font-size: 18px; font-weight: bold; letter-spacing: 1px;">SEKOLAH TINGGI AGAMA ISLAM (STAI) IMAM SYAFI’I CIANJUR</div>
+                      <div style="font-size: 20px; font-weight: bold; margin: 3px 0;">جامعة&nbsp;الإمام&nbsp;الشافعي</div>
+                      <div style="font-size: 12px; margin-top: 4px;">Jl. Sarongge No. 16, RT 01/RW 04, Desa Ciputri, Kec. Pacet, Cianjur, Jawa Barat</div>
+                      <div style="font-size: 12px;">Telp.: +62 851-1145-0055 | Email: staiis_cianjur@yahoo.com</div>
+                  </div>
+                  <div style="margin-top: 10px; margin-bottom: 2px; border-bottom: 3px solid black;"></div>
+                  <div style="margin-bottom: 15px; border-bottom: 1px solid black;"></div>
+              </div>
+
+              <div class="judul-dokumen" id="judulDokumen">KARTU HASIL STUDI (KHS)</div>
+
+              <div class="info-table-container">
+                  <table class="info-table">
+                      <tr>
+                          <td class="label-nowrap" style="width: 15%;">Nama Mahasiswa</td>
+                          <td style="width: 1%;">:</td>
+                          <td id="lblNama" style="width: 44%;"></td>
+                          
+                          <td class="label-nowrap" style="width: 15%;" id="lblNIMLabel">NIM</td>
+                          <td style="width: 1%;">:</td>
+                          <td id="lblNIM" class="label-nowrap" style="width: 24%;">-</td>
+                      </tr>
+                      <tr>
+                          <td class="label-nowrap">Program Studi</td>
+                          <td>:</td>
+                          <td id="lblProdi"></td>
+                          
+                          <td class="label-nowrap" id="lblSemesterLabel">Semester</td>
+                          <td>:</td>
+                          <td id="lblSemester" class="label-nowrap"></td>
+                      </tr>
+                  </table>
+              </div>
+
+              <table class="data-table" id="khsTable">
+                  <thead>
+                      <tr>
+                          <th rowspan="2" style="width: 4%;">No</th>
+                          <th rowspan="2" style="width: 12%;">Kode MK</th>
+                          <th rowspan="2" style="width: 34%;">Nama MK</th>
+                          <th rowspan="2" style="width: 8%;">Bobot MK<br>(sks)</th>
+                          <th colspan="3">Nilai</th>
+                          <th rowspan="2" style="width: 10%;">sks *<br>Indeks</th>
+                      </tr>
+                      <tr>
+                          <th style="width: 10%;">Angka</th>
+                          <th style="width: 8%;">Huruf</th>
+                          <th style="width: 8%;">Indeks</th>
+                      </tr>
+                  </thead>
+                  <tbody id="khsBody"></tbody>
+              </table>
+          </div>
+
+          <button class="w-full bg-brand-600 hover:bg-brand-500 text-white py-4 rounded-xl font-bold text-lg transition-all shadow-md flex items-center justify-center gap-3 disabled:opacity-70 disabled:cursor-wait" id="printBtn" onclick="handlePrintKHS()" style="display: none;">
+              <i class="fas fa-print"></i> <span id="printBtnLabel">Cetak Dokumen (PDF / Printer)</span>
+          </button>
+      </div>
+
+    </div>
+
+    <footer class="w-full text-center py-6 mt-auto border-t border-slate-200/50 text-slate-400 font-medium text-xs tracking-wide">
+      &copy; 2026 Dasbor Akademik
+    </footer>
+    
+  </main>
+
+  <!-- NAVIGASI BOTTOM (HP) -->
+  <div class="md:hidden fixed bottom-0 left-0 w-full bg-white/95 backdrop-blur-lg border-t border-slate-200/60 flex justify-around items-center pt-3 pb-4 px-2 z-50 shadow-up rounded-t-3xl">
+    <a href="jurnal.html" class="flex flex-col items-center gap-1 w-1/4 text-slate-400 hover:text-emerald-500 transition-all duration-300">
+      <div class="w-10 h-10 rounded-full flex items-center justify-center"><i class="fas fa-layer-group text-lg"></i></div>
+      <span class="text-[9px] font-black tracking-widest uppercase">Jurnal</span>
+    </a>
+    <a href="presensi.html" class="flex flex-col items-center gap-1 w-1/4 text-slate-400 hover:text-emerald-500 transition-all duration-300">
+      <div class="w-10 h-10 rounded-full flex items-center justify-center"><i class="fas fa-user-shield text-lg"></i></div>
+      <span class="text-[9px] font-black tracking-widest uppercase">Presensi</span>
+    </a>
+    <a href="evaluasi.html" class="flex flex-col items-center gap-1 w-1/4 text-slate-400 hover:text-emerald-500 transition-all duration-300">
+      <div class="w-10 h-10 rounded-full flex items-center justify-center"><i class="fas fa-user-times text-lg"></i></div>
+      <span class="text-[9px] font-black tracking-widest uppercase">Evaluasi</span>
+    </a>
+    <!-- MENU AKTIF -->
+    <a href="khs.html" class="flex flex-col items-center gap-1 w-1/4 text-emerald-600 transform scale-110 transition-all duration-300">
+      <div class="bg-emerald-50 w-10 h-10 rounded-full flex items-center justify-center text-emerald-600 shadow-sm"><i class="fas fa-graduation-cap text-lg"></i></div>
+      <span class="text-[9px] font-black tracking-widest uppercase">KHS</span>
+    </a>
+  </div>
+
+  <div id="toastKhs"></div>
+
+  <script>
+    // ==========================================
+    // VARIABEL GLOBAL KHS
+    // ==========================================
+    const SCRIPT_URL_KHS = 'https://script.google.com/macros/s/AKfycbxlS2O6Z0hEzUCYVnIyuZHg-v_bV12pRKF2mG-ujQE1TDEJeSmph5mnCqIX6bAS7rls0Q/exec'; 
+    let khsGlobalData = null;
+    let khsAllNames = [];
+    let currentKhsRecord = null;
+    let isLoggingKHS = false;
+    let toastKhsTimer = null;
+
+    function showToastKhs(msg, isError = false) {
+      const el = document.getElementById('toastKhs');
+      if (!el) return;
+      el.textContent = msg;
+      el.className = isError ? 'show error' : 'show';
+      clearTimeout(toastKhsTimer);
+      toastKhsTimer = setTimeout(() => {
+        el.classList.remove('show');
+      }, 3500);
+    }
+
+    function updateJam() {
+      try {
+        const now = new Date();
+        const hari = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+        const bulan = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+        const el = document.getElementById("realtimeClock");
+        if(el) {
+          el.innerText = hari[now.getDay()] + ", " + now.getDate() + " " + bulan[now.getMonth()] + " " + now.getFullYear() + " • " + now.getHours().toString().padStart(2, '0') + ":" + now.getMinutes().toString().padStart(2, '0') + " WIB";
+        }
+      } catch(e){}
+    }
+    setInterval(updateJam, 1000);
+
+    window.onload = async function() {
+      updateJam();
+      initDataKHS();
+    };
+
+    // --- FUNGSI SPESIFIK KHS ---
+    function normalizeMKKHS(text) {
+        if (!text) return "";
+        return text.toString().toLowerCase().replace(/[^a-z0-9]/g, '');
+    }
+
+    function isColumnExcludedKHS(colName) {
+        const norm = colName.toString().toLowerCase().replace(/\s+/g, '');
+        if (norm.includes('semester')) return true; 
+        const excludeList = ['ta', 'namamahasiswa', 'nim'];
+        return excludeList.includes(norm);
+    }
+
+    function konversiNilaiKHS(nilai) {
+        let huruf = 'E', bobot = 0.00;
+        if (nilai >= 85.00) { huruf = 'A'; bobot = 4.00; } 
+        else if (nilai >= 80.00) { huruf = 'A-'; bobot = 3.75; } 
+        else if (nilai >= 70.00) { huruf = 'B+'; bobot = 3.50; } 
+        else if (nilai >= 65.00) { huruf = 'B'; bobot = 3.25; } 
+        else if (nilai >= 60.00) { huruf = 'B-'; bobot = 3.00; } 
+        else if (nilai >= 55.00) { huruf = 'C+'; bobot = 2.75; } 
+        else if (nilai >= 50.00) { huruf = 'C'; bobot = 2.50; } 
+        else if (nilai >= 45.00) { huruf = 'C-'; bobot = 2.25; } 
+        else if (nilai >= 40.00) { huruf = 'D'; bobot = 2.00; } 
+        else { huruf = 'E'; bobot = 0.00; }
+        return { huruf, bobot };
+    }
+
+    function formatKomaKHS(num) {
+        return num.toString().replace('.', ',');
+    }
+
+    function handleEnterKHS(e) {
+        if (e.key === 'Enter') cariKHS();
+    }
+
+    function setStatusKHS(msg, type = 'normal') {
+        const statusEl = document.getElementById('status-msg-khs');
+        if(msg === "") {
+            statusEl.style.display = "none";
+            statusEl.innerHTML = ""; 
+        } else {
+            statusEl.innerHTML = msg; 
+            
+            // Logika CSS Khusus untuk desain pop-up "Ditolak"
+            if (type === 'ditolak') {
+                statusEl.className = 'w-full bg-red-50 border border-red-100 rounded-3xl mt-12 mb-6 pt-10 pb-8 px-4 md:px-8 relative shadow-sm text-center';
+            } 
+            // Logika error standar
+            else if (type === 'error') {
+                statusEl.className = 'text-center font-bold p-4 rounded-xl border mb-6 bg-red-50 text-red-600 border-red-200';
+            } 
+            // Logika peringatan normal
+            else {
+                statusEl.className = 'text-center font-bold p-4 rounded-xl border mb-6 bg-amber-50 text-amber-600 border-amber-200';
+            }
+            
+            statusEl.style.display = "block";
+        }
+    }
+
+    // Custom Dropdown Suggestion KHS
+    function handleInputKHS(e) {
+        const val = e.target.value.trim().toLowerCase();
+        const dropdown = document.getElementById('customDropdownKHS');
+        dropdown.innerHTML = '';
+
+        if (val.length >= 3) {
+            const filteredNames = khsAllNames.filter(name => name.toLowerCase().includes(val));
+            
+            if (filteredNames.length > 0) {
+                filteredNames.forEach(name => {
+                    const div = document.createElement('div');
+                    div.className = 'px-5 py-3 hover:bg-brand-50 hover:text-brand-700 cursor-pointer transition-colors border-b border-slate-50 last:border-0 font-semibold text-slate-600 text-sm flex items-center gap-3';
+                    
+                    const regex = new RegExp(`(${val})`, "gi");
+                    const highlightedName = name.replace(regex, "<span class='text-brand-600 font-black'>$1</span>");
+                    
+                    div.innerHTML = `<i class="fas fa-user-graduate text-slate-300"></i> <span>${highlightedName}</span>`;
+                    
+                    div.onclick = function() {
+                        document.getElementById('searchKHSInput').value = name;
+                        dropdown.classList.add('hidden');
+                        cariKHS();
+                    };
+                    dropdown.appendChild(div);
+                });
+                dropdown.classList.remove('hidden');
+            } else {
+                const div = document.createElement('div');
+                div.className = 'px-5 py-4 text-slate-400 italic text-sm text-center';
+                div.innerHTML = '<i class="fas fa-search-minus mb-2 block text-2xl opacity-50"></i>Nama tidak ditemukan di database';
+                dropdown.appendChild(div);
+                dropdown.classList.remove('hidden');
+            }
+        } else {
+            dropdown.classList.add('hidden');
+        }
+    }
+
+    document.addEventListener('click', function(event) {
+        const searchBox = document.getElementById('searchKHSInput');
+        const dropdown = document.getElementById('customDropdownKHS');
+        if (searchBox && dropdown && !searchBox.contains(event.target) && !dropdown.contains(event.target)) {
+            dropdown.classList.add('hidden');
+        }
+    });
+
+    function populateDatalistKHS() {
+        if (!khsGlobalData) return;
+        const names = new Set();
+        
+        for (const sheetName in khsGlobalData) {
+            const nameUpper = sheetName.toUpperCase();
+            if (nameUpper.includes('REKAP')) continue;
+            if (nameUpper.includes('ASH') || nameUpper.includes('PBA') || nameUpper.includes('NIM') || nameUpper.includes('MAHASISWA')) {
+                khsGlobalData[sheetName].forEach(row => {
+                    const namaKey = Object.keys(row).find(k => k.toLowerCase().includes('nama mahasiswa'));
+                    if (namaKey && row[namaKey] && row[namaKey].toString().trim() !== '') {
+                        names.add(row[namaKey].toString().trim());
+                    }
+                });
+            }
+        }
+        khsAllNames = Array.from(names).sort();
+    }
+
+    async function initDataKHS() {
+        if (!SCRIPT_URL_KHS) return false;
+    
+        try {
+            setStatusKHS("Sedang menyinkronkan data mahasiswa...");
+            
+            // Cache Buster: Tambahkan timestamp unik di ujung URL agar Google Apps Script selalu memberikan data terbaru
+            const noCacheUrl = SCRIPT_URL_KHS + (SCRIPT_URL_KHS.includes('?') ? '&' : '?') + 't=' + Date.now();
+            const response = await fetch(noCacheUrl);
+            
+            if (!response.ok) throw new Error("Gagal terhubung ke server");
+            
+            const json = await response.json();
+            if (json.status !== "success" || !json.data) throw new Error("Format data tidak valid.");
+    
+            khsGlobalData = json.data;
+            
+            populateDatalistKHS();
+            setStatusKHS("");
+            return true;
+        } catch (error) {
+            console.log("Gagal muat KHS: ", error);
+            setStatusKHS("Gagal terhubung ke database. Coba lagi.", "error");
+            return false;
+        }
+    }
+
+    async function cariKHS() {
+        document.getElementById('customDropdownKHS').classList.add('hidden');
+        currentKhsRecord = null;
+
+        const namaInput = document.getElementById('searchKHSInput').value.trim().toLowerCase();
+        const jenisCetak = document.getElementById('jenisCetak').value;
+
+        if (!namaInput) return;
+
+        if (!khsGlobalData) {
+            setStatusKHS("Sedang menyiapkan data...");
+            const isReady = await initDataKHS();
+            if (!isReady) { setStatusKHS("Gagal menyiapkan database.", "error"); return;}
+        }
+        
+        let dataASH = [], dataPBA = [], dataKurikulum = [], dataGagal = [], dataNIM = []; 
+        
+        for (const sheetName in khsGlobalData) {
+            const nameUpper = sheetName.toUpperCase();
+            if (nameUpper.includes('REKAP')) continue;
+            if (nameUpper.includes('ASH')) dataASH = khsGlobalData[sheetName];
+            if (nameUpper.includes('PBA')) dataPBA = khsGlobalData[sheetName];
+            if (nameUpper.includes('KURIKULUM')) dataKurikulum = khsGlobalData[sheetName];
+            if (nameUpper.includes('GAGAL')) dataGagal = khsGlobalData[sheetName]; 
+            if (nameUpper.includes('NIM') || nameUpper.includes('MAHASISWA')) dataNIM = khsGlobalData[sheetName]; 
+        }
+
+        // =======================================================
+        // CEK STATUS GAGAL / KELUAR DI SHEET "Mahasiswa GAGAL"
+        // =======================================================
+        const getSafeVal = (rowObj, keyword) => {
+            const key = Object.keys(rowObj).find(k => k.trim().toLowerCase() === keyword.toLowerCase());
+            return key && rowObj[key] ? rowObj[key].toString().trim() : "";
+        };
+
+        // Filter semua baris untuk mencari mahasiswa dengan status GAGAL atau KELUAR
+        const rowsGagal = dataGagal.filter(row => {
+            const nama = getSafeVal(row, 'mahasiswa').toLowerCase();
+            const status = getSafeVal(row, 'status').toUpperCase();
+            return nama === namaInput && (status === 'GAGAL' || status === 'KELUAR');
+        });
+
+        if (rowsGagal.length > 0) {
+            let mkYangGagal = rowsGagal.map(row => {
+                return getSafeVal(row, 'mata kuliah') || "Tidak diketahui";
+            });
+            
+            let jumlahMK = mkYangGagal.length;
+            const namaAsli = getSafeVal(rowsGagal[0], 'mahasiswa'); 
+            
+            let listMKHTML = mkYangGagal.map((mk, index) => 
+                `<div class="flex items-start gap-3 py-2.5 border-b border-dashed border-red-200/60 last:border-0 w-full">
+                    <div class="w-6 h-6 rounded-md bg-red-400 text-white flex items-center justify-center text-xs font-bold shrink-0 shadow-sm mt-0.5">
+                        ${index + 1}
+                    </div>
+                    <div class="font-medium text-slate-700 text-sm flex-1 text-left leading-snug break-words">
+                        ${mk}
+                    </div>
+                </div>`
+            ).join('');
+
+            let errorMsg = `
+                <div class="w-14 h-14 bg-red-600 text-white rounded-full flex items-center justify-center text-2xl shadow-lg border-[5px] border-red-50 absolute -top-7 left-1/2 transform -translate-x-1/2 z-10">
+                    <i class="fas fa-times"></i>
+                </div>
+                
+                <div class="pt-6 pb-2 text-center">
+                    <h2 class="text-[28px] font-black text-red-600 mb-2 tracking-tight">AKSES DITOLAK!</h2>
+                    <p class="text-slate-600 text-[15px] font-medium leading-relaxed max-w-2xl mx-auto">
+                        Mahasiswa atas nama <b class="text-red-700">'${namaAsli}'</b> belum dapat mencetak dokumen<br class="hidden md:block">
+                        karena masih terdapat <b class="text-red-600">mata kuliah yang belum lulus</b>.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-red-100 max-w-4xl mx-auto my-6 overflow-hidden flex flex-col md:flex-row">
+                    <div class="md:w-1/3 p-6 flex flex-col items-center justify-center relative md:border-r border-dashed border-red-200 bg-red-50/30">
+                        <div class="flex items-center gap-3 mb-4 w-full justify-center">
+                            <div class="w-10 h-10 rounded-full bg-red-100 text-red-500 flex items-center justify-center text-lg shrink-0">
+                                <i class="fas fa-file-contract"></i>
+                            </div>
+                            <div class="text-left">
+                                <div class="text-[11px] text-slate-500 font-bold uppercase tracking-wider">Jumlah Mata Kuliah</div>
+                                <div class="text-[15px] font-black text-red-600 leading-tight">Belum Lulus</div>
+                            </div>
+                        </div>
+                        
+                        <div class="text-[4rem] font-black text-red-700 leading-none drop-shadow-sm">${jumlahMK}</div>
+                        <div class="bg-red-600 text-white text-xs font-bold px-4 py-1.5 rounded-full mt-2 shadow-sm">mata kuliah</div>
+                    </div>
+                    
+                    <div class="md:w-2/3 p-6 bg-white text-left">
+                        <div class="flex items-center gap-2.5 mb-4 pb-3 border-b border-red-100">
+                            <div class="w-6 h-6 rounded-full bg-red-600 text-white flex items-center justify-center text-[10px] shrink-0">
+                                <i class="fas fa-exclamation"></i>
+                            </div>
+                            <div class="font-bold text-red-600 text-[15px]">Mata Kuliah yang Belum Lulus</div>
+                        </div>
+                        
+                        <div class="flex flex-col">
+                            ${listMKHTML}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col items-center justify-center bg-gradient-to-b from-transparent to-red-50/50 pb-4 pt-2 rounded-b-3xl">
+                    <div class="flex items-start md:items-center gap-3 max-w-2xl text-left md:text-center text-[13px] text-slate-600 mb-5 font-medium px-4">
+                        <i class="fas fa-info-circle text-red-500 text-lg mt-0.5 md:mt-0"></i>
+                        <p>Dokumen baru dapat dicetak setelah seluruh mata kuliah dinyatakan <b class="text-red-600">LULUS</b>.<br class="hidden md:block"> Silakan ajukan perbaikan nilai melalui tombol di bawah ini.</p>
+                    </div>
+
+                    <a href="https://akademikstaiis.vercel.app/perbaikannilai.html" target="_blank" class="bg-[#b91c1c] hover:bg-red-800 text-white px-8 py-3 rounded-xl font-bold transition-all duration-300 shadow-[0_4px_14px_0_rgba(185,28,28,0.39)] hover:shadow-[0_6px_20px_rgba(185,28,28,0.23)] hover:-translate-y-0.5 flex items-center gap-2.5 text-[15px]">
+                        <i class="fas fa-edit"></i> Ajukan Perbaikan Nilai
+                    </a>
+                </div>
+            `;
+
+            setStatusKHS(errorMsg, "ditolak");
+            document.getElementById('cetakArea').style.display = 'none';
+            document.getElementById('printBtn').style.display = 'none';
+            return; 
+        }
+        // =======================================================
+        // AKHIR CEK STATUS GAGAL / KELUAR
+        // =======================================================
+      
+        const semuaNilai = [...dataASH, ...dataPBA];
+        
+        const mhsRows = semuaNilai.filter(row => {
+            const nmKey = Object.keys(row).find(k => k.toLowerCase().includes('nama mahasiswa'));
+            return nmKey && row[nmKey] && row[nmKey].toString().trim().toLowerCase() === namaInput;
+        });
+
+        if (mhsRows.length === 0) {
+            setStatusKHS(`❌ Mahasiswa bernama '${document.getElementById('searchKHSInput').value}' tidak ditemukan.`, "error");
+            document.getElementById('cetakArea').style.display = 'none';
+            document.getElementById('printBtn').style.display = 'none';
+            return;
+        }
+
+        let mhsData = {};
+        mhsRows.forEach(row => {
+            for (const [key, value] of Object.entries(row)) {
+                if (value !== null && value !== undefined && value !== '') {
+                    mhsData[key] = value;
+                }
+            }
+        });
+
+        let nimMhs = "-";
+
+        // Cari NIM di seluruh sheet kecuali sheet Rekap
+        for (const sheetName in khsGlobalData) {
+            if (sheetName.toUpperCase().includes('REKAP')) continue;
+            const sheetData = khsGlobalData[sheetName];
+            if (!Array.isArray(sheetData)) continue;
+        
+            for (let i = 0; i < sheetData.length; i++) {
+                const row = sheetData[i];
+                const rowStr = JSON.stringify(row).toLowerCase();
+                
+                if (rowStr.includes(namaInput)) {
+                    for (const key in row) {
+                        if (key.toLowerCase().includes('nim') && row[key]) {
+                            nimMhs = row[key].toString().trim();
+                            break;
+                        }
+                    }
+                    
+                    if (nimMhs === "-" || nimMhs === "") {
+                        const match = rowStr.match(/\b\d{8,12}\b/);
+                        if (match) {
+                            nimMhs = match[0];
+                        }
+                    }
+                }
+                if (nimMhs !== "-") break;
+            }
+            if (nimMhs !== "-") break;
+        }
+
+        setStatusKHS(""); 
+        document.getElementById('kopSurat').style.display = 'block';
+
+        let labelIndeksText = '';
+
+        if (jenisCetak === 'all') {
+            document.getElementById('judulDokumen').innerText = 'TRANSKRIP NILAI AKADEMIK';
+            document.getElementById('lblNIMLabel').innerText = 'NIM';
+            document.getElementById('lblNIM').innerText = nimMhs;
+            document.getElementById('lblSemesterLabel').innerText = 'Program Pendidikan';
+            document.getElementById('lblSemester').innerText = 'Strata - 1 (S1)';
+            labelIndeksText = 'IPK ( Indeks Prestasi Kumulatif )';
+        } else {
+            document.getElementById('judulDokumen').innerText = 'KARTU HASIL STUDI (KHS)';
+            document.getElementById('lblNIMLabel').innerText = 'NIM';
+            document.getElementById('lblNIM').innerText = nimMhs;
+            document.getElementById('lblSemesterLabel').innerText = 'Semester';
+            document.getElementById('lblSemester').innerText = jenisCetak;
+            labelIndeksText = 'IPS ( Indeks Prestasi Semester )';
+        }
+
+        document.getElementById('cetakArea').style.display = 'block';
+        
+        const theNameKey = Object.keys(mhsData).find(k => k.toLowerCase().includes('nama mahasiswa'));
+        const namaMahasiswaFinal = (mhsData[theNameKey] || document.getElementById('searchKHSInput').value).toString().trim();
+        document.getElementById('lblNama').innerText = namaMahasiswaFinal;
+        
+        const isASH = dataASH.find(row => {
+            const nKey = Object.keys(row).find(k => k.toLowerCase().includes('nama mahasiswa'));
+            return nKey && row[nKey] && row[nKey].toString().trim().toLowerCase() === namaInput;
+        });
+        const prodiFinal = isASH ? 'Ahwal Al-Syakhshiyyah (ASH)' : 'Pendidikan Bahasa Arab (PBA)';
+        document.getElementById('lblProdi').innerText = prodiFinal;
+
+        const tbody = document.getElementById('khsBody');
+        tbody.innerHTML = '';
+        document.getElementById('printBtn').style.display = 'flex';
+
+        let no = 1;
+        let totalSKS = 0;
+        let totalMutu = 0;
+
+        for (const [mkName, mkValue] of Object.entries(mhsData)) {
+            if (!isColumnExcludedKHS(mkName) && mkValue !== null && mkValue !== '' && !isNaN(parseFloat(mkValue))) {
+                
+                const nilaiValid = parseFloat(mkValue);
+                const normKey = normalizeMKKHS(mkName); 
+                
+                let sks = 2; 
+                let semesterMK = "0"; 
+                let kodeMK = "-";
+                
+                if (dataKurikulum.length > 0) {
+                    const matchMK = dataKurikulum.find(k => k['Mata Kuliah'] && normalizeMKKHS(k['Mata Kuliah']) === normKey);
+                    if (matchMK) {
+                        if (matchMK['SKS']) sks = parseInt(matchMK['SKS']);
+                        if (matchMK['Semester']) semesterMK = matchMK['Semester'].toString();
+                        if (matchMK['Kode MK']) kodeMK = matchMK['Kode MK'];
+                    }
+                }
+
+                if (jenisCetak !== 'all' && semesterMK !== jenisCetak) continue; 
+
+                const { huruf, bobot } = konversiNilaiKHS(nilaiValid);
+                const mutu = sks * bobot;
+
+                totalSKS += sks;
+                totalMutu += mutu;
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td style="text-align: center;">${no++}</td>
+                    <td style="text-align: center;">${kodeMK}</td>
+                    <td>${mkName.trim()}</td>
+                    <td style="text-align: center;">${formatKomaKHS(sks.toFixed(2))}</td>
+                    <td style="text-align: center;">${formatKomaKHS(nilaiValid.toFixed(1))}</td>
+                    <td style="text-align: center; font-weight:bold; color: ${huruf === 'E' || huruf === 'D' ? 'red' : 'black'};">${huruf}</td>
+                    <td style="text-align: center;">${formatKomaKHS(bobot.toFixed(2))}</td>
+                    <td style="text-align: center;">${formatKomaKHS(mutu.toFixed(2))}</td>
+                `;
+                tbody.appendChild(tr);
+            }
+        }
+
+        if (no === 1) {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `<td colspan="8" style="text-align: center; font-style: italic; color: #7f8c8d; padding: 20px;">Data nilai untuk semester ini belum diinput.</td>`;
+            tbody.appendChild(tr);
+        }
+
+        const ips = totalSKS > 0 ? (totalMutu / totalSKS).toFixed(2) : '0.00';
+        
+        tbody.innerHTML += `
+            <tr style="font-weight: bold; border-top: 2px solid #000;">
+                <td colspan="3" style="text-align: right; border-right: none;">Jumlah</td>
+                <td style="text-align: center; border-left: none;">${formatKomaKHS(totalSKS.toFixed(2))}</td>
+                <td colspan="3" style="border-right: none;"></td>
+                <td style="text-align: center; border-left: none;">${formatKomaKHS(totalMutu.toFixed(2))}</td>
+            </tr>
+            <tr style="font-weight: bold;">
+                <td colspan="7" style="text-align: right; border-right: none;">${labelIndeksText}</td>
+                <td style="text-align: center; border-left: none;">${formatKomaKHS(ips)}</td>
+            </tr>
+        `;
+
+        // Simpan data mahasiswa aktif untuk dicatat saat tombol cetak diklik
+        currentKhsRecord = {
+            nama: namaMahasiswaFinal,
+            nim: nimMhs || '-',
+            prodi: prodiFinal,
+            jenisCetak: jenisCetak,
+            totalSKS: totalSKS,
+            indeks: formatKomaKHS(ips)
+        };
+    }
+
+    // ==========================================
+    // PENCATATAN KE SHEET "Rekap Ambil KHS"
+    // ==========================================
+    async function logPengambilanKHS() {
+        if (!currentKhsRecord) return false;
+
+        const keterangan = currentKhsRecord.jenisCetak === 'all'
+            ? `Mengambil Transkrip Nilai (Semua Semester) - ${currentKhsRecord.prodi} (${currentKhsRecord.totalSKS} SKS, IPK ${currentKhsRecord.indeks})`
+            : `Mengambil KHS Semester ${currentKhsRecord.jenisCetak} - ${currentKhsRecord.prodi} (${currentKhsRecord.totalSKS} SKS, IPS ${currentKhsRecord.indeks})`;
+
+        const params = new URLSearchParams({
+            action: 'catat_khs',
+            nama: currentKhsRecord.nama,
+            nim: currentKhsRecord.nim,
+            keterangan: keterangan,
+            t: String(Date.now())
+        });
+
+        const url = `${SCRIPT_URL_KHS}?${params.toString()}`;
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 5000);
+
+        try {
+            const res = await fetch(url, {
+                method: 'GET',
+                keepalive: true,
+                signal: controller.signal
+            });
+            clearTimeout(timeoutId);
+
+            const data = await res.json();
+            if (data && data.status === 'success') {
+                showToastKhs('Riwayat pengambilan KHS berhasil dicatat ke Spreadsheet.');
+                return true;
+            } else {
+                showToastKhs(data?.message || 'Gagal mencatat ke Spreadsheet.', true);
+                return false;
+            }
+        } catch (err) {
+            clearTimeout(timeoutId);
+            if (navigator.sendBeacon) {
+                navigator.sendBeacon(url);
+            } else {
+                const beacon = new Image();
+                beacon.src = url;
+            }
+            showToastKhs('Permintaan pencatatan KHS telah dikirim ke server.');
+            return true;
+        }
+    }
+
+    async function handlePrintKHS() {
+        if (isLoggingKHS) return;
+
+        const btn = document.getElementById('printBtn');
+        const btnLabel = document.getElementById('printBtnLabel');
+        const origTitle = document.title;
+        const origLabel = btnLabel ? btnLabel.textContent : 'Cetak Dokumen (PDF / Printer)';
+
+        if (currentKhsRecord) {
+            isLoggingKHS = true;
+            btn.disabled = true;
+            if (btnLabel) btnLabel.textContent = 'Mencatat & Menyiapkan PDF...';
+
+            const safeName = currentKhsRecord.nama.replace(/\s+/g, '_');
+            document.title = currentKhsRecord.jenisCetak === 'all'
+                ? `Transkrip_${safeName}`
+                : `KHS_${safeName}_Smt${currentKhsRecord.jenisCetak}`;
+
+            try {
+                await logPengambilanKHS();
+            } finally {
+                isLoggingKHS = false;
+                btn.disabled = false;
+                if (btnLabel) btnLabel.textContent = origLabel;
+            }
+        }
+
+        setTimeout(() => {
+            window.print();
+            setTimeout(() => { document.title = origTitle; }, 500);
+        }, 150);
+    }
+  </script>
+</body>
+</html>
