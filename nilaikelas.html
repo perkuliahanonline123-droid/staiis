@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cetak Nilai Kelas - Dasbor Premium</title>
+  <meta name="theme-color" content="#064e3b">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Outfit', 'sans-serif'] },
+          colors: { 
+            brand: { 900: '#064e3b', 800: '#065f46', 600: '#059669', 500: '#10b981', 100: '#d1fae5', 50: '#ecfdf5' } 
+          },
+          boxShadow: {
+            'soft': '0 10px 40px -10px rgba(0,0,0,0.05)',
+            'up': '0 -4px 20px rgba(0,0,0,0.05)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body { background-color: #f3f4f6; background-image: radial-gradient(#e5e7eb 1px, transparent 1px); background-size: 20px 20px; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    
+    .glass-panel { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.4); }
+    .animate-slide-up { animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+    .tab-active { background: linear-gradient(135deg, #059669 0%, #047857 100%); color: white; box-shadow: 0 4px 15px rgba(5, 150, 105, 0.3); transform: scale(1.02);}
+    .tab-inactive { color: #94a3b8; background: transparent; }
+    .tab-inactive:hover { color: white; background: rgba(255,255,255,0.1); transform: translateX(5px); }
+
+    .custom-scrollbar::-webkit-scrollbar { width: 4px; height: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; }
+
+    /* ==============================================================
+       CSS KHUSUS UNTUK CETAK DAFTAR NILAI
+       ============================================================== */
+    #cetakArea { 
+        display: none; 
+        margin-top: 20px; 
+        background: #fff; 
+        padding: 40px 50px; 
+        color: #000; 
+        border-radius: 1.5rem; 
+        font-family: 'Cambria', Georgia, serif;
+    }
+    
+    .header-cetak { text-align: center; margin-bottom: 20px; }
+    .header-cetak h3 { font-family: 'Cambria', Georgia, serif; font-size: 15px; font-weight: bold; margin: 0; letter-spacing: 0.5px;}
+    .header-cetak h1 { font-size: 28px; font-weight: 900; margin: 5px 0 2px 0; text-transform: uppercase; letter-spacing: 1px;}
+    .header-cetak h2 { font-size: 16px; font-weight: bold; margin: 0; }
+    
+    .garis-kop { border-top: 3px solid #000; border-bottom: 1px solid #000; height: 2px; margin-bottom: 20px; width: 100%;}
+    
+    .info-container { display: flex; justify-content: space-between; margin-bottom: 15px; font-size: 13px; font-weight: bold; }
+    .info-table { width: 65%; border-collapse: collapse; } 
+    .info-table-right { width: 30%; border-collapse: collapse; } 
+    
+    .info-table td, .info-table-right td { padding: 1px 0; vertical-align: top; }
+
+    .data-table { width: 100%; border-collapse: collapse; font-size: 12px; text-align: center; margin-bottom: 30px; }
+    .data-table th, .data-table td { border: 1px solid #000; padding: 6px 4px; }
+    .data-table th { 
+        font-weight: bold; 
+        background-color: #e5e7eb !important; 
+        -webkit-print-color-adjust: exact;    
+        print-color-adjust: exact;            
+    }
+    
+    .footer-area { display: flex; justify-content: space-between; font-size: 12px; }
+    
+    /* Box Keterangan Nilai */
+    .keterangan-box { border: 1.5px solid #000; border-radius: 8px; width: 280px; overflow: hidden; }
+    .keterangan-title { 
+        text-align: center; 
+        font-weight: bold; 
+        border-bottom: 1px solid #000; 
+        padding: 6px 0; 
+        background-color: #e5e7eb !important; 
+        -webkit-print-color-adjust: exact; 
+        print-color-adjust: exact;
+    }
+    .keterangan-grid { display: flex; }
+    .keterangan-col { width: 50%; padding: 8px 15px; }
+    .keterangan-col:first-child { border-right: 1px solid #000; }
+    
+    .tabel-ket { width: 100%; border-collapse: collapse; font-weight: bold; }
+    .tabel-ket td { padding: 2px 0; }
+    .td-sama-dengan { padding: 0 8px !important; text-align: center; } 
+    
+    /* Area Tanda Tangan & Barcode */
+    .ttd-area { text-align: center; width: 250px; font-size: 13px; }
+    .ttd-area div { margin-bottom: 5px; }
+    
+    .ttd-barcode { 
+        width: 65px; 
+        height: 65px; 
+        margin: 8px auto; 
+        display: none; 
+        -webkit-print-color-adjust: exact; 
+        print-color-adjust: exact;
+    }
+    
+    .ttd-nama { font-weight: bold; margin-top: 5px !important; }
+
+    #printBtn { margin-top: 40px !important; }
+    
+    @media print {
+        @page { size: A4 portrait; margin: 15mm; }
+        body, html { background: #fff !important; padding: 0 !important; margin: 0 !important; height: auto !important; overflow: visible !important; }
+        aside, header, nav, .md\:hidden, #kontrol-cetak, #status-msg, #printBtn, #loading, footer { display: none !important; }
+        main { display: block !important; padding: 0 !important; overflow: visible !important; height: auto !important; }
+        #cetakArea { display: block !important; margin: 0 !important; padding: 0 !important; border-radius: 0 !important; box-shadow: none !important; border: none !important; width: 100% !important; max-width: none !important;}
+        thead { display: table-row-group; }
+    }
+  </style>
+</head>
+<body class="flex h-screen overflow-hidden text-slate-800 font-sans">
+
+  <!-- SIDEBAR DESKTOP -->
+  <aside class="w-72 bg-gradient-to-br from-brand-900 via-brand-800 to-emerald-900 text-white flex flex-col shadow-2xl z-30 hidden md:flex shrink-0 relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full blur-2xl transform translate-x-10 -translate-y-10"></div>
+    <div class="absolute bottom-0 left-0 w-40 h-40 bg-brand-500/10 rounded-full blur-3xl transform -translate-x-10 translate-y-10"></div>
+
+    <div class="flex items-center gap-4 p-8 border-b border-white/10 relative z-10 group cursor-default">
+      <div class="relative flex-shrink-0">
+        <div class="absolute inset-0 bg-white/20 rounded-full blur-md opacity-40 group-hover:opacity-80 transition duration-500 animate-pulse"></div>
+        <img src="https://i.ibb.co.com/fGv3qQ11/logo-staiis.webp" alt="Logo STAIIS" class="w-14 h-14 relative object-contain drop-shadow-[0_0_10px_rgba(255,255,255,0.4)] transform transition-all duration-300 group-hover:scale-110 group-hover:-rotate-3">
+      </div>
+      <div class="text-left flex flex-col justify-center">
+        <h1 class="font-black text-[26px] tracking-tight leading-none text-transparent bg-clip-text bg-gradient-to-b from-white to-emerald-100 drop-shadow-md">AKADEMIK</h1>
+        <div class="flex items-center gap-1.5 mt-1.5">
+          <div class="relative flex h-1.5 w-1.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-400"></span>
+          </div>
+          <p class="text-[9.5px] text-brand-100 font-black tracking-[0.25em] uppercase opacity-90 drop-shadow-sm">STAIIS CIANJUR</p>
+        </div>
+      </div>
+    </div>
+    
+    <nav class="flex-1 p-6 space-y-4 relative z-10 mt-2 overflow-y-auto">
+      <a href="jurnal.html" class="w-full text-left px-5 py-4 rounded-2xl font-bold tab-inactive transition-all duration-300 flex items-center gap-4 group">
+        <div class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-white/20 transition-all"><i class="fas fa-layer-group text-sm"></i></div>
+        Riwayat Jurnal
+      </a>
+      <a href="presensi.html" class="w-full text-left px-5 py-4 rounded-2xl font-bold tab-inactive transition-all duration-300 flex items-center gap-4 group">
+        <div class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-white/20 transition-all"><i class="fas fa-user-shield text-sm"></i></div>
+        Presensi Mahasiswa
+      </a>
+      <a href="evaluasi.html" class="w-full text-left px-5 py-4 rounded-2xl font-bold tab-inactive transition-all duration-300 flex items-center gap-4 group">
+        <div class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-white/20 transition-all"><i class="fas fa-user-times text-sm"></i></div>
+        Evaluasi Akademik
+      </a>
+      <a href="nilaimaba.html" class="w-full text-left px-5 py-4 rounded-2xl font-bold tab-active transition-all duration-300 flex items-center gap-4">
+        <div class="w-8 h-8 rounded-lg bg-white/20 flex items-center justify-center backdrop-blur-sm"><i class="fas fa-file-invoice text-white text-sm"></i></div>
+        Daftar Nilai Kelas
+      </a>
+      <a href="khs.html" class="w-full text-left px-5 py-4 rounded-2xl font-bold tab-inactive transition-all duration-300 flex items-center gap-4 group">
+        <div class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-white/20 transition-all"><i class="fas fa-graduation-cap text-sm"></i></div>
+        Cetak KHS / Transkrip
+      </a>
+    </nav>
+  </aside>
+
+  <main class="flex-1 flex flex-col h-screen overflow-y-auto relative pb-24 md:pb-0 print:h-auto print:overflow-visible">
+    
+    <header class="glass-panel px-6 md:px-10 py-5 md:py-6 flex flex-col xl:flex-row justify-between items-start xl:items-center sticky top-0 z-20 shadow-sm gap-4">
+      <div>
+        <h2 class="text-xl md:text-2xl font-black text-slate-800 tracking-tight">Daftar Nilai Akhir Kelas</h2>
+        <p class="text-xs md:text-sm font-medium text-slate-500 mt-0.5">Sistem Pencetakan Laporan Nilai Kolektif per Mata Kuliah</p>
+      </div>
+      
+      <div class="flex flex-col gap-3 w-full xl:w-auto items-start xl:items-end">
+        <div class="hidden lg:flex text-sm font-bold text-brand-800 bg-brand-50 px-5 py-2.5 rounded-full border border-brand-100 items-center gap-3 shadow-sm shrink-0 w-fit">
+          <div class="w-2 h-2 rounded-full bg-brand-500 animate-ping absolute"></div>
+          <div class="w-2 h-2 rounded-full bg-brand-500 relative"></div>
+          <span id="realtimeClock" class="tracking-wide">Memuat waktu...</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="p-4 md:p-8 lg:p-10 w-full max-w-7xl mx-auto print:p-0 print:max-w-none">
+
+      <!-- LOADING STATE -->
+      <div id="loading" class="text-center py-20 md:py-32 bg-white rounded-[2rem] shadow-soft border border-slate-100">
+        <div class="relative w-16 h-16 md:w-20 md:h-20 mx-auto mb-6">
+          <div class="absolute inset-0 rounded-full border-4 border-slate-100"></div>
+          <div class="absolute inset-0 rounded-full border-4 border-brand-500 border-t-transparent animate-spin"></div>
+          <i class="fas fa-database absolute inset-0 m-auto h-5 w-5 md:h-6 md:w-6 text-brand-500 text-xl"></i>
+        </div>
+        <h3 class="text-lg md:text-xl font-bold text-slate-800">Menyinkronkan Data</h3>
+        <p class="text-sm md:text-base text-slate-500 font-medium mt-2">Menyiapkan pangkalan data nilai...</p>
+      </div>
+
+      <div id="tab-nilai" class="space-y-6 animate-slide-up hidden">
+          
+          <!-- KONTROL PENCARIAN & FILTER TA -->
+          <div id="kontrol-cetak" class="bg-white p-5 md:p-8 rounded-[1.5rem] md:rounded-[2rem] shadow-soft border border-slate-100 flex flex-col md:flex-row gap-5 relative z-50">
+              
+              <div class="w-full md:w-1/3">
+                  <label class="font-bold text-slate-600 text-xs md:text-sm mb-2.5 uppercase tracking-widest block">Tahun Akademik</label>
+                  <select id="selectTA" onchange="renderNilaiMatkul()" class="w-full bg-slate-50 px-4 py-3.5 rounded-xl border border-slate-200 font-bold text-slate-700 outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 shadow-sm cursor-pointer transition-all appearance-none">
+                      <option value="">-- Pilih TA --</option>
+                  </select>
+              </div>
+
+              <div class="w-full md:w-2/3 relative">
+                  <label class="font-bold text-slate-600 text-xs md:text-sm mb-2.5 uppercase tracking-widest block">Mata Kuliah & Semester</label>
+                  <input type="text" id="searchMatkulInput" oninput="handleInputMatkul(event)" placeholder="Ketik minimal 3 huruf..." autocomplete="off" class="w-full bg-slate-50 px-5 py-3.5 rounded-xl border-2 border-slate-200 font-bold text-slate-700 outline-none focus:border-brand-500 shadow-sm transition-all placeholder-slate-400">
+                  
+                  <!-- DROPDOWN AUTOCOMPLETE -->
+                  <div id="customDropdownMatkul" class="absolute left-0 right-0 top-full mt-2 bg-white border border-brand-500 rounded-xl shadow-[0_10px_25px_-5px_rgba(0,0,0,0.1)] hidden max-h-[250px] overflow-y-auto custom-scrollbar z-50">
+                  </div>
+              </div>
+
+          </div>
+          
+          <div id="status-msg" class="text-center font-bold text-e67e22 hidden bg-amber-50 text-amber-600 p-4 rounded-xl border border-amber-200"></div>
+
+          <!-- AREA YANG AKAN DICETAK -->
+          <div id="cetakArea" class="shadow-soft border border-slate-100 relative z-10">
+              
+              <!-- HEADER DOKUMEN -->
+              <div class="header-cetak">
+                  <h3>SEKOLAH TINGGI AGAMA ISLAM IMAM SYAFI'I CIANJUR</h3>
+                  <h1>DAFTAR NILAI AKHIR MAHASISWA</h1>
+                  <h2 id="lblTaSmt">TAHUN AKADEMIK -</h2>
+              </div>
+              
+              <!-- INFO KELAS -->
+              <div class="info-container">
+                  <!-- Bagian Kiri -->
+                  <table class="info-table">
+                      <tr>
+                          <td style="width: 130px;">Mata Kuliah</td>
+                          <td style="width: 15px;">:</td>
+                          <td><span id="lblMatkul" style="font-weight: normal;">-</span></td>
+                      </tr>
+                      <tr>
+                          <td>Dosen Pengampu</td>
+                          <td>:</td>
+                          <td><span id="lblDosen" style="font-weight: normal;">-</span></td>
+                      </tr>
+                      <tr>
+                          <td>Program Studi</td>
+                          <td>:</td>
+                          <td><span id="lblProdi" style="font-weight: normal;">-</span></td>
+                      </tr>
+                  </table>
+                  
+                  <!-- Bagian Kanan -->
+                  <table class="info-table-right">
+                      <tr>
+                          <td style="width: 70px;">Kode</td>
+                          <td style="width: 15px;">:</td>
+                          <td><span id="lblKode" style="font-weight: normal;">-</span></td>
+                      </tr>
+                      <tr>
+                          <td>SKS</td>
+                          <td>:</td>
+                          <td><span id="lblSks" style="font-weight: normal;">-</span></td>
+                      </tr>
+                      <tr>
+                          <td>Semester</td>
+                          <td>:</td>
+                          <td><span id="lblSemester" style="font-weight: normal;">-</span></td>
+                      </tr>
+                  </table>
+              </div>
+
+              <!-- GARIS GANDA DI ATAS TABEL -->
+              <div class="garis-tebal"></div>
+              <div class="garis-tipis"></div>
+
+              <!-- TABEL NILAI -->
+              <table class="data-table">
+                  <thead>
+                      <tr>
+                          <th style="width: 5%;">No</th>
+                          <th style="width: 15%;">NIM</th>
+                          <th style="text-align: left; padding-left: 8px;">Nama Mahasiswa</th>
+                          <th style="width: 10%;">Angka</th>
+                          <th style="width: 10%;">Huruf</th>
+                          <th style="width: 10%;">Indeks</th>
+                          <th style="width: 15%;">SKS×Indeks</th>
+                      </tr>
+                  </thead>
+                  <tbody id="nilaiBody">
+                      <!-- Data Rendered by JS -->
+                  </tbody>
+              </table>
+
+              <!-- FOOTER (VERIFIKASI & TTD) -->
+              <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: 25px; font-size: 13px; color: black; width: 100%;">
+                  
+                  <!-- Area Kiri: QR Code & Verifikasi (Sejajar Kiri Tabel) -->
+                  <div style="display: flex; align-items: center; gap: 12px;">
+                      <img id="barcodeTtd" src="" alt="QR Code Validasi" style="width: 70px; height: 70px; padding: 2px; border: 1px solid #e2e8f0; display: none; -webkit-print-color-adjust: exact; print-color-adjust: exact;">
+                  </div>
+                  
+                  <!-- Area Kanan: Tanda Tangan (Format Melebar ke Kanan) -->
+                  <div style="text-align: left; width: max-content;">
+                      <div id="lblTanggal">Cianjur, </div>
+                      <div>Dosen Pengampu,</div>
+                      <br><br>
+                      <div id="lblDosenTtd" style="font-weight: bold; white-space: nowrap;">-</div>
+                  </div>
+              </div>
+        
+          <button class="w-full bg-brand-600 hover:bg-brand-500 text-white py-4 rounded-xl font-bold text-lg transition-all shadow-md flex items-center justify-center gap-3" id="printBtn" onclick="window.print()" style="display: none;">
+              <i class="fas fa-print"></i> Cetak Daftar Nilai (PDF / Printer)
+          </button>
+      </div>
+
+    </div>
+
+    <footer class="w-full text-center py-6 mt-auto border-t border-slate-200/50 text-slate-400 font-medium text-xs tracking-wide">
+      &copy; 2026 Dasbor Akademik
+    </footer>
+    
+  </main>
+
+  <!-- NAVIGASI BOTTOM (HP) -->
+  <div class="md:hidden fixed bottom-0 left-0 w-full bg-white/95 backdrop-blur-lg border-t border-slate-200/60 flex justify-around items-center pt-3 pb-4 px-2 z-50 shadow-up rounded-t-3xl">
+    <a href="jurnal.html" class="flex flex-col items-center gap-1 w-1/4 text-slate-400 hover:text-emerald-500 transition-all duration-300">
+      <div class="w-10 h-10 rounded-full flex items-center justify-center"><i class="fas fa-layer-group text-lg"></i></div>
+      <span class="text-[9px] font-black tracking-widest uppercase">Jurnal</span>
+    </a>
+    <a href="presensi.html" class="flex flex-col items-center gap-1 w-1/4 text-slate-400 hover:text-emerald-500 transition-all duration-300">
+      <div class="w-10 h-10 rounded-full flex items-center justify-center"><i class="fas fa-user-shield text-lg"></i></div>
+      <span class="text-[9px] font-black tracking-widest uppercase">Presensi</span>
+    </a>
+    <a href="nilaimaba.html" class="flex flex-col items-center gap-1 w-1/4 text-emerald-600 transform scale-110 transition-all duration-300">
+      <div class="bg-emerald-50 w-10 h-10 rounded-full flex items-center justify-center text-emerald-600 shadow-sm"><i class="fas fa-file-invoice text-lg"></i></div>
+      <span class="text-[9px] font-black tracking-widest uppercase">Nilai</span>
+    </a>
+    <a href="khs.html" class="flex flex-col items-center gap-1 w-1/4 text-slate-400 hover:text-emerald-500 transition-all duration-300">
+      <div class="w-10 h-10 rounded-full flex items-center justify-center"><i class="fas fa-graduation-cap text-lg"></i></div>
+      <span class="text-[9px] font-black tracking-widest uppercase">KHS</span>
+    </a>
+  </div>
+
+  <script>
+    // URL Backend Google Apps Script 
+    const SCRIPT_URL_DB = 'https://script.google.com/macros/s/AKfycbxlS2O6Z0hEzUCYVnIyuZHg-v_bV12pRKF2mG-ujQE1TDEJeSmph5mnCqIX6bAS7rls0Q/exec'; 
+    let globalDB = null;
+    let kurikulumList = [];
+    let dataASH = [];
+    let dataPBA = [];
+    let dataNIM = []; 
+    let dataMhsPerTA = []; 
+    
+    let selectedMatkulIndex = -1;
+    
+    function updateJam() {
+      try {
+        const now = new Date();
+        const hari = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+        const bulan = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+        const el = document.getElementById("realtimeClock");
+        if(el) {
+          el.innerText = hari[now.getDay()] + ", " + now.getDate() + " " + bulan[now.getMonth()] + " " + now.getFullYear() + " • " + now.getHours().toString().padStart(2, '0') + ":" + now.getMinutes().toString().padStart(2, '0') + " WIB";
+        }
+      } catch(e){}
+    }
+    setInterval(updateJam, 1000);
+    
+    window.onload = async function() {
+      updateJam();
+      initDataNilai();
+      
+      const d = new Date();
+      const bulanArr = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+      document.getElementById('lblTanggal').innerText = `Cianjur, ${d.getDate()} ${bulanArr[d.getMonth()]} ${d.getFullYear()}`;
+    };
+    
+    document.addEventListener('click', function(event) {
+        const searchBox = document.getElementById('searchMatkulInput');
+        const dropdown = document.getElementById('customDropdownMatkul');
+        if (searchBox && dropdown && !searchBox.contains(event.target) && !dropdown.contains(event.target)) {
+            dropdown.classList.add('hidden');
+        }
+    });
+    
+    function setStatus(msg, type = 'normal') {
+        const statusEl = document.getElementById('status-msg');
+        if(msg === "") {
+            statusEl.style.display = "none";
+        } else {
+            statusEl.innerHTML = msg; 
+            if (type === 'error') {
+                statusEl.className = 'text-center font-bold p-4 rounded-xl border mb-6 bg-red-50 text-red-600 border-red-200';
+            } else {
+                statusEl.className = 'text-center font-bold p-4 rounded-xl border mb-6 bg-amber-50 text-amber-600 border-amber-200';
+            }
+            statusEl.style.display = "block";
+        }
+    }
+    
+    async function initDataNilai() {
+        try {
+            const noCacheUrl = SCRIPT_URL_DB + (SCRIPT_URL_DB.includes('?') ? '&' : '?') + 't=' + Date.now();
+            const response = await fetch(noCacheUrl);
+            
+            if (!response.ok) throw new Error("Gagal terhubung ke server");
+            
+            const json = await response.json();
+            if (json.status !== "success" || !json.data) throw new Error("Format data tidak valid.");
+    
+            globalDB = json.data;
+            
+            for (const sheetName in globalDB) {
+                const nameUpper = sheetName.toUpperCase();
+                if (nameUpper.includes('ASH')) dataASH = globalDB[sheetName];
+                if (nameUpper.includes('PBA')) dataPBA = globalDB[sheetName];
+                if (nameUpper.includes('KURIKULUM')) kurikulumList = globalDB[sheetName];
+                if (nameUpper.includes('MAHASISWA PER TA')) dataMhsPerTA = globalDB[sheetName];
+                if (nameUpper.includes('NIM') || nameUpper === 'DATA MAHASISWA') {
+                    dataNIM = globalDB[sheetName];
+                }
+            }
+    
+            document.getElementById('loading').classList.add('hidden');
+            document.getElementById('tab-nilai').classList.remove('hidden');
+            
+            populateTADropdown();
+    
+        } catch (error) {
+            console.log("Error:", error);
+            setStatus("Gagal memuat database. Pastikan koneksi internet stabil.", "error");
+            document.getElementById('loading').innerHTML = `<div class="text-rose-500 font-bold"><i class="fas fa-exclamation-triangle text-3xl mb-2 block"></i>Gagal Memuat Data</div>`;
+        }
+    }
+    
+    function populateTADropdown() {
+        const selTA = document.getElementById('selectTA');
+        let taSet = new Set();
+        
+        dataMhsPerTA.forEach(row => {
+            const taKey = Object.keys(row).find(k => k.trim().toUpperCase() === 'TA');
+            if (taKey && row[taKey]) {
+                let taValue = row[taKey].toString().trim();
+                
+                // FILTER: Hanya ambil format "Angka4Digit/Angka4Digit"
+                const match = taValue.match(/^(\d{4})\/(\d{4})$/);
+                if (match) {
+                    const tahunAwal = parseInt(match[1]);
+                    const tahunAkhir = parseInt(match[2]);
+                    
+                    // FILTER: Pastikan selisih tahun tepat 1
+                    if (tahunAkhir - tahunAwal === 1) {
+                        taSet.add(taValue);
+                    }
+                }
+            }
+        });
+        
+        // Urutkan dari tahun terbaru ke terlama
+        let taArray = Array.from(taSet).sort().reverse(); 
+        
+        selTA.innerHTML = '<option value="">-- Pilih TA --</option>';
+        taArray.forEach(ta => {
+            selTA.innerHTML += `<option value="${ta}">${ta}</option>`;
+        });
+    }
+    
+    function handleInputMatkul(e) {
+        const val = e.target.value.toLowerCase().trim();
+        const dropdown = document.getElementById('customDropdownMatkul');
+        dropdown.innerHTML = '';
+        selectedMatkulIndex = -1; 
+    
+        if(val.length >= 3) {
+            let matches = [];
+            kurikulumList.forEach((mk, idx) => {
+                if(!mk['Mata Kuliah'] || mk['Mata Kuliah'] === 'Mata Kuliah' || mk['Mata Kuliah'] === '') return;
+                
+                const prodiStr = mk['Program Studi'] || mk['Prodi'] || '';
+                const semesterStr = mk['Semester'] || '-';
+                const label = `${mk['Mata Kuliah']} - ${prodiStr} (Semester ${semesterStr})`;
+                
+                if(label.toLowerCase().includes(val)) {
+                    matches.push({label: label, index: idx});
+                }
+            });
+    
+            if(matches.length > 0) {
+                matches.forEach(m => {
+                    let div = document.createElement('div');
+                    div.className = 'px-5 py-3.5 hover:bg-slate-50 hover:text-brand-700 transition-colors border-b border-slate-100 last:border-0 cursor-pointer text-[13.5px] font-medium text-slate-700';
+                    
+                    const regex = new RegExp(`(${val})`, "gi");
+                    div.innerHTML = m.label.replace(regex, "<span class='text-brand-600 font-black'>$1</span>");
+                    
+                    div.onclick = () => {
+                        document.getElementById('searchMatkulInput').value = m.label;
+                        selectedMatkulIndex = m.index;
+                        dropdown.classList.add('hidden');
+                        renderNilaiMatkul(); 
+                    };
+                    dropdown.appendChild(div);
+                });
+            } else {
+                dropdown.innerHTML = '<div class="px-5 py-4 text-slate-400 italic text-sm">Mata Kuliah tidak ditemukan</div>';
+            }
+            dropdown.classList.remove('hidden');
+        } else {
+            dropdown.classList.add('hidden');
+        }
+    }
+    
+    function getNimByName(studentName) {
+        if (!dataNIM || dataNIM.length === 0) return '-';
+        const target = studentName.toLowerCase().trim();
+        
+        for (let i = 0; i < dataNIM.length; i++) {
+            const row = dataNIM[i];
+            const keys = Object.keys(row);
+            if (keys.length < 2) continue;
+            
+            const nameKey = keys.find(k => k.toLowerCase().includes('nama')) || keys[1];
+            const nimKey = keys.find(k => k.toLowerCase().includes('nim')) || keys[0];
+            
+            if (nameKey && row[nameKey] && row[nameKey].toString().toLowerCase().trim() === target) {
+                return nimKey && row[nimKey] ? row[nimKey].toString().trim() : '-';
+            }
+        }
+        return '-';
+    }
+    
+    function konversiNilai(nilai) {
+        let huruf = 'E', bobot = 0.00;
+        if (nilai >= 85.00) { huruf = 'A'; bobot = 4.00; } 
+        else if (nilai >= 80.00) { huruf = 'A-'; bobot = 3.75; } 
+        else if (nilai >= 70.00) { huruf = 'B+'; bobot = 3.50; } 
+        else if (nilai >= 65.00) { huruf = 'B'; bobot = 3.25; } 
+        else if (nilai >= 60.00) { huruf = 'B-'; bobot = 3.00; } 
+        else if (nilai >= 55.00) { huruf = 'C+'; bobot = 2.75; } 
+        else if (nilai >= 50.00) { huruf = 'C'; bobot = 2.50; } 
+        else if (nilai >= 45.00) { huruf = 'C-'; bobot = 2.25; } 
+        else if (nilai >= 40.00) { huruf = 'D'; bobot = 2.00; } 
+        else { huruf = 'E'; bobot = 0.00; }
+        return { huruf, bobot };
+    }
+    
+    function formatKoma(num) {
+        return num.toString().replace('.', ',');
+    }
+    
+    function normalizeMatkul(text) {
+        if (!text) return "";
+        return text.toString().toLowerCase().replace(/[^a-z0-9]/g, '');
+    }
+    
+    function renderNilaiMatkul() {
+        const targetTA = document.getElementById('selectTA').value.trim();
+        const cetakArea = document.getElementById('cetakArea');
+        const printBtn = document.getElementById('printBtn');
+        
+        if (selectedMatkulIndex === -1) return; 
+        
+        if (!targetTA) {
+            setStatus("Harap pilih Tahun Akademik terlebih dahulu.", "error");
+            cetakArea.style.display = 'none';
+            printBtn.style.display = 'none';
+            return;
+        }
+    
+        setStatus("Memproses rekapitulasi data nilai...");
+        
+        const mkInfo = kurikulumList[selectedMatkulIndex];
+        const mkNameAsli = mkInfo['Mata Kuliah'];
+        const prodiAsli = mkInfo['Program Studi'] || mkInfo['Prodi'] || "";
+        const sks = parseInt(mkInfo['SKS']) || 2;
+        const dosenName = mkInfo['Nama Dosen Pengampu'] || mkInfo['Nama Dosen'] || '-';
+        const kodeMK = mkInfo['Kode MK'] || '';
+        
+        document.title = `${mkNameAsli} - ${targetTA.replace(/\//g, '-')}`;
+        
+        document.getElementById('lblMatkul').innerText = mkNameAsli;
+        document.getElementById('lblDosen').innerText = dosenName;
+        document.getElementById('lblProdi').innerText = prodiAsli;
+        document.getElementById('lblKode').innerText = kodeMK || '-';
+        document.getElementById('lblSks').innerText = sks;
+        document.getElementById('lblSemester').innerText = mkInfo['Semester'] || '-';
+        document.getElementById('lblDosenTtd').innerText = dosenName;
+        document.getElementById('lblTaSmt').innerText = "TAHUN AKADEMIK " + targetTA.toUpperCase();
+    
+        const isASH = prodiAsli.toLowerCase().includes('ahwal');
+        const targetDataMhs = isASH ? dataASH : dataPBA;
+        const semesterNum = parseInt(mkInfo['Semester']) || 1;
+        
+        const taParts = targetTA.split('/'); 
+        let tanggalTtd = "";
+        
+        if (taParts.length === 2) {
+            const tahunAwal = taParts[0]; 
+            const tahunAkhir = taParts[1]; 
+            
+            if (semesterNum % 2 !== 0) {
+                tanggalTtd = `31 Desember ${tahunAwal}`;
+            } else {
+                tanggalTtd = `30 Juni ${tahunAkhir}`;
+            }
+        }
+        
+        document.getElementById('lblTanggal').innerText = `Cianjur, ${tanggalTtd}`;
+        
+        let kolomMhsTarget = "";
+        if (isASH) {
+            if (semesterNum === 1 || semesterNum === 2) kolomMhsTarget = "Semester 1 & 2 Ahwal Al-Syakhshiyyah";
+            else if (semesterNum === 3 || semesterNum === 4) kolomMhsTarget = "Semester 3 & 4 Ahwal Al-Syakhshiyyah";
+            else if (semesterNum === 5 || semesterNum === 6) kolomMhsTarget = "Semester 5 & 6 Ahwal Al-Syakhshiyyah";
+            else if (semesterNum === 7 || semesterNum === 8) kolomMhsTarget = "Semester 7 & 8 Ahwal Al-Syakhshiyyah";
+        } else {
+            if (semesterNum === 1 || semesterNum === 2) kolomMhsTarget = "Semester 1 & 2 Pendidikan Bahasa Arab";
+            else if (semesterNum === 3 || semesterNum === 4) kolomMhsTarget = "Semester 3 & 4 Pendidikan Bahasa Arab";
+            else if (semesterNum === 5 || semesterNum === 6) kolomMhsTarget = "Semester 5 & 6 Pendidikan Bahasa Arab";
+            else if (semesterNum === 7 || semesterNum === 8) kolomMhsTarget = "Semester 7 & 8 Pendidikan Bahasa Arab";
+        }
+    
+        let daftarNama = [];
+        dataMhsPerTA.forEach(row => {
+            if (row['TA'] === targetTA && row[kolomMhsTarget]) {
+                const namaClean = row[kolomMhsTarget].toString().trim();
+                if (namaClean !== '') daftarNama.push(namaClean);
+            }
+        });
+    
+        const tbody = document.getElementById('nilaiBody');
+        tbody.innerHTML = '';
+    
+        if (daftarNama.length === 0) {
+            setStatus(`Data mahasiswa untuk ${kolomMhsTarget} pada TA ${targetTA} belum tersedia.`, "error");
+            cetakArea.style.display = 'none';
+            printBtn.style.display = 'none';
+            return;
+        }
+    
+        const normTargetMK = normalizeMatkul(mkNameAsli);
+        let exactColumnKey = null;
+        if (targetDataMhs && targetDataMhs.length > 0) {
+            const headersSheetNilai = Object.keys(targetDataMhs[0]);
+            for (let k of headersSheetNilai) {
+                if (normalizeMatkul(k) === normTargetMK) {
+                    exactColumnKey = k;
+                    break;
+                }
+            }
+        }
+    
+        let no = 1;
+    
+        daftarNama.forEach(namaMhs => {
+            let nim = getNimByName(namaMhs);
+            let nilaiAngkaFinal = null;
+    
+            if (exactColumnKey && targetDataMhs) {
+                const rowNilai = targetDataMhs.find(r => {
+                    const namaKey = Object.keys(r).find(k => k.toLowerCase().includes('nama mahasiswa'));
+                    const isNamaCocok = namaKey && r[namaKey] && r[namaKey].toString().trim().toLowerCase() === namaMhs.toLowerCase();
+                    const isTACocok = r['TA'] === targetTA;
+                    return isNamaCocok && isTACocok;
+                });
+    
+                if (rowNilai && rowNilai[exactColumnKey]) {
+                    const valRaw = rowNilai[exactColumnKey];
+                    if (valRaw !== null && valRaw !== '' && !isNaN(parseFloat(valRaw))) {
+                        nilaiAngkaFinal = parseFloat(valRaw);
+                    }
+                }
+            }
+    
+            if (nilaiAngkaFinal !== null) {
+                const konv = konversiNilai(nilaiAngkaFinal);
+                const mutu = sks * konv.bobot;
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${no++}</td>
+                        <td>${nim}</td>
+                        <td style="text-align: left; padding-left: 8px;">${namaMhs}</td>
+                        <td>${formatKoma(nilaiAngkaFinal.toFixed(2))}</td>
+                        <td>${konv.huruf}</td>
+                        <td>${formatKoma(konv.bobot.toFixed(2))}</td>
+                        <td>${formatKoma(mutu.toFixed(2))}</td>
+                    </tr>
+                `;
+            } else {
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${no++}</td>
+                        <td>${nim}</td>
+                        <td style="text-align: left; padding-left: 8px;">${namaMhs}</td>
+                        <td style="color: #94a3b8;">-</td>
+                        <td style="color: #94a3b8;">-</td>
+                        <td style="color: #94a3b8;">-</td>
+                        <td style="color: #94a3b8;">-</td>
+                    </tr>
+                `;
+            }
+        });
+    
+        cetakArea.style.display = 'block';
+        printBtn.style.display = 'flex';
+        
+        if (!exactColumnKey) {
+            setStatus(`Menampilkan mahasiswa. Namun kolom nilai untuk mata kuliah ini belum dibuat di sheet pangkalan nilai.`, "normal");
+        } else {
+            setStatus(""); 
+        }
+
+        // --- PENAMBAHAN KODE QR CODE ---
+        const barcodeTtd = document.getElementById('barcodeTtd');
+        const teksVerifikasi = document.getElementById('teksVerifikasi');
+        
+        // Memastikan kode MK ada sebelum membuat QR
+        if (kodeMK && kodeMK !== '-') {
+            // Membuat URL dengan parameter kode MK
+            const urlValidasi = `https://administrasiakademik.vercel.app/verifikasi.html?kode=${encodeURIComponent(kodeMK)}`;
+            
+            // Menyematkan URL tersebut ke dalam QR Code
+            barcodeTtd.src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(urlValidasi)}`;
+            barcodeTtd.style.display = 'block';
+            
+            // Menampilkan teks verifikasi bersamaan dengan QR
+            if (teksVerifikasi) teksVerifikasi.style.display = 'block';
+        } else {
+            barcodeTtd.style.display = 'none'; 
+            if (teksVerifikasi) teksVerifikasi.style.display = 'none';
+        }
+    }
+  </script>
+</body>
+</html>
