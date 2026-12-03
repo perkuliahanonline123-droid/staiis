@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#7f1d1d">
+    <title>Dashboard Alur Kerja Rutin Divisi</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Outfit', 'sans-serif'], serif: ['Playfair Display', 'serif'] },
+                    colors: { 
+                        brand: { 950: '#450a0a', 900: '#7f1d1d', 800: '#991b1b', 700: '#b91c1c', 600: '#dc2626', 500: '#ef4444', 100: '#fee2e2', 50: '#fef2f2' } 
+                    },
+                    boxShadow: {
+                        'timbul': '0 20px 40px -15px rgba(69, 10, 10, 0.12), 0 15px 30px -20px rgba(220, 38, 38, 0.15), inset 0 1px 0 rgba(255,255,255,0.6)',
+                        'timbul-lg': '0 30px 60px -15px rgba(69, 10, 10, 0.2), 0 25px 45px -20px rgba(220, 38, 38, 0.25)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #F8FAFC; -webkit-tap-highlight-color: transparent; }
+        .bg-mesh { background-color: #7f1d1d; background-image: radial-gradient(at 0% 0%, #991b1b 0px, transparent 50%), radial-gradient(at 100% 100%, #b91c1c 0px, transparent 50%); }
+        html { scroll-behavior: smooth; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-slide-up { animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .animate-pulse-slow { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+        
+        .custom-scrollbar::-webkit-scrollbar { height: 6px; width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen text-slate-800 font-sans antialiased">
+
+    <header class="w-full bg-mesh text-white px-6 md:px-10 pt-12 md:pt-14 pb-20 md:pb-24 rounded-b-[2rem] md:rounded-b-[2.5rem] shadow-timbul-lg relative overflow-hidden animate-slide-up z-10">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none"></div>
+        
+        <div class="relative z-10 flex flex-col items-start text-left max-w-7xl mx-auto w-full">
+            <span class="text-[10px] md:text-xs font-bold tracking-widest text-brand-100 uppercase mb-3 inline-block px-4 py-1.5 bg-white/10 backdrop-blur-md rounded-full border border-white/10">Sistem Pengingat</span>
+            <h1 class="font-serif text-3xl md:text-4xl lg:text-5xl font-bold leading-tight">Monitoring Pekerjaan Rutin</h1>
+            <p class="text-brand-100/90 text-sm md:text-base mt-2 md:mt-3 max-w-2xl font-normal">Pantau alur kerja, siklus evaluasi, dan batas waktu pengerjaan tugas setiap divisi secara teratur.</p>
+        </div>
+    </header>
+
+    <main class="w-full max-w-7xl mx-auto px-4 md:px-8 -mt-14 md:-mt-16 relative z-20 space-y-6 pb-12 flex-1">
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 animate-slide-up animate-delay-100">
+            <div id="card-kritis" onclick="toggleStatusFilter('kritis')" class="cursor-pointer bg-white rounded-[1.25rem] p-5 border border-red-100 shadow-md flex items-center justify-between transition-all hover:-translate-y-1 hover:shadow-lg duration-300 ring-2 ring-transparent">
+                <div>
+                    <p class="text-[11px] font-bold text-red-500 uppercase tracking-wider">Alarm Kritis (Bulan Ini/Pekerjaan Tertunda)</p>
+                    <h3 id="stat-critical" class="text-3xl font-black text-red-700 mt-1">0</h3>
+                </div>
+                <div class="w-12 h-12 bg-red-50 text-red-600 rounded-xl flex items-center justify-center text-xl shadow-inner shrink-0">
+                    <i class="fas fa-exclamation-circle animate-pulse"></i>
+                </div>
+            </div>
+
+            <div id="card-warning" onclick="toggleStatusFilter('warning')" class="cursor-pointer bg-white rounded-[1.25rem] p-5 border border-amber-100 shadow-md flex items-center justify-between transition-all hover:-translate-y-1 hover:shadow-lg duration-300 ring-2 ring-transparent">
+                <div>
+                    <p class="text-[11px] font-bold text-amber-600 uppercase tracking-wider">Peringatan (Bulan Depan)</p>
+                    <h3 id="stat-warning" class="text-3xl font-black text-amber-700 mt-1">0</h3>
+                </div>
+                <div class="w-12 h-12 bg-amber-50 text-amber-600 rounded-xl flex items-center justify-center text-xl shadow-inner shrink-0">
+                    <i class="fas fa-clock"></i>
+                </div>
+            </div>
+
+            <div id="card-total" onclick="toggleStatusFilter('all')" class="cursor-pointer bg-slate-50 ring-2 ring-slate-400 rounded-[1.25rem] p-5 border border-slate-100 shadow-md flex items-center justify-between transition-all hover:-translate-y-1 hover:shadow-lg duration-300">
+                <div>
+                    <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Total Terjadwal</p>
+                    <h3 id="stat-total" class="text-3xl font-black text-slate-800 mt-1">0</h3>
+                </div>
+                <div class="w-12 h-12 bg-white text-slate-500 rounded-xl flex items-center justify-center text-xl shadow-sm shrink-0 border border-slate-100">
+                    <i class="fas fa-list-check"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-[1.5rem] md:rounded-[2rem] shadow-sm border border-slate-200 p-5 md:p-8 w-full animate-slide-up" style="animation-delay: 0.1s;">
+            
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-100">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-brand-50 text-brand-600 rounded-xl flex items-center justify-center shadow-inner shrink-0">
+                        <i class="fas fa-calendar-check text-lg"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-extrabold text-xl text-slate-800 leading-none">Daftar Kegiatan Rutin</h2>
+                        <p class="text-xs font-medium text-slate-500 mt-1">Pekerjaan diurutkan berdasarkan batas waktu terdekat</p>
+                    </div>
+                </div>
+                
+                <div class="relative w-full sm:w-auto">
+                    <select id="filterDivisi" onchange="applyFilters()" class="appearance-none bg-slate-50 border border-slate-200 text-slate-700 text-sm font-semibold rounded-lg focus:ring-brand-500 focus:border-brand-500 block w-full sm:w-56 p-2.5 pr-8 cursor-pointer shadow-sm outline-none transition-all">
+                        <option value="all">Semua Divisi</option>
+                    </select>
+                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-400">
+                        <i class="fas fa-chevron-down text-xs"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div id="loadingData" class="text-center py-16">
+                <div class="inline-block relative w-10 h-10 mb-4">
+                    <div class="absolute inset-0 border-4 border-brand-100 rounded-full"></div>
+                    <div class="absolute inset-0 border-4 border-brand-600 rounded-full border-t-transparent animate-spin"></div>
+                </div>
+                <p class="text-slate-500 text-sm font-semibold">Mengambil data alur kerja terbaru...</p>
+            </div>
+
+            <div id="errorState" class="hidden text-center py-12 bg-rose-50 rounded-2xl border border-rose-100">
+                <div class="w-12 h-12 bg-white text-rose-500 rounded-full flex items-center justify-center mx-auto mb-3 shadow-sm">
+                    <i class="fas fa-exclamation-triangle text-xl"></i>
+                </div>
+                <p class="text-rose-600 font-bold text-sm mb-1">Gagal Memuat Data</p>
+                <p class="text-slate-500 text-xs" id="pesanError"></p>
+            </div>
+
+            <div id="tableContainer" class="hidden rounded-xl border border-slate-200">
+                <div class="md:overflow-x-auto custom-scrollbar">
+                    <table class="min-w-full divide-y divide-slate-200 text-left block md:table">
+                        <thead class="hidden md:table-header-group bg-slate-50">
+                            <tr>
+                                <th scope="col" class="px-5 py-3.5 text-[11px] font-bold text-slate-500 uppercase tracking-wider whitespace-nowrap w-12">No</th>
+                                <th scope="col" class="px-5 py-3.5 text-[11px] font-bold text-slate-500 uppercase tracking-wider whitespace-nowrap w-32">Divisi</th>
+                                <th scope="col" class="px-5 py-3.5 text-[11px] font-bold text-slate-500 uppercase tracking-wider w-1/2">Kegiatan & Aspek Penilaian</th>
+                                <th scope="col" class="px-5 py-3.5 text-[11px] font-bold text-slate-500 uppercase tracking-wider">Batas Waktu & Siklus</th>
+                                <th scope="col" class="px-5 py-3.5 text-[11px] font-bold text-slate-500 uppercase tracking-wider whitespace-nowrap text-center">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dataBody" class="block md:table-row-group divide-y divide-slate-100 bg-white">
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div id="emptyState" class="hidden text-center py-12 bg-slate-50/50">
+                    <div class="w-12 h-12 bg-white text-slate-400 rounded-full flex items-center justify-center mx-auto mb-3 border border-slate-200 shadow-sm">
+                        <i class="fas fa-folder-open text-xl"></i>
+                    </div>
+                    <p class="text-slate-600 font-bold text-sm">Tidak ada pekerjaan</p>
+                    <p class="text-slate-400 text-xs mt-1">Sesuai dengan kriteria pencarian saat ini.</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="w-full text-center py-6 text-slate-400 text-xs font-semibold tracking-wider mt-auto bg-transparent z-10">
+        &copy; 2026 Admin Administrasi Akademik
+    </footer>
+
+    <script>
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwWOm3O52G3RWX1HPDXFEXVxYwfXQyf2EsNESVNkXn1jSnqk1GlgM5uSx0gXV_SaQwp/exec?sheetName=Pekerjaan Rutin Tiap Divisi';
+        const monthOrder = ["januari", "februari", "maret", "april", "mei", "juni", "juli", "agustus", "september", "oktober", "november", "desember"];
+        
+        let allData = [];
+        let currentStatusFilter = 'all'; 
+        
+        // Objek untuk menyimpan state tugas selesai di LocalStorage
+        let completedTasks = JSON.parse(localStorage.getItem('completedTasks') || '{}');
+
+        document.addEventListener("DOMContentLoaded", loadData);
+
+        async function loadData() {
+            const cachedData = localStorage.getItem('pekerjaan_rutin_cache');
+            
+            if (cachedData) {
+                allData = JSON.parse(cachedData);
+                populateDivisiFilter(allData);
+                applyFilters();
+                
+                const loadingEl = document.getElementById('loadingData');
+                loadingEl.classList.remove('py-16');
+                loadingEl.innerHTML = `
+                    <div class="flex items-center justify-center gap-2 text-brand-600 bg-brand-50 rounded-full py-1.5 px-4 border border-brand-100 text-[10px] font-bold animate-pulse text-center w-fit mx-auto mb-4 shadow-sm">
+                        <i class="fas fa-sync fa-spin"></i> Memperbarui data...
+                    </div>
+                `;
+                loadingEl.classList.remove('hidden');
+            }
+
+            try {
+                const response = await fetch(SCRIPT_URL);
+                const data = await response.json();
+                
+                if (data.error) {
+                    if (!cachedData) showError(data.message);
+                    return;
+                }
+
+                allData = data; 
+                localStorage.setItem('pekerjaan_rutin_cache', JSON.stringify(data));
+                
+                populateDivisiFilter(allData);
+                applyFilters();
+
+            } catch (error) {
+                console.error("Fetch error:", error);
+                if (!cachedData) {
+                    showError("Gagal mengambil data dari server. Harap pastikan koneksi stabil.");
+                }
+                document.getElementById('loadingData').classList.add('hidden');
+            }
+        }
+
+        function showError(message) {
+            document.getElementById('loadingData').classList.add('hidden');
+            document.getElementById('tableContainer').classList.add('hidden');
+            document.getElementById('errorState').classList.remove('hidden');
+            document.getElementById('pesanError').innerText = message;
+        }
+
+        function populateDivisiFilter(data) {
+            const filterSelect = document.getElementById('filterDivisi');
+            const currentSelection = filterSelect.value;
+            
+            const uniqueDivisions = [...new Set(data.map(item => item.divisi))].filter(Boolean).sort();
+            
+            filterSelect.innerHTML = '<option value="all">Semua Divisi</option>';
+            uniqueDivisions.forEach(divisi => {
+                const option = document.createElement('option');
+                option.value = divisi;
+                option.textContent = divisi;
+                if (divisi === currentSelection) option.selected = true;
+                filterSelect.appendChild(option);
+            });
+        }
+        
+        function getTaskId(item) {
+            return (item.divisi + '_' + item.kegiatan).replace(/[^a-zA-Z0-9]/g, '_');
+        }
+
+        function getItemStatus(batasWaktu) {
+            const timeText = (batasWaktu || '').toLowerCase();
+            const currentMonthIndex = new Date().getMonth();
+            
+            let isBulanIni = false;
+            let isTertunda = false;
+            let isBulanDepan = false;
+        
+            // Cek semua nama bulan dalam teks batas waktu
+            for (let i = 0; i < monthOrder.length; i++) {
+                if (timeText.includes(monthOrder[i])) {
+                    if (i === currentMonthIndex) {
+                        isBulanIni = true;
+                    } else if (i < currentMonthIndex) {
+                        isTertunda = true; // Jika indeks bulan lebih kecil dari bulan ini, berarti terlewat
+                    } else if (i === (currentMonthIndex + 1) % 12) {
+                        isBulanDepan = true;
+                    }
+                }
+            }
+        
+            // Prioritas penentuan status
+            if (isBulanIni) return 'kritis';
+            if (isTertunda) return 'tertunda';
+            if (isBulanDepan) return 'warning';
+            
+            return 'terjadwal';
+        }
+
+        function getStatusAndSelesai(item) {
+            const taskId = getTaskId(item);
+            const isSelesai = completedTasks[taskId] || false;
+            const timeStatus = getItemStatus(item.batasWaktu);
+            return { isSelesai, timeStatus, taskId };
+        }
+
+        function getSortWeight(item) {
+            const { isSelesai, timeStatus } = getStatusAndSelesai(item);
+            if (isSelesai) return 1000; 
+            
+            if (timeStatus === 'tertunda') return 0; // Prioritas paling atas
+            if (timeStatus === 'kritis') return 1;
+            if (timeStatus === 'warning') return 2;
+            
+            const timeText = (item.batasWaktu || '').toLowerCase();
+            for (let i = 0; i < monthOrder.length; i++) {
+                if (timeText.includes(monthOrder[i])) {
+                    return i + 10; 
+                }
+            }
+            return 999;
+        }
+
+        function toggleStatusFilter(status) {
+            currentStatusFilter = status;
+            updateCardStyles();
+            applyFilters();
+            
+            setTimeout(() => {
+                document.getElementById('tableContainer').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 100);
+        }
+
+        function updateCardStyles() {
+            const cKritis = document.getElementById('card-kritis');
+            const cWarning = document.getElementById('card-warning');
+            const cTotal = document.getElementById('card-total');
+            
+            cKritis.classList.remove('ring-red-400', 'bg-red-50/50');
+            cKritis.classList.add('ring-transparent', 'bg-white');
+            
+            cWarning.classList.remove('ring-amber-400', 'bg-amber-50/50');
+            cWarning.classList.add('ring-transparent', 'bg-white');
+            
+            cTotal.classList.remove('ring-slate-400', 'bg-slate-50');
+            cTotal.classList.add('ring-transparent', 'bg-white');
+
+            if (currentStatusFilter === 'kritis') {
+                cKritis.classList.add('ring-red-400', 'bg-red-50/50');
+                cKritis.classList.remove('ring-transparent', 'bg-white');
+            } else if (currentStatusFilter === 'warning') {
+                cWarning.classList.add('ring-amber-400', 'bg-amber-50/50');
+                cWarning.classList.remove('ring-transparent', 'bg-white');
+            } else {
+                cTotal.classList.add('ring-slate-400', 'bg-slate-50');
+                cTotal.classList.remove('ring-transparent', 'bg-white');
+            }
+        }
+
+        function applyFilters() {
+            const selectedDivisi = document.getElementById('filterDivisi').value;
+            
+            let dataForDivisi = allData;
+            if (selectedDivisi !== 'all') {
+                dataForDivisi = allData.filter(item => item.divisi === selectedDivisi);
+            }
+            
+            updateStatsCards(dataForDivisi);
+            
+            let dataForTable = dataForDivisi;
+            if (currentStatusFilter === 'kritis') {
+                dataForTable = dataForDivisi.filter(item => {
+                    const { isSelesai, timeStatus } = getStatusAndSelesai(item);
+                    // Tampilkan juga yang tertunda saat kartu merah diklik
+                    return !isSelesai && (timeStatus === 'kritis' || timeStatus === 'tertunda');
+                });
+            } else if (currentStatusFilter === 'warning') {
+                dataForTable = dataForDivisi.filter(item => {
+                    const { isSelesai, timeStatus } = getStatusAndSelesai(item);
+                    return !isSelesai && timeStatus === 'warning';
+                });
+            }
+            
+            renderTable(dataForTable);
+        }
+
+        function updateStatsCards(data) {
+            let kCount = 0, wCount = 0;
+            data.forEach(item => {
+                const { isSelesai, timeStatus } = getStatusAndSelesai(item);
+                if (!isSelesai) {
+                    // Gabungkan 'kritis' dan 'tertunda' ke dalam hitungan Alarm Kritis
+                    if (timeStatus === 'kritis' || timeStatus === 'tertunda') kCount++;
+                    if (timeStatus === 'warning') wCount++;
+                }
+            });
+            document.getElementById('stat-critical').innerText = kCount;
+            document.getElementById('stat-warning').innerText = wCount;
+            document.getElementById('stat-total').innerText = data.length;
+        }
+
+        window.toggleAspek = function(id) {
+            const content = document.getElementById(`aspek-content-${id}`);
+            const icon = document.getElementById(`aspek-icon-${id}`);
+            if (content && icon) {
+                if (content.classList.contains('hidden')) {
+                    content.classList.remove('hidden');
+                    icon.classList.add('rotate-180');
+                } else {
+                    content.classList.add('hidden');
+                    icon.classList.remove('rotate-180');
+                }
+            }
+        }
+
+        // Fungsi baru untuk toggle status bolak-balik (Belum <-> Selesai)
+        window.toggleStatusPekerjaan = function(taskId, isCurrentlySelesai, event) {
+            event.stopPropagation();
+            
+            let actionText = isCurrentlySelesai ? "membatalkan status SELESAI" : "menyelesaikan pekerjaan";
+            let pass = prompt(`Masukkan sandi untuk ${actionText}:`);
+            
+            if (pass === "admin241") {
+                if (isCurrentlySelesai) {
+                    // Jika sebelumnya Selesai, hapus dari list selesai
+                    delete completedTasks[taskId];
+                } else {
+                    // Jika sebelumnya Belum, tandai sebagai selesai
+                    completedTasks[taskId] = true;
+                }
+                
+                localStorage.setItem('completedTasks', JSON.stringify(completedTasks));
+                applyFilters(); // Render ulang agar UI dan Counter terupdate
+            } else if (pass !== null) {
+                alert("Sandi salah! Gagal memperbarui status.");
+            }
+        }
+
+        function renderTable(dataToRender) {
+            const tbody = document.getElementById('dataBody');
+            const table = document.querySelector('table');
+            const emptyState = document.getElementById('emptyState');
+            
+            document.getElementById('loadingData').classList.add('hidden');
+            document.getElementById('tableContainer').classList.remove('hidden');
+
+            if (!dataToRender || dataToRender.length === 0) {
+                table.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            table.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+
+            dataToRender.sort((a, b) => getSortWeight(a) - getSortWeight(b));
+
+            let html = '';
+            dataToRender.forEach((item, index) => {
+                const { isSelesai, timeStatus, taskId } = getStatusAndSelesai(item);
+                
+                let alarmBadge = '';
+                let actionBtn = '';
+                let rowHighlight = 'hover:bg-slate-50';
+
+                // Menyesuaikan tampilan berdasarkan Selesai/Belum
+                if (timeStatus === 'kritis' || timeStatus === 'tertunda') {
+                    let labelTeks = (timeStatus === 'tertunda') ? 'Tertunda' : 'Bulan Ini';
+                    rowHighlight = isSelesai ? 'bg-emerald-50/20' : 'bg-red-50/20 hover:bg-red-50/50';
+                    alarmBadge = `<span class="inline-flex items-center justify-center w-full px-2 py-1.5 rounded-md text-[10px] md:text-xs font-bold ${isSelesai ? 'bg-emerald-100 text-emerald-700 border-emerald-200' : 'bg-red-100 text-red-700 animate-pulse-slow border-red-200'} border"><span class="w-1.5 h-1.5 ${isSelesai ? 'bg-emerald-500' : 'bg-red-600'} rounded-full mr-1.5"></span> ${labelTeks}</span>`;
+                } else if (timeStatus === 'warning') {
+                    rowHighlight = isSelesai ? 'bg-emerald-50/20' : 'hover:bg-amber-50/30';
+                    alarmBadge = `<span class="inline-flex items-center justify-center w-full px-2 py-1.5 rounded-md text-[10px] md:text-xs font-bold ${isSelesai ? 'bg-emerald-100 text-emerald-700 border-emerald-200' : 'bg-amber-50 text-amber-700 border-amber-200'} border"><span class="w-1.5 h-1.5 ${isSelesai ? 'bg-emerald-500' : 'bg-amber-500'} rounded-full mr-1.5"></span> Bulan Depan</span>`;
+                } else {
+                    rowHighlight = isSelesai ? 'bg-emerald-50/20' : 'hover:bg-slate-50';
+                    alarmBadge = `<span class="inline-flex items-center justify-center w-full px-2 py-1.5 rounded-md text-[10px] md:text-xs font-semibold ${isSelesai ? 'bg-emerald-100 text-emerald-700 border-emerald-200' : 'bg-slate-100 text-slate-500 border-slate-200'} border">Terjadwal</span>`;
+                }
+
+                // Perubahan di bagian actionBtn agar tombol SELESAI juga bisa diklik
+                if (isSelesai) {
+                    actionBtn = `<button onclick="toggleStatusPekerjaan('${taskId}', true, event)" class="w-full px-2 py-1 bg-emerald-500 hover:bg-emerald-600 text-white text-[10px] font-bold rounded shadow-sm flex items-center justify-center gap-1 cursor-pointer transition-colors"><i class="fas fa-check"></i> SELESAI</button>`;
+                } else {
+                    actionBtn = `<button onclick="toggleStatusPekerjaan('${taskId}', false, event)" class="w-full px-2 py-1 bg-red-600 hover:bg-red-700 text-white text-[10px] font-bold rounded shadow-sm transition-colors cursor-pointer tracking-wider">BELUM</button>`;
+                }
+
+                const hasAspek = item.aspek && item.aspek.trim() !== "";
+
+                html += `
+                    <tr class="${rowHighlight} transition-colors duration-150 group block md:table-row border-b border-slate-200 md:border-b-0 p-5 md:p-0">
+                        <!-- Tampilan No (Hanya Desktop) -->
+                        <td class="hidden md:table-cell px-5 py-5 whitespace-nowrap text-sm font-medium text-slate-400 align-top group-hover:text-slate-600">
+                            ${index + 1}
+                        </td>
+                        
+                        <!-- Gabungan Mobile 2 Kolom & Divisi Desktop -->
+                        <td class="block md:table-cell px-0 md:px-5 py-0 md:py-5 align-top w-full md:w-auto">
+                            
+                            <!-- Divisi Khusus Desktop -->
+                            <div class="hidden md:inline-block text-lg font-extrabold text-brand-900 bg-gradient-to-br from-brand-50 to-brand-100/50 border border-brand-200/80 px-5 py-2.5 rounded-xl shadow-sm tracking-wide whitespace-nowrap text-center min-w-[130px]">
+                                ${item.divisi}
+                            </div>
+
+                            <!-- Struktur 2 Kolom Khusus Mobile -->
+                            <div class="md:hidden grid grid-cols-[1fr_auto] gap-4 w-full items-start">
+                                <!-- Kolom Kiri: Nomor, Divisi, dan Kegiatan -->
+                                <div class="flex flex-col gap-3">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-xs font-bold text-slate-400">#${index + 1}</span>
+                                        <span class="text-sm font-extrabold text-brand-900 bg-gradient-to-br from-brand-50 to-brand-100/50 border border-brand-200/80 px-3 py-1.5 rounded-lg shadow-sm tracking-wide whitespace-nowrap text-center">
+                                            ${item.divisi}
+                                        </span>
+                                    </div>
+                                    <div class="w-full">
+                                        <div class="flex items-start justify-between ${hasAspek ? 'cursor-pointer active:opacity-70' : ''}" ${hasAspek ? `onclick="toggleAspek('m-${index}')"` : ''}>
+                                            <div class="text-[13px] font-bold text-slate-800 leading-snug pr-2">${item.kegiatan}</div>
+                                            ${hasAspek ? `<div class="shrink-0 text-slate-400 bg-slate-50 p-1 rounded border border-slate-100"><i id="aspek-icon-m-${index}" class="fas fa-chevron-down text-[10px] transition-transform duration-300"></i></div>` : ''}
+                                        </div>
+                                        ${hasAspek ? `<div id="aspek-content-m-${index}" class="hidden text-xs text-slate-600 mt-2 pl-2 border-l-2 border-brand-300 whitespace-pre-line leading-relaxed">${item.aspek}</div>` : ''}
+                                    </div>
+                                </div>
+
+                                <!-- Kolom Kanan: Batas Waktu & Status -->
+                                <div class="flex flex-col items-end text-right gap-2.5 mt-0.5">
+                                    <div>
+                                        <div class="text-[13px] font-bold text-slate-800 leading-none mb-1">${item.batasWaktu}</div>
+                                        <div class="text-[10px] font-medium text-slate-500">${item.siklus}</div>
+                                    </div>
+                                    <div class="flex flex-col gap-1 w-[85px]">
+                                        ${alarmBadge}
+                                        ${actionBtn}
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                        
+                        <!-- Tampilan Kegiatan (Hanya Desktop) -->
+                        <td class="hidden md:table-cell px-5 py-5 align-top">
+                            <div class="flex items-start justify-between ${hasAspek ? 'cursor-pointer hover:text-brand-700 transition-colors' : ''}" ${hasAspek ? `onclick="toggleAspek('d-${index}')"` : ''}>
+                                <div class="text-sm font-bold text-slate-800 leading-snug pr-4">${item.kegiatan}</div>
+                                ${hasAspek ? `<div class="mt-0.5 shrink-0 bg-slate-100 p-1.5 rounded-md text-slate-400 group-hover:bg-brand-50 group-hover:text-brand-600 transition-all"><i id="aspek-icon-d-${index}" class="fas fa-chevron-down text-xs transition-transform duration-300"></i></div>` : ''}
+                            </div>
+                            ${hasAspek ? `<div id="aspek-content-d-${index}" class="hidden text-sm text-slate-600 mt-3 pl-3 border-l-2 border-brand-300 whitespace-pre-line leading-relaxed">${item.aspek}</div>` : ''}
+                        </td>
+                        
+                        <!-- Tampilan Batas Waktu (Hanya Desktop) -->
+                        <td class="hidden md:table-cell px-5 py-5 align-top">
+                            <div class="text-sm font-bold text-slate-800 leading-snug">${item.batasWaktu}</div>
+                            <div class="text-xs font-medium text-slate-500 mt-1">${item.siklus}</div>
+                        </td>
+                        
+                        <!-- Tampilan Status (Hanya Desktop) -->
+                        <td class="hidden md:table-cell px-5 py-5 whitespace-nowrap text-center align-top">
+                            <div class="flex flex-col items-center justify-center gap-1.5 w-[90px] mx-auto">
+                                ${alarmBadge}
+                                ${actionBtn}
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            tbody.innerHTML = html;
+        }
+    </script>
+</body>
+</html>
