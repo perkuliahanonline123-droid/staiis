@@ -54,6 +54,29 @@
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
+    
+    /* Skala tampilan penuh & proporsional di layar Laptop/PC (pada zoom 100%) */
+    @media (min-width: 1100px) {
+      html {
+        zoom: 1.18;
+      }
+      .topbar-inner,
+      .controls-wrap,
+      .main-container {
+        max-width: 1080px;
+      }
+    }
+
+    @media (min-width: 1440px) {
+      html {
+        zoom: 1.38;
+      }
+      .topbar-inner,
+      .controls-wrap,
+      .main-container {
+        max-width: 1200px;
+      }
+    }
 
     /* Topbar Solid #14724e agar menyatu dengan Address Bar HP */
     .topbar {
