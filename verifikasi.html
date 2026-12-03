@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Verifikasi STAIIS</title>
+    <meta name="theme-color" content="#064e3b">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Outfit', 'sans-serif'] },
+                    colors: { 
+                        brand: { 900: '#064e3b', 800: '#065f46', 600: '#059669', 500: '#10b981', 100: '#d1fae5', 50: '#ecfdf5' } 
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Background pattern titik-titik persis seperti Portal Dosen */
+        body { 
+            background-color: #f8fafc; 
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px); 
+            background-size: 24px 24px; 
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        .animate-fade-in { animation: fadeIn 0.6s ease-out forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-800 min-h-screen flex flex-col items-center justify-center p-4 relative">
+
+    <!-- Wrapper Utama -->
+    <div class="w-full max-w-2xl animate-fade-in relative z-10">
+        
+        <!-- Header Logo -->
+        <div class="flex items-center justify-center gap-3 mb-8">
+            <img src="https://i.ibb.co.com/fGv3qQ11/logo-staiis.webp" alt="Logo STAIIS" class="w-12 h-12 object-contain drop-shadow-md">
+            <div class="text-left">
+                <h1 class="font-black text-xl tracking-tight text-brand-900 leading-none">PORTAL VERIFIKASI</h1>
+                <p class="text-[10px] text-brand-600 font-bold tracking-[0.15em] uppercase mt-0.5">STAI IMAM SYAFI'I CIANJUR</p>
+            </div>
+        </div>
+
+        <!-- Badge Title -->
+        <div class="text-center mb-6">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-50 border border-brand-100 text-brand-600 font-bold text-xs shadow-sm mb-3">
+                <i class="fas fa-shield-check"></i> Sistem Validasi Akademik
+            </div>
+            <h2 class="text-2xl md:text-3xl font-black text-slate-800 tracking-tight">Verifikasi Dokumen</h2>
+            <p class="text-sm text-slate-500 mt-2">Pangkalan Data Kurikulum & Presensi STAIIS</p>
+        </div>
+
+        <!-- Card Hasil Verifikasi -->
+        <div class="glass-card rounded-[2rem] shadow-[0_10px_40px_-10px_rgba(0,0,0,0.08)] border border-slate-200/60 overflow-hidden" id="cardContainer">
+            
+            <!-- Banner Status Valid (Akan berubah merah jika gagal) -->
+            <div id="bannerStatus" class="bg-gradient-to-r from-emerald-500 to-brand-600 p-6 md:p-8 text-center text-white relative overflow-hidden transition-colors duration-500">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-2xl transform translate-x-10 -translate-y-10"></div>
+                
+                <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4 backdrop-blur-md shadow-inner">
+                    <i id="iconStatus" class="fas fa-spinner fa-spin text-3xl text-white"></i>
+                </div>
+                <h3 id="titleStatus" class="text-xl md:text-2xl font-black tracking-tight">MEMUAT DATA...</h3>
+                <p id="descStatus" class="text-brand-50 text-xs md:text-sm mt-1 opacity-90">Menyinkronkan dengan pangkalan data STAIIS.</p>
+            </div>
+
+            <!-- Detail Data -->
+            <div class="p-6 md:p-8">
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-y-6 gap-x-8">
+                    
+                    <!-- Baris 1 -->
+                    <div>
+                        <p class="text-[10px] font-black text-slate-400 uppercase tracking-wider mb-1">Mata Kuliah</p>
+                        <p class="text-base font-bold text-slate-800 leading-snug" id="valMatkul">...</p>
+                    </div>
+                    <div>
+                        <p class="text-[10px] font-black text-slate-400 uppercase tracking-wider mb-1">Kode MK / SKS</p>
+                        <div class="flex items-center gap-2">
+                            <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-sm font-bold" id="valKode">...</span>
+                            <span class="text-sm font-bold text-slate-700" id="valSks"></span>
+                        </div>
+                    </div>
+
+                    <!-- Baris 2 -->
+                    <div>
+                        <p class="text-[10px] font-black text-slate-400 uppercase tracking-wider mb-1">Dosen Pengampu</p>
+                        <p class="text-sm font-bold text-brand-700" id="valDosen">...</p>
+                    </div>
+                    <div>
+                        <p class="text-[10px] font-black text-slate-400 uppercase tracking-wider mb-1">Program Studi / Kelas</p>
+                        <p class="text-sm font-bold text-slate-700" id="valProdiKelas">...</p>
+                    </div>
+
+                    <!-- Baris 3 -->
+                    <div class="md:col-span-2">
+                        <p class="text-[10px] font-black text-slate-400 uppercase tracking-wider mb-1">Tahun Akademik & Semester</p>
+                        <p class="text-sm font-bold text-slate-700" id="valTahun">...</p>
+                    </div>
+
+                </div>
+
+                <hr class="my-6 border-slate-100">
+
+                <!-- Nomor Dokumen -->
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100 flex items-start gap-4">
+                    <div class="w-10 h-10 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center shrink-0">
+                        <i class="fas fa-file-signature"></i>
+                    </div>
+                    <div>
+                        <p class="text-[10px] font-black text-slate-400 uppercase tracking-wider mb-0.5">Nomor Registrasi Dokumen (SPMI)</p>
+                        <p class="text-sm md:text-base font-bold text-slate-800 font-mono tracking-tight" id="valNoDokumen">...</p>
+                        <p class="text-xs text-slate-500 mt-1 font-medium"><i class="far fa-calendar-alt mr-1"></i> Disahkan: <span id="valTglDokumen">...</span></p>
+                    </div>
+                </div>
+
+            </div>
+            
+            <!-- Footer Card -->
+            <div class="bg-slate-50/50 px-6 py-4 border-t border-slate-100 text-center">
+                <a href="pintasan.html" class="text-xs font-bold text-brand-600 hover:text-brand-800 transition-colors">
+                    <i class="fas fa-arrow-left mr-1"></i> Kembali ke Beranda Portal
+                </a>
+            </div>
+
+        </div>
+        
+        <!-- Copyright -->
+        <p class="text-center text-[10px] text-slate-400 mt-8 font-medium">
+            &copy; 2026 STAI Imam Syafi'i Cianjur.<br>Sistem Penjaminan Mutu Internal (SPMI).
+        </p>
+
+    </div>
+
+    <!-- Script Javascript Dinamis -->
+    <script>
+        // URL Google Apps Script yang Anda miliki
+        const scriptUrl = "https://script.google.com/macros/s/AKfycbxMLp-QW7jpO1XFe-JHPGJIjlzLTUTmtheMWt8wz7bwtWheB-LiaaVvDCNngq1rsuAd/exec";
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const kodeMk = urlParams.get('kode');
+
+            if (kodeMk) {
+                fetch(scriptUrl)
+                    .then(response => response.json())
+                    .then(result => {
+                        let mkDataRaw = null;
+                        let mkData = {}; // Objek untuk menampung data yang sudah di-normalisasi
+
+                        // 1. CARI ARRAY DATA
+                        for (let key in result) {
+                            if (Array.isArray(result[key])) {
+                                let found = result[key].find(item => {
+                                    // Mencari di berbagai kemungkinan nama kolom kode MK
+                                    let k = item['Kode MK'] || item.kode_mk || item.kodemk || item.kode || item.KODE || item.Kode || "";
+                                    return String(k).trim().toLowerCase() === String(kodeMk).trim().toLowerCase();
+                                });
+                                
+                                if (found) {
+                                    mkDataRaw = found;
+                                    break;
+                                }
+                            }
+                        }
+
+                        if (mkDataRaw) {
+                            // 2. NORMALISASI NAMA KOLOM (Hapus spasi, ubah jadi huruf kecil semua)
+                            for (let prop in mkDataRaw) {
+                                let cleanProp = prop.toLowerCase().replace(/[^a-z0-9]/g, '');
+                                mkData[cleanProp] = mkDataRaw[prop];
+                            }
+
+                            // 3. TAMPILKAN DATA
+                            document.getElementById('iconStatus').className = "fas fa-check text-3xl text-white";
+                            document.getElementById('titleStatus').innerText = "DOKUMEN VALID";
+                            document.getElementById('descStatus').innerText = "Dokumen ini sah dan tercatat secara resmi di dalam sistem.";
+
+                            // Masukkan data mata kuliah
+                            document.getElementById('valMatkul').innerText = mkData.matakuliah || mkData.matkul || mkData.matakuliahmk || "-";
+                            document.getElementById('valKode').innerText = mkData.kodemk || mkData.kode || kodeMk;
+                            
+                            // Ekstrak SKS jika ada
+                            let sks = mkData.sks;
+                            document.getElementById('valSks').innerText = sks ? `${sks} SKS` : "";
+                            
+                            // Deteksi kolom Dosen 
+                            let namaDosen = mkData.namadosenpengampu || mkData.dosenpengampu || mkData.namadosen || mkData.dosen || "-";
+                            document.getElementById('valDosen').innerText = (typeof namaDosen === 'string' && namaDosen.trim() === "") ? "-" : namaDosen;
+                            
+                            // Prodi dan Kelas
+                            let prodi = mkData.programstudi || mkData.prodi || "-";
+                            let kelas = mkData.kelas || "-";
+                            document.getElementById('valProdiKelas').innerText = `${prodi} • Kelas ${kelas}`;
+                            
+                            // Tahun dan Semester
+                            let tahun = mkData.ta || mkData.tahunakademik || mkData.tahun || "-";
+                            let semester = mkData.semester || "-";
+                            document.getElementById('valTahun').innerText = `${tahun} (Semester ${semester})`;
+                            
+                            // ==========================================
+                            // PERBAIKAN: Nomor dan Tanggal Dokumen (SOP)
+                            // ==========================================
+                            
+                            // Mengekstrak Nomor SOP dengan prioritas pada header "Nomor SOP" (nomorsop)
+                            let noSopValue = mkData.nomorsop || mkData.nosop || mkData.nodokumen || mkData.nomorsurat || mkData.nomordokumen;
+                            
+                            let elNoDokumen = document.getElementById('valNoDokumen');
+
+                            // Validasi jika data kosong atau hanya berisi spasi
+                            if (!noSopValue || (typeof noSopValue === 'string' && noSopValue.trim() === "")) {
+                                // Jika kosong, tampilkan sebagai badge peringatan merah
+                                elNoDokumen.innerHTML = `<span class="bg-rose-100 text-rose-700 px-2.5 py-0.5 rounded text-xs font-bold border border-rose-200 inline-flex items-center gap-1.5"><i class="fas fa-exclamation-circle"></i> Tidak/Belum Diregistrasi</span>`;
+                                // Hapus font-mono agar badge tampil proporsional
+                                elNoDokumen.className = "mt-1";
+                            } else {
+                                // Jika ada nomornya, tampilkan normal
+                                elNoDokumen.innerText = noSopValue;
+                                elNoDokumen.className = "text-sm md:text-base font-bold text-slate-800 font-mono tracking-tight";
+                            }
+                            
+                            // Tanggal Pengesahan / Dokumen
+                            let tglDokumen = mkData.tgglpembuatan || mkData.tanggalpembuatan || mkData.tanggaldokumen || mkData.tglpembuatan || mkData.tanggalttd;
+                            if (!tglDokumen || (typeof tglDokumen === 'string' && tglDokumen.trim() === "")) {
+                                tglDokumen = "-";
+                            }
+                            document.getElementById('valTglDokumen').innerText = tglDokumen;
+                            
+                        } else {
+                            // JIKA TIDAK DITEMUKAN (KODE SALAH/PALSU)
+                            setTampilanGagal("DOKUMEN TIDAK VALID", `Mata kuliah dengan kode ${kodeMk} tidak ditemukan di sistem.`);
+                        }
+                    })
+                    .catch(error => {
+                        console.error("Error fetching data:", error);
+                        setTampilanGagal("GAGAL TERHUBUNG", "Tidak dapat menyinkronkan dengan server. Silakan coba beberapa saat lagi.");
+                    });
+            } else {
+                // JIKA URL TIDAK ADA PARAMETER KODE
+                setTampilanGagal("AKSES DITOLAK", "URL tidak memiliki kode verifikasi dokumen yang sah.");
+            }
+        });
+
+        // Fungsi bantuan untuk mengubah tampilan ke error/merah
+        function setTampilanGagal(judul, pesan) {
+            let banner = document.getElementById('bannerStatus');
+            banner.className = "bg-gradient-to-r from-rose-500 to-red-600 p-6 md:p-8 text-center text-white relative overflow-hidden transition-colors duration-500";
+            document.getElementById('iconStatus').className = "fas fa-times text-3xl text-white";
+            document.getElementById('titleStatus').innerText = judul;
+            document.getElementById('descStatus').innerText = pesan;
+            
+            // Kosongkan sisa field
+            document.getElementById('valMatkul').innerText = "-";
+            document.getElementById('valKode').innerText = "-";
+            document.getElementById('valSks').innerText = "";
+            document.getElementById('valDosen').innerText = "-";
+            document.getElementById('valProdiKelas').innerText = "-";
+            document.getElementById('valTahun').innerText = "-";
+            
+            let elNoDokumen = document.getElementById('valNoDokumen');
+            elNoDokumen.innerText = "-";
+            elNoDokumen.className = "text-sm md:text-base font-bold text-slate-800 font-mono tracking-tight";
+            
+            document.getElementById('valTglDokumen').innerText = "-";
+        }
+    </script>
+</body>
+</html>
