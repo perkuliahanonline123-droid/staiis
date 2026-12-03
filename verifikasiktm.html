@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#15803d">
+    <title>Biodata Mahasiswa - STAIIS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .staiis-gradient {
+            background: linear-gradient(90deg, #16a34a 0%, #15803d 100%);
+        }
+        .text-staiis {
+            color: #15803d;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Navbar Top (Header) -->
+    <header class="bg-white border-b border-gray-200 py-3 px-4 md:py-4 md:px-12 flex justify-between items-center">
+        <!-- Logo dan Nama Kampus -->
+        <div class="flex items-center gap-3 group cursor-pointer">
+            <img src="https://i.ibb.co.com/fGv3qQ11/logo-staiis.webp" alt="Logo STAIIS" class="w-10 h-10 md:w-14 md:h-14 relative object-contain drop-shadow-[0_0_10px_rgba(255,255,255,0.4)] transform transition-all duration-300 group-hover:scale-110 group-hover:-rotate-3">
+            <h1 class="font-bold text-gray-800 leading-tight text-sm md:text-base">STAI Imam Syafi'i Cianjur</h1>
+        </div>
+
+        <!-- Menu Navigasi Desktop -->
+        <nav class="hidden md:flex gap-6 text-sm text-gray-600 font-medium">
+            <a href="https://stai-imamsyafii.ac.id/" target="_blank" rel="noopener noreferrer" class="hover:text-green-700 transition-colors">Tentang Kampus</a>
+        </nav>
+    </header>
+
+    <!-- Main Content Container (Full Page) -->
+    <main class="flex-grow w-full px-4 py-6 md:px-12 md:py-8">
+        
+        <!-- Tampilan Loading -->
+        <div id="status-message" class="bg-white p-10 rounded-2xl shadow-sm border border-gray-100 text-center mx-auto max-w-3xl mt-10">
+            <i data-lucide="loader-2" id="loading-icon" class="animate-spin text-green-700 w-10 h-10 mx-auto mb-4"></i>
+            <h2 id="status-text" class="text-lg font-semibold text-gray-800">Mencari Data Mahasiswa...</h2>
+        </div>
+
+        <!-- Card Container (Hidden by default) -->
+        <div id="card-container" class="hidden space-y-6">
+            
+            <!-- Banner Biodata -->
+            <div class="staiis-gradient rounded-xl p-5 md:p-6 shadow-md">
+                <h2 class="text-2xl md:text-3xl font-bold text-white">Biodata Mahasiswa</h2>
+            </div>
+
+            <!-- Data Card -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-y-6 gap-x-12">
+                    
+                    <!-- Kiri (Urutan 1-4) -->
+                    <div class="space-y-5">
+                        <div>
+                            <p class="text-[12px] text-gray-500 font-medium mb-0.5">Nama Lengkap</p>
+                            <p id="val-nama" class="font-bold text-gray-900 uppercase">MEMUAT...</p>
+                        </div>
+                        <div>
+                            <p class="text-[12px] text-gray-500 font-medium mb-0.5">Jenis Kelamin</p>
+                            <p id="val-jk" class="font-semibold text-gray-800">-</p>
+                        </div>
+                        <div>
+                            <p class="text-[12px] text-gray-500 font-medium mb-0.5">NIM</p>
+                            <p id="val-nim" class="font-bold text-gray-900">-</p>
+                        </div>
+                        <div>
+                            <p class="text-[12px] text-gray-500 font-medium mb-0.5">Perguruan Tinggi</p>
+                            <p class="font-semibold text-staiis">STAI Imam Syafi`i Cianjur</p>
+                        </div>
+                    </div>
+
+                    <!-- Kanan (Urutan 5-8) -->
+                    <div class="space-y-5">
+                        <div>
+                            <p class="text-[12px] text-gray-500 font-medium mb-0.5">Jenjang</p>
+                            <p class="font-semibold text-gray-800">Sarjana (S1)</p>
+                        </div>
+                        <div>
+                            <p class="text-[12px] text-gray-500 font-medium mb-0.5">Program Studi</p>
+                            <p id="val-prodi" class="font-semibold text-staiis">-</p>
+                        </div>
+                        <div>
+                            <p class="text-[12px] text-gray-500 font-medium mb-0.5">Tanggal Masuk</p>
+                            <p id="val-tgl-masuk" class="font-semibold text-gray-800">-</p>
+                        </div>
+                        <div>
+                            <p class="text-[12px] text-gray-500 font-medium mb-0.5">Status Awal Mahasiswa</p>
+                            <p class="font-semibold text-gray-800">Peserta didik baru</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Disclaimer Card -->
+            <div class="bg-green-50 border border-green-100 rounded-xl p-5 flex items-start gap-4">
+                <i data-lucide="info" class="text-green-800 w-6 h-6 flex-shrink-0 mt-0.5"></i>
+                <p class="text-sm text-green-900 leading-relaxed">
+                    Semua data yang ditampilkan pada laman ini bersumber dari basis data akademik <b>STAI Imam Syafi'i Cianjur</b>. Jika Anda menemukan ketidaksesuaian data, silakan periksa kondisi terkini melalui Bagian Administrasi Akademik.
+                </p>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const nimParam = urlParams.get('nim');
+        
+        // URL APPS SCRIPT
+        const scriptUrl = 'https://script.google.com/macros/s/AKfycbw7pgDjQaj0hpuOXYCc1JJ5KWjd8er1_rfm9yK0_WOSv51Jvdqo54mGz0WSqGT5NCh3MA/exec';
+
+        async function fetchData() {
+            if (!nimParam) {
+                showError("Barcode tidak valid atau parameter NIM tidak ditemukan pada URL.");
+                return;
+            }
+
+            try {
+                const response = await fetch(`${scriptUrl}?t=${new Date().getTime()}`);
+                const data = await response.json();
+                
+                const student = data.find(s => String(s.nim).trim() === String(nimParam).trim());
+
+                if (student) {
+                    // Ambil data dan sediakan nilai fallback
+                    const nama = student.nama || "-";
+                    const jenisKelamin = student.jenisKelamin || "-";
+                    const nim = student.nim || "-";
+                    const tglMasuk = student.tanggalMasuk || "-";
+                    
+                    // Asumsi properti untuk Program Studi sesuai kolom E di JSON (biasanya camelCase dari "Program Studi")
+                    const prodi = student.programStudi || student.jenjangProgramStudi || "-";
+
+                    // Update DOM element text
+                    document.getElementById('val-nama').innerText = nama;
+                    document.getElementById('val-jk').innerText = jenisKelamin;
+                    document.getElementById('val-nim').innerText = nim;
+                    document.getElementById('val-prodi').innerText = prodi;
+                    document.getElementById('val-tgl-masuk').innerText = tglMasuk;
+
+                    // Tampilkan biodata
+                    document.getElementById('status-message').classList.add('hidden');
+                    document.getElementById('card-container').classList.remove('hidden');
+                } else {
+                    showError(`Data mahasiswa dengan NIM "${nimParam}" tidak ditemukan di database.`);
+                }
+            } catch (error) {
+                console.error(error);
+                showError("Terjadi kesalahan saat mengambil data dari server.");
+            }
+        }
+
+        function showError(msg) {
+            document.getElementById('loading-icon').classList.replace('animate-spin', 'hidden');
+            document.getElementById('loading-icon').setAttribute('data-lucide', 'x-circle');
+            document.getElementById('loading-icon').classList.replace('text-green-700', 'text-red-600');
+            lucide.createIcons();
+            
+            document.getElementById('status-text').innerText = msg;
+            document.getElementById('status-text').classList.add('text-red-600');
+        }
+
+        window.addEventListener('DOMContentLoaded', fetchData);
+    </script>
+</body>
+</html>
