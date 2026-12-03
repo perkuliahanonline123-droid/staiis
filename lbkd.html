@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#065f46">
+    <title>Aplikasi Laporan Kinerja Dosen</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Outfit', 'sans-serif'], serif: ['Playfair Display', 'serif'] },
+                    boxShadow: { 'timbul': '0 10px 25px -5px rgba(0, 0, 0, 0.05)' }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #f8fafc; -webkit-tap-highlight-color: transparent; }
+        .custom-scrollbar::-webkit-scrollbar { height: 6px; width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        
+        .identitas-grid { display: grid; grid-template-columns: 180px 10px 1fr; gap: 4px; font-size: 13px; line-height: 1.4; }
+        
+        /* CSS TABEL PDF (DIBUAT LEBIH RAPAT & RINGKAS) */
+        .pdf-table { width: 100%; border-collapse: collapse; font-family: Arial, sans-serif; font-size: 10px; margin-top: 6px; }
+        .pdf-table th, .pdf-table td { border: 1px solid black; padding: 3px 5px; text-align: center; vertical-align: middle; }
+        .pdf-table th { font-weight: bold; background-color: #ffffff; }
+        .pdf-table .text-left { text-align: left; }
+        .pdf-table .font-bold { font-weight: bold; }
+        .pdf-table .bg-gray { background-color: #f9fafb; font-weight: bold; text-align: left; padding-left: 6px; }
+        .link-text { color: #2563eb; text-decoration: underline; font-size: 9.5px; word-break: break-all; }
+        
+        /* Skala Preview Kertas A4 */
+        #pdf-template-wrapper { transform-origin: top center; }
+        @media (max-width: 1024px) { #pdf-template-wrapper { transform: scale(0.8); } }
+        @media (max-width: 768px) { #pdf-template-wrapper { transform: scale(0.5); } }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen text-slate-800 font-sans antialiased bg-slate-50">
+
+    <!-- HEADER UTAMA -->
+    <header class="w-full bg-emerald-800 text-white px-6 md:px-10 py-10 rounded-b-[1.5rem] shadow-timbul relative z-10">
+        <div class="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6 w-full mx-auto">
+            <div>
+                <span class="text-sm md:text-base font-bold tracking-[0.2em] text-emerald-300 uppercase mb-3 block">Dashboard Dosen</span>
+                <h1 class="font-serif text-4xl md:text-5xl lg:text-6xl font-bold leading-tight tracking-wide text-white">Laporan Beban Kinerja Dosen</h1>
+                <p class="text-emerald-100 text-base md:text-lg mt-2 max-w-2xl">Lengkapi form identitas, pengajaran, penelitian, dan pengabdian di bawah ini.</p>
+            </div>
+            
+            <!-- Navigasi Desktop (Disembunyikan di layar HP dengan class "hidden md:flex") -->
+            <nav class="hidden md:flex flex-wrap items-center gap-6 text-sm font-bold tracking-wide uppercase">
+                <a href="index.html" class="text-white">
+                    LKD
+                </a>
+                <a href="publikasi.html" class="text-emerald-300 hover:text-white transition-colors">
+                    Publikasi
+                </a>
+                <a href="rps.html" class="text-emerald-300 hover:text-white transition-colors">
+                    RPS
+                </a>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Muncul hanya di layar kecil (md:hidden) dan menempel di bawah (fixed bottom-0) -->
+    <nav class="fixed bottom-0 left-0 z-50 w-full h-[72px] bg-white border-t border-gray-100 shadow-[0_-4px_10px_rgba(0,0,0,0.05)] md:hidden flex justify-around items-center text-[10px] font-bold tracking-widest uppercase pb-1">
+        
+        <!-- Menu 1: LKD (Status: Aktif -> Warna Hijau) -->
+        <a href="index.html" class="flex flex-col items-center justify-center w-full h-full text-emerald-600">
+            <!-- Ikon Dokumen -->
+            <svg class="w-6 h-6 mb-1.5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+            </svg>
+            <span>LKD</span>
+        </a>
+        
+        <!-- Menu 2: PUBLIKASI (Status: Tidak Aktif -> Warna Abu-abu) -->
+        <a href="publikasi.html" class="flex flex-col items-center justify-center w-full h-full text-slate-400 hover:text-emerald-600 transition-colors">
+            <!-- Ikon Buku/Jurnal -->
+            <svg class="w-6 h-6 mb-1.5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+            </svg>
+            <span>Publikasi</span>
+        </a>
+    
+        <!-- Menu 3: RPS (Status: Tidak Aktif -> Warna Abu-abu) -->
+        <a href="rps.html" class="flex flex-col items-center justify-center w-full h-full text-slate-400 hover:text-emerald-600 transition-colors">
+            <!-- Ikon Tumpukan Kertas/Modul -->
+            <svg class="w-6 h-6 mb-1.5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M11.99 18.54l-7.37-5.73L3 14.07l9 7 9-7-1.63-1.27-7.38 5.74zM12 16l7.36-5.73L21 9l-9-7-9 7 1.63 1.27L12 16z"/>
+            </svg>
+            <span>RPS</span>
+        </a>
+        
+    </nav>
+    <main class="w-full mx-auto px-6 md:px-10 mt-8 pb-12 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <div class="lg:col-span-8 bg-white rounded-xl shadow-timbul border border-slate-200 p-6 md:p-8 w-full">
+            
+            <div class="mb-8 border-b border-slate-200 pb-8">
+                <h2 class="text-sm font-bold uppercase tracking-wider text-emerald-700 mb-5"><i class="fas fa-user-tie mr-2"></i>I. Identitas Dosen</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block mb-2 text-xs font-bold uppercase text-slate-600">Pilih Nama Dosen <span class="text-emerald-600">*</span></label>
+                        <select id="dosenDropdown" onchange="loadDosenDetails()" class="bg-slate-50 border border-slate-300 text-slate-800 text-sm font-semibold rounded-lg focus:ring-2 focus:ring-emerald-500 block w-full p-3 outline-none">
+                            <option value="">-- Menghubungkan ke Database... --</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block mb-2 text-xs font-bold uppercase text-slate-600">Semester <span class="text-emerald-600">*</span></label>
+                        <input type="text" id="semester" class="bg-slate-50 border border-slate-300 text-slate-800 text-sm rounded-lg focus:ring-2 focus:ring-emerald-500 block w-full p-3 outline-none" placeholder="Contoh: Semester Ganjil 2024/2025">
+                    </div>
+                </div>
+
+                <div id="identitasCard" class="hidden mt-5 bg-slate-50 border border-slate-200 rounded-lg p-5 shadow-inner">
+                    <h3 class="text-xs font-bold uppercase text-emerald-700 mb-4 border-b border-slate-200 pb-2">Sub Identitas</h3>
+                    <div class="identitas-grid text-slate-700" id="identitasContainer"></div>
+                </div>
+            </div>
+
+            <div class="mb-8 border-b border-slate-200 pb-8">
+                <h2 class="text-sm font-bold uppercase tracking-wider text-emerald-700 mb-5"><i class="fas fa-chalkboard-teacher mr-2"></i>II. Bidang Pendidikan</h2>
+                
+                <label class="block mb-3 text-xs font-bold uppercase text-slate-600">Mata Kuliah Yang Diampu <span class="text-emerald-600">*</span></label>
+                <div class="bg-slate-50 border border-slate-200 rounded-lg p-5 max-h-52 overflow-y-auto custom-scrollbar shadow-inner mb-5">
+                    <div id="matkulCheckboxList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                        <p class="text-xs text-slate-500">Memuat mata kuliah...</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block mb-2 text-[11px] font-bold text-slate-500 uppercase">Link Surat Tugas Dosen Pengampu (G-Drive) <span class="text-emerald-600">*</span></label>
+                        <input type="url" id="st_dosen" class="w-full p-3 text-sm border border-slate-300 rounded-lg focus:ring-emerald-500 outline-none" placeholder="https://drive.google.com/...">
+                    </div>
+                    <div>
+                        <label class="block mb-2 text-[11px] font-bold text-slate-500 uppercase">Link Absen dan Nilai (G-Drive) <span class="text-emerald-600">*</span></label>
+                        <input type="url" id="absen_nilai" class="w-full p-3 text-sm border border-slate-300 rounded-lg focus:ring-emerald-500 outline-none" placeholder="https://drive.google.com/...">
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-8 border-b border-slate-200 pb-8">
+                <h2 class="text-sm font-bold uppercase tracking-wider text-emerald-700 mb-5"><i class="fas fa-microscope mr-2"></i>III. Bidang Penelitian</h2>
+                <div class="grid grid-cols-1 gap-5">
+                    <div>
+                        <label class="block mb-2 text-[11px] font-bold text-slate-500 uppercase">Judul Penelitian</label>
+                        <input type="text" id="judul_penelitian" class="w-full p-3 text-sm border border-slate-300 rounded-lg focus:ring-emerald-500 outline-none" placeholder="Masukkan judul penelitian...">
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block mb-2 text-[11px] font-bold text-slate-500 uppercase">Link Surat Tugas Penelitian</label>
+                            <input type="url" id="st_penelitian" class="w-full p-3 text-sm border border-slate-300 rounded-lg outline-none" placeholder="https://drive.google.com/...">
+                        </div>
+                        <div>
+                            <label class="block mb-2 text-[11px] font-bold text-slate-500 uppercase">Link Laporan Penelitian</label>
+                            <input type="url" id="lap_penelitian" class="w-full p-3 text-sm border border-slate-300 rounded-lg outline-none" placeholder="https://drive.google.com/...">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <h2 class="text-sm font-bold uppercase tracking-wider text-emerald-700 mb-5"><i class="fas fa-hands-helping mr-2"></i>IV. Bidang Pengabdian Masyarakat</h2>
+                <div class="grid grid-cols-1 gap-5">
+                    <div>
+                        <label class="block mb-2 text-[11px] font-bold text-slate-500 uppercase">Judul Pengabdian</label>
+                        <input type="text" id="judul_pengabdian" class="w-full p-3 text-sm border border-slate-300 rounded-lg focus:ring-emerald-500 outline-none" placeholder="Masukkan judul pengabdian...">
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block mb-2 text-[11px] font-bold text-slate-500 uppercase">Link Surat Tugas Pengabdian</label>
+                            <input type="url" id="st_pengabdian" class="w-full p-3 text-sm border border-slate-300 rounded-lg outline-none" placeholder="https://drive.google.com/...">
+                        </div>
+                        <div>
+                            <label class="block mb-2 text-[11px] font-bold text-slate-500 uppercase">Link Laporan Pengabdian</label>
+                            <input type="url" id="lap_pengabdian" class="w-full p-3 text-sm border border-slate-300 rounded-lg outline-none" placeholder="https://drive.google.com/...">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 border-t border-slate-100 flex justify-end">
+                <button type="button" id="btn-submit" onclick="siapkanLaporan()" class="text-white bg-emerald-600 hover:bg-emerald-700 font-bold rounded-lg text-xs uppercase px-6 py-3.5 flex items-center gap-2 shadow-md">
+                    <i class="fas fa-file-signature"></i> Buat Laporan & Pratinjau
+                </button>
+            </div>
+        </div>
+
+        <div class="lg:col-span-4 bg-white rounded-xl shadow-timbul border border-slate-200 overflow-hidden sticky top-8 self-start">
+            
+            <div class="bg-slate-50 px-6 py-4 border-b border-slate-200 flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <h2 class="font-bold text-sm tracking-widest text-slate-700 uppercase leading-none">Log & Riwayat Input</h2>
+                    <button type="button" id="btn-refresh" onclick="refreshRiwayat()" class="text-slate-400 hover:text-emerald-600 transition outline-none" title="Segarkan Riwayat">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
+                <span class="text-[10px] text-slate-400 italic">Klik untuk pratinjau</span>
+            </div>
+            
+            <div id="historyTableContainer" class="overflow-y-auto max-h-[600px] custom-scrollbar">
+                <table class="min-w-full divide-y divide-slate-200 text-left">
+                    <tbody id="historyBody" class="divide-y divide-slate-100 bg-white">
+                        <tr>
+                            <td class="p-5 text-center text-xs text-slate-500">
+                                <i class="fas fa-spinner fa-spin text-slate-400 mr-2"></i>Memuat riwayat...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+    
+    <div id="preview-modal" class="hidden fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm overflow-y-auto flex items-start justify-center pt-8 pb-10 px-4">
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-[1100px] overflow-hidden flex flex-col mt-2">
+            <div class="bg-slate-50 px-6 py-4 border-b border-slate-200 flex justify-between items-center sticky top-0 z-10">
+                <div class="flex items-center gap-2 text-slate-700">
+                    <i class="fas fa-search text-emerald-600"></i>
+                    <h3 class="font-bold text-sm uppercase tracking-wider">Pratinjau Laporan Kinerja</h3>
+                </div>
+                <div class="flex gap-3">
+                    <button type="button" onclick="tutupPratinjau()" class="px-4 py-2 text-xs font-semibold uppercase text-slate-600 border border-slate-300 rounded-lg hover:bg-slate-50 transition">Tutup</button>
+                    <button type="button" id="btn-cetak" onclick="cetakPDF()" class="px-4 py-2 text-xs font-bold uppercase text-white bg-emerald-600 rounded-lg hover:bg-emerald-700 transition flex items-center gap-2">
+                        <i class="fas fa-file-pdf"></i> Simpan PDF
+                    </button>
+                </div>
+            </div>
+            
+            <div class="p-6 bg-slate-300 flex justify-center overflow-x-auto custom-scrollbar">
+                <div id="pdf-template-wrapper" class="shadow-2xl bg-white">
+                    
+                    <div id="pdf-template" style="width: 297mm; min-height: 210mm; background: white; padding: 8mm 12mm; box-sizing: border-box; font-family: Arial, sans-serif; color: #000;">
+                        
+                        <div style="text-align: center; line-height: 1.1;">
+                            <div style="font-size: 13px; font-weight: bold; letter-spacing: 0.5px;">PUSAT ILMU KEISLAMAN INTERNASIONAL</div>
+                            <div style="font-size: 16px; font-weight: bold; letter-spacing: 0.5px;">SEKOLAH TINGGI AGAMA ISLAM (STAI) IMAM SYAFI’I CIANJUR</div>
+                            <div style="font-size: 18px; font-weight: bold; margin: 1px 0;">جامعة&nbsp;الإمام&nbsp;الشافعي</div>
+                            <div style="font-size: 11px; margin-top: 2px;">Jl. Sarongge No. 16, RT 01/RW 04, Desa Ciputri, Kec. Pacet, Cianjur, Jawa Barat</div>
+                            <div style="font-size: 11px;">Telp.: +62 851-1145-0055 | Email: staiis_cianjur@yahoo.com</div>
+                        </div>
+                        
+                        <div style="margin-top: 6px; margin-bottom: 1px; border-bottom: 2.5px solid black;"></div>
+                        <div style="margin-bottom: 8px; border-bottom: 1px solid black;"></div>
+
+                        <h2 style="font-size: 14px; font-weight: bold; text-align: center; margin-bottom: 2px; text-transform: uppercase;">LAPORAN BEBAN KINERJA DOSEN</h2>
+                        <div id="pdf-semester" style="font-size: 12px; font-weight: bold; text-align: center; margin-bottom: 8px; text-transform: uppercase;"></div>
+                        <div style="font-weight: bold; font-size: 12px; margin-bottom: 3px;">I. IDENTITAS</div>
+                        <div id="pdf-identitas" style="display: grid; grid-template-columns: 200px 15px 1fr; gap: 1px; font-size: 11px; margin-bottom: 6px; line-height: 1.2;">
+                        </div>
+
+                        <table class="pdf-table">
+                            <thead>
+                                <tr>
+                                    <th rowspan="2" style="width: 4%;">No</th>
+                                    <th rowspan="2" style="width: 28%;">Kegiatan</th>
+                                    <th colspan="2">Beban Kerja</th>
+                                    <th rowspan="2" style="width: 12%;">Masa Pelaksanaan<br>Tugas</th>
+                                    <th colspan="2">Kinerja</th>
+                                    <th rowspan="2" style="width: 14%;">Penilaian/Rekomendasi<br>Asesor</th>
+                                </tr>
+                                <tr>
+                                    <th style="width: 15%;">Bukti Penugasan</th>
+                                    <th style="width: 5%;">SKS</th>
+                                    <th style="width: 15%;">Bukti Kinerja</th>
+                                    <th style="width: 7%;">Capaian<br>% SKS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="pdf-table-body">
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxPo1JWmgUkEs2q6ixf-zbfbOxEAVfOl8IaabWF1IKzR2ZtaKJowgkBq0cqMcU0FsBOpg/exec';
+        
+        let allDosenData = {}; 
+        let allSksData = {}; 
+        let currentDosenDetail = {};
+        let riwayatCache = [];
+        let localFormCache = {}; 
+
+        function formatTanggal(isoString) {
+            if (!isoString || isoString === '-') return '-';
+            try {
+                const date = new Date(isoString);
+                if (isNaN(date.getTime())) return isoString; 
+                
+                const hari = date.getDate();
+                const bulanIndo = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+                const bulan = bulanIndo[date.getMonth()];
+                const tahun = date.getFullYear();
+                
+                return `${hari} ${bulan} ${tahun}`;
+            } catch(e) {
+                return isoString;
+            }
+        }
+
+        function renderRiwayat(riwayatList) {
+            const tbody = document.getElementById("historyBody");
+            if (!riwayatList || riwayatList.length === 0) {
+                tbody.innerHTML = `<tr><td class="p-5 text-center text-xs text-slate-500">Belum ada riwayat.</td></tr>`;
+                return;
+            }
+
+            let html = '';
+            riwayatList.forEach((item, index) => {
+                const matkul = item.matkulList || item.Matkul || item['Mata Kuliah'] || item.kegiatan || '-';
+                let tglFormat = item.tanggal || '-';
+                if(item.tanggal && item.tanggal !== '-') {
+                    try {
+                        const d = new Date(item.tanggal);
+                        if (!isNaN(d.getTime())) {
+                            const opsiTgl = { day: '2-digit', month: 'short', year: 'numeric' };
+                            const opsiWkt = { hour: '2-digit', minute: '2-digit' };
+                            tglFormat = `${d.toLocaleDateString('id-ID', opsiTgl)} ${d.toLocaleTimeString('id-ID', opsiWkt)}`;
+                        }
+                    } catch(e) {}
+                }
+
+                html += `
+                    <tr onclick="bukaPratinjauDariRiwayat(${index})" class="hover:bg-slate-50 cursor-pointer transition">
+                        <td class="px-5 py-4">
+                            <div class="font-bold text-xs text-slate-800">${item.namaDosen || '-'}</div>
+                            <div class="text-[11px] text-slate-500 mt-1">${item.semester || '-'} • ${tglFormat}</div>
+                            <div class="text-[11px] text-emerald-700 font-medium mt-1.5 truncate" title="${matkul}">
+                                <i class="fas fa-book-open mr-1"></i> ${matkul}
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+            tbody.innerHTML = html;
+        }
+
+        function refreshRiwayat() {
+            const btnRefresh = document.getElementById("btn-refresh");
+            const icon = btnRefresh.querySelector("i");
+            const tbody = document.getElementById("historyBody");
+
+            icon.classList.add("fa-spin");
+            btnRefresh.disabled = true;
+            tbody.innerHTML = `<tr><td class="p-5 text-center text-xs text-slate-500"><i class="fas fa-spinner fa-spin mr-2"></i>Memuat pembaruan...</td></tr>`;
+
+            fetch(SCRIPT_URL)
+            .then(res => res.json())
+            .then(data => {
+                icon.classList.remove("fa-spin");
+                btnRefresh.disabled = false;
+                
+                if (data.status === "sukses" && data.riwayat) {
+                    riwayatCache = data.riwayat;
+                    renderRiwayat(riwayatCache);
+                } else {
+                    renderRiwayat(riwayatCache); 
+                }
+            }).catch(err => {
+                icon.classList.remove("fa-spin");
+                btnRefresh.disabled = false;
+                renderRiwayat(riwayatCache);
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            fetch(SCRIPT_URL)
+            .then(res => res.json())
+            .then(data => {
+                if (data.status === "gagal") {
+                    alert("Error Database: " + data.pesan);
+                    return;
+                }
+
+                allDosenData = data.detailDosen || {};
+                allSksData = data.sksData || {};
+
+                const dropdown = document.getElementById("dosenDropdown");
+                dropdown.innerHTML = '<option value="">-- Pilih Nama Dosen --</option>';
+                if(data.dosen) {
+                    data.dosen.forEach(nama => dropdown.innerHTML += `<option value="${nama}">${nama}</option>`);
+                }
+                
+                const mkContainer = document.getElementById("matkulCheckboxList");
+                mkContainer.innerHTML = '';
+                if(data.matkul) {
+                    data.matkul.forEach(mk => {
+                        mkContainer.innerHTML += `
+                            <label class="flex items-start space-x-2.5 text-sm font-medium text-slate-700 cursor-pointer">
+                                <input type="checkbox" name="matakuliah" value="${mk}" class="mt-0.5 w-4 h-4 text-emerald-600 border-slate-300 rounded accent-emerald-600 shrink-0">
+                                <span class="leading-tight">${mk}</span>
+                            </label>
+                        `;
+                    });
+                }
+                
+                riwayatCache = data.riwayat || [];
+                renderRiwayat(riwayatCache);
+            }).catch(err => alert("Gagal terhubung ke database. Cek konfigurasi Script URL."));
+        });
+
+        function loadDosenDetails() {
+            const nama = document.getElementById("dosenDropdown").value;
+            const card = document.getElementById("identitasCard");
+            const container = document.getElementById("identitasContainer");
+            
+            if (!nama || !allDosenData[nama]) { 
+                card.classList.add("hidden"); 
+                currentDosenDetail = {};
+                return; 
+            }
+
+            card.classList.remove("hidden");
+            const d = allDosenData[nama];
+            currentDosenDetail = d;
+            
+            const html = `
+                <div>Nama Dosen</div><div>:</div><div class="font-bold">${d.nama || '-'}</div>
+                <div>Tanggal Lahir</div><div>:</div><div>${formatTanggal(d.tanggalLahir)}</div>
+                <div>NUPTK</div><div>:</div><div>${d.nuptk || '-'}</div>
+                <div>Pendidikan Terakhir</div><div>:</div><div>${d.pendidikanTerakhir || '-'}</div>
+                <div>Perguruan Tinggi</div><div>:</div><div>${d.perguruanTinggi || '-'}</div>
+                <div>Jabatan/Unit Kerja</div><div>:</div><div>${d.jabatanUnitKerja || '-'}</div>
+                <div>Program Studi</div><div>:</div><div>${d.programStudi || '-'}</div>
+                <div>Jabatan Akademik</div><div>:</div><div>${d.jabatanAkademik || '-'}</div>
+            `;
+            container.innerHTML = html;
+            document.getElementById('pdf-identitas').innerHTML = html;
+        }
+
+        function formatLink(url, label = "Buka Tautan") {
+            if (!url || url.trim() === "" || url === "-") return "-";
+            return `<a href="${url}" target="_blank" class="link-text">${label}</a>`;
+        }
+
+        function generateTableContent(dataRinci) {
+            const tbody = document.getElementById("pdf-table-body");
+            let tableHtml = `<tr><td colspan="8" class="bg-gray">II. BIDANG PENDIDIKAN</td></tr>`;
+
+            const getVal = (keys) => {
+                for (let k of keys) {
+                    if (dataRinci[k] !== undefined && dataRinci[k] !== null && dataRinci[k] !== "") return dataRinci[k];
+                }
+                return "";
+            };
+
+            const rawMatkul = getVal(['matkulList', 'Matkul', 'Kegiatan', 'kegiatan', 'Mata Kuliah', 'mataKuliah']);
+            const matkulArr = rawMatkul && rawMatkul.trim() !== "" ? rawMatkul.split(', ') : [];
+            
+            const stDosen = getVal(['st_dosen', 'Surat Tugas Dosen', 'ST Dosen', 'suratTugasDosen']);
+            const absenNilai = getVal(['absen_nilai', 'Absen dan Nilai', 'Absen', 'absenDanNilai']);
+
+            if(matkulArr.length > 0 && matkulArr[0] !== "-") {
+                matkulArr.forEach((mk, index) => {
+                    let sksValue = allSksData[mk.trim()] || '-';
+                    tableHtml += `
+                        <tr>
+                            <td>${index + 1}</td>
+                            <td class="text-left">${mk}</td>
+                            <td>${formatLink(stDosen, "Surat Tugas")}</td>
+                            <td>${sksValue}</td>
+                            <td>6 Bulan</td>
+                            <td>${formatLink(absenNilai, "Absen & Nilai")}</td>
+                            <td>100</td>
+                            <td>SELESAI</td>
+                        </tr>
+                    `;
+                });
+            } else {
+                tableHtml += `
+                        <tr>
+                            <td>1</td>
+                            <td class="text-left">-</td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td>-</td>
+                        </tr>
+                    `;
+            }
+            
+            // BIDANG PENELITIAN
+            const judulPen = getVal(['judul_penelitian', 'Judul Penelitian', 'Penelitian', 'judulPenelitian']) || '-';
+            const stPen = getVal(['st_penelitian', 'Surat Tugas Penelitian', 'ST Penelitian', 'suratTugasPenelitian']);
+            const lapPen = getVal(['lap_penelitian', 'Laporan Penelitian', 'laporanPenelitian']);
+            
+            const isPenFilled = (judulPen !== '-' && judulPen.trim() !== '');
+
+            tableHtml += `<tr><td colspan="8" class="bg-gray">III. BIDANG PENELITIAN</td></tr>`;
+            tableHtml += `
+                <tr>
+                    <td>1</td>
+                    <td class="text-left font-bold">${judulPen}</td>
+                    <td>${formatLink(stPen, "Surat Tugas Penelitian")}</td>
+                    <td>${isPenFilled ? '3' : '-'}</td>
+                    <td>${isPenFilled ? '6 Bulan' : '-'}</td>
+                    <td>${formatLink(lapPen, "Laporan Penelitian")}</td>
+                    <td>${isPenFilled ? '100' : '-'}</td>
+                    <td>${isPenFilled ? 'SELESAI' : '-'}</td>
+                </tr>
+            `;
+
+            // BIDANG PENGABDIAN
+            const judulPeng = getVal(['judul_pengabdian', 'Judul Pengabdian', 'Pengabdian', 'judulPengabdian']) || '-';
+            const stPeng = getVal(['st_pengabdian', 'Surat Tugas Pengabdian', 'ST Pengabdian', 'suratTugasPengabdian']);
+            const lapPeng = getVal(['lap_pengabdian', 'Laporan Pengabdian', 'laporanPengabdian']);
+            
+            const isPengFilled = (judulPeng !== '-' && judulPeng.trim() !== '');
+
+            tableHtml += `<tr><td colspan="8" class="bg-gray">IV. BIDANG PENGABDIAN KEPADA MASYARAKAT</td></tr>`;
+            tableHtml += `
+                <tr>
+                    <td>1</td>
+                    <td class="text-left font-bold">${judulPeng}</td>
+                    <td>${formatLink(stPeng, "Surat Tugas Pengabdian")}</td>
+                    <td>${isPengFilled ? '1' : '-'}</td>
+                    <td>${isPengFilled ? '6 Bulan' : '-'}</td>
+                    <td>${formatLink(lapPeng, "Laporan Pengabdian")}</td>
+                    <td>${isPengFilled ? '100' : '-'}</td>
+                    <td>${isPengFilled ? 'SELESAI' : '-'}</td>
+                </tr>
+            `;
+
+            tbody.innerHTML = tableHtml;
+        }
+
+        // ==========================================
+        // FUNGSI YANG DIPERBAIKI / DILENGKAPI
+        // ==========================================
+
+        // Fungsi untuk menangkap data dari Form dan menampilkan Pratinjau
+        function siapkanLaporan() {
+            const namaDosen = document.getElementById("dosenDropdown").value;
+            const semester = document.getElementById("semester").value;
+
+            if (!namaDosen || !semester) {
+                alert("Mohon pilih Nama Dosen dan Semester terlebih dahulu!");
+                return;
+            }
+
+            // Kumpulkan matkul yang di checklist
+            const matkulCheckboxes = document.querySelectorAll('input[name="matakuliah"]:checked');
+            const matkulList = Array.from(matkulCheckboxes).map(cb => cb.value).join(', ');
+
+            if (!matkulList) {
+                alert("Mohon pilih minimal satu mata kuliah!");
+                return;
+            }
+
+            const st_dosen = document.getElementById("st_dosen").value;
+            const absen_nilai = document.getElementById("absen_nilai").value;
+
+            if (!st_dosen || !absen_nilai) {
+                alert("Link Surat Tugas Dosen serta Absen & Nilai wajib diisi!");
+                return;
+            }
+            
+            // Menyusun objek data
+            const dataForm = {
+                namaDosen: namaDosen,
+                semester: semester,
+                matkulList: matkulList,
+                st_dosen: st_dosen,
+                absen_nilai: absen_nilai,
+                judul_penelitian: document.getElementById("judul_penelitian").value,
+                st_penelitian: document.getElementById("st_penelitian").value,
+                lap_penelitian: document.getElementById("lap_penelitian").value,
+                judul_pengabdian: document.getElementById("judul_pengabdian").value,
+                st_pengabdian: document.getElementById("st_pengabdian").value,
+                lap_pengabdian: document.getElementById("lap_pengabdian").value
+            };
+
+            // Pastikan identitas di PDF sudah termuat
+            loadDosenDetails();
+            
+            // Populasikan tabel PDF
+            generateTableContent(dataForm);
+
+            // Buka Modal Pratinjau
+            document.getElementById('preview-modal').classList.remove('hidden');
+        }
+
+        // Fungsi untuk menutup Modal
+        function tutupPratinjau() {
+            document.getElementById('preview-modal').classList.add('hidden');
+        }
+
+        // Fungsi untuk mencetak file PDF menggunakan html2pdf
+        function cetakPDF() {
+            const element = document.getElementById('pdf-template');
+            const namaDosen = document.getElementById("dosenDropdown").value || "Riwayat";
+            
+            const opt = {
+                margin:       0,
+                filename:     `Laporan_BKD_${namaDosen.replace(/\s+/g, '_')}.pdf`,
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2, useCORS: true },
+                jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+
+            // Ganti teks tombol selama pemrosesan (opsional untuk UX)
+            const btnCetak = document.getElementById('btn-cetak');
+            const originalText = btnCetak.innerHTML;
+            btnCetak.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memproses...';
+            btnCetak.disabled = true;
+
+            html2pdf().set(opt).from(element).save().then(() => {
+                btnCetak.innerHTML = originalText;
+                btnCetak.disabled = false;
+            });
+        }
+        
+        function bukaPratinjauDariRiwayat(index) {
+            let item = riwayatCache[index];
+            if (!item) return;
+
+            if (localFormCache[item.namaDosen]) {
+                item = { ...localFormCache[item.namaDosen], ...item };
+            }
+
+            const d = allDosenData[item.namaDosen];
+            if (!d) {
+                alert("Data detail dosen tidak ditemukan di sistem.");
+                return;
+            }
+
+            currentDosenDetail = d;
+
+            const html = `
+                <div>Nama Dosen</div><div>:</div><div class="font-bold">${d.nama || '-'}</div>
+                <div>Tanggal Lahir</div><div>:</div><div>${formatTanggal(d.tanggalLahir)}</div>
+                <div>NUPTK</div><div>:</div><div>${d.nuptk || '-'}</div>
+                <div>Pendidikan Terakhir</div><div>:</div><div>${d.pendidikanTerakhir || '-'}</div>
+                <div>Perguruan Tinggi</div><div>:</div><div>${d.perguruanTinggi || '-'}</div>
+                <div>Jabatan/Unit Kerja</div><div>:</div><div>${d.jabatanUnitKerja || '-'}</div>
+                <div>Program Studi</div><div>:</div><div>${d.programStudi || '-'}</div>
+                <div>Jabatan Akademik</div><div>:</div><div>${d.jabatanAkademik || '-'}</div>
+            `;
+            document.getElementById('pdf-identitas').innerHTML = html;
+            document.getElementById('pdf-semester').innerText = item.semester || '-';
+            generateTableContent(item);
+
+            document.getElementById('preview-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function siapkanLaporan() {
+            const nama = document.getElementById("dosenDropdown").value;
+            const smt = document.getElementById("semester").value;
+            if(!nama || !smt || !currentDosenDetail.nama) { alert("Pilih Dosen dan Semester terlebih dahulu."); return; }
+
+            const checked = Array.from(document.querySelectorAll('input[name="matakuliah"]:checked')).map(cb => cb.value);
+            if(checked.length === 0) { alert("Centang minimal satu mata kuliah."); return; }
+
+            const st_dosen = document.getElementById("st_dosen").value;
+            const absen_nilai = document.getElementById("absen_nilai").value;
+            const judul_pen = document.getElementById("judul_penelitian").value.trim();
+            const st_pen = document.getElementById("st_penelitian").value.trim();
+            const lap_pen = document.getElementById("lap_penelitian").value.trim();
+            const judul_peng = document.getElementById("judul_pengabdian").value.trim();
+            const st_peng = document.getElementById("st_pengabdian").value.trim();
+            const lap_peng = document.getElementById("lap_pengabdian").value.trim();
+
+            if(!st_dosen || !absen_nilai) {
+                alert("Mohon isi Link Surat Tugas Dosen dan Link Absen/Nilai pada Bidang Pendidikan."); return;
+            }
+
+            const dataPaket = {
+                namaDosen: nama,
+                semester: smt,
+                matkulList: checked.join(', '),
+                st_dosen: st_dosen,
+                absen_nilai: absen_nilai,
+                judul_penelitian: judul_pen,
+                st_penelitian: st_pen,
+                lap_penelitian: lap_pen,
+                judul_pengabdian: judul_peng,
+                st_pengabdian: st_peng,
+                lap_pengabdian: lap_peng
+            };
+
+            localFormCache[nama] = dataPaket;
+            document.getElementById('pdf-semester').innerText = smt;
+            generateTableContent(dataPaket);
+
+            const formData = new URLSearchParams();
+            for (let key in dataPaket) {
+                formData.append(key, dataPaket[key]);
+            }
+            
+            const btn = document.getElementById("btn-submit");
+            const temp = btn.innerHTML;
+            btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Memproses...`;
+            btn.disabled = true;
+
+            fetch(SCRIPT_URL, { method: 'POST', body: formData })
+            .then(res => res.json())
+            .then(resData => {
+                btn.innerHTML = temp;
+                btn.disabled = false;
+                
+                if(resData.riwayat) {
+                    riwayatCache = resData.riwayat;
+                    renderRiwayat(riwayatCache);
+                }
+
+                document.getElementById('preview-modal').classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }).catch(e => {
+                btn.innerHTML = temp;
+                btn.disabled = false;
+                alert("Berhasil dicetak ke PDF, namun gagal merekam ke Google Sheet.");
+                document.getElementById('preview-modal').classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            });
+        }
+
+        function tutupPratinjau() {
+            document.getElementById('preview-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function cetakPDF() {
+            const btnCetak = document.getElementById('btn-cetak');
+            btnCetak.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Menyusun...`;
+            btnCetak.disabled = true;
+
+            const element = document.getElementById('pdf-template');
+            const clone = element.cloneNode(true);
+            const wrapper = document.createElement('div');
+            wrapper.style.position = 'absolute';
+            wrapper.style.top = '0';
+            wrapper.style.left = '0';
+            wrapper.style.width = '297mm'; 
+            wrapper.style.zIndex = '-999';
+            
+            wrapper.appendChild(clone);
+            document.body.appendChild(wrapper);
+
+            const opt = {
+                margin:       0,
+                filename:     `Laporan_BKD_${currentDosenDetail.nama ? currentDosenDetail.nama.replace(/[^a-z0-9]/gi, '_') : 'Dosen'}.pdf`,
+                image:        { type: 'jpeg', quality: 1 },
+                html2canvas:  { scale: 2, useCORS: true, scrollY: 0, scrollX: 0 },
+                jsPDF:        { unit: 'mm', format: 'a4', orientation: 'landscape' } 
+            };
+
+            html2pdf().set(opt).from(clone).save().then(() => {
+                document.body.removeChild(wrapper);
+                btnCetak.innerHTML = `<i class="fas fa-file-pdf"></i> Simpan PDF`;
+                btnCetak.disabled = false;
+            }).catch(err => {
+                document.body.removeChild(wrapper);
+                btnCetak.innerHTML = `<i class="fas fa-file-pdf"></i> Simpan PDF`;
+                btnCetak.disabled = false;
+                alert("Gagal menyimpan PDF.");
+            });
+        }
+    </script>
+</body>
+</html>
