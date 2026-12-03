@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presensi Mahasiswa - Dasbor Akademik Premium</title>
+    <meta name="theme-color" content="#064e3b">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Outfit', 'sans-serif'] },
+                    colors: { 
+                        brand: { 900: '#064e3b', 800: '#065f46', 600: '#059669', 500: '#10b981', 100: '#d1fae5', 50: '#ecfdf5' } 
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(0,0,0,0.05)',
+                        'up': '0 -4px 20px rgba(0,0,0,0.05)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #f3f4f6; background-image: radial-gradient(#e5e7eb 1px, transparent 1px); background-size: 20px 20px; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        
+        .glass-panel { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.4); }
+        .animate-slide-up { animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .tab-active { background: linear-gradient(135deg, #059669 0%, #047857 100%); color: white; box-shadow: 0 4px 15px rgba(5, 150, 105, 0.3); transform: scale(1.02);}
+        .tab-inactive { color: #94a3b8; background: transparent; }
+        .tab-inactive:hover { color: white; background: rgba(255,255,255,0.1); transform: translateX(5px); }
+        
+        table { border-collapse: separate; border-spacing: 0; }
+        th { border-bottom: 2px solid #f1f5f9; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.05em; }
+        td { border-bottom: 1px solid #f8fafc; }
+        
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; height: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden text-slate-800 font-sans relative">
+
+    <!-- WADAH TOAST NOTIFICATION POSISI ATAS TENGAH -->
+    <div id="toast-container" class="fixed top-8 inset-x-0 z-[9999] flex flex-col items-center gap-3 pointer-events-none px-4"></div>
+
+    <!-- KONTEN UTAMA -->
+    <div id="main-content" class="w-full h-full flex flex-row">
+        
+        <!-- SIDEBAR DESKTOP -->
+        <aside class="w-72 bg-gradient-to-br from-brand-900 via-brand-800 to-emerald-900 text-white flex flex-col shadow-2xl z-30 hidden md:flex shrink-0 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full blur-2xl transform translate-x-10 -translate-y-10"></div>
+            <div class="absolute bottom-0 left-0 w-40 h-40 bg-brand-500/10 rounded-full blur-3xl transform -translate-x-10 translate-y-10"></div>
+
+            <div class="flex items-center gap-4 p-8 border-b border-white/10 relative z-10 group cursor-default">
+                <div class="relative flex-shrink-0">
+                    <div class="absolute inset-0 bg-white/20 rounded-full blur-md opacity-40 group-hover:opacity-80 transition duration-500 animate-pulse"></div>
+                    <img src="https://i.ibb.co.com/fGv3qQ11/logo-staiis.webp" alt="Logo STAIIS" class="w-14 h-14 relative object-contain drop-shadow-[0_0_10px_rgba(255,255,255,0.4)] transform transition-all duration-300 group-hover:scale-110 group-hover:-rotate-3">
+                </div>
+                <div class="text-left flex flex-col justify-center">
+                    <h1 class="font-black text-[26px] tracking-tight leading-none text-transparent bg-clip-text bg-gradient-to-b from-white to-emerald-100 drop-shadow-md">AKADEMIK</h1>
+                    <div class="flex items-center gap-1.5 mt-1.5">
+                        <div class="relative flex h-1.5 w-1.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-400"></span>
+                        </div>
+                        <p class="text-[9.5px] text-brand-100 font-black tracking-[0.25em] uppercase opacity-90 drop-shadow-sm">STAIIS CIANJUR</p>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="flex-1 p-6 space-y-4 relative z-10 mt-2 overflow-y-auto">
+                <a href="jurnal.html" class="w-full text-left px-5 py-4 rounded-2xl font-bold tab-inactive transition-all duration-300 flex items-center gap-4 group">
+                    <div class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-white/20 transition-all"><i class="fas fa-layer-group text-sm"></i></div>
+                    Riwayat Jurnal
+                </a>
+                
+                <!-- MENU AKTIF -->
+                <a href="presensi.html" class="w-full text-left px-5 py-4 rounded-2xl font-bold tab-active transition-all duration-300 flex items-center gap-4 group">
+                    <div class="w-8 h-8 rounded-lg bg-white/20 flex items-center justify-center backdrop-blur-sm"><i class="fas fa-user-shield text-white text-sm"></i></div>
+                    Presensi Mahasiswa
+                </a>
+                
+                <a href="evaluasi.html" class="w-full text-left px-5 py-4 rounded-2xl font-bold tab-inactive transition-all duration-300 flex items-center gap-4 group">
+                    <div class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-white/20 transition-all"><i class="fas fa-user-times text-sm"></i></div>
+                    Evaluasi Akademik
+                </a>
+                
+                <a href="khs.html" class="w-full text-left px-5 py-4 rounded-2xl font-bold tab-inactive transition-all duration-300 flex items-center gap-4 group">
+                    <div class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-white/20 transition-all"><i class="fas fa-graduation-cap text-sm"></i></div>
+                    Hasil Studi
+                </a>
+            </nav>
+        </aside>
+
+        <main class="flex-1 flex flex-col h-screen overflow-y-auto relative pb-24 md:pb-0">
+            
+            <!-- HEADER TOP -->
+            <header class="glass-panel px-6 md:px-10 py-5 md:py-6 flex flex-col xl:flex-row justify-between items-start xl:items-center sticky top-0 z-20 shadow-sm gap-4">
+                <div>
+                    <h2 class="text-xl md:text-2xl font-black text-slate-800 tracking-tight">Form Presensi Perkuliahan</h2>
+                    <p class="text-xs md:text-sm font-medium text-slate-500 mt-0.5">Input kehadiran mahasiswa dan laporan metode ajar</p>
+                </div>
+                
+                <div class="flex items-center gap-3">
+                    <!-- TOMBOL PEMBARUAN DATA GLOBAL -->
+                    <button id="btnRefresh" onclick="refreshData()" class="flex items-center justify-center w-10 h-10 rounded-full bg-white border border-slate-200 text-slate-500 hover:text-brand-600 hover:border-brand-300 hover:bg-brand-50 transition-all shadow-sm group" title="Perbarui Data dari Server (Semua Perangkat)">
+                        <i class="fas fa-sync-alt group-hover:rotate-180 transition-transform duration-500"></i>
+                    </button>
+            
+                    <div class="hidden lg:flex text-sm font-bold text-brand-800 bg-brand-50 px-5 py-2.5 rounded-full border border-brand-100 items-center gap-3 shadow-sm shrink-0 w-fit">
+                        <div class="w-2 h-2 rounded-full bg-brand-500 animate-ping absolute"></div>
+                        <div class="w-2 h-2 rounded-full bg-brand-500 relative"></div>
+                        <span id="realtimeClock" class="tracking-wide">Memuat waktu...</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- KONTEN UTAMA FORM ABSENSI -->
+            <div class="p-4 md:p-6 lg:p-8 w-full animate-slide-up">
+                <div class="bg-white rounded-[1.5rem] md:rounded-[2rem] shadow-soft border border-slate-100 p-6 md:p-8 lg:p-10">
+                    
+                    <!-- Pencarian Mata Kuliah (Autocomplete) -->
+                    <div class="mb-6 relative">
+                        <label class="text-sm font-black text-slate-700 mb-3 tracking-wide uppercase block">Mata Kuliah & Semester</label>
+                        <div class="relative">
+                            <input type="text" id="inputMatkul" placeholder="⏳ Memuat data, mohon tunggu..." disabled class="w-full p-3.5 border-2 border-slate-200 rounded-xl focus:outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 bg-slate-200 font-medium transition-all cursor-not-allowed animate-pulse" autocomplete="off">
+                            <!-- Dropdown Rekomendasi -->
+                            <div id="rekomendasiMatkul" class="absolute z-[100] w-full mt-1 bg-white border border-slate-200 rounded-xl shadow-xl hidden max-h-60 overflow-y-auto custom-scrollbar">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Wadah Tanggal & Metode Pembelajaran -->
+                    <div id="formInformasiTambahan" class="hidden mb-8 grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block font-bold mb-2 text-sm text-slate-700">Tanggal Perkuliahan</label>
+                            <input type="date" id="tanggalKuliah" class="w-full p-3.5 border-2 border-slate-200 rounded-xl focus:outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 bg-slate-50 font-medium transition-all">
+                        </div>
+                        <div>
+                            <label class="block font-bold mb-2 text-sm text-slate-700">Metode Pembelajaran</label>
+                            <select id="metodePembelajaran" onchange="toggleMetodeLainnya()" class="w-full p-3.5 border-2 border-slate-200 rounded-xl focus:outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 bg-slate-50 font-medium transition-all">
+                                <option value="">-- Pilih Metode --</option>
+                                <option value="Ceramah & Tanya Jawab">Ceramah & Tanya Jawab</option>
+                                <option value="Diskusi Kelompok / Presentasi">Diskusi Kelompok / Presentasi</option>
+                                <option value="Problem Based Learning (PBL)">Problem Based Learning (PBL)</option>
+                                <option value="Project Based Learning (PjBL)">Project Based Learning (PjBL)</option>
+                                <option value="Studi Kasus (Case Study)">Studi Kasus (Case Study)</option>
+                                <option value="Praktikum / Simulasi">Praktikum / Simulasi</option>
+                                <option value="Lainnya">Lainnya</option>
+                            </select>
+                            <input type="text" id="metodeLainnya" placeholder="Ketik metode pembelajaran..." class="hidden mt-3 w-full p-3.5 border-2 border-slate-200 rounded-xl focus:outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 bg-slate-50 font-medium transition-all">
+                        </div>
+                    </div>
+
+                    <!-- Tabel Absensi -->
+                    <div class="overflow-x-auto rounded-xl border border-slate-100">
+                        <table class="w-full text-left hidden" id="tableAbsen">
+                            <thead>
+                                <tr class="bg-slate-50 text-slate-500">
+                                    <th class="p-4 w-12 text-center font-black">No</th>
+                                    <th class="p-4 font-black">Nama Mahasiswa</th>
+                                    <th class="p-4 text-center w-64 font-black">Status Kehadiran</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bodyMahasiswa"></tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- TOMBOL KIRIM ABSENSI -->
+                    <button id="btnSubmit" onclick="kirimAbsensi()" class="mt-8 w-full bg-gradient-to-r from-brand-600 to-brand-500 hover:from-brand-800 hover:to-brand-600 text-white font-black py-4 px-6 rounded-xl hidden transition-all duration-300 shadow-soft transform hover:-translate-y-1 text-lg flex items-center justify-center gap-2">
+                        <i class="fas fa-paper-plane"></i> Kirim Laporan Absensi
+                    </button>
+
+                    <div id="pesanKosong" class="text-center text-slate-400 font-medium py-12 hidden flex-col items-center gap-3">
+                        <div class="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center text-2xl mb-2"><i class="fas fa-folder-open"></i></div>
+                        Data mahasiswa tidak ditemukan untuk kelas ini.
+                    </div>
+                </div>
+            </div>
+
+            <footer class="w-full text-center py-6 mt-auto border-t border-slate-200/50 text-slate-400 font-medium text-xs tracking-wide">
+                &copy; 2026 Dasbor Akademik
+            </footer>
+        </main>
+
+        <!-- NAVIGASI BOTTOM (HP) -->
+        <div class="md:hidden fixed bottom-0 left-0 w-full bg-white/95 backdrop-blur-lg border-t border-slate-200/60 flex justify-around items-center pt-3 pb-4 px-2 z-50 shadow-up rounded-t-3xl">
+            <a href="jurnal.html" class="flex flex-col items-center gap-1 w-1/4 text-slate-400 hover:text-emerald-500 transition-all duration-300">
+                <div class="w-10 h-10 rounded-full flex items-center justify-center"><i class="fas fa-layer-group text-lg"></i></div>
+                <span class="text-[9px] font-black tracking-widest uppercase">Jurnal</span>
+            </a>
+            <a href="presensi.html" class="flex flex-col items-center gap-1 w-1/4 text-emerald-600 transform scale-110 transition-all duration-300">
+                <div class="bg-emerald-50 w-10 h-10 rounded-full flex items-center justify-center text-emerald-600 shadow-sm"><i class="fas fa-user-shield text-lg"></i></div>
+                <span class="text-[9px] font-black tracking-widest uppercase">Presensi</span>
+            </a>
+            <a href="evaluasi.html" class="flex flex-col items-center gap-1 w-1/4 text-slate-400 hover:text-emerald-500 transition-all duration-300">
+                <div class="w-10 h-10 rounded-full flex items-center justify-center"><i class="fas fa-user-times text-lg"></i></div>
+                <span class="text-[9px] font-black tracking-widest uppercase">Evaluasi</span>
+            </a>
+            <a href="khs.html" class="flex flex-col items-center gap-1 w-1/4 text-slate-400 hover:text-emerald-500 transition-all duration-300">
+                <div class="w-10 h-10 rounded-full flex items-center justify-center"><i class="fas fa-graduation-cap text-lg"></i></div>
+                <span class="text-[9px] font-black tracking-widest uppercase">KHS</span>
+            </a>
+        </div>
+    </div> 
+
+    <!-- LOGIK JAVASCRIPT -->
+    <script>
+        function showToast(type, message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            let icon = '';
+            let colorClass = '';
+            let title = '';
+
+            if (type === 'success') {
+                icon = 'fa-check-circle';
+                colorClass = 'text-emerald-500 bg-emerald-50 border-emerald-200';
+                title = 'Berhasil';
+            } else if (type === 'error') {
+                icon = 'fa-times-circle';
+                colorClass = 'text-rose-500 bg-rose-50 border-rose-200';
+                title = 'Gagal';
+            } else if (type === 'warning') {
+                icon = 'fa-exclamation-triangle';
+                colorClass = 'text-amber-500 bg-amber-50 border-amber-200';
+                title = 'Peringatan';
+            }
+
+            toast.className = `flex items-start gap-4 p-4 rounded-2xl shadow-2xl border bg-white transform transition-all duration-300 -translate-y-10 scale-95 opacity-0 max-w-sm w-full pointer-events-auto`;
+            toast.innerHTML = `
+                <div class="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center ${colorClass}">
+                    <i class="fas ${icon} text-lg"></i>
+                </div>
+                <div class="flex-1 pt-1">
+                    <p class="font-bold text-slate-800 text-sm">${title}</p>
+                    <p class="text-slate-500 text-xs mt-0.5 leading-relaxed">${message}</p>
+                </div>
+                <button onclick="this.parentElement.remove()" class="text-slate-400 hover:text-slate-700 transition-colors">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.remove('-translate-y-10', 'scale-95', 'opacity-0');
+                toast.classList.add('translate-y-0', 'scale-100', 'opacity-100');
+            }, 10);
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'scale-100', 'opacity-100');
+                toast.classList.add('-translate-y-10', 'scale-95', 'opacity-0');
+                setTimeout(() => toast.remove(), 300); 
+            }, 4000);
+        }
+
+        function updateJam() {
+            try {
+                const now = new Date();
+                const hari = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+                const bulan = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+                const el = document.getElementById("realtimeClock");
+                if(el) {
+                    el.innerText = hari[now.getDay()] + ", " + now.getDate() + " " + bulan[now.getMonth()] + " " + now.getFullYear() + " • " + now.getHours().toString().padStart(2, '0') + ":" + now.getMinutes().toString().padStart(2, '0') + " WIB";
+                }
+            } catch(e){}
+        }
+        setInterval(updateJam, 1000);
+
+        // API Setup
+        const API_URL = 'https://script.google.com/macros/s/AKfycbxMLp-QW7jpO1XFe-JHPGJIjlzLTUTmtheMWt8wz7bwtWheB-LiaaVvDCNngq1rsuAd/exec'; 
+        let globalData = { kurikulum: [], mahasiswa: {}, jurnal: [] };
+        let autocompleteInitialized = false;
+
+        // Durasi maksimal cache lokal (tetap divalidasi dengan versi server)
+        const CACHE_DURATION = 365 * 24 * 60 * 60 * 1000; 
+
+        // Simpan cache ke localStorage perangkat
+        function simpanCacheLokal(result, versionOverride = null) {
+            const currentTime = new Date().getTime().toString();
+            const cacheVersion = versionOverride || result.cacheVersion || currentTime;
+            localStorage.setItem('akademikData', JSON.stringify(result));
+            localStorage.setItem('akademikDataTime', currentTime);
+            localStorage.setItem('akademikDataVersion', cacheVersion.toString());
+        }
+
+        // Hapus cache lama di perangkat ini
+        function hapusCacheLokal() {
+            localStorage.removeItem('akademikData');
+            localStorage.removeItem('akademikDataTime');
+            localStorage.removeItem('akademikDataVersion');
+        }
+
+        // Fungsi Tombol: Memperbarui cache di Server & memaksa seluruh perangkat menghapus cache lama
+        async function refreshData() {
+            const btnRefresh = document.getElementById('btnRefresh');
+            const icon = btnRefresh.querySelector('i');
+            const inputField = document.getElementById('inputMatkul');
+            
+            icon.classList.remove('fa-sync-alt', 'group-hover:rotate-180');
+            icon.classList.add('fa-spinner', 'fa-spin', 'text-brand-600');
+            btnRefresh.disabled = true;
+        
+            inputField.disabled = true;
+            inputField.placeholder = "⏳ Memperbarui cache server & semua perangkat...";
+            inputField.classList.remove('bg-slate-50');
+            inputField.classList.add('animate-pulse', 'cursor-not-allowed', 'bg-slate-200');
+            inputField.value = "";
+            inputField.removeAttribute('data-selected-index');
+            renderMahasiswa();
+            
+            try {
+                // 1. Hapus cache lama di perangkat ini
+                hapusCacheLokal();
+                
+                // 2. Kirim parameter forceRefresh=true agar server memperbarui cache global & nomor versinya
+                const response = await fetch(`${API_URL}?action=ringan&forceRefresh=true&t=${new Date().getTime()}`, {
+                    cache: 'no-store'
+                });
+                const result = await response.json();
+
+                if (result.status === 'success') {
+                    globalData = result;
+                    simpanCacheLokal(result);
+
+                    inputField.placeholder = "Ketik mata kuliah minimal 3 huruf";
+                    inputField.disabled = false;
+                    inputField.classList.remove('animate-pulse', 'cursor-not-allowed', 'bg-slate-200');
+                    inputField.classList.add('bg-slate-50');
+                    setupAutocomplete();
+
+                    showToast('success', 'Data server berhasil diperbarui! Cache baru kini berlaku untuk semua perangkat.');
+                } else {
+                    throw new Error(result.message || 'Gagal memuat dari server');
+                }
+            } catch (error) {
+                showToast('error', 'Gagal memperbarui data dari server. Periksa koneksi internet Anda.');
+                await loadData();
+            } finally {
+                icon.classList.remove('fa-spinner', 'fa-spin', 'text-brand-600');
+                icon.classList.add('fa-sync-alt', 'group-hover:rotate-180');
+                btnRefresh.disabled = false;
+            }
+        }
+
+        // Fungsi mengecek apakah perangkat lain baru saja menekan tombol Refresh
+        async function cekSinkronisasiServer() {
+            const localVersion = localStorage.getItem('akademikDataVersion');
+            if (!localVersion) return false;
+
+            try {
+                const res = await fetch(`${API_URL}?action=cek_versi&t=${new Date().getTime()}`, {
+                    cache: 'no-store'
+                });
+                const info = await res.json();
+
+                // Jika versi di server berbeda dengan versi di perangkat ini, hapus cache lama & tarik cache baru
+                if (info.status === 'success' && info.cacheVersion && info.cacheVersion.toString() !== localVersion.toString()) {
+                    hapusCacheLokal();
+                    const response = await fetch(`${API_URL}?action=ringan&t=${new Date().getTime()}`, {
+                        cache: 'no-store'
+                    });
+                    const result = await response.json();
+
+                    if (result.status === 'success') {
+                        globalData = result;
+                        simpanCacheLokal(result, info.cacheVersion);
+                        renderMahasiswa();
+                        showToast('success', 'Data diperbarui otomatis mengikuti pembaruan terbaru dari server!');
+                        return true;
+                    }
+                }
+            } catch (e) {
+                // Abaikan jika sedang offline, tetap gunakan cache yang ada
+            }
+            return false;
+        }
+
+        async function loadData() {
+            updateJam(); 
+            
+            const inputField = document.getElementById('inputMatkul');
+            
+            const setReady = () => {
+                inputField.placeholder = "Ketik mata kuliah minimal 3 huruf";
+                inputField.disabled = false;
+                inputField.classList.remove('animate-pulse', 'cursor-not-allowed', 'bg-slate-200');
+                inputField.classList.add('bg-slate-50');
+            };
+        
+            const cachedData = localStorage.getItem('akademikData');
+            const cacheTimestamp = localStorage.getItem('akademikDataTime');
+            const currentTime = new Date().getTime();
+        
+            // 1. Jika cache ada di perangkat, tampilkan instan terlebih dahulu
+            if (cachedData && cacheTimestamp && (currentTime - cacheTimestamp < CACHE_DURATION)) {
+                globalData = JSON.parse(cachedData); 
+                setReady();
+                setupAutocomplete(); 
+                
+                // Cek di latar belakang apakah ada perangkat lain yang menekan tombol Refresh
+                cekSinkronisasiServer();
+                return; 
+            }
+        
+            // 2. Jika belum ada cache sama sekali, ambil dari server
+            try {
+                const response = await fetch(`${API_URL}?action=ringan&t=${currentTime}`, {
+                    cache: 'no-store'
+                });
+                const result = await response.json();
+                
+                if (result.status === 'success') {
+                    globalData = result;
+                    simpanCacheLokal(result);
+                    
+                    setReady();
+                    setupAutocomplete();
+                } else {
+                    inputField.placeholder = "Gagal memuat data!";
+                    inputField.classList.remove('animate-pulse');
+                    showToast('error', "Gagal memuat data: " + result.message);
+                }
+            } catch (e) {
+                if (cachedData) {
+                    globalData = JSON.parse(cachedData);
+                    setReady();
+                    setupAutocomplete();
+                    showToast('warning', "Koneksi terputus. Menggunakan data cache lokal.");
+                } else {
+                    inputField.placeholder = "Koneksi error, coba refresh!";
+                    inputField.classList.remove('animate-pulse');
+                    showToast('error', "Terjadi kesalahan jaringan saat memuat data.");
+                }
+            }
+        }
+        
+        // 2. Fungsi Autocomplete Pencarian Mata Kuliah (Tidak duplikat listener saat di-refresh)
+        function setupAutocomplete() {
+            if (autocompleteInitialized) return;
+            autocompleteInitialized = true;
+
+            const inputField = document.getElementById('inputMatkul');
+            const dropdown = document.getElementById('rekomendasiMatkul');
+
+            inputField.addEventListener('input', function() {
+                const keyword = this.value.toLowerCase().trim();
+                
+                if (keyword.length < 3) {
+                    dropdown.classList.add('hidden');
+                    this.removeAttribute('data-selected-index');
+                    renderMahasiswa();
+                    return;
+                }
+
+                const filtered = globalData.kurikulum.map((item, index) => ({ item, index }))
+                    .filter(obj => obj.item.label.toLowerCase().includes(keyword));
+
+                if (filtered.length === 0) {
+                    dropdown.innerHTML = '<div class="p-4 text-sm text-slate-500 italic">Mata kuliah tidak ditemukan.</div>';
+                    dropdown.classList.remove('hidden');
+                    return;
+                }
+
+                let html = '';
+                filtered.forEach(obj => {
+                    const label = obj.item.label;
+                    html += `<div class="p-3.5 hover:bg-brand-50 hover:text-brand-700 cursor-pointer border-b border-slate-100 last:border-0 transition-colors text-sm font-medium text-slate-700" onclick="pilihMatkul(${obj.index}, '${label.replace(/'/g, "\\'")}')">
+                        ${label}
+                    </div>`;
+                });
+
+                dropdown.innerHTML = html;
+                dropdown.classList.remove('hidden');
+            });
+
+            document.addEventListener('click', function(e) {
+                if (!inputField.contains(e.target) && !dropdown.contains(e.target)) {
+                    dropdown.classList.add('hidden');
+                }
+            });
+        }
+
+        function pilihMatkul(index, label) {
+            const inputField = document.getElementById('inputMatkul');
+            const dropdown = document.getElementById('rekomendasiMatkul');
+            
+            inputField.value = label;
+            inputField.setAttribute('data-selected-index', index);
+            dropdown.classList.add('hidden');
+            
+            renderMahasiswa();
+        }
+
+        function dapatkanNamaHeader(semester, prodi) {
+            let smtGroup = "";
+            if (semester <= 2) smtGroup = "Semester 1 & 2";
+            else if (semester <= 4) smtGroup = "Semester 3 & 4";
+            else if (semester <= 6) smtGroup = "Semester 5 & 6";
+            else smtGroup = "Semester 7 & 8";
+            
+            return `${smtGroup} ${prodi}`;
+        }
+
+        function toggleMetodeLainnya() {
+            const select = document.getElementById('metodePembelajaran');
+            const inputLainnya = document.getElementById('metodeLainnya');
+            
+            if (select.value === 'Lainnya') {
+                inputLainnya.classList.remove('hidden');
+                inputLainnya.focus();
+            } else {
+                inputLainnya.classList.add('hidden');
+                inputLainnya.value = ''; 
+            }
+        }
+
+        function renderMahasiswa() {
+            const inputField = document.getElementById('inputMatkul');
+            const selectVal = inputField.getAttribute('data-selected-index');
+            const table = document.getElementById('tableAbsen');
+            const tbody = document.getElementById('bodyMahasiswa');
+            const pesan = document.getElementById('pesanKosong');
+            const btnSubmit = document.getElementById('btnSubmit'); 
+            const formInfoTambahan = document.getElementById('formInformasiTambahan');
+
+            if (!selectVal || !globalData.kurikulum[selectVal]) {
+                table.classList.add('hidden');
+                pesan.classList.add('hidden');
+                btnSubmit.classList.add('hidden');
+                formInfoTambahan.classList.add('hidden');
+                return;
+            }
+
+            const course = globalData.kurikulum[selectVal];
+            const headerName = dapatkanNamaHeader(course.semester, course.prodi);
+            const students = globalData.mahasiswa[headerName] || [];
+
+            if (students.length === 0) {
+                table.classList.add('hidden');
+                btnSubmit.classList.add('hidden');
+                formInfoTambahan.classList.add('hidden');
+                pesan.classList.remove('hidden');
+                return;
+            }
+
+            let html = "";
+            students.forEach((nama, idx) => {
+                html += `
+                <tr class="hover:bg-slate-50/70 transition-colors data-mhs group">
+                    <td class="p-4 text-center text-slate-400 font-bold">${idx + 1}</td>
+                    <td class="p-4 font-bold text-slate-700 nama-mhs group-hover:text-brand-700 transition-colors">${nama}</td>
+                    <td class="p-4">
+                        <div class="flex justify-center gap-4 text-sm font-bold bg-white px-3 py-2 rounded-xl shadow-sm border border-slate-100 w-fit mx-auto">
+                            <label class="cursor-pointer text-brand-600 flex items-center gap-1.5 hover:scale-110 transition-transform"><input type="radio" name="abs_${idx}" value="H" checked class="w-4 h-4 accent-brand-600">H</label>
+                            <label class="cursor-pointer text-amber-500 flex items-center gap-1.5 hover:scale-110 transition-transform"><input type="radio" name="abs_${idx}" value="I" class="w-4 h-4 accent-amber-500">I</label>
+                            <label class="cursor-pointer text-blue-500 flex items-center gap-1.5 hover:scale-110 transition-transform"><input type="radio" name="abs_${idx}" value="S" class="w-4 h-4 accent-blue-500">S</label>
+                            <label class="cursor-pointer text-rose-500 flex items-center gap-1.5 hover:scale-110 transition-transform"><input type="radio" name="abs_${idx}" value="A" class="w-4 h-4 accent-rose-500">A</label>
+                        </div>
+                    </td>
+                </tr>`;
+            });
+
+            tbody.innerHTML = html;
+            pesan.classList.add('hidden');
+            formInfoTambahan.classList.remove('hidden');
+            table.classList.remove('hidden');
+            btnSubmit.classList.remove('hidden'); 
+        }
+
+        async function kirimAbsensi() {
+            const btn = document.getElementById('btnSubmit');
+            const inputField = document.getElementById('inputMatkul');
+            const selectVal = inputField.getAttribute('data-selected-index');
+            const course = globalData.kurikulum[selectVal];
+            const tanggalInput = document.getElementById('tanggalKuliah').value;
+            let metodeInput = document.getElementById('metodePembelajaran').value;
+
+            if (!tanggalInput) {
+                showToast('warning', "Harap isi Tanggal Perkuliahan terlebih dahulu!");
+                document.getElementById('tanggalKuliah').focus();
+                return;
+            }
+            
+            if (!metodeInput) {
+                showToast('warning', "Harap pilih Metode Pembelajaran terlebih dahulu!");
+                document.getElementById('metodePembelajaran').focus();
+                return;
+            }
+
+            if (metodeInput === 'Lainnya') {
+                const teksLainnya = document.getElementById('metodeLainnya').value.trim();
+                if (!teksLainnya) {
+                    showToast('warning', "Harap tuliskan Metode Pembelajaran lainnya!");
+                    document.getElementById('metodeLainnya').focus();
+                    return;
+                }
+                metodeInput = teksLainnya; 
+            }
+            
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Mengirim Laporan...';
+            btn.disabled = true;
+
+            let rekapKehadiran = [];
+            const barisMhs = document.querySelectorAll('.data-mhs');
+            
+            barisMhs.forEach((row, idx) => {
+                let nama = row.querySelector('.nama-mhs').innerText;
+                let status = row.querySelector(`input[name="abs_${idx}"]:checked`).value;
+                rekapKehadiran.push({ nama: nama, status: status });
+            });
+
+            const payload = {
+                mataKuliah: course.label,
+                prodi: course.prodi,
+                semester: course.semester,
+                tanggal: tanggalInput,
+                metode: metodeInput,
+                waktu: new Date().toISOString(),
+                dataAbsen: rekapKehadiran
+            };
+
+            try {
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'text/plain;charset=utf-8',
+                    },
+                    body: JSON.stringify(payload)
+                });
+                
+                const textResponse = await response.text();
+                
+                try {
+                    const result = JSON.parse(textResponse);
+                    if (result.status === 'success') {
+                        showToast('success', 'Laporan Absensi berhasil disimpan!');
+                        
+                        inputField.value = "";
+                        inputField.removeAttribute('data-selected-index');
+                        document.getElementById('tanggalKuliah').value = ""; 
+                        document.getElementById('metodePembelajaran').value = ""; 
+                        document.getElementById('metodeLainnya').value = "";
+                        document.getElementById('metodeLainnya').classList.add('hidden');
+                        
+                        renderMahasiswa(); 
+                    } else {
+                        showToast('error', 'Gagal menyimpan: ' + result.message);
+                    }
+                } catch (parseError) {
+                    showToast('error', 'Akses Ditolak Google! Pastikan pengaturan API Anda benar.');
+                }
+            } catch (error) {
+                showToast('error', 'Terjadi kesalahan jaringan atau perangkat tidak terhubung ke internet.');
+            }
+
+            btn.innerHTML = '<i class="fas fa-paper-plane"></i> Kirim Laporan Absensi';
+            btn.disabled = false;
+        }
+        
+        window.onload = function() {
+            loadData();
+        };
+
+        // Otomatis cek pembaruan ketika user kembali membuka tab/aplikasi di HP atau Laptop
+        document.addEventListener('visibilitychange', function() {
+            if (document.visibilityState === 'visible') {
+                cekSinkronisasiServer();
+            }
+        });
+    </script>
+</body>
+</html>
