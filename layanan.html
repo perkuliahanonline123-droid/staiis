@@ -402,7 +402,7 @@
     <!-- ========================================================================= -->
     <!-- VIEW 2: DASHBOARD PANEL ADMIN                                             -->
     <!-- ========================================================================= -->
-    <main id="viewAdmin" class="max-w-5xl mx-auto w-full px-4 md:px-8 mt-6 md:mt-10 flex-grow mb-10" style="display: none;">
+    <main id="viewAdmin" class="max-w-6xl mx-auto w-full px-4 md:px-8 mt-6 md:mt-10 flex-grow mb-10" style="display: none;">
         
         <!-- HERO BANNER DENGAN 4 POIN STATISTIK -->
         <div class="bg-primary rounded-2xl p-6 md:p-8 text-white flex flex-col lg:flex-row justify-between items-center gap-6 shadow-xl relative overflow-hidden mb-8">
@@ -494,9 +494,9 @@
                 </div>
             </div>
 
-            <div class="overflow-x-auto border border-gray-200 rounded-xl" style="-webkit-overflow-scrolling: touch;">
-                <table id="mainTable" class="w-full min-w-[1050px] text-left border-collapse bg-white">
-                    <thead id="adminTableHeader" class="bg-gray-50 border-b border-gray-200 text-[11px] font-extrabold text-gray-500 uppercase tracking-wider">
+            <div class="overflow-x-auto overflow-y-auto max-h-[65vh] border border-gray-200 rounded-xl relative" style="-webkit-overflow-scrolling: touch;">
+                <table id="mainTable" class="w-full min-w-[860px] text-left border-collapse bg-white">
+                    <thead id="adminTableHeader" class="bg-gray-50 border-b border-gray-200 text-[11px] font-extrabold text-gray-500 uppercase tracking-wider sticky top-0 z-20 shadow-sm">
                         <tr>
                             <th class="px-4 py-4 text-center">Tanggal</th>
                             <th class="px-4 py-4">Identitas Pemohon</th>
@@ -504,7 +504,7 @@
                             <th class="px-4 py-4 text-center">Jenis Surat</th>
                             <th class="px-4 py-4 text-center">Berkas</th>
                             <th class="px-4 py-4 text-center">Status</th>
-                            <th class="px-4 py-4 text-center">Aksi</th>
+                            <th class="px-4 py-4 text-center sticky right-0 bg-gray-50 z-30 shadow-[-4px_0_8px_-4px_rgba(0,0,0,0.08)]">Aksi</th>
                         </tr>
                     </thead>
                     <tbody id="adminTableBody" class="divide-y divide-gray-100 text-sm">
@@ -1557,7 +1557,7 @@
                         <td class="px-4 py-4 border-b border-gray-100 align-middle text-center">
                             ${statusBadge}
                         </td>
-                        <td class="px-4 py-4 border-b border-gray-100 align-middle">
+                        <td class="px-4 py-4 border-b border-gray-100 align-middle sticky right-0 bg-white group-hover:bg-gray-50 z-10 shadow-[-4px_0_8px_-4px_rgba(0,0,0,0.08)]">
                             ${aksiHTML}
                         </td>
                     </tr>`;
@@ -1637,16 +1637,27 @@
             const waktuSekarang = new Date();
             const datePengajuan = new Date(originalData.tanggalPengajuanRaw);
 
-            const tahunAwal = 2000 + parseInt(nim.substring(0, 2), 10);
+            const isTamhidi = prodi === "Program Tamhidi";
+            const tahunAwal = (isTamhidi && nim.startsWith("20") && nim.length >= 4)
+                ? parseInt(nim.substring(0, 4), 10)
+                : 2000 + parseInt(nim.substring(0, 2), 10);
+
             const blnPengajuan = datePengajuan.getMonth() + 1;
             const tahunMulaiAkad = (blnPengajuan >= 9) ? datePengajuan.getFullYear() : datePengajuan.getFullYear() - 1;
+            const waktuSemester = (blnPengajuan >= 2 && blnPengajuan <= 8) ? "Genap" : "Ganjil";
 
-            let jmlSemester = ((tahunMulaiAkad - tahunAwal) * 2) + ((blnPengajuan >= 9 || blnPengajuan === 1) ? 1 : 2);
-            if (jmlSemester < 1) jmlSemester = 1;
-            if (jmlSemester > 20) jmlSemester = 20;
+            let semesterFinal = "";
+            if (isTamhidi) {
+                semesterFinal = originalData.semester || waktuSemester;
+            } else {
+                let jmlSemester = ((tahunMulaiAkad - tahunAwal) * 2) + ((blnPengajuan >= 9 || blnPengajuan === 1) ? 1 : 2);
+                if (jmlSemester < 1) jmlSemester = 1;
+                if (jmlSemester > 20) jmlSemester = 20;
 
-            const arrayRomawi = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX"];
-            const arrayTerbilang = ["", "Satu", "Dua", "Tiga", "Empat", "Lima", "Enam", "Tujuh", "Delapan", "Sembilan", "Sepuluh", "Sebelas", "Dua Belas", "Tiga Belas", "Empat Belas", "Lima Belas", "Enam Belas", "Tujuh Belas", "Delapan Belas", "Sembilan Belas", "Dua Puluh"];
+                const arrayRomawi = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX"];
+                const arrayTerbilang = ["", "Satu", "Dua", "Tiga", "Empat", "Lima", "Enam", "Tujuh", "Delapan", "Sembilan", "Sepuluh", "Sebelas", "Dua Belas", "Tiga Belas", "Empat Belas", "Lima Belas", "Enam Belas", "Tujuh Belas", "Delapan Belas", "Sembilan Belas", "Dua Puluh"];
+                semesterFinal = `${arrayRomawi[jmlSemester]} (${arrayTerbilang[jmlSemester]})`;
+            }
 
             const formatBelakangSurat = `/Ket-SKet/STAIIS/${romawiBulan[waktuSekarang.getMonth() + 1]}/${String(waktuSekarang.getFullYear()).substring(2)}`;
 
@@ -1668,10 +1679,10 @@
                 strTglSurat: formatTgl(waktuSekarang),
                 strTglLahir: formatTgl(document.getElementById('editTanggalLahir').value),
                 strTglPengajuan: formatTgl(datePengajuan),
-                semester: `${arrayRomawi[jmlSemester]} (${arrayTerbilang[jmlSemester]})`,
+                semester: semesterFinal,
                 tahunAkademik: `${tahunMulaiAkad}/${tahunMulaiAkad + 1}`,
                 tahunMasuk: `${tahunAwal}/${tahunAwal + 1}`,
-                gelar: prodi === "Pendidikan Bahasa Arab" ? "Sarjana Pendidikan (S.Pd.)" : "Sarjana Hukum (S.H.)",
+                gelar: isTamhidi ? "-" : (prodi === "Pendidikan Bahasa Arab" ? "Sarjana Pendidikan (S.Pd.)" : "Sarjana Hukum (S.H.)"),
 
                 tujuanBebas: document.getElementById('editTujuanBebas').value,
                 kampusTujuan: document.getElementById('editKampusTujuan').value,
