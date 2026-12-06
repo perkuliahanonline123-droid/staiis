@@ -144,7 +144,7 @@
     .age-row:last-child {
       margin-bottom: 0;
       padding-top: 6px;
-      border-top: 1px dashed rgba(0,0,0,0.12);
+      border-top: 1px dashed rgba(0, 0, 0, 0.12);
     }
     .age-title {
       font-size: 0.74rem;
@@ -212,6 +212,7 @@
 <div class="container">
   <div class="header">
     <h2>Scan & Arsip KTP Otomatis</h2>
+    <p id="subHeaderInfo"></p>
   </div>
 
   <div class="action-grid">
@@ -341,6 +342,7 @@
   const btnReset        = document.getElementById('btnReset');
 
   let timerInterval = null;
+  let currentPreviewUrl = null;
 
   const fields = [
     'nik', 'nama', 'tempat_lahir', 'tanggal_lahir', 'jenis_kelamin',
@@ -349,6 +351,7 @@
   ];
 
   (function initCutoffBanner() {
+    if (!subHeaderInfo) return;
     const now = new Date();
     const targetYear = (now.getMonth() + 1 <= 7) ? now.getFullYear() : (now.getFullYear() + 1);
     subHeaderInfo.textContent = `Batas usia maksimal 22 tahun per 1 Juli ${targetYear}`;
@@ -384,14 +387,34 @@
     }
   }
 
+  function clearPreview() {
+    if (currentPreviewUrl) {
+      URL.revokeObjectURL(currentPreviewUrl);
+      currentPreviewUrl = null;
+    }
+    previewImg.removeAttribute('src');
+    previewWrap.style.display = 'none';
+  }
+
+  function isiFormData(data) {
+    if (!data) return;
+    fields.forEach(key => {
+      const el = document.getElementById(key);
+      if (el && data[key] !== undefined && data[key] !== null) {
+        el.value = data[key];
+      }
+    });
+  }
+
   function tampilkanUsia(usiaObj) {
     if (!usiaObj) {
       ageCard.style.display = 'none';
+      ageCard.className = 'age-card';
       return;
     }
     ageCard.style.display = 'block';
-    ageCurrentValue.textContent = usiaObj.currentText;
-    ageCutoffTitle.textContent = `Usia Patokan Per ${usiaObj.cutoffLabel}`;
+    ageCurrentValue.textContent = usiaObj.currentText || '-';
+    ageCutoffTitle.textContent = `Usia Patokan Per ${usiaObj.cutoffLabel || '1 Juli'}`;
 
     if (usiaObj.isOverLimit) {
       ageCard.className = 'age-card invalid';
@@ -420,11 +443,12 @@
     if (!file) return;
 
     formKTP.reset();
-    ageCard.style.display = 'none';
-    setStatus('loading', '⏳ Mohon tunggu sebentar...');
+    tampilkanUsia(null);
+    setStatus('loading', '⏳ Memproses gambar...');
 
-    const instantUrl = URL.createObjectURL(file);
-    previewImg.src = instantUrl;
+    clearPreview();
+    currentPreviewUrl = URL.createObjectURL(file);
+    previewImg.src = currentPreviewUrl;
     previewWrap.style.display = 'block';
 
     try {
@@ -443,23 +467,29 @@
         })
       }, 40000);
 
+      if (!res.ok) {
+        throw new Error(`HTTP Error: ${res.status}`);
+      }
+
       const result = await res.json();
 
       if (result.status === 'success') {
         hideStatus();
-        if (result.data) {
-          fields.forEach(key => {
-            const el = document.getElementById(key);
-            if (el && result.data[key] !== undefined) {
-              el.value = result.data[key];
-            }
-          });
-        }
+        isiFormData(result.data);
+        tampilkanUsia(result.usia);
+      } else if (result.status === 'rejected') {
+        setStatus('rejected', result.message || '❌ Pendaftaran ditolak: Usia melebihi batas maksimal.');
+        isiFormData(result.data);
+        tampilkanUsia(result.usia);
       } else {
-        setStatus('error', '❌ Gagal membaca KTP. Silakan coba lagi.');
+        setStatus('error', result.message || '❌ Gagal membaca KTP. Silakan coba lagi.');
       }
     } catch (err) {
-      setStatus('error', '❌ Terjadi kesalahan saat memproses KTP. Silakan coba lagi.');
+      if (err.name === 'AbortError') {
+        setStatus('error', '⏱️ Waktu koneksi habis. Periksa internet Anda dan coba lagi.');
+      } else {
+        setStatus('error', '❌ Terjadi kesalahan saat memproses KTP. Silakan coba lagi.');
+      }
     } finally {
       e.target.value = '';
     }
@@ -471,9 +501,10 @@
   btnReset.addEventListener('click', () => {
     hideStatus();
     formKTP.reset();
-    previewImg.src = '';
-    previewWrap.style.display = 'none';
+    tampilkanUsia(null);
+    clearPreview();
   });
+
   function compressFast(file, maxWidth, quality) {
     return new Promise((resolve, reject) => {
       const objectUrl = URL.createObjectURL(file);
