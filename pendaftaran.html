@@ -3,12 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Scan & Arsip KTP Otomatis</title>
+  <title>Scan atau Upload KTP</title>
   <style>
     :root {
       --primary: #14724e;
       --primary-dark: #0f593c;
       --primary-soft: #eef7f3;
+      --wa-green: #16a34a;
+      --wa-green-dark: #15803d;
       --bg: #f4f7f6;
       --border: #d5e0dc;
       --text: #1f2937;
@@ -108,11 +110,11 @@
       color: #854d0e;
       border: 1px solid #fde047;
     }
-    .status-rejected {
+    .status-warning {
       display: block;
-      background: #fee2e2;
+      background: #fef2f2;
       color: #991b1b;
-      border: 2px solid #ef4444;
+      border: 1px solid #fca5a5;
     }
     .status-error {
       display: block;
@@ -157,6 +159,59 @@
       font-size: 0.98rem;
       font-weight: 700;
       margin-top: 2px;
+    }
+    .wa-card {
+      display: none;
+      padding: 16px 14px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      background: var(--primary-soft);
+      border: 2px solid var(--primary);
+      text-align: center;
+    }
+    .wa-card-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: var(--primary-dark);
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .wa-card h3 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+    }
+    .wa-card p {
+      margin: 0 0 12px;
+      font-size: 0.85rem;
+      color: #374151;
+      line-height: 1.45;
+    }
+    .wa-btn-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .btn-wa {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 9px;
+      background: var(--wa-green);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.94rem;
+      text-decoration: none;
+      box-shadow: 0 2px 6px rgba(22, 163, 74, 0.25);
+    }
+    .btn-wa:active {
+      background: var(--wa-green-dark);
     }
     .form-group {
       margin-bottom: 11px;
@@ -211,8 +266,8 @@
 
 <div class="container">
   <div class="header">
-    <h2>Scan & Arsip KTP Otomatis</h2>
-    <p id="subHeaderInfo"></p>
+    <h2>Scan atau Upload KTP</h2>
+    <p id="subHeaderInfo">Scan atau upload KTP untuk lanjut ke tahap berikutnya</p>
   </div>
 
   <div class="action-grid">
@@ -234,6 +289,13 @@
   </div>
 
   <div id="statusBox" class="status-box"></div>
+
+  <div id="waGroupCard" class="wa-card">
+    <div class="wa-card-badge">✅ DATA KTP TERSIMPAN OTOMATIS</div>
+    <h3>Tahap Berikutnya: Bergabung Grup WhatsApp</h3>
+    <p id="waGroupDesc">Silakan bergabung ke grup WhatsApp informasi pendaftaran sesuai kategori Anda:</p>
+    <div id="waBtnList" class="wa-btn-list"></div>
+  </div>
 
   <div id="ageCard" class="age-card">
     <div class="age-row">
@@ -328,16 +390,21 @@
 <script>
   const GAS_URL = 'https://script.google.com/macros/s/AKfycbxJUSKkzN6Fxmcop515yaIY5kBTUK_NukMFNbWldDigGG_LAPZifOntHEunKaaGV2jwfQ/exec';
 
+  const WA_LINK_LAKI = 'https://chat.whatsapp.com/FRjNSqbEBQqGFoesVbhv5t?s=cl&p=a&iam=2';
+  const WA_LINK_PEREMPUAN = 'https://chat.whatsapp.com/C9tY3hjouaC3QMkNQ3ebR4?s=cl&p=a&iam=2';
+
   const inputKamera     = document.getElementById('inputKamera');
   const inputUpload     = document.getElementById('inputUpload');
   const previewWrap     = document.getElementById('previewWrap');
   const previewImg      = document.getElementById('previewImg');
   const statusBox       = document.getElementById('statusBox');
+  const waGroupCard     = document.getElementById('waGroupCard');
+  const waGroupDesc     = document.getElementById('waGroupDesc');
+  const waBtnList       = document.getElementById('waBtnList');
   const ageCard         = document.getElementById('ageCard');
   const ageCurrentValue = document.getElementById('ageCurrentValue');
   const ageCutoffTitle  = document.getElementById('ageCutoffTitle');
   const ageCutoffValue  = document.getElementById('ageCutoffValue');
-  const subHeaderInfo   = document.getElementById('subHeaderInfo');
   const formKTP         = document.getElementById('formKTP');
   const btnReset        = document.getElementById('btnReset');
 
@@ -349,13 +416,6 @@
     'alamat', 'rt_rw', 'kel_desa', 'kecamatan',
     'agama', 'status_perkawinan', 'pekerjaan', 'kewarganegaraan', 'berlaku_hingga'
   ];
-
-  (function initCutoffBanner() {
-    if (!subHeaderInfo) return;
-    const now = new Date();
-    const targetYear = (now.getMonth() + 1 <= 7) ? now.getFullYear() : (now.getFullYear() + 1);
-    subHeaderInfo.textContent = `Batas usia maksimal 22 tahun per 1 Juli ${targetYear}`;
-  })();
 
   function stopTimer() {
     if (timerInterval) {
@@ -385,6 +445,49 @@
     } else {
       statusBox.textContent = msg;
     }
+  }
+
+  function hideWaGroupMenu() {
+    waGroupCard.style.display = 'none';
+    waBtnList.innerHTML = '';
+  }
+
+  function tampilkanMenuGrupWA(data) {
+    const jk = ((data && data.jenis_kelamin) || '').toUpperCase().trim();
+    waBtnList.innerHTML = '';
+
+    if (jk.includes('LAKI')) {
+      waGroupDesc.textContent = 'Data Anda telah tersimpan dan memenuhi syarat usia. Silakan bergabung ke Grup WhatsApp Camaba Laki-Laki:';
+      waBtnList.innerHTML = `
+        <a href="${WA_LINK_LAKI}" target="_blank" rel="noopener noreferrer" class="btn-wa">
+          <span>💬</span>
+          <span>Gabung Grup WA Camaba Laki-Laki</span>
+        </a>
+      `;
+    } else if (jk.includes('PEREMPUAN') || jk.includes('WANITA')) {
+      waGroupDesc.textContent = 'Data Anda telah tersimpan dan memenuhi syarat usia. Silakan bergabung ke Grup WhatsApp Camaba Perempuan:';
+      waBtnList.innerHTML = `
+        <a href="${WA_LINK_PEREMPUAN}" target="_blank" rel="noopener noreferrer" class="btn-wa">
+          <span>💬</span>
+          <span>Gabung Grup WA Camaba Perempuan</span>
+        </a>
+      `;
+    } else {
+      waGroupDesc.textContent = 'Data Anda telah tersimpan dan memenuhi syarat usia. Silakan pilih grup WhatsApp sesuai jenis kelamin Anda:';
+      waBtnList.innerHTML = `
+        <a href="${WA_LINK_LAKI}" target="_blank" rel="noopener noreferrer" class="btn-wa">
+          <span>💬</span>
+          <span>Gabung Grup WA Camaba Laki-Laki</span>
+        </a>
+        <a href="${WA_LINK_PEREMPUAN}" target="_blank" rel="noopener noreferrer" class="btn-wa">
+          <span>💬</span>
+          <span>Gabung Grup WA Camaba Perempuan</span>
+        </a>
+      `;
+    }
+
+    waGroupCard.style.display = 'block';
+    waGroupCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
   function clearPreview() {
@@ -418,10 +521,10 @@
 
     if (usiaObj.isOverLimit) {
       ageCard.className = 'age-card invalid';
-      ageCutoffValue.textContent = `${usiaObj.cutoffText} (DITOLAK - Lebih dari 22 Tahun)`;
+      ageCutoffValue.textContent = `${usiaObj.cutoffText} (Melebihi 22 Tahun — Data Tersimpan)`;
     } else {
       ageCard.className = 'age-card valid';
-      ageCutoffValue.textContent = `${usiaObj.cutoffText} (DITERIMA - ≤ 22 Tahun)`;
+      ageCutoffValue.textContent = `${usiaObj.cutoffText} (Memenuhi Syarat — ≤ 22 Tahun)`;
     }
   }
 
@@ -443,6 +546,7 @@
     if (!file) return;
 
     formKTP.reset();
+    hideWaGroupMenu();
     tampilkanUsia(null);
     setStatus('loading', '⏳ Memproses gambar...');
 
@@ -474,17 +578,30 @@
       const result = await res.json();
 
       if (result.status === 'success') {
-        hideStatus();
         isiFormData(result.data);
         tampilkanUsia(result.usia);
+
+        if (result.usia && !result.usia.isOverLimit) {
+          hideStatus();
+          tampilkanMenuGrupWA(result.data);
+        } else {
+          hideWaGroupMenu();
+          setStatus(
+            'warning',
+            result.message || 'ℹ️ Data berhasil disimpan ke spreadsheet, namun usia melebihi ketentuan maksimal 22 tahun sehingga tidak lanjut ke grup WhatsApp.'
+          );
+        }
       } else if (result.status === 'rejected') {
-        setStatus('rejected', result.message || '❌ Pendaftaran ditolak: Usia melebihi batas maksimal.');
+        hideWaGroupMenu();
+        setStatus('warning', result.message || '⚠️ Usia melebihi ketentuan maksimal 22 tahun.');
         isiFormData(result.data);
         tampilkanUsia(result.usia);
       } else {
+        hideWaGroupMenu();
         setStatus('error', result.message || '❌ Gagal membaca KTP. Silakan coba lagi.');
       }
     } catch (err) {
+      hideWaGroupMenu();
       if (err.name === 'AbortError') {
         setStatus('error', '⏱️ Waktu koneksi habis. Periksa internet Anda dan coba lagi.');
       } else {
@@ -500,6 +617,7 @@
 
   btnReset.addEventListener('click', () => {
     hideStatus();
+    hideWaGroupMenu();
     formKTP.reset();
     tampilkanUsia(null);
     clearPreview();
