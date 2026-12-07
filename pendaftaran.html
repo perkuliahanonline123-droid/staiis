@@ -140,14 +140,6 @@
       border-color: #fca5a5;
       color: #b91c1c;
     }
-    .age-row {
-      margin-bottom: 6px;
-    }
-    .age-row:last-child {
-      margin-bottom: 0;
-      padding-top: 6px;
-      border-top: 1px dashed rgba(0, 0, 0, 0.12);
-    }
     .age-title {
       font-size: 0.74rem;
       font-weight: 700;
@@ -298,14 +290,8 @@
   </div>
 
   <div id="ageCard" class="age-card">
-    <div class="age-row">
-      <div class="age-title">Usia Saat Ini</div>
-      <div id="ageCurrentValue" class="age-value">-</div>
-    </div>
-    <div class="age-row">
-      <div id="ageCutoffTitle" class="age-title">Usia Patokan Per 1 Juli</div>
-      <div id="ageCutoffValue" class="age-value">-</div>
-    </div>
+    <div class="age-title">Usia Saat Ini</div>
+    <div id="ageCurrentValue" class="age-value">-</div>
   </div>
 
   <form id="formKTP">
@@ -403,8 +389,6 @@
   const waBtnList       = document.getElementById('waBtnList');
   const ageCard         = document.getElementById('ageCard');
   const ageCurrentValue = document.getElementById('ageCurrentValue');
-  const ageCutoffTitle  = document.getElementById('ageCutoffTitle');
-  const ageCutoffValue  = document.getElementById('ageCutoffValue');
   const formKTP         = document.getElementById('formKTP');
   const btnReset        = document.getElementById('btnReset');
 
@@ -517,15 +501,7 @@
     }
     ageCard.style.display = 'block';
     ageCurrentValue.textContent = usiaObj.currentText || '-';
-    ageCutoffTitle.textContent = `Usia Patokan Per ${usiaObj.cutoffLabel || '1 Juli'}`;
-
-    if (usiaObj.isOverLimit) {
-      ageCard.className = 'age-card invalid';
-      ageCutoffValue.textContent = `${usiaObj.cutoffText} (Melebihi 22 Tahun)`;
-    } else {
-      ageCard.className = 'age-card valid';
-      ageCutoffValue.textContent = `${usiaObj.cutoffText} (Memenuhi Syarat — ≤ 22 Tahun)`;
-    }
+    ageCard.className = usiaObj.isOverLimit ? 'age-card invalid' : 'age-card valid';
   }
 
   async function fetchWithTimeout(url, options, timeoutMs = 40000) {
@@ -586,14 +562,11 @@
           tampilkanMenuGrupWA(result.data);
         } else {
           hideWaGroupMenu();
-          setStatus(
-            'warning',
-            result.message || 'ℹ️ Usia melebihi ketentuan maksimal 22 tahun'
-          );
+          setStatus('warning', 'Usia melebihi batas ketentuan maksimal');
         }
       } else if (result.status === 'rejected') {
         hideWaGroupMenu();
-        setStatus('warning', result.message || '⚠️ Usia melebihi ketentuan maksimal 22 tahun');
+        setStatus('warning', 'Usia melebihi batas ketentuan maksimal');
         isiFormData(result.data);
         tampilkanUsia(result.usia);
       } else {
