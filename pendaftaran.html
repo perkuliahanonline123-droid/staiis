@@ -562,11 +562,11 @@
           tampilkanMenuGrupWA(result.data);
         } else {
           hideWaGroupMenu();
-          setStatus('warning', 'Usia melebihi batas ketentuan maksimal');
+          setStatus('warning', 'USIA MELEBIHI BATAS KETENTUAN MAKSIMAL');
         }
       } else if (result.status === 'rejected') {
         hideWaGroupMenu();
-        setStatus('warning', 'Usia melebihi batas ketentuan maksimal');
+        setStatus('warning', 'USIA MELEBIHI BATAS KETENTUAN MAKSIMAL');
         isiFormData(result.data);
         tampilkanUsia(result.usia);
       } else {
