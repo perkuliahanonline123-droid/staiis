@@ -521,7 +521,7 @@
 
     if (usiaObj.isOverLimit) {
       ageCard.className = 'age-card invalid';
-      ageCutoffValue.textContent = `${usiaObj.cutoffText} (Melebihi 22 Tahun — Data Tersimpan)`;
+      ageCutoffValue.textContent = `${usiaObj.cutoffText} (Melebihi 22 Tahun)`;
     } else {
       ageCard.className = 'age-card valid';
       ageCutoffValue.textContent = `${usiaObj.cutoffText} (Memenuhi Syarat — ≤ 22 Tahun)`;
@@ -588,12 +588,12 @@
           hideWaGroupMenu();
           setStatus(
             'warning',
-            result.message || 'ℹ️ Data berhasil disimpan ke spreadsheet, namun usia melebihi ketentuan maksimal 22 tahun sehingga tidak lanjut ke grup WhatsApp.'
+            result.message || 'ℹ️ Usia melebihi ketentuan maksimal 22 tahun'
           );
         }
       } else if (result.status === 'rejected') {
         hideWaGroupMenu();
-        setStatus('warning', result.message || '⚠️ Usia melebihi ketentuan maksimal 22 tahun.');
+        setStatus('warning', result.message || '⚠️ Usia melebihi ketentuan maksimal 22 tahun');
         isiFormData(result.data);
         tampilkanUsia(result.usia);
       } else {
