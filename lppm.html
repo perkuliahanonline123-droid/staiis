@@ -162,7 +162,7 @@
       flex-wrap: wrap;
     }
 
-    /* Alur Proses 5 Tahap */
+    /* Alur Proses 5 Tahap & Jadwal Siklus */
     .flow-panel {
       display: none;
       background: var(--gold-soft);
@@ -210,6 +210,85 @@
       color: #8a6908;
       font-weight: 600;
       font-size: 0.71rem;
+    }
+
+    /* Tabel Jadwal Penelitian & PkM */
+    .schedule-wrap {
+      margin-top: 12px;
+      background: #ffffff;
+      border: 1px solid #e6d79c;
+      border-left: 4px solid var(--primary);
+      border-radius: 9px;
+      overflow: hidden;
+    }
+
+    .schedule-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.79rem;
+    }
+
+    .schedule-table th {
+      background: var(--primary-light);
+      color: var(--primary-deep);
+      font-weight: 700;
+      text-align: left;
+      padding: 9px 11px;
+      border-bottom: 1px solid #cfe0d6;
+    }
+
+    .schedule-table td {
+      padding: 9px 11px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: top;
+      color: var(--text);
+    }
+
+    .schedule-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .schedule-table tbody tr.sch-subphase {
+      background: #fafdfb;
+    }
+
+    .sch-stage {
+      width: 21%;
+      font-weight: 700;
+      color: var(--primary-deep);
+    }
+
+    .sch-time {
+      width: 22%;
+      font-weight: 600;
+    }
+
+    .sch-note {
+      display: block;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--muted);
+      font-size: 0.74rem;
+      margin-top: 2px;
+    }
+
+    .sch-acad {
+      width: 16%;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .sch-act {
+      width: 41%;
+    }
+
+    .sch-proof {
+      display: inline-block;
+      margin-top: 4px;
+      color: #8a6908;
+      font-weight: 600;
+      font-style: italic;
+      font-size: 0.74rem;
     }
 
     /* Banner Panduan & Template Tahap 1 */
@@ -551,6 +630,7 @@
       border-radius: 8px;
       font-weight: 700;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     /* 5-Step Progress Bar inside Modal */
@@ -811,6 +891,54 @@
         flex-direction: column;
         align-items: stretch;
       }
+      .schedule-wrap {
+        background: transparent;
+        border: none;
+        border-radius: 0;
+      }
+      .schedule-table,
+      .schedule-table tbody,
+      .schedule-table tr,
+      .schedule-table td {
+        display: block;
+        width: 100%;
+      }
+      .schedule-table thead {
+        display: none;
+      }
+      .schedule-table tbody tr {
+        background: #ffffff;
+        border: 1px solid #e6d79c;
+        border-left: 4px solid var(--primary);
+        border-radius: 9px;
+        padding: 9px 11px;
+        margin-bottom: 8px;
+      }
+      .schedule-table tbody tr:last-child {
+        margin-bottom: 0;
+      }
+      .schedule-table td {
+        padding: 2px 0;
+        border-bottom: none;
+      }
+      .sch-stage {
+        font-size: 0.83rem;
+        margin-bottom: 2px;
+      }
+      .sch-time::before,
+      .sch-acad::before {
+        content: attr(data-label) ": ";
+        font-weight: 700;
+        color: var(--muted);
+      }
+      .sch-act {
+        margin-top: 4px;
+        padding-top: 5px;
+        border-top: 1px dashed #e2e8f0;
+      }
+      .sch-proof {
+        display: block;
+      }
     }
   </style>
 </head>
@@ -826,6 +954,7 @@
         </div>
         <div class="hero-actions">
           <button type="button" class="btn-ghost" onclick="toggleFlow()">Alur 5 Tahap</button>
+          <button type="button" class="btn-ghost" onclick="toggleJadwal()">Jadwal Penelitian &amp; PkM</button>
           <button type="button" class="btn-ghost" id="btnRefresh" onclick="loadData(true)">Muat Ulang</button>
         </div>
       </div>
@@ -833,7 +962,7 @@
 
     <!-- Panel Alur Proses 5 Tahap -->
     <section id="flowPanel" class="flow-panel">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
         <strong style="color:var(--primary-deep); font-size:0.92rem;">Alur Pengelolaan Penelitian &amp; PkM STAI Imam Syafi'i Cianjur (5 Tahap)</strong>
         <button type="button" class="btn-close" onclick="toggleFlow()">&times;</button>
       </div>
@@ -873,6 +1002,89 @@
           </div>
           <small>Bukti: Surat Keterangan Selesai</small>
         </div>
+      </div>
+    </section>
+
+    <!-- Panel Jadwal Penelitian & PkM (Siklus 1 Tahun Akademik: September - Agustus) -->
+    <section id="jadwalPanel" class="flow-panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <strong style="color:var(--primary-deep); font-size:0.92rem;">Jadwal Penelitian &amp; PkM (Siklus 1 Tahun Akademik: September &ndash; Agustus)</strong>
+        <button type="button" class="btn-close" onclick="toggleJadwal()">&times;</button>
+      </div>
+      <div class="schedule-wrap">
+        <table class="schedule-table">
+          <thead>
+            <tr>
+              <th>Tahapan</th>
+              <th>Perkiraan Waktu</th>
+              <th>Posisi Akademik</th>
+              <th>Aktivitas Utama &amp; Bukti Administrasi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="sch-stage">1. Pengajuan Proposal</td>
+              <td class="sch-time" data-label="Perkiraan Waktu">Minggu 1 &ndash; 3 September</td>
+              <td class="sch-acad" data-label="Posisi Akademik">Awal Semester Ganjil</td>
+              <td class="sch-act">
+                Sosialisasi pedoman, pengisian data pelaksana/tim, dan unggah proposal oleh dosen.
+                <span class="sch-proof">Bukti: Pedoman &amp; Rubrik</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="sch-stage">2. Review Proposal</td>
+              <td class="sch-time" data-label="Perkiraan Waktu">Minggu 4 September &ndash; Minggu 2 Oktober</td>
+              <td class="sch-acad" data-label="Posisi Akademik">Semester Ganjil</td>
+              <td class="sch-act">
+                Penilaian kelayakan oleh tim <em>reviewer</em> LPPM serta unggah revisi proposal oleh dosen.
+                <span class="sch-proof">Bukti: Lembar Hasil Review</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="sch-stage">3. Penetapan Penerimaan</td>
+              <td class="sch-time" data-label="Perkiraan Waktu">Minggu 3 &ndash; 4 Oktober</td>
+              <td class="sch-acad" data-label="Posisi Akademik">Semester Ganjil</td>
+              <td class="sch-act">
+                Verifikasi kelengkapan pelaksana, jadwal, lokasi, MoU mitra (untuk PkM), serta penerbitan Surat Tugas.
+                <span class="sch-proof">Bukti: Surat Tugas / SK Resmi</span>
+              </td>
+            </tr>
+            <tr class="sch-subphase">
+              <td class="sch-stage">Pelaksanaan Tahap I</td>
+              <td class="sch-time" data-label="Perkiraan Waktu">November &ndash; Februari</td>
+              <td class="sch-acad" data-label="Posisi Akademik">Semester Ganjil</td>
+              <td class="sch-act">
+                Pengumpulan data lapangan, kajian pustaka, atau persiapan &amp; pelaksanaan program pengabdian tahap awal.
+              </td>
+            </tr>
+            <tr>
+              <td class="sch-stage">4. Monev LPPM</td>
+              <td class="sch-time" data-label="Perkiraan Waktu">Minggu 1 &ndash; 3 Maret</td>
+              <td class="sch-acad" data-label="Posisi Akademik">Awal Semester Genap</td>
+              <td class="sch-act">
+                Dosen mengunggah laporan kemajuan (50&ndash;70%) &amp; <em>logbook</em>, diikuti evaluasi Monev oleh tim LPPM.
+                <span class="sch-proof">Bukti: Berita Acara Monev</span>
+              </td>
+            </tr>
+            <tr class="sch-subphase">
+              <td class="sch-stage">Pelaksanaan Tahap II &amp; Penyusunan Luaran</td>
+              <td class="sch-time" data-label="Perkiraan Waktu">April &ndash; Juni</td>
+              <td class="sch-acad" data-label="Posisi Akademik">Semester Genap</td>
+              <td class="sch-act">
+                Analisis data lanjutan, penyelesaian program di lokasi mitra, penulisan manuskrip, dan proses <em>submit</em> publikasi.
+              </td>
+            </tr>
+            <tr>
+              <td class="sch-stage">5. Laporan Akhir</td>
+              <td class="sch-time" data-label="Perkiraan Waktu">Minggu 2 &ndash; 4 Juli <span class="sch-note">(Batas toleransi s.d. Minggu 2 Agustus)</span></td>
+              <td class="sch-acad" data-label="Posisi Akademik">Akhir Semester Genap</td>
+              <td class="sch-act">
+                Unggah Laporan Akhir (PDF) dan dokumentasi luaran (DOI/LoA/HKI) sebelum pergantian tahun akademik baru.
+                <span class="sch-proof">Bukti: Surat Keterangan Selesai</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
@@ -1289,7 +1501,17 @@
     }
 
     function toggleFlow() {
-      document.getElementById('flowPanel').classList.toggle('active');
+      const panel = document.getElementById('flowPanel');
+      const willOpen = !panel.classList.contains('active');
+      document.getElementById('jadwalPanel').classList.remove('active');
+      panel.classList.toggle('active', willOpen);
+    }
+
+    function toggleJadwal() {
+      const panel = document.getElementById('jadwalPanel');
+      const willOpen = !panel.classList.contains('active');
+      document.getElementById('flowPanel').classList.remove('active');
+      panel.classList.toggle('active', willOpen);
     }
 
     function escapeHtml(str) {
@@ -2599,3 +2821,4 @@
   </script>
 </body>
 </html>
+```[cite: 1, 3]
