@@ -228,7 +228,7 @@
     .main-container {
       flex: 1;
       width: 100%;
-      max-width: 540px;
+      max-width: 580px;
       margin: 0 auto;
       padding: 0 20px 56px;
     }
@@ -256,7 +256,7 @@
       pointer-events: none;
     }
 
-    /* Auth Gate Tabs (Masuk / Daftar) */
+    /* Auth Gate Tabs (Login / Register) */
     .auth-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -295,20 +295,6 @@
       display: block;
     }
 
-    .auth-panel h2 {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--text);
-      margin-bottom: 6px;
-    }
-
-    .auth-panel p {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-bottom: 18px;
-      line-height: 1.55;
-    }
-
     .gsi-wrap {
       display: flex;
       justify-content: center;
@@ -317,7 +303,7 @@
       margin: 10px 0 6px;
     }
 
-    /* Tombol Custom "Register dengan Google" dengan Overlay Resmi Google */
+    /* Tombol Custom "Register dengan Google" */
     .custom-gsi-shell {
       position: relative;
       width: 270px;
@@ -402,7 +388,7 @@
       line-height: 1.45;
     }
 
-    /* User Session Bar di Halaman Utama */
+    /* User Session Bar */
     .user-session-bar {
       display: flex;
       align-items: center;
@@ -587,7 +573,226 @@
       border: 1px solid #fca5a5;
     }
 
-    /* Kartu Grup WhatsApp */
+    .status-success {
+      display: block;
+      background: var(--primary-light);
+      color: var(--primary-deep);
+      border: 1px solid #86efac;
+    }
+
+    /* Kartu Usia Saat Ini */
+    .age-card {
+      display: none;
+      padding: 13px 15px;
+      border-radius: 13px;
+      margin-top: 14px;
+      border: 1px solid var(--primary-border);
+      background: #f8fafc;
+      text-align: center;
+    }
+
+    .age-card.valid {
+      background: var(--primary-light);
+      border-color: #86efac;
+      color: var(--primary);
+    }
+
+    .age-card.invalid {
+      background: #fef2f2;
+      border-color: #fca5a5;
+      color: var(--danger);
+    }
+
+    .age-title {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      opacity: 0.85;
+    }
+
+    .age-value {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-top: 3px;
+    }
+
+    /* Menu Tombol Update Biodata */
+    .biodata-trigger-card {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 16px;
+      background: #f8fcfa;
+      border: 1.5px solid var(--primary-border);
+      text-align: center;
+    }
+
+    .biodata-trigger-card p {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--primary-deep);
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    .btn-open-biodata {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-deep) 100%);
+      color: #ffffff;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(20, 114, 78, 0.24);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-open-biodata:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(20, 114, 78, 0.32);
+    }
+
+    /* Form Update Biodata */
+    .biodata-form-wrap {
+      display: none;
+      margin-top: 16px;
+      padding-top: 18px;
+      border-top: 1.5px dashed var(--primary-border);
+    }
+
+    .biodata-head {
+      margin-bottom: 14px;
+    }
+
+    .biodata-head h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary-deep);
+    }
+
+    .biodata-head p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #24362d;
+      margin-bottom: 5px;
+    }
+
+    .lock-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: #eef2f0;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .req-star {
+      color: var(--danger);
+      margin-left: 2px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--primary-border);
+      border-radius: 11px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text);
+      background: #ffffff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(20, 114, 78, 0.12);
+    }
+
+    .form-control[readonly] {
+      background: #f1f5f3;
+      color: #4b5d54;
+      border-color: #d6e2dc;
+      cursor: not-allowed;
+      font-weight: 700;
+    }
+
+    .form-control.uppercase-input {
+      text-transform: uppercase;
+    }
+
+    .form-control.arabic-input {
+      direction: rtl;
+      text-align: right;
+      font-size: 1.05rem;
+      font-family: 'Traditional Arabic', 'Amiri', 'Scheherazade New', Tahoma, sans-serif;
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 76px;
+      line-height: 1.45;
+    }
+
+    .field-hint {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .btn-save-biodata {
+      width: 100%;
+      padding: 13px 16px;
+      margin-top: 6px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-deep) 100%);
+      color: #ffffff;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(20, 114, 78, 0.24);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+    }
+
+    .btn-save-biodata:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(20, 114, 78, 0.32);
+    }
+
+    .btn-save-biodata:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    /* Kartu Grup WhatsApp (Muncul hanya setelah biodata valid) */
     .wa-card {
       display: none;
       padding: 18px 16px;
@@ -636,43 +841,6 @@
 
     .btn-wa:active {
       background: var(--wa-green-dark);
-    }
-
-    /* Kartu Usia Saat Ini */
-    .age-card {
-      display: none;
-      padding: 13px 15px;
-      border-radius: 13px;
-      margin-top: 14px;
-      border: 1px solid var(--primary-border);
-      background: #f8fafc;
-      text-align: center;
-    }
-
-    .age-card.valid {
-      background: var(--primary-light);
-      border-color: #86efac;
-      color: var(--primary);
-    }
-
-    .age-card.invalid {
-      background: #fef2f2;
-      border-color: #fca5a5;
-      color: var(--danger);
-    }
-
-    .age-title {
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      opacity: 0.85;
-    }
-
-    .age-value {
-      font-size: 1rem;
-      font-weight: 700;
-      margin-top: 3px;
     }
 
     /* Floating WhatsApp Helpdesk */
@@ -751,7 +919,8 @@
       .hero { padding: 28px 16px 20px; }
       .hero p { font-size: 0.88rem; }
       .main-container { padding: 0 16px 44px; }
-      .portal-box { padding: 20px 18px; border-radius: 18px; }
+      .portal-box { padding: 20px 16px; border-radius: 18px; }
+      .form-grid-2 { grid-template-columns: 1fr; gap: 0; }
       .wa-float { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); }
       .wa-circle { width: 50px; height: 50px; }
       .wa-label { display: none; }
@@ -849,7 +1018,7 @@
       </div>
 
       <!-- =====================================================
-           2. HALAMAN UTAMA SCAN / UPLOAD KTP (SETELAH LOGIN)
+           2. HALAMAN UTAMA SCAN / UPLOAD KTP & UPDATE BIODATA
            ===================================================== -->
       <div id="mainScanSection" style="display: none;">
         <div class="user-session-bar">
@@ -894,14 +1063,162 @@
 
         <div id="statusBox" class="status-box"></div>
 
-        <div id="waGroupCard" class="wa-card">
-          <p id="waGroupDesc">Silakan bergabung ke Grup WhatsApp</p>
-          <div id="waBtnList" class="wa-btn-list"></div>
-        </div>
-
         <div id="ageCard" class="age-card">
           <div class="age-title">Usia Saat Ini</div>
           <div id="ageCurrentValue" class="age-value">-</div>
+        </div>
+
+        <!-- Menu Tombol Update Biodata (Muncul setelah KTP lolos usia) -->
+        <div id="biodataTriggerCard" class="biodata-trigger-card">
+          <p>Verifikasi KTP berhasil. Silakan lengkapi dan perbarui biodata Anda untuk mendapatkan link Grup WhatsApp.</p>
+          <button type="button" id="btnOpenBiodata" class="btn-open-biodata" onclick="bukaFormBiodata()">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+            </svg>
+            <span>Update Biodata</span>
+          </button>
+        </div>
+
+        <!-- Form Update Biodata -->
+        <div id="biodataFormWrap" class="biodata-form-wrap">
+          <div class="biodata-head">
+            <h3>Update Biodata Calon Mahasiswa</h3>
+            <p>Periksa data dari KTP dan lengkapi seluruh kolom bertanda (<span class="req-star">*</span>).</p>
+          </div>
+
+          <form id="formUpdateBiodata" novalidate>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="bio_nik">
+                  <span>NIK</span>
+                  <span class="lock-tag">Terkunci</span>
+                </label>
+                <input type="text" id="bio_nik" class="form-control" readonly>
+              </div>
+
+              <div class="form-group">
+                <label for="bio_tanggal_lahir">
+                  <span>Tanggal Lahir</span>
+                  <span class="lock-tag">Terkunci</span>
+                </label>
+                <input type="text" id="bio_tanggal_lahir" class="form-control" readonly>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="bio_nama">
+                <span>Nama Lengkap (Sesuai KTP/Ijazah)<span class="req-star">*</span></span>
+              </label>
+              <input type="text" id="bio_nama" class="form-control uppercase-input" required>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="bio_tempat_lahir">
+                  <span>Tempat Lahir<span class="req-star">*</span></span>
+                </label>
+                <input type="text" id="bio_tempat_lahir" class="form-control uppercase-input" required>
+              </div>
+
+              <div class="form-group">
+                <label for="bio_jenis_kelamin">
+                  <span>Jenis Kelamin<span class="req-star">*</span></span>
+                </label>
+                <select id="bio_jenis_kelamin" class="form-control" required>
+                  <option value="">-- Pilih --</option>
+                  <option value="LAKI-LAKI">LAKI-LAKI</option>
+                  <option value="PEREMPUAN">PEREMPUAN</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="bio_nama_arab">
+                <span>Nama Arab<span class="req-star">*</span></span>
+              </label>
+              <input type="text" id="bio_nama_arab" class="form-control arabic-input" placeholder="مثال: مولانا عبد الله فقيه" required>
+              <span class="field-hint">Tulis nama lengkap menggunakan huruf Arab.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="bio_no_wa">
+                <span>No. WhatsApp<span class="req-star">*</span></span>
+              </label>
+              <input type="tel" id="bio_no_wa" class="form-control" placeholder="Contoh: 081234567890" required>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="bio_kewarganegaraan">
+                  <span>Kewarganegaraan<span class="req-star">*</span></span>
+                </label>
+                <select id="bio_kewarganegaraan" class="form-control" onchange="handleKewarganegaraanChange()" required>
+                  <option value="WNI">WNI</option>
+                  <option value="WNA">WNA</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="bio_negara">
+                  <span>Negara<span class="req-star">*</span></span>
+                </label>
+                <input type="text" id="bio_negara" class="form-control uppercase-input" value="INDONESIA" readonly required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="bio_provinsi_select">
+                <span>Provinsi<span class="req-star">*</span></span>
+              </label>
+              <select id="bio_provinsi_select" class="form-control" required>
+                <option value="">-- Pilih Provinsi di Indonesia --</option>
+              </select>
+              <input type="text" id="bio_provinsi_input" class="form-control uppercase-input" placeholder="Masukkan nama provinsi / wilayah" style="display: none;">
+            </div>
+
+            <div class="form-group">
+              <label for="bio_alamat_lengkap">
+                <span>Alamat Lengkap<span class="req-star">*</span></span>
+              </label>
+              <textarea id="bio_alamat_lengkap" class="form-control uppercase-input" placeholder="Jalan/Kampung, RT/RW, Desa/Kelurahan, Kecamatan, Kab/Kota" required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="bio_asal_sekolah">
+                <span>Asal Sekolah (SMA/SMK/MA/Sederajat)<span class="req-star">*</span></span>
+              </label>
+              <input type="text" id="bio_asal_sekolah" class="form-control uppercase-input" placeholder="Contoh: MA AL-ITTIHAD CIANJUR" required>
+            </div>
+
+            <div class="form-group">
+              <label for="bio_link_ijazah">
+                <span>Link Ijazah<span class="req-star">*</span></span>
+              </label>
+              <input type="url" id="bio_link_ijazah" class="form-control" placeholder="https://drive.google.com/..." required>
+              <span class="field-hint">Pastikan tautan Google Drive ijazah/SKL diatur ke "Siapa saja yang memiliki link".</span>
+            </div>
+
+            <div class="form-group">
+              <label for="bio_link_bukti_bayar">
+                <span>Link Bukti Bayar<span class="req-star">*</span></span>
+              </label>
+              <input type="url" id="bio_link_bukti_bayar" class="form-control" placeholder="https://drive.google.com/..." required>
+              <span class="field-hint">Pastikan tautan Google Drive bukti transfer pendaftaran dapat diakses.</span>
+            </div>
+
+            <div id="biodataStatusBox" class="status-box"></div>
+
+            <button type="submit" id="btnSaveBiodata" class="btn-save-biodata">
+              Simpan &amp; Validasi Biodata
+            </button>
+          </form>
+        </div>
+
+        <!-- Kartu Grup WhatsApp (Baru muncul setelah biodata valid) -->
+        <div id="waGroupCard" class="wa-card">
+          <p id="waGroupDesc">Silakan bergabung ke Grup WhatsApp</p>
+          <div id="waBtnList" class="wa-btn-list"></div>
         </div>
       </div>
 
@@ -937,33 +1254,93 @@
     const WA_LINK_LAKI = 'https://chat.whatsapp.com/I3zZkRpBN1d8ljudQ4A2sH?s=cl&p=a&iam=2';
     const WA_LINK_PEREMPUAN = 'https://chat.whatsapp.com/ITEEGbhIMWy7UKEQr6wXgj?s=cl&p=a&iam=2';
 
+    const PROVINSI_INDONESIA = [
+      'ACEH', 'SUMATERA UTARA', 'SUMATERA BARAT', 'RIAU', 'KEPULAUAN RIAU',
+      'JAMBI', 'SUMATERA SELATAN', 'KEPULAUAN BANGKA BELITUNG', 'BENGKULU', 'LAMPUNG',
+      'DKI JAKARTA', 'JAWA BARAT', 'BANTEN', 'JAWA TENGAH', 'DI YOGYAKARTA', 'JAWA TIMUR',
+      'BALI', 'NUSA TENGGARA BARAT', 'NUSA TENGGARA TIMUR',
+      'KALIMANTAN BARAT', 'KALIMANTAN TENGAH', 'KALIMANTAN SELATAN', 'KALIMANTAN TIMUR', 'KALIMANTAN UTARA',
+      'SULAWESI UTARA', 'GORONTALO', 'SULAWESI TENGAH', 'SULAWESI BARAT', 'SULAWESI SELATAN', 'SULAWESI TENGGARA',
+      'MALUKU', 'MALUKU UTARA',
+      'PAPUA', 'PAPUA BARAT', 'PAPUA BARAT DAYA', 'PAPUA SELATAN', 'PAPUA TENGAH', 'PAPUA PEGUNUNGAN'
+    ];
+
     const WA_LOGO_SVG = `
       <svg viewBox="0 0 32 32" width="22" height="22" fill="currentColor" aria-hidden="true">
-        <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.458 1.71 6.398L3.1 29l6.784-1.78a12.74 12.74 0 0 0 6.12 1.56h.006c7.058 0 12.796-5.74 12.796-12.8 0-3.42-1.332-6.636-3.75-9.054A12.716 12.716 0 0 0 16.004 3.2zm0 23.416h-.004a10.6 10.6 0 0 1-5.404-1.48l-.388-.23-4.026 1.056 1.074-3.924-.252-.402a10.576 10.576 0 0 1-1.622-5.636c0-5.864 4.772-10.636 10.64-10.636 2.84 0 5.51 1.108 7.518 3.116a10.568 10.568 0 0 1 3.114 7.522c-.002 5.866-4.774 10.614-10.65 10.614zm5.834-7.966c-.32-.16-1.892-.934-2.186-1.04-.292-.106-.506-.16-.718.16-.212.32-.826 1.038-1.012 1.252-.186.212-.372.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.896-1.778-2.216-.186-.32-.02-.492.14-.652.144-.144.32-.372.48-.558.16-.186.212-.32.32-.532.106-.214.052-.4-.026-.56-.08-.16-.718-1.732-.984-2.37-.26-.622-.524-.538-.718-.548l-.612-.01c-.214 0-.56.08-.852.4-.294.32-1.118 1.092-1.118 2.664s1.144 3.09 1.304 3.304c.16.212 2.252 3.438 5.456 4.822.762.328 1.356.524 1.82.672.766.244 1.462.21 2.012.128.614-.092 1.89-.772 2.158-1.518.266-.746.266-1.384.186-1.518-.08-.132-.292-.212-.612-.372z"/>
+        <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.458 1.71 6.398L3.1 29l6.784-1.78a12.74 12.74 0 0 0 6.12 1.56h.006c7.058 0 12.796-5.74 12.796-12.8 0-3.42-1.332-6.636-3.75-9.054A12.716 12.716 0 0 0 16.004 3.2zm0 23.416h-.004a10.6 10.6 0 0 1-5.404-1.48l-.388-.23-4.026 1.056 1.074-3.924-.252-.402a10.576 10.576 0 0 1-1.622-5.636c0-5.864 4.772-10.636 10.64-10.636 2.84 0 5.51 1.108 7.518 3.116a10.568 10.568 0 0 1 3.114 7.522c-.002 5.866-4.774 10.614-10.65 10.614zm5.834-7.966c-.32-.16-1.892-.934-2.186-1.04-.292-.106-.506-.16-.718.16-.212.32-.826 1.038-1.012 1.252-.186.212-.372.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.896-1.778-2.216-.186-.32-.02-.492.14-.652.144-.144.32-.372.48-.558.16-.186.212-.32.32-.532.106-.214.052-.4-.028-.56-.08-.16-.718-1.732-.984-2.37-.26-.622-.524-.538-.718-.548l-.612-.01c-.214 0-.56.08-.852.4-.294.32-1.118 1.092-1.118 2.664s1.144 3.09 1.304 3.304c.16.212 2.252 3.438 5.456 4.822.762.328 1.356.524 1.82.672.766.244 1.462.21 2.012.128.614-.092 1.89-.772 2.158-1.518.266-.746.266-1.384.186-1.518-.08-.134-.292-.212-.612-.372z"/>
       </svg>
     `;
 
-    const authGateSection = document.getElementById('authGateSection');
-    const mainScanSection = document.getElementById('mainScanSection');
-    const subHeaderInfo   = document.getElementById('subHeaderInfo');
-    const authStatusBox   = document.getElementById('authStatusBox');
-    const configWarning   = document.getElementById('configWarning');
+    const authGateSection    = document.getElementById('authGateSection');
+    const mainScanSection    = document.getElementById('mainScanSection');
+    const subHeaderInfo      = document.getElementById('subHeaderInfo');
+    const authStatusBox      = document.getElementById('authStatusBox');
+    const configWarning      = document.getElementById('configWarning');
 
-    const inputKamera     = document.getElementById('inputKamera');
-    const inputUpload     = document.getElementById('inputUpload');
-    const previewWrap     = document.getElementById('previewWrap');
-    const previewImg      = document.getElementById('previewImg');
-    const statusBox       = document.getElementById('statusBox');
-    const waGroupCard     = document.getElementById('waGroupCard');
-    const waGroupDesc     = document.getElementById('waGroupDesc');
-    const waBtnList       = document.getElementById('waBtnList');
-    const ageCard         = document.getElementById('ageCard');
-    const ageCurrentValue = document.getElementById('ageCurrentValue');
+    const inputKamera        = document.getElementById('inputKamera');
+    const inputUpload        = document.getElementById('inputUpload');
+    const previewWrap        = document.getElementById('previewWrap');
+    const previewImg         = document.getElementById('previewImg');
+    const statusBox          = document.getElementById('statusBox');
+    const ageCard            = document.getElementById('ageCard');
+    const ageCurrentValue    = document.getElementById('ageCurrentValue');
 
-    let currentAuthMode = 'login';
-    let currentUser = null;
-    let timerInterval = null;
-    let currentPreviewUrl = null;
+    const biodataTriggerCard = document.getElementById('biodataTriggerCard');
+    const biodataFormWrap    = document.getElementById('biodataFormWrap');
+    const formUpdateBiodata  = document.getElementById('formUpdateBiodata');
+    const biodataStatusBox   = document.getElementById('biodataStatusBox');
+    const btnSaveBiodata     = document.getElementById('btnSaveBiodata');
+
+    const waGroupCard        = document.getElementById('waGroupCard');
+    const waGroupDesc        = document.getElementById('waGroupDesc');
+    const waBtnList          = document.getElementById('waBtnList');
+
+    let currentAuthMode     = 'login';
+    let currentUser         = null;
+    let timerInterval       = null;
+    let currentPreviewUrl   = null;
+    let currentScannedData  = null;
+    let currentSavedRow     = null;
+
+    // Populate dropdown 38 provinsi Indonesia
+    (function populateProvinsi() {
+      const sel = document.getElementById('bio_provinsi_select');
+      PROVINSI_INDONESIA.forEach(prov => {
+        const opt = document.createElement('option');
+        opt.value = prov;
+        opt.textContent = prov;
+        sel.appendChild(opt);
+      });
+    })();
+
+    function handleKewarganegaraanChange() {
+      const wnaOrWni = document.getElementById('bio_kewarganegaraan').value;
+      const negaraEl = document.getElementById('bio_negara');
+      const provSelect = document.getElementById('bio_provinsi_select');
+      const provInput = document.getElementById('bio_provinsi_input');
+
+      if (wnaOrWni === 'WNA') {
+        if (negaraEl.value.toUpperCase() === 'INDONESIA') {
+          negaraEl.value = '';
+        }
+        negaraEl.readOnly = false;
+        negaraEl.placeholder = 'Masukkan nama negara asal';
+
+        provSelect.style.display = 'none';
+        provSelect.required = false;
+        provInput.style.display = 'block';
+        provInput.required = true;
+      } else {
+        negaraEl.value = 'INDONESIA';
+        negaraEl.readOnly = true;
+        negaraEl.placeholder = '';
+
+        provInput.style.display = 'none';
+        provInput.required = false;
+        provSelect.style.display = 'block';
+        provSelect.required = true;
+      }
+    }
 
     function setAuthStatus(type, msg) {
       authStatusBox.style.display = 'block';
@@ -1023,6 +1400,8 @@
 
     function logoutGmail() {
       currentUser = null;
+      currentScannedData = null;
+      currentSavedRow = null;
       try {
         localStorage.removeItem(SESSION_KEY);
       } catch (e) {}
@@ -1031,6 +1410,7 @@
       }
       hideStatus();
       hideWaGroupMenu();
+      resetBiodataUI();
       tampilkanUsia(null);
       clearPreview();
 
@@ -1113,7 +1493,7 @@
     window.addEventListener('load', initGoogleSignIn);
 
     // =========================================================
-    // FUNGSI SCAN / UPLOAD KTP
+    // FUNGSI SCAN / UPLOAD KTP & UPDATE BIODATA
     // =========================================================
     function stopTimer() {
       if (timerInterval) {
@@ -1145,13 +1525,68 @@
       }
     }
 
+    function setBiodataStatus(type, msg) {
+      biodataStatusBox.style.display = 'block';
+      biodataStatusBox.className = 'status-box status-' + type;
+      biodataStatusBox.textContent = msg;
+    }
+
+    function hideBiodataStatus() {
+      biodataStatusBox.style.display = 'none';
+      biodataStatusBox.className = 'status-box';
+      biodataStatusBox.textContent = '';
+    }
+
+    function resetBiodataUI() {
+      biodataTriggerCard.style.display = 'none';
+      biodataFormWrap.style.display = 'none';
+      formUpdateBiodata.reset();
+      hideBiodataStatus();
+      handleKewarganegaraanChange();
+    }
+
+    function isiFormBiodataDariKTP(data) {
+      if (!data) return;
+      document.getElementById('bio_nik').value = data.nik || '';
+      document.getElementById('bio_tanggal_lahir').value = data.tanggal_lahir || '';
+      document.getElementById('bio_nama').value = data.nama || '';
+      document.getElementById('bio_tempat_lahir').value = data.tempat_lahir || '';
+
+      const jk = (data.jenis_kelamin || '').toUpperCase();
+      const jkSelect = document.getElementById('bio_jenis_kelamin');
+      if (jk.includes('LAKI')) {
+        jkSelect.value = 'LAKI-LAKI';
+      } else if (jk.includes('PEREMPUAN') || jk.includes('WANITA')) {
+        jkSelect.value = 'PEREMPUAN';
+      } else {
+        jkSelect.value = '';
+      }
+
+      const wn = (data.kewarganegaraan || 'WNI').toUpperCase().includes('WNA') ? 'WNA' : 'WNI';
+      document.getElementById('bio_kewarganegaraan').value = wn;
+      handleKewarganegaraanChange();
+
+      // Gabungkan bagian alamat hasil OCR KTP agar memudahkan pengisian alamat lengkap
+      const bagianAlamat = [];
+      if (data.alamat) bagianAlamat.push(data.alamat);
+      if (data.rt_rw) bagianAlamat.push('RT/RW ' + data.rt_rw);
+      if (data.kel_desa) bagianAlamat.push('KEL/DESA ' + data.kel_desa);
+      if (data.kecamatan) bagianAlamat.push('KEC. ' + data.kecamatan);
+      document.getElementById('bio_alamat_lengkap').value = bagianAlamat.join(', ');
+    }
+
+    function bukaFormBiodata() {
+      biodataFormWrap.style.display = 'block';
+      biodataFormWrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
     function hideWaGroupMenu() {
       waGroupCard.style.display = 'none';
       waBtnList.innerHTML = '';
     }
 
-    function tampilkanMenuGrupWA(data) {
-      const jk = ((data && data.jenis_kelamin) || '').toUpperCase().trim();
+    function tampilkanMenuGrupWA(jenisKelaminStr) {
+      const jk = (jenisKelaminStr || '').toUpperCase().trim();
       waGroupDesc.textContent = 'Silakan bergabung ke Grup WhatsApp';
       waBtnList.innerHTML = '';
 
@@ -1224,7 +1659,10 @@
       if (!file) return;
 
       hideWaGroupMenu();
+      resetBiodataUI();
       tampilkanUsia(null);
+      currentScannedData = null;
+      currentSavedRow = null;
       setStatus('loading', '⏳ Memproses gambar...');
 
       clearPreview();
@@ -1260,21 +1698,29 @@
 
           if (result.usia && !result.usia.isOverLimit) {
             hideStatus();
-            tampilkanMenuGrupWA(result.data);
+            currentScannedData = result.data || {};
+            currentSavedRow = result.rowIndex || null;
+            isiFormBiodataDariKTP(currentScannedData);
+            biodataTriggerCard.style.display = 'block';
+            biodataTriggerCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
           } else {
             hideWaGroupMenu();
+            resetBiodataUI();
             setStatus('warning', 'Usia melebihi batas ketentuan maksimal');
           }
         } else if (result.status === 'rejected') {
           hideWaGroupMenu();
+          resetBiodataUI();
           setStatus('warning', 'Usia melebihi batas ketentuan maksimal');
           tampilkanUsia(result.usia);
         } else {
           hideWaGroupMenu();
+          resetBiodataUI();
           setStatus('error', result.message || '❌ Gagal membaca KTP. Silakan coba lagi.');
         }
       } catch (err) {
         hideWaGroupMenu();
+        resetBiodataUI();
         if (err.name === 'AbortError') {
           setStatus('error', '⏱️ Waktu koneksi habis. Periksa internet Anda dan coba lagi.');
         } else {
@@ -1287,6 +1733,114 @@
 
     inputKamera.addEventListener('change', handleFileSelect);
     inputUpload.addEventListener('change', handleFileSelect);
+
+    // Validasi & Simpan Form Update Biodata
+    formUpdateBiodata.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideBiodataStatus();
+      hideWaGroupMenu();
+
+      const nik             = document.getElementById('bio_nik').value.trim();
+      const tanggalLahir    = document.getElementById('bio_tanggal_lahir').value.trim();
+      const nama            = document.getElementById('bio_nama').value.trim();
+      const tempatLahir     = document.getElementById('bio_tempat_lahir').value.trim();
+      const jenisKelamin    = document.getElementById('bio_jenis_kelamin').value.trim();
+      const namaArab        = document.getElementById('bio_nama_arab').value.trim();
+      const noWa            = document.getElementById('bio_no_wa').value.trim();
+      const kewarganegaraan = document.getElementById('bio_kewarganegaraan').value.trim();
+      const negara          = (kewarganegaraan === 'WNI')
+        ? 'INDONESIA'
+        : document.getElementById('bio_negara').value.trim();
+      const provinsi        = (kewarganegaraan === 'WNI')
+        ? document.getElementById('bio_provinsi_select').value.trim()
+        : document.getElementById('bio_provinsi_input').value.trim();
+      const alamatLengkap   = document.getElementById('bio_alamat_lengkap').value.trim();
+      const asalSekolah     = document.getElementById('bio_asal_sekolah').value.trim();
+      const linkIjazah      = document.getElementById('bio_link_ijazah').value.trim();
+      const linkBuktiBayar  = document.getElementById('bio_link_bukti_bayar').value.trim();
+
+      if (!nama || !tempatLahir || !jenisKelamin || !namaArab || !noWa ||
+          !kewarganegaraan || !negara || !provinsi || !alamatLengkap ||
+          !asalSekolah || !linkIjazah || !linkBuktiBayar) {
+        setBiodataStatus('error', 'Harap lengkapi seluruh kolom biodata yang wajib diisi.');
+        return;
+      }
+
+      if (!/[\u0600-\u06FF]/.test(namaArab)) {
+        setBiodataStatus('error', 'Nama Arab wajib diisi menggunakan huruf Arab.');
+        document.getElementById('bio_nama_arab').focus();
+        return;
+      }
+
+      const cleanWaDigits = noWa.replace(/[^0-9]/g, '');
+      if (cleanWaDigits.length < 9 || cleanWaDigits.length > 15) {
+        setBiodataStatus('error', 'Nomor WhatsApp harus berisi 9–15 digit angka yang valid.');
+        document.getElementById('bio_no_wa').focus();
+        return;
+      }
+
+      if (!/^https?:\/\/.+/i.test(linkIjazah)) {
+        setBiodataStatus('error', 'Link Ijazah harus diawali dengan http:// atau https://');
+        document.getElementById('bio_link_ijazah').focus();
+        return;
+      }
+
+      if (!/^https?:\/\/.+/i.test(linkBuktiBayar)) {
+        setBiodataStatus('error', 'Link Bukti Bayar harus diawali dengan http:// atau https://');
+        document.getElementById('bio_link_bukti_bayar').focus();
+        return;
+      }
+
+      btnSaveBiodata.disabled = true;
+      setBiodataStatus('loading', '⏳ Memvalidasi dan menyimpan biodata...');
+
+      try {
+        const res = await fetchWithTimeout(GAS_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'update_biodata',
+            userEmail: currentUser ? currentUser.email : '',
+            rowIndex: currentSavedRow,
+            biodata: {
+              nik: nik,
+              tanggal_lahir: tanggalLahir,
+              nama: nama,
+              tempat_lahir: tempatLahir,
+              jenis_kelamin: jenisKelamin,
+              nama_arab: namaArab,
+              no_wa: noWa,
+              kewarganegaraan: kewarganegaraan,
+              negara: negara,
+              provinsi: provinsi,
+              alamat_lengkap: alamatLengkap,
+              asal_sekolah: asalSekolah,
+              link_ijazah: linkIjazah,
+              link_bukti_bayar: linkBuktiBayar
+            }
+          })
+        }, 35000);
+
+        if (!res.ok) throw new Error(`HTTP Error: ${res.status}`);
+        const result = await res.json();
+
+        if (result.status === 'success') {
+          if (result.rowIndex) currentSavedRow = result.rowIndex;
+          setBiodataStatus('success', '✅ Biodata valid & tersimpan. Silakan bergabung ke Grup WhatsApp di bawah ini.');
+          btnSaveBiodata.textContent = 'Simpan Perubahan Biodata';
+          tampilkanMenuGrupWA(result.jenis_kelamin || jenisKelamin);
+        } else {
+          setBiodataStatus('error', result.message || 'Gagal menyimpan biodata. Silakan periksa kembali.');
+        }
+      } catch (err) {
+        if (err.name === 'AbortError') {
+          setBiodataStatus('error', '⏱️ Waktu koneksi habis. Periksa internet Anda dan coba lagi.');
+        } else {
+          setBiodataStatus('error', '❌ Terjadi kesalahan saat menyimpan biodata. Silakan coba lagi.');
+        }
+      } finally {
+        btnSaveBiodata.disabled = false;
+      }
+    });
 
     function compressFast(file, maxWidth, quality) {
       return new Promise((resolve, reject) => {
