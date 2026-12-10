@@ -732,7 +732,7 @@
       <span>Penerimaan Mahasiswa Baru</span>
     </div>
     <h1>Pendaftaran <span>Mahasiswa Baru</span></h1>
-    <p id="subHeaderInfo">Silakan daftar atau masuk menggunakan akun Gmail sebelum melanjutkan verifikasi KTP</p>
+    <p id="subHeaderInfo">Silakan daftar atau masuk menggunakan akun Gmail</p>
   </header>
 
   <!-- Main Container -->
@@ -759,7 +759,7 @@
           </div>
           <div class="auth-helper-note">
             Belum memiliki akun pendaftar?
-            <button type="button" onclick="switchAuthTab('register')">Daftar via Gmail sekarang</button>
+            <button type="button" onclick="switchAuthTab('register')">Register via Gmail sekarang</button>
           </div>
         </div>
 
@@ -770,7 +770,7 @@
           </div>
           <div class="auth-helper-note">
             Sudah pernah mendaftar?
-            <button type="button" onclick="switchAuthTab('login')">Masuk di sini</button>
+            <button type="button" onclick="switchAuthTab('login')">Login di sini</button>
           </div>
         </div>
 
@@ -969,7 +969,7 @@
 
       mainScanSection.style.display = 'none';
       authGateSection.style.display = 'block';
-      subHeaderInfo.textContent = 'Silakan daftar atau masuk menggunakan akun Gmail sebelum melanjutkan verifikasi KTP';
+      subHeaderInfo.textContent = 'Silakan daftar atau masuk menggunakan akun Gmail';
       switchAuthTab('login');
     }
 
@@ -1003,7 +1003,7 @@
           renderLoggedInState(result.user);
         } else if (result.status === 'not_registered') {
           switchAuthTab('register');
-          setAuthStatus('warning', result.message || 'Email Gmail belum terdaftar. Silakan klik tombol Daftar di bawah.');
+          setAuthStatus('warning', result.message || 'Email Gmail belum terdaftar. Silakan klik tombol Register di bawah.');
         } else {
           setAuthStatus('error', result.message || 'Gagal memproses akun Gmail.');
         }
