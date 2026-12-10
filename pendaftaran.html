@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Scan atau Upload KTP</title>
+  <title>Pendaftaran Mahasiswa Baru — STAI Imam Syafi'i Cianjur</title>
   <style>
     :root {
       --primary: #14724e;
@@ -11,9 +11,10 @@
       --primary-soft: #eef7f3;
       --wa-green: #16a34a;
       --wa-green-dark: #15803d;
-      --bg: #f4f7f6;
-      --border: #d5e0dc;
-      --text: #1f2937;
+      --bg: #f3f8f5;
+      --border: #dce8e2;
+      --text: #111827;
+      --text-muted: #5b6875;
     }
     * {
       box-sizing: border-box;
@@ -21,86 +22,196 @@
     }
     body {
       margin: 0;
-      padding: 14px;
-      background: var(--bg);
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 0%, #e4f2eb 0%, var(--bg) 48%, #f7faf8 100%);
       color: var(--text);
     }
+
+    /* Top Navbar seperti Portal Akademik STAIIS */
+    .navbar {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 12px 24px;
+      box-shadow: 0 2px 10px rgba(15, 89, 60, 0.14);
+    }
+    .navbar-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #ffffff;
+    }
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+      overflow: hidden;
+    }
+    .brand-logo img {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+    }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+    .brand-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+    .brand-sub {
+      font-size: 0.72rem;
+      font-weight: 500;
+      opacity: 0.9;
+      letter-spacing: 0.02em;
+    }
+    .nav-link {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      transition: background 0.15s ease;
+      white-space: nowrap;
+    }
+    .nav-link:hover {
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    /* Hero Section */
+    .main-wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 36px 16px 48px;
+    }
+    .hero {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      color: var(--primary);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      box-shadow: 0 2px 8px rgba(20, 114, 78, 0.06);
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.65rem, 4vw, 2.25rem);
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .hero h1 span {
+      color: var(--primary);
+    }
+    .hero p {
+      margin: 0 auto;
+      max-width: 500px;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* Card Utama */
     .container {
-      max-width: 560px;
+      max-width: 540px;
       margin: 0 auto;
       background: #ffffff;
-      padding: 20px;
-      border-radius: 14px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
-    }
-    .header {
-      border-bottom: 2px solid var(--primary-soft);
-      padding-bottom: 12px;
-      margin-bottom: 16px;
-    }
-    .header h2 {
-      margin: 0;
-      color: var(--primary);
-      font-size: 1.25rem;
-    }
-    .header p {
-      margin: 4px 0 0;
-      font-size: 0.85rem;
-      color: #6b7280;
+      padding: 22px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 28px rgba(20, 114, 78, 0.07);
     }
     .action-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 12px;
     }
     .btn-source {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 14px 10px;
+      gap: 8px;
+      padding: 18px 12px;
       border: 2px dashed var(--primary);
-      border-radius: 10px;
+      border-radius: 12px;
       background: var(--primary-soft);
       color: var(--primary);
-      font-weight: 600;
+      font-weight: 700;
       font-size: 0.9rem;
       cursor: pointer;
       text-align: center;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .btn-source:hover {
+      background: #e3f2eb;
     }
     .btn-source:active {
-      background: #dff0e8;
+      background: #d5ece1;
+      transform: scale(0.99);
     }
     .btn-source span.icon {
-      font-size: 1.4rem;
+      font-size: 1.5rem;
     }
     input[type="file"] {
       display: none;
     }
+
+    /* Pratinjau & Status */
     .preview-wrap {
       display: none;
-      margin-bottom: 14px;
+      margin-top: 16px;
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 8px;
-      background: #fafafa;
+      background: #fafcfb;
       text-align: center;
     }
     .preview-wrap img {
       max-width: 100%;
-      max-height: 220px;
+      max-height: 230px;
       border-radius: 8px;
       object-fit: contain;
     }
     .status-box {
       display: none;
-      padding: 12px 14px;
-      border-radius: 10px;
+      padding: 13px 14px;
+      border-radius: 11px;
       font-size: 0.9rem;
       font-weight: 600;
-      margin-bottom: 14px;
+      margin-top: 14px;
       text-align: center;
       line-height: 1.45;
     }
@@ -122,41 +233,13 @@
       color: #991b1b;
       border: 1px solid #fca5a5;
     }
-    .age-card {
-      display: none;
-      padding: 12px 14px;
-      border-radius: 10px;
-      margin-bottom: 14px;
-      border: 1px solid var(--border);
-      background: #f8fafc;
-    }
-    .age-card.valid {
-      background: #eef7f3;
-      border-color: #86efac;
-      color: #14724e;
-    }
-    .age-card.invalid {
-      background: #fef2f2;
-      border-color: #fca5a5;
-      color: #b91c1c;
-    }
-    .age-title {
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      opacity: 0.85;
-    }
-    .age-value {
-      font-size: 0.98rem;
-      font-weight: 700;
-      margin-top: 2px;
-    }
+
+    /* Kartu Grup WhatsApp */
     .wa-card {
       display: none;
-      padding: 16px 14px;
+      padding: 18px 16px;
       border-radius: 12px;
-      margin-bottom: 16px;
+      margin-top: 16px;
       background: var(--primary-soft);
       border: 2px solid var(--primary);
       text-align: center;
@@ -164,7 +247,7 @@
     .wa-card p {
       margin: 0 0 12px;
       font-size: 0.95rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--primary-dark);
       line-height: 1.45;
     }
@@ -180,7 +263,7 @@
       gap: 10px;
       width: 100%;
       padding: 12px 14px;
-      border-radius: 9px;
+      border-radius: 10px;
       background: var(--wa-green);
       color: #ffffff;
       font-weight: 700;
@@ -194,171 +277,112 @@
     .btn-wa:active {
       background: var(--wa-green-dark);
     }
-    .form-group {
-      margin-bottom: 11px;
+
+    /* Kartu Usia Saat Ini */
+    .age-card {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 11px;
+      margin-top: 14px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      text-align: center;
     }
-    label {
-      display: block;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: #374151;
-      margin-bottom: 4px;
+    .age-card.valid {
+      background: #eef7f3;
+      border-color: #86efac;
+      color: #14724e;
     }
-    input[type="text"] {
-      width: 100%;
-      padding: 9px 11px;
-      border: 1px solid #d1d5db;
-      border-radius: 7px;
-      font-size: 0.9rem;
+    .age-card.invalid {
+      background: #fef2f2;
+      border-color: #fca5a5;
+      color: #b91c1c;
+    }
+    .age-title {
+      font-size: 0.74rem;
+      font-weight: 700;
       text-transform: uppercase;
-      background-color: #f3f4f6;
-      color: #111827;
-      font-weight: 500;
-      cursor: not-allowed;
+      letter-spacing: 0.04em;
+      opacity: 0.85;
     }
-    input[type="text"]:focus {
-      outline: none;
+    .age-value {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-top: 3px;
     }
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    .btn {
-      width: 100%;
-      padding: 12px;
-      border: none;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      cursor: pointer;
-      margin-top: 8px;
-    }
-    .btn-reset {
-      background: var(--primary);
-      color: #ffffff;
-    }
-    .btn-reset:active {
-      background: var(--primary-dark);
+
+    @media (max-width: 480px) {
+      .navbar {
+        padding: 10px 14px;
+      }
+      .main-wrap {
+        padding: 24px 12px 36px;
+      }
+      .container {
+        padding: 16px;
+      }
     }
   </style>
 </head>
 <body>
 
-<div class="container">
-  <div class="header">
-    <h2>Scan atau Upload KTP</h2>
+<header class="navbar">
+  <div class="navbar-inner">
+    <a href="https://www.staiis.web.id" class="brand">
+      <div class="brand-logo">
+        <img src="https://www.staiis.web.id/logo.png" alt="Logo STAIIS" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <svg style="display:none;" viewBox="0 0 36 36" width="24" height="24" fill="#14724e" aria-hidden="true">
+          <path d="M18 3L4 10v16l14 7 14-7V10L18 3zm0 3.2L28.5 11.4 18 16.6 7.5 11.4 18 6.2zm-11 7.6l9.5 4.7v10.3L7 24.1V13.8zm12.5 15V18.5l9.5-4.7v10.3l-9.5 4.7z"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-title">PORTAL AKADEMIK</span>
+        <span class="brand-sub">STAI IMAM SYAFI'I CIANJUR</span>
+      </div>
+    </a>
+    <a href="https://www.staiis.web.id" class="nav-link">Portal Utama</a>
+  </div>
+</header>
+
+<main class="main-wrap">
+  <section class="hero">
+    <div class="hero-badge">⚡ PENERIMAAN MAHASISWA BARU</div>
+    <h1>Pendaftaran <span>Mahasiswa Baru</span></h1>
     <p id="subHeaderInfo">Scan atau upload KTP untuk lanjut ke tahap berikutnya</p>
+  </section>
+
+  <div class="container">
+    <div class="action-grid">
+      <label class="btn-source" for="inputKamera">
+        <span class="icon">📷</span>
+        <span>Scan Kamera KTP</span>
+        <input type="file" id="inputKamera" accept="image/*" capture="environment">
+      </label>
+
+      <label class="btn-source" for="inputUpload">
+        <span class="icon">📁</span>
+        <span>Upload File KTP</span>
+        <input type="file" id="inputUpload" accept="image/*">
+      </label>
+    </div>
+
+    <div id="previewWrap" class="preview-wrap">
+      <img id="previewImg" alt="Pratinjau KTP">
+    </div>
+
+    <div id="statusBox" class="status-box"></div>
+
+    <div id="waGroupCard" class="wa-card">
+      <p id="waGroupDesc">Silakan bergabung ke Grup WhatsApp</p>
+      <div id="waBtnList" class="wa-btn-list"></div>
+    </div>
+
+    <div id="ageCard" class="age-card">
+      <div class="age-title">Usia Saat Ini</div>
+      <div id="ageCurrentValue" class="age-value">-</div>
+    </div>
   </div>
-
-  <div class="action-grid">
-    <label class="btn-source" for="inputKamera">
-      <span class="icon">📷</span>
-      <span>Scan Kamera KTP</span>
-      <input type="file" id="inputKamera" accept="image/*" capture="environment">
-    </label>
-
-    <label class="btn-source" for="inputUpload">
-      <span class="icon">📁</span>
-      <span>Upload File KTP</span>
-      <input type="file" id="inputUpload" accept="image/*">
-    </label>
-  </div>
-
-  <div id="previewWrap" class="preview-wrap">
-    <img id="previewImg" alt="Pratinjau KTP">
-  </div>
-
-  <div id="statusBox" class="status-box"></div>
-
-  <div id="waGroupCard" class="wa-card">
-    <p id="waGroupDesc">Silakan bergabung ke Grup WhatsApp</p>
-    <div id="waBtnList" class="wa-btn-list"></div>
-  </div>
-
-  <div id="ageCard" class="age-card">
-    <div class="age-title">Usia Saat Ini</div>
-    <div id="ageCurrentValue" class="age-value">-</div>
-  </div>
-
-  <form id="formKTP">
-    <div class="form-group">
-      <label for="nik">NIK (16 Digit)</label>
-      <input type="text" id="nik" readonly>
-    </div>
-
-    <div class="form-group">
-      <label for="nama">Nama Lengkap</label>
-      <input type="text" id="nama" readonly>
-    </div>
-
-    <div class="row-2">
-      <div class="form-group">
-        <label for="tempat_lahir">Tempat Lahir</label>
-        <input type="text" id="tempat_lahir" readonly>
-      </div>
-      <div class="form-group">
-        <label for="tanggal_lahir">Tanggal Lahir</label>
-        <input type="text" id="tanggal_lahir" placeholder="DD-MM-YYYY" readonly>
-      </div>
-    </div>
-
-    <div class="form-group">
-      <label for="jenis_kelamin">Jenis Kelamin</label>
-      <input type="text" id="jenis_kelamin" readonly>
-    </div>
-
-    <div class="form-group">
-      <label for="alamat">Alamat</label>
-      <input type="text" id="alamat" readonly>
-    </div>
-
-    <div class="row-2">
-      <div class="form-group">
-        <label for="rt_rw">RT / RW</label>
-        <input type="text" id="rt_rw" readonly>
-      </div>
-      <div class="form-group">
-        <label for="kel_desa">Kelurahan / Desa</label>
-        <input type="text" id="kel_desa" readonly>
-      </div>
-    </div>
-
-    <div class="row-2">
-      <div class="form-group">
-        <label for="kecamatan">Kecamatan</label>
-        <input type="text" id="kecamatan" readonly>
-      </div>
-      <div class="form-group">
-        <label for="agama">Agama</label>
-        <input type="text" id="agama" readonly>
-      </div>
-    </div>
-
-    <div class="row-2">
-      <div class="form-group">
-        <label for="status_perkawinan">Status Perkawinan</label>
-        <input type="text" id="status_perkawinan" readonly>
-      </div>
-      <div class="form-group">
-        <label for="kewarganegaraan">Kewarganegaraan</label>
-        <input type="text" id="kewarganegaraan" readonly>
-      </div>
-    </div>
-
-    <div class="form-group">
-      <label for="pekerjaan">Pekerjaan</label>
-      <input type="text" id="pekerjaan" readonly>
-    </div>
-
-    <div class="form-group">
-      <label for="berlaku_hingga">Berlaku Hingga</label>
-      <input type="text" id="berlaku_hingga" readonly>
-    </div>
-
-    <button type="button" id="btnReset" class="btn btn-reset">Reset / Scan KTP Lain</button>
-  </form>
-</div>
+</main>
 
 <script>
   const GAS_URL = 'https://script.google.com/macros/s/AKfycbxJUSKkzN6Fxmcop515yaIY5kBTUK_NukMFNbWldDigGG_LAPZifOntHEunKaaGV2jwfQ/exec';
@@ -382,17 +406,9 @@
   const waBtnList       = document.getElementById('waBtnList');
   const ageCard         = document.getElementById('ageCard');
   const ageCurrentValue = document.getElementById('ageCurrentValue');
-  const formKTP         = document.getElementById('formKTP');
-  const btnReset        = document.getElementById('btnReset');
 
   let timerInterval = null;
   let currentPreviewUrl = null;
-
-  const fields = [
-    'nik', 'nama', 'tempat_lahir', 'tanggal_lahir', 'jenis_kelamin',
-    'alamat', 'rt_rw', 'kel_desa', 'kecamatan',
-    'agama', 'status_perkawinan', 'pekerjaan', 'kewarganegaraan', 'berlaku_hingga'
-  ];
 
   function stopTimer() {
     if (timerInterval) {
@@ -474,16 +490,6 @@
     previewWrap.style.display = 'none';
   }
 
-  function isiFormData(data) {
-    if (!data) return;
-    fields.forEach(key => {
-      const el = document.getElementById(key);
-      if (el && data[key] !== undefined && data[key] !== null) {
-        el.value = data[key];
-      }
-    });
-  }
-
   function tampilkanUsia(usiaObj) {
     if (!usiaObj) {
       ageCard.style.display = 'none';
@@ -512,7 +518,6 @@
     const file = e.target.files[0];
     if (!file) return;
 
-    formKTP.reset();
     hideWaGroupMenu();
     tampilkanUsia(null);
     setStatus('loading', '⏳ Memproses gambar...');
@@ -545,7 +550,6 @@
       const result = await res.json();
 
       if (result.status === 'success') {
-        isiFormData(result.data);
         tampilkanUsia(result.usia);
 
         if (result.usia && !result.usia.isOverLimit) {
@@ -558,7 +562,6 @@
       } else if (result.status === 'rejected') {
         hideWaGroupMenu();
         setStatus('warning', 'Usia melebihi batas ketentuan maksimal');
-        isiFormData(result.data);
         tampilkanUsia(result.usia);
       } else {
         hideWaGroupMenu();
@@ -578,14 +581,6 @@
 
   inputKamera.addEventListener('change', handleFileSelect);
   inputUpload.addEventListener('change', handleFileSelect);
-
-  btnReset.addEventListener('click', () => {
-    hideStatus();
-    hideWaGroupMenu();
-    formKTP.reset();
-    tampilkanUsia(null);
-    clearPreview();
-  });
 
   function compressFast(file, maxWidth, quality) {
     return new Promise((resolve, reject) => {
