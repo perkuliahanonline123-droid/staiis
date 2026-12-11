@@ -841,7 +841,7 @@
       cursor: pointer;
     }
 
-    /* Kartu Grup WhatsApp */
+    /* Kartu Grup WhatsApp (Muncul hanya setelah Bukti Bayar VALID) */
     .wa-card {
       display: none;
       padding: 20px;
@@ -908,6 +908,38 @@
       background: var(--wa-green-dark);
     }
 
+    /* Kartu Upload Bukti Bayar (Muncul hanya setelah Ijazah VALID) */
+    .payment-upload-card {
+      display: none;
+      border: 1.5px solid var(--primary);
+    }
+
+    .valid-ijazah-banner {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      color: #14532d;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .rejected-bayar-banner {
+      display: none;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #fef2f2;
+      border: 1px solid #fca5a5;
+      color: #991b1b;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+
     /* Ringkasan Biodata & Berkas Terunggah */
     .summary-grid {
       display: grid;
@@ -952,18 +984,19 @@
     }
 
     .doc-links-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      display: flex;
+      flex-wrap: wrap;
       gap: 10px;
       margin-top: 6px;
     }
 
     .doc-chip-link {
+      flex: 1 1 140px;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 10px 10px;
+      padding: 10px 12px;
       border-radius: 11px;
       background: var(--primary-light);
       border: 1px solid var(--primary-border);
@@ -1238,7 +1271,7 @@
       justify-content: space-between;
       gap: 12px;
       padding: 12px 14px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       border-radius: 12px;
       background: linear-gradient(135deg, #f3faf6 0%, #eaf6ef 100%);
       border: 1px solid var(--primary-border);
@@ -1473,7 +1506,6 @@
       .student-avatar { width: 54px; height: 54px; font-size: 1.15rem; }
       .dash-card { padding: 16px; border-radius: 16px; }
       .form-grid-2, .summary-grid { grid-template-columns: 1fr; gap: 8px; }
-      .doc-links-row { grid-template-columns: 1fr; }
       .wa-float { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); }
       .wa-circle { width: 50px; height: 50px; }
       .wa-label { display: none; }
@@ -1647,11 +1679,62 @@
         <!-- KOLOM KANAN: WORKSPACE PENDAFTARAN -->
         <div class="dash-main">
 
-          <!-- Kartu Grup WhatsApp (Muncul setelah berkas dinyatakan VALID) -->
+          <!-- Kartu Grup WhatsApp (Baru muncul setelah Bukti Bayar dinyatakan VALID) -->
           <div id="waGroupCard" class="wa-card">
-            <span class="wa-card-badge">✓ Berkas Terverifikasi Valid</span>
+            <span class="wa-card-badge">✓ Ijazah &amp; Bukti Bayar Valid</span>
             <p id="waGroupDesc">Silakan bergabung ke Grup WhatsApp</p>
             <div id="waBtnList" class="wa-btn-list"></div>
+          </div>
+
+          <!-- Kartu Upload Bukti Bayar (Baru muncul setelah Ijazah dinyatakan VALID) -->
+          <div id="paymentUploadCard" class="dash-card payment-upload-card">
+            <div class="dash-card-head">
+              <h2 class="dash-card-title">Upload Bukti Bayar</h2>
+            </div>
+
+            <div class="valid-ijazah-banner">
+              <span>✓ Ijazah Anda telah dinyatakan VALID. Silakan lakukan pembayaran dan unggah bukti bayar di bawah ini.</span>
+            </div>
+
+            <div id="rejectedBayarBanner" class="rejected-bayar-banner"></div>
+
+            <div class="rekening-box">
+              <div class="rekening-details">
+                <div class="rekening-bank-row">
+                  <span class="bank-badge">BSI</span>
+                  <span class="rekening-holder">a.n. STAI IMAM SYAFII</span>
+                </div>
+                <div id="noRekeningText" class="rekening-number">7000005009</div>
+              </div>
+              <button type="button" id="btnCopyRek" class="btn-copy-rek" onclick="salinNoRekening()">
+                Salin No. Rek
+              </button>
+            </div>
+
+            <form id="formUploadBuktiBayar" novalidate>
+              <div class="form-group">
+                <label for="inputBuktiBayar">
+                  <span>File Bukti Bayar<span class="req-star">*</span></span>
+                </label>
+
+                <label class="file-upload-box" for="inputBuktiBayar">
+                  <div class="file-upload-info">
+                    <span>🧾</span>
+                    <span id="labelFileBuktiBayar" class="file-upload-name">Belum ada file dipilih</span>
+                  </div>
+                  <span class="file-upload-cta">Pilih File</span>
+                  <input type="file" id="inputBuktiBayar" accept="image/*,.pdf">
+                </label>
+                <a id="existingBuktiBayarLink" class="existing-file-link" target="_blank" rel="noopener noreferrer" style="display:none;">Lihat file Bukti Bayar sebelumnya</a>
+                <span class="field-hint">Format gambar (JPG/PNG) atau PDF, maksimal 8 MB.</span>
+              </div>
+
+              <div id="bayarStatusBox" class="status-box"></div>
+
+              <button type="submit" id="btnSaveBuktiBayar" class="btn-save-biodata">
+                Kirim Bukti Bayar
+              </button>
+            </form>
           </div>
 
           <!-- Kartu Scan / Upload KTP -->
@@ -1694,7 +1777,7 @@
 
           <!-- Menu Tombol Update Biodata -->
           <div id="biodataTriggerCard" class="biodata-trigger-card">
-            <p id="biodataTriggerText">Verifikasi KTP berhasil. Silakan lengkapi biodata serta unggah Ijazah dan Bukti Bayar.</p>
+            <p id="biodataTriggerText">Verifikasi KTP berhasil. Silakan lengkapi biodata serta unggah Ijazah / SKL Anda.</p>
             <button type="button" id="btnOpenBiodata" class="btn-open-biodata" onclick="bukaFormBiodata()">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
@@ -1704,10 +1787,10 @@
             </button>
           </div>
 
-          <!-- Form Update Biodata -->
+          <!-- Form Update Biodata & Upload Ijazah (Tahap 1) -->
           <div id="biodataFormWrap" class="dash-card biodata-form-wrap">
             <div class="dash-card-head">
-              <h2 class="dash-card-title">Update Biodata Calon Mahasiswa</h2>
+              <h2 class="dash-card-title">Update Biodata &amp; Upload Ijazah</h2>
             </div>
 
             <form id="formUpdateBiodata" novalidate>
@@ -1828,36 +1911,6 @@
                 <span class="field-hint">Format gambar (JPG/PNG) atau PDF, maksimal 8 MB.</span>
               </div>
 
-              <div class="form-group">
-                <label for="inputBuktiBayar">
-                  <span>Upload Bukti Bayar<span class="req-star">*</span></span>
-                </label>
-
-                <div class="rekening-box">
-                  <div class="rekening-details">
-                    <div class="rekening-bank-row">
-                      <span class="bank-badge">BSI</span>
-                      <span class="rekening-holder">a.n. STAI IMAM SYAFII</span>
-                    </div>
-                    <div id="noRekeningText" class="rekening-number">7000005009</div>
-                  </div>
-                  <button type="button" id="btnCopyRek" class="btn-copy-rek" onclick="salinNoRekening()">
-                    Salin No. Rek
-                  </button>
-                </div>
-
-                <label class="file-upload-box" for="inputBuktiBayar">
-                  <div class="file-upload-info">
-                    <span>🧾</span>
-                    <span id="labelFileBuktiBayar" class="file-upload-name">Belum ada file dipilih</span>
-                  </div>
-                  <span class="file-upload-cta">Pilih File</span>
-                  <input type="file" id="inputBuktiBayar" accept="image/*,.pdf">
-                </label>
-                <a id="existingBuktiBayarLink" class="existing-file-link" target="_blank" rel="noopener noreferrer" style="display:none;">Lihat file Bukti Bayar yang sudah diunggah</a>
-                <span class="field-hint">Format gambar (JPG/PNG) atau PDF, maksimal 8 MB.</span>
-              </div>
-
               <div id="biodataStatusBox" class="status-box"></div>
 
               <button type="submit" id="btnSaveBiodata" class="btn-save-biodata">
@@ -1866,7 +1919,7 @@
             </form>
           </div>
 
-          <!-- Ringkasan Biodata & Berkas Terunggah (Tampil saat menunggu verifikasi / valid) -->
+          <!-- Ringkasan Biodata & Berkas Terunggah -->
           <div id="submittedSummaryCard" class="dash-card" style="display: none;">
             <div class="dash-card-head">
               <h2 class="dash-card-title">Ringkasan Biodata &amp; Berkas</h2>
@@ -1874,7 +1927,7 @@
             <div id="submittedSummaryGrid" class="summary-grid"></div>
             <div id="submittedDocsRow" class="doc-links-row"></div>
             <button type="button" id="btnEditSubmitted" class="btn-edit-secondary" onclick="bukaFormBiodata()">
-              Perbarui Data / Unggah Ulang Berkas
+              Perbarui Biodata / Unggah Ulang Ijazah
             </button>
           </div>
 
@@ -1926,7 +1979,7 @@
 
     const WA_LOGO_SVG = `
       <svg viewBox="0 0 32 32" width="22" height="22" fill="currentColor" aria-hidden="true">
-        <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.458 1.71 6.398L3.1 29l6.784-1.78a12.74 12.74 0 0 0 6.12 1.56h.006c7.058 0 12.796-5.74 12.796-12.8 0-3.42-1.332-6.636-3.75-9.054A12.716 12.716 0 0 0 16.004 3.2zm0 23.416h-.004a10.6 10.6 0 0 1-5.404-1.48l-.388-.23-4.026 1.056 1.074-3.924-.252-.402a10.576 10.576 0 0 1-1.622-5.636c0-5.864 4.772-10.636 10.64-10.636 2.84 0 5.51 1.108 7.518 3.116a10.568 10.568 0 0 1 3.114 7.522c-.002 5.866-4.774 10.614-10.65 10.614zm5.834-7.966c-.32-.16-1.89-.934-2.186-1.04-.292-.106-.506-.16-.718.16-.212.32-.826 1.038-1.012 1.252-.186.212-.372.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.896-1.778-2.216-.186-.32-.02-.492.14-.652.144-.144.32-.372.48-.558.16-.186.212-.32.32-.532.106-.214.052-.4-.028-.56-.08-.16-.718-1.732-.984-2.37-.26-.622-.524-.538-.718-.548l-.612-.01c-.214 0-.56.08-.852.4-.294.32-1.118 1.092-1.118 2.664s1.144 3.09 1.304 3.304c.16.212 2.252 3.438 5.456 4.822.762.328 1.356.524 1.82.672.766.244 1.462.21 2.012.128.614-.092 1.89-.772 2.158-1.518.266-.746.266-1.384.186-1.518-.08-.134-.292-.214-.612-.372z"/>
+        <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.458 1.71 6.398L3.1 29l6.784-1.78a12.74 12.74 0 0 0 6.12 1.56h.006c7.058 0 12.796-5.74 12.796-12.8 0-3.42-1.332-6.636-3.75-9.054A12.716 12.716 0 0 0 16.004 3.2zm0 23.416h-.004a10.6 10.6 0 0 1-5.404-1.48l-.388-.23-4.026 1.056 1.074-3.924-.252-.402a10.576 10.576 0 0 1-1.622-5.636c0-5.864 4.772-10.636 10.64-10.636 2.84 0 5.51 1.108 7.518 3.116a10.568 10.568 0 0 1 3.114 7.522c-.002 5.866-4.774 10.614-10.65 10.614zm5.834-7.966c-.32-.16-1.89-.934-2.182-1.038-.292-.106-.506-.16-.718.16-.214.32-.826 1.038-1.012 1.252-.186.212-.372.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.896-1.778-2.216-.186-.32-.02-.492.14-.652.144-.144.32-.372.48-.558.16-.186.212-.32.32-.532.106-.214.052-.4-.028-.56-.08-.16-.718-1.732-.984-2.37-.26-.622-.524-.538-.718-.548l-.612-.01c-.214 0-.56.08-.852.4-.294.32-1.118 1.092-1.118 2.664s1.144 3.09 1.304 3.304c.16.212 2.252 3.438 5.456 4.822.762.328 1.356.524 1.82.672.766.244 1.462.21 2.012.128.614-.092 1.89-.772 2.158-1.518.266-.746.266-1.384.186-1.518-.08-.134-.292-.214-.612-.374z"/>
       </svg>
     `;
 
@@ -1964,6 +2017,12 @@
     const formUpdateBiodata    = document.getElementById('formUpdateBiodata');
     const biodataStatusBox     = document.getElementById('biodataStatusBox');
     const btnSaveBiodata       = document.getElementById('btnSaveBiodata');
+
+    const paymentUploadCard    = document.getElementById('paymentUploadCard');
+    const rejectedBayarBanner  = document.getElementById('rejectedBayarBanner');
+    const formUploadBuktiBayar = document.getElementById('formUploadBuktiBayar');
+    const bayarStatusBox       = document.getElementById('bayarStatusBox');
+    const btnSaveBuktiBayar    = document.getElementById('btnSaveBuktiBayar');
 
     const submittedSummaryCard = document.getElementById('submittedSummaryCard');
     const submittedSummaryGrid = document.getElementById('submittedSummaryGrid');
@@ -2081,21 +2140,21 @@
       }
     }
 
-    function setAuthStatus(type, msg) {
-      authStatusBox.style.display = 'block';
-      authStatusBox.className = 'status-box status-' + type;
-      authStatusBox.textContent = msg;
+    function setBoxStatus(el, type, msg) {
+      el.style.display = 'block';
+      el.className = 'status-box status-' + type;
+      el.textContent = msg;
     }
 
-    function hideAuthStatus() {
-      authStatusBox.style.display = 'none';
-      authStatusBox.className = 'status-box';
-      authStatusBox.textContent = '';
+    function hideBoxStatus(el) {
+      el.style.display = 'none';
+      el.className = 'status-box';
+      el.textContent = '';
     }
 
     function switchAuthTab(mode) {
       currentAuthMode = mode;
-      hideAuthStatus();
+      hideBoxStatus(authStatusBox);
 
       document.getElementById('tabBtnLogin').classList.toggle('active', mode === 'login');
       document.getElementById('tabBtnRegister').classList.toggle('active', mode === 'register');
@@ -2142,7 +2201,6 @@
     function renderLoggedInState(userObj, progressObj = null) {
       currentUser = userObj;
 
-      // Sembunyikan teks hero di Dashboard Mahasiswa
       heroSection.style.display = 'none';
       authGateSection.style.display = 'none';
       mainContainer.classList.add('dashboard-mode');
@@ -2199,13 +2257,13 @@
       }
     }
 
-    function renderRingkasanBiodata(bio, allowEdit) {
+    function renderRingkasanBiodata(bio, allowEditIjazah) {
       if (!bio) {
         submittedSummaryCard.style.display = 'none';
         return;
       }
       submittedSummaryCard.style.display = 'block';
-      btnEditSubmitted.style.display = allowEdit ? 'block' : 'none';
+      btnEditSubmitted.style.display = allowEditIjazah ? 'block' : 'none';
 
       submittedSummaryGrid.innerHTML = `
         <div class="summary-box">
@@ -2263,6 +2321,11 @@
       submittedDocsRow.innerHTML = docs.join('');
     }
 
+    function bukaFormUploadBayar() {
+      paymentUploadCard.style.display = 'block';
+      paymentUploadCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
     function terapkanProgressUI(progress) {
       if (!progress || !progress.stage) return;
       const stage = progress.stage;
@@ -2293,22 +2356,27 @@
         sideUsiaRow.style.display = 'none';
       }
 
+      // Reset visibilitas kartu workspace sebelum menyalakan sesuai stage
+      ktpUploadSection.style.display = 'none';
+      biodataTriggerCard.style.display = 'none';
+      biodataFormWrap.style.display = 'none';
+      paymentUploadCard.style.display = 'none';
+      rejectedBayarBanner.style.display = 'none';
+      submittedSummaryCard.style.display = 'none';
+      hideWaGroupMenu();
+
+      // 1. Belum Scan KTP
       if (stage === 'NO_KTP') {
         accountStatusBadge.className = 'account-status-badge';
         accountStatusBadge.textContent = 'Belum Scan KTP';
-
         ktpUploadSection.style.display = 'block';
-        biodataTriggerCard.style.display = 'none';
-        biodataFormWrap.style.display = 'none';
-        submittedSummaryCard.style.display = 'none';
-        hideWaGroupMenu();
 
         progressStepsList.innerHTML = `
           <div class="step-item done">
             <div class="step-badge">✓</div>
             <div class="step-body">
               <div class="step-label">1. Registrasi Akun Gmail</div>
-              <div class="step-desc">Akun aktif dengan ID ${escapeHtml(idPendaftar)}.</div>
+              <div class="step-desc">ID Pendaftar: ${escapeHtml(idPendaftar)}.</div>
             </div>
           </div>
           <div class="step-item pending">
@@ -2321,30 +2389,32 @@
           <div class="step-item idle">
             <div class="step-badge">3</div>
             <div class="step-body">
-              <div class="step-label">3. Biodata &amp; Berkas</div>
-              <div class="step-desc">Lengkapi biodata, Ijazah, dan Bukti Bayar.</div>
+              <div class="step-label">3. Biodata &amp; Validasi Ijazah</div>
+              <div class="step-desc">Menunggu KTP terverifikasi.</div>
             </div>
           </div>
           <div class="step-item idle">
             <div class="step-badge">4</div>
             <div class="step-body">
-              <div class="step-label">4. Validasi Panitia</div>
-              <div class="step-desc">Menunggu tahapan sebelumnya selesai.</div>
+              <div class="step-label">4. Upload &amp; Validasi Bukti Bayar</div>
+              <div class="step-desc">Terbuka setelah Ijazah dinyatakan valid.</div>
+            </div>
+          </div>
+          <div class="step-item idle">
+            <div class="step-badge">5</div>
+            <div class="step-body">
+              <div class="step-label">5. Grup WhatsApp Camaba</div>
+              <div class="step-desc">Terbuka setelah Bukti Bayar dinyatakan valid.</div>
             </div>
           </div>
         `;
         return;
       }
 
+      // 2. Melebihi Batas Usia
       if (stage === 'OVER_AGE') {
         accountStatusBadge.className = 'account-status-badge is-rejected';
         accountStatusBadge.textContent = 'Melebihi Batas Usia';
-
-        ktpUploadSection.style.display = 'none';
-        biodataTriggerCard.style.display = 'none';
-        biodataFormWrap.style.display = 'none';
-        submittedSummaryCard.style.display = 'none';
-        hideWaGroupMenu();
 
         progressStepsList.innerHTML = `
           <div class="step-item done">
@@ -2366,100 +2436,253 @@
         return;
       }
 
+      // 3. Perlu Update Biodata & Upload Ijazah
       if (stage === 'NEED_BIODATA') {
         accountStatusBadge.className = 'account-status-badge is-pending';
         accountStatusBadge.textContent = 'Lengkapi Biodata';
-
-        ktpUploadSection.style.display = 'none';
-        submittedSummaryCard.style.display = 'none';
-        hideWaGroupMenu();
-        biodataTriggerText.textContent = 'KTP terverifikasi. Silakan klik tombol di bawah untuk melengkapi biodata serta mengunggah Ijazah dan Bukti Bayar.';
+        biodataTriggerText.textContent = 'KTP terverifikasi. Silakan klik tombol di bawah untuk melengkapi biodata dan mengunggah Ijazah / SKL.';
         biodataTriggerCard.style.display = 'block';
 
         progressStepsList.innerHTML = `
           <div class="step-item done">
             <div class="step-badge">✓</div>
             <div class="step-body">
-              <div class="step-label">1. Registrasi Akun Gmail</div>
+              <div class="step-label">1. Registrasi &amp; Verifikasi KTP</div>
               <div class="step-desc">Selesai</div>
             </div>
           </div>
-          <div class="step-item done">
-            <div class="step-badge">✓</div>
+          <div class="step-item pending">
+            <div class="step-badge">2</div>
             <div class="step-body">
-              <div class="step-label">2. Verifikasi KTP</div>
-              <div class="step-desc">KTP valid dan memenuhi ketentuan usia.</div>
+              <div class="step-label">2. Biodata &amp; Upload Ijazah</div>
+              <div class="step-desc">Silakan isi biodata dan unggah Ijazah / SKL.</div>
             </div>
           </div>
-          <div class="step-item pending">
+          <div class="step-item idle">
             <div class="step-badge">3</div>
             <div class="step-body">
-              <div class="step-label">3. Biodata &amp; Berkas</div>
-              <div class="step-desc">Silakan isi biodata, upload Ijazah &amp; Bukti Bayar.</div>
+              <div class="step-label">3. Upload &amp; Validasi Bukti Bayar</div>
+              <div class="step-desc">Muncul setelah Ijazah dinyatakan valid.</div>
             </div>
           </div>
           <div class="step-item idle">
             <div class="step-badge">4</div>
             <div class="step-body">
-              <div class="step-label">4. Validasi Panitia</div>
-              <div class="step-desc">Menunggu biodata &amp; berkas dikirim.</div>
+              <div class="step-label">4. Grup WhatsApp Camaba</div>
+              <div class="step-desc">Muncul setelah Bukti Bayar dinyatakan valid.</div>
             </div>
           </div>
         `;
         return;
       }
 
-      if (stage === 'PENDING_VERIFICATION') {
+      // 4. Menunggu Verifikasi Ijazah
+      if (stage === 'PENDING_IJAZAH') {
         accountStatusBadge.className = 'account-status-badge is-pending';
-        accountStatusBadge.textContent = 'Menunggu Verifikasi';
-
-        ktpUploadSection.style.display = 'none';
-        biodataTriggerCard.style.display = 'none';
-        biodataFormWrap.style.display = 'none';
-        hideWaGroupMenu();
+        accountStatusBadge.textContent = 'Verifikasi Ijazah';
         renderRingkasanBiodata(progress.biodata, true);
 
         progressStepsList.innerHTML = `
           <div class="step-item done">
             <div class="step-badge">✓</div>
             <div class="step-body">
-              <div class="step-label">1. Registrasi Akun Gmail</div>
+              <div class="step-label">1. Registrasi &amp; Verifikasi KTP</div>
               <div class="step-desc">Selesai</div>
-            </div>
-          </div>
-          <div class="step-item done">
-            <div class="step-badge">✓</div>
-            <div class="step-body">
-              <div class="step-label">2. Verifikasi KTP</div>
-              <div class="step-desc">Selesai</div>
-            </div>
-          </div>
-          <div class="step-item done">
-            <div class="step-badge">✓</div>
-            <div class="step-body">
-              <div class="step-label">3. Biodata &amp; Berkas</div>
-              <div class="step-desc">Tersimpan di sistem.</div>
             </div>
           </div>
           <div class="step-item pending">
             <div class="step-badge">⏳</div>
             <div class="step-body">
-              <div class="step-label">4. Status Verifikasi Berkas</div>
-              <span class="status-pill pill-pending">MENUNGGU VERIFIKASI</span>
-              <div class="step-desc">Panitia sedang memeriksa berkas Anda. Klik "Cek Status" secara berkala.</div>
+              <div class="step-label">2. Validasi Biodata &amp; Ijazah</div>
+              <span class="status-pill pill-pending">MENUNGGU VERIFIKASI IJAZAH</span>
+              <div class="step-desc">Panitia sedang memeriksa biodata dan Ijazah Anda. Menu Upload Bukti Bayar akan muncul setelah Ijazah valid.</div>
+            </div>
+          </div>
+          <div class="step-item idle">
+            <div class="step-badge">3</div>
+            <div class="step-body">
+              <div class="step-label">3. Upload &amp; Validasi Bukti Bayar</div>
+              <div class="step-desc">Menunggu Ijazah dinyatakan valid.</div>
+            </div>
+          </div>
+          <div class="step-item idle">
+            <div class="step-badge">4</div>
+            <div class="step-body">
+              <div class="step-label">4. Grup WhatsApp Camaba</div>
+              <div class="step-desc">Menunggu Bukti Bayar dinyatakan valid.</div>
             </div>
           </div>
         `;
         return;
       }
 
+      // 5. Ijazah Ditolak
+      if (stage === 'REJECTED_IJAZAH') {
+        accountStatusBadge.className = 'account-status-badge is-rejected';
+        accountStatusBadge.textContent = 'Ijazah Ditolak';
+
+        const catatanHtml = progress.catatan
+          ? `<div class="verifier-note"><strong>Catatan:</strong> ${escapeHtml(progress.catatan)}</div>`
+          : `<div class="verifier-note">Silakan periksa kembali data atau kejelasan file Ijazah / SKL Anda.</div>`;
+
+        progressStepsList.innerHTML = `
+          <div class="step-item done">
+            <div class="step-badge">✓</div>
+            <div class="step-body">
+              <div class="step-label">1. Registrasi &amp; Verifikasi KTP</div>
+              <div class="step-desc">Selesai</div>
+            </div>
+          </div>
+          <div class="step-item rejected">
+            <div class="step-badge">✕</div>
+            <div class="step-body">
+              <div class="step-label">2. Validasi Biodata &amp; Ijazah</div>
+              <span class="status-pill pill-rejected">IJAZAH DITOLAK</span>
+              ${catatanHtml}
+              <button type="button" class="btn-revise-berkas" onclick="bukaFormBiodata()">Perbaiki &amp; Unggah Ulang Ijazah</button>
+            </div>
+          </div>
+          <div class="step-item idle">
+            <div class="step-badge">3</div>
+            <div class="step-body">
+              <div class="step-label">3. Upload &amp; Validasi Bukti Bayar</div>
+              <div class="step-desc">Menunggu Ijazah dinyatakan valid.</div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // 6. Ijazah VALID -> Muncul Upload Bukti Bayar
+      if (stage === 'NEED_BUKTI_BAYAR') {
+        accountStatusBadge.className = 'account-status-badge is-pending';
+        accountStatusBadge.textContent = 'Upload Bukti Bayar';
+        paymentUploadCard.style.display = 'block';
+        renderRingkasanBiodata(progress.biodata, false);
+
+        progressStepsList.innerHTML = `
+          <div class="step-item done">
+            <div class="step-badge">✓</div>
+            <div class="step-body">
+              <div class="step-label">1. Registrasi &amp; Verifikasi KTP</div>
+              <div class="step-desc">Selesai</div>
+            </div>
+          </div>
+          <div class="step-item done">
+            <div class="step-badge">✓</div>
+            <div class="step-body">
+              <div class="step-label">2. Validasi Biodata &amp; Ijazah</div>
+              <span class="status-pill pill-valid">IJAZAH VALID</span>
+            </div>
+          </div>
+          <div class="step-item pending">
+            <div class="step-badge">3</div>
+            <div class="step-body">
+              <div class="step-label">3. Upload Bukti Bayar</div>
+              <div class="step-desc">Silakan transfer ke BSI 7000005009 a.n. STAI IMAM SYAFII lalu unggah bukti bayar.</div>
+            </div>
+          </div>
+          <div class="step-item idle">
+            <div class="step-badge">4</div>
+            <div class="step-body">
+              <div class="step-label">4. Grup WhatsApp Camaba</div>
+              <div class="step-desc">Muncul setelah Bukti Bayar dinyatakan valid.</div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // 7. Menunggu Verifikasi Bukti Bayar
+      if (stage === 'PENDING_BUKTI_BAYAR') {
+        accountStatusBadge.className = 'account-status-badge is-pending';
+        accountStatusBadge.textContent = 'Verifikasi Bukti Bayar';
+        renderRingkasanBiodata(progress.biodata, false);
+
+        progressStepsList.innerHTML = `
+          <div class="step-item done">
+            <div class="step-badge">✓</div>
+            <div class="step-body">
+              <div class="step-label">1. Registrasi &amp; Verifikasi KTP</div>
+              <div class="step-desc">Selesai</div>
+            </div>
+          </div>
+          <div class="step-item done">
+            <div class="step-badge">✓</div>
+            <div class="step-body">
+              <div class="step-label">2. Validasi Biodata &amp; Ijazah</div>
+              <span class="status-pill pill-valid">IJAZAH VALID</span>
+            </div>
+          </div>
+          <div class="step-item pending">
+            <div class="step-badge">⏳</div>
+            <div class="step-body">
+              <div class="step-label">3. Validasi Bukti Bayar</div>
+              <span class="status-pill pill-pending">MENUNGGU VERIFIKASI</span>
+              <div class="step-desc">Panitia sedang memeriksa bukti bayar Anda. Link Grup WhatsApp akan muncul setelah Bukti Bayar valid.</div>
+              <button type="button" class="btn-revise-berkas" onclick="bukaFormUploadBayar()">Ganti File Bukti Bayar</button>
+            </div>
+          </div>
+          <div class="step-item idle">
+            <div class="step-badge">4</div>
+            <div class="step-body">
+              <div class="step-label">4. Grup WhatsApp Camaba</div>
+              <div class="step-desc">Menunggu Bukti Bayar dinyatakan valid.</div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // 8. Bukti Bayar Ditolak
+      if (stage === 'REJECTED_BUKTI_BAYAR') {
+        accountStatusBadge.className = 'account-status-badge is-rejected';
+        accountStatusBadge.textContent = 'Bukti Bayar Ditolak';
+        paymentUploadCard.style.display = 'block';
+        rejectedBayarBanner.style.display = 'block';
+        rejectedBayarBanner.innerHTML = progress.catatan
+          ? `<strong>Bukti Bayar Ditolak:</strong> ${escapeHtml(progress.catatan)}<br>Silakan unggah ulang bukti pembayaran yang valid.`
+          : `<strong>Bukti Bayar Ditolak:</strong> Silakan periksa kembali dan unggah ulang bukti pembayaran yang valid.`;
+        renderRingkasanBiodata(progress.biodata, false);
+
+        progressStepsList.innerHTML = `
+          <div class="step-item done">
+            <div class="step-badge">✓</div>
+            <div class="step-body">
+              <div class="step-label">1. Registrasi &amp; Verifikasi KTP</div>
+              <div class="step-desc">Selesai</div>
+            </div>
+          </div>
+          <div class="step-item done">
+            <div class="step-badge">✓</div>
+            <div class="step-body">
+              <div class="step-label">2. Validasi Biodata &amp; Ijazah</div>
+              <span class="status-pill pill-valid">IJAZAH VALID</span>
+            </div>
+          </div>
+          <div class="step-item rejected">
+            <div class="step-badge">✕</div>
+            <div class="step-body">
+              <div class="step-label">3. Validasi Bukti Bayar</div>
+              <span class="status-pill pill-rejected">BUKTI BAYAR DITOLAK</span>
+              <div class="step-desc">Silakan unggah ulang bukti pembayaran pada formulir di samping.</div>
+            </div>
+          </div>
+          <div class="step-item idle">
+            <div class="step-badge">4</div>
+            <div class="step-body">
+              <div class="step-label">4. Grup WhatsApp Camaba</div>
+              <div class="step-desc">Menunggu Bukti Bayar dinyatakan valid.</div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // 9. Ijazah VALID & Bukti Bayar VALID -> Muncul Link Grup WA
       if (stage === 'VALID') {
         accountStatusBadge.className = 'account-status-badge is-valid';
-        accountStatusBadge.textContent = 'Berkas Valid';
-
-        ktpUploadSection.style.display = 'none';
-        biodataTriggerCard.style.display = 'none';
-        biodataFormWrap.style.display = 'none';
+        accountStatusBadge.textContent = 'Pendaftaran Valid';
         renderRingkasanBiodata(progress.biodata, false);
 
         const noteHtml = progress.catatan
@@ -2470,71 +2693,36 @@
           <div class="step-item done">
             <div class="step-badge">✓</div>
             <div class="step-body">
-              <div class="step-label">1. Registrasi Akun Gmail</div>
+              <div class="step-label">1. Registrasi &amp; Verifikasi KTP</div>
               <div class="step-desc">Selesai</div>
             </div>
           </div>
           <div class="step-item done">
             <div class="step-badge">✓</div>
             <div class="step-body">
-              <div class="step-label">2. Verifikasi KTP</div>
-              <div class="step-desc">Selesai</div>
+              <div class="step-label">2. Validasi Biodata &amp; Ijazah</div>
+              <span class="status-pill pill-valid">IJAZAH VALID</span>
             </div>
           </div>
           <div class="step-item done">
             <div class="step-badge">✓</div>
             <div class="step-body">
-              <div class="step-label">3. Biodata &amp; Berkas</div>
-              <div class="step-desc">Selesai</div>
-            </div>
-          </div>
-          <div class="step-item done">
-            <div class="step-badge">✓</div>
-            <div class="step-body">
-              <div class="step-label">4. Status Verifikasi Berkas</div>
-              <span class="status-pill pill-valid">VALID</span>
-              <div class="step-desc">Seluruh berkas pendaftaran Anda telah dinyatakan valid.</div>
+              <div class="step-label">3. Validasi Bukti Bayar</div>
+              <span class="status-pill pill-valid">BUKTI BAYAR VALID</span>
               ${noteHtml}
+            </div>
+          </div>
+          <div class="step-item done">
+            <div class="step-badge">✓</div>
+            <div class="step-body">
+              <div class="step-label">4. Grup WhatsApp Camaba</div>
+              <div class="step-desc">Silakan bergabung melalui tombol di atas.</div>
             </div>
           </div>
         `;
 
         const jk = progress.jenis_kelamin || (progress.biodata && progress.biodata.jenis_kelamin) || '';
         tampilkanMenuGrupWA(jk);
-        return;
-      }
-
-      if (stage === 'REJECTED') {
-        accountStatusBadge.className = 'account-status-badge is-rejected';
-        accountStatusBadge.textContent = 'Berkas Ditolak';
-
-        ktpUploadSection.style.display = 'none';
-        biodataTriggerCard.style.display = 'none';
-        submittedSummaryCard.style.display = 'none';
-        hideWaGroupMenu();
-
-        const catatanHtml = progress.catatan
-          ? `<div class="verifier-note"><strong>Alasan / Catatan:</strong> ${escapeHtml(progress.catatan)}</div>`
-          : `<div class="verifier-note">Silakan periksa kembali kelengkapan dan kejelasan berkas Ijazah / Bukti Bayar Anda.</div>`;
-
-        progressStepsList.innerHTML = `
-          <div class="step-item done">
-            <div class="step-badge">✓</div>
-            <div class="step-body">
-              <div class="step-label">1. Registrasi &amp; KTP</div>
-              <div class="step-desc">Selesai</div>
-            </div>
-          </div>
-          <div class="step-item rejected">
-            <div class="step-badge">✕</div>
-            <div class="step-body">
-              <div class="step-label">Status Verifikasi Berkas</div>
-              <span class="status-pill pill-rejected">DITOLAK</span>
-              ${catatanHtml}
-              <button type="button" class="btn-revise-berkas" onclick="bukaFormBiodata()">Perbaiki &amp; Unggah Ulang</button>
-            </div>
-          </div>
-        `;
       }
     }
 
@@ -2558,11 +2746,12 @@
       if (window.google && google.accounts && google.accounts.id) {
         google.accounts.id.disableAutoSelect();
       }
-      hideStatus();
+      hideBoxStatus(statusBox);
       hideWaGroupMenu();
       resetBiodataUI();
       clearPreview();
       ktpUploadSection.style.display = 'block';
+      paymentUploadCard.style.display = 'none';
       submittedSummaryCard.style.display = 'none';
 
       mainScanSection.style.display = 'none';
@@ -2575,11 +2764,11 @@
 
     async function handleGoogleCredential(response) {
       if (!response || !response.credential) {
-        setAuthStatus('error', 'Gagal menerima kredensial dari Google.');
+        setBoxStatus(authStatusBox, 'error', 'Gagal menerima kredensial dari Google.');
         return;
       }
 
-      setAuthStatus('loading', currentAuthMode === 'register'
+      setBoxStatus(authStatusBox, 'loading', currentAuthMode === 'register'
         ? '⏳ Mendaftarkan akun Gmail...'
         : '⏳ Memverifikasi akun Gmail...');
 
@@ -2597,17 +2786,17 @@
         const result = await res.json();
 
         if (result.status === 'success' && result.user) {
-          hideAuthStatus();
+          hideBoxStatus(authStatusBox);
           saveUserSession(result.user);
           renderLoggedInState(result.user, result.progress || null);
         } else if (result.status === 'not_registered') {
           switchAuthTab('register');
-          setAuthStatus('warning', result.message || 'Email Gmail belum terdaftar. Silakan klik tombol Register di bawah.');
+          setBoxStatus(authStatusBox, 'warning', result.message || 'Email Gmail belum terdaftar. Silakan klik tombol Register di bawah.');
         } else {
-          setAuthStatus('error', result.message || 'Gagal memproses akun Gmail.');
+          setBoxStatus(authStatusBox, 'error', result.message || 'Gagal memproses akun Gmail.');
         }
       } catch (err) {
-        setAuthStatus('error', 'Koneksi terputus saat verifikasi Gmail. Silakan coba lagi.');
+        setBoxStatus(authStatusBox, 'error', 'Koneksi terputus saat verifikasi Gmail. Silakan coba lagi.');
       }
     }
 
@@ -2645,7 +2834,7 @@
     window.addEventListener('load', initGoogleSignIn);
 
     // =========================================================
-    // FUNGSI SCAN / UPLOAD KTP & UPDATE BIODATA
+    // FUNGSI SCAN / UPLOAD KTP, UPDATE BIODATA & UPLOAD BAYAR
     // =========================================================
     function stopTimer() {
       if (timerInterval) {
@@ -2656,9 +2845,7 @@
 
     function hideStatus() {
       stopTimer();
-      statusBox.style.display = 'none';
-      statusBox.className = 'status-box';
-      statusBox.textContent = '';
+      hideBoxStatus(statusBox);
     }
 
     function setStatus(type, msg, withTimer = false) {
@@ -2677,29 +2864,19 @@
       }
     }
 
-    function setBiodataStatus(type, msg) {
-      biodataStatusBox.style.display = 'block';
-      biodataStatusBox.className = 'status-box status-' + type;
-      biodataStatusBox.textContent = msg;
-    }
-
-    function hideBiodataStatus() {
-      biodataStatusBox.style.display = 'none';
-      biodataStatusBox.className = 'status-box';
-      biodataStatusBox.textContent = '';
-    }
-
     function resetBiodataUI() {
       biodataTriggerCard.style.display = 'none';
       biodataFormWrap.style.display = 'none';
       formUpdateBiodata.reset();
+      formUploadBuktiBayar.reset();
       labelFileIjazah.textContent = 'Belum ada file dipilih';
       labelFileBuktiBayar.textContent = 'Belum ada file dipilih';
       existingIjazahUrl = '';
       existingBuktiBayarUrl = '';
       existingIjazahLink.style.display = 'none';
       existingBuktiLink.style.display = 'none';
-      hideBiodataStatus();
+      hideBoxStatus(biodataStatusBox);
+      hideBoxStatus(bayarStatusBox);
       handleKewarganegaraanChange();
     }
 
@@ -2953,9 +3130,10 @@
       });
     }
 
+    // Submit Tahap 1: Simpan Biodata & Upload Ijazah
     formUpdateBiodata.addEventListener('submit', async (e) => {
       e.preventDefault();
-      hideBiodataStatus();
+      hideBoxStatus(biodataStatusBox);
 
       const nik             = document.getElementById('bio_nik').value.trim();
       const tanggalLahir    = document.getElementById('bio_tanggal_lahir').value.trim();
@@ -2975,43 +3153,36 @@
       const asalSekolah     = document.getElementById('bio_asal_sekolah').value.trim();
 
       const fileIjazahObj   = inputIjazah.files[0] || null;
-      const fileBayarObj    = inputBuktiBayar.files[0] || null;
 
       if (!nama || !tempatLahir || !jenisKelamin || !namaArab || !noWa ||
           !kewarganegaraan || !negara || !provinsi || !alamatLengkap || !asalSekolah) {
-        setBiodataStatus('error', 'Harap lengkapi seluruh kolom biodata yang wajib diisi.');
+        setBoxStatus(biodataStatusBox, 'error', 'Harap lengkapi seluruh kolom biodata yang wajib diisi.');
         return;
       }
 
       if (!/[\u0600-\u06FF]/.test(namaArab)) {
-        setBiodataStatus('error', 'Nama Arab wajib diisi menggunakan huruf Arab.');
+        setBoxStatus(biodataStatusBox, 'error', 'Nama Arab wajib diisi menggunakan huruf Arab.');
         document.getElementById('bio_nama_arab').focus();
         return;
       }
 
       const cleanWaDigits = noWa.replace(/[^0-9]/g, '');
       if (cleanWaDigits.length < 9 || cleanWaDigits.length > 15) {
-        setBiodataStatus('error', 'Nomor WhatsApp harus berisi 9–15 digit angka yang valid.');
+        setBoxStatus(biodataStatusBox, 'error', 'Nomor WhatsApp harus berisi 9–15 digit angka yang valid.');
         document.getElementById('bio_no_wa').focus();
         return;
       }
 
       if (!fileIjazahObj && !existingIjazahUrl) {
-        setBiodataStatus('error', 'Harap pilih file Ijazah / SKL terlebih dahulu.');
-        return;
-      }
-
-      if (!fileBayarObj && !existingBuktiBayarUrl) {
-        setBiodataStatus('error', 'Harap pilih file Bukti Bayar terlebih dahulu.');
+        setBoxStatus(biodataStatusBox, 'error', 'Harap pilih file Ijazah / SKL terlebih dahulu.');
         return;
       }
 
       btnSaveBiodata.disabled = true;
-      setBiodataStatus('loading', '⏳ Mengunggah berkas dan menyimpan data...');
+      setBoxStatus(biodataStatusBox, 'loading', '⏳ Mengunggah Ijazah dan menyimpan biodata...');
 
       try {
         const ijazahPayload = await siapkanFileUpload(fileIjazahObj);
-        const buktiBayarPayload = await siapkanFileUpload(fileBayarObj);
 
         const res = await fetchWithTimeout(GAS_URL, {
           method: 'POST',
@@ -3033,8 +3204,7 @@
               alamat_lengkap: alamatLengkap,
               asal_sekolah: asalSekolah
             },
-            ijazahFile: ijazahPayload,
-            buktiBayarFile: buktiBayarPayload
+            ijazahFile: ijazahPayload
           })
         }, 60000);
 
@@ -3044,8 +3214,7 @@
         if (result.status === 'success') {
           if (result.rowIndex) currentSavedRow = result.rowIndex;
           inputIjazah.value = '';
-          inputBuktiBayar.value = '';
-          hideBiodataStatus();
+          hideBoxStatus(biodataStatusBox);
           clearPreview();
 
           if (result.progress) {
@@ -3053,16 +3222,69 @@
           }
           window.scrollTo({ top: 0, behavior: 'smooth' });
         } else {
-          setBiodataStatus('error', result.message || 'Gagal menyimpan biodata dan berkas. Silakan coba lagi.');
+          setBoxStatus(biodataStatusBox, 'error', result.message || 'Gagal menyimpan biodata dan Ijazah. Silakan coba lagi.');
         }
       } catch (err) {
         if (err.name === 'AbortError') {
-          setBiodataStatus('error', '⏱️ Waktu unggah habis. Periksa koneksi internet Anda dan coba lagi.');
+          setBoxStatus(biodataStatusBox, 'error', '⏱️ Waktu unggah habis. Periksa koneksi internet Anda dan coba lagi.');
         } else {
-          setBiodataStatus('error', err.message || '❌ Terjadi kesalahan saat menyimpan data. Silakan coba lagi.');
+          setBoxStatus(biodataStatusBox, 'error', err.message || '❌ Terjadi kesalahan saat menyimpan data. Silakan coba lagi.');
         }
       } finally {
         btnSaveBiodata.disabled = false;
+      }
+    });
+
+    // Submit Tahap 2: Upload Bukti Bayar (Setelah Ijazah Valid)
+    formUploadBuktiBayar.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideBoxStatus(bayarStatusBox);
+
+      const fileBayarObj = inputBuktiBayar.files[0] || null;
+      if (!fileBayarObj) {
+        setBoxStatus(bayarStatusBox, 'error', 'Harap pilih file Bukti Bayar terlebih dahulu.');
+        return;
+      }
+
+      btnSaveBuktiBayar.disabled = true;
+      setBoxStatus(bayarStatusBox, 'loading', '⏳ Mengunggah Bukti Bayar...');
+
+      try {
+        const buktiBayarPayload = await siapkanFileUpload(fileBayarObj);
+
+        const res = await fetchWithTimeout(GAS_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'upload_bukti_bayar',
+            userEmail: currentUser ? currentUser.email : '',
+            rowIndex: currentSavedRow,
+            buktiBayarFile: buktiBayarPayload
+          })
+        }, 60000);
+
+        if (!res.ok) throw new Error(`HTTP Error: ${res.status}`);
+        const result = await res.json();
+
+        if (result.status === 'success') {
+          if (result.rowIndex) currentSavedRow = result.rowIndex;
+          inputBuktiBayar.value = '';
+          hideBoxStatus(bayarStatusBox);
+
+          if (result.progress) {
+            terapkanProgressUI(result.progress);
+          }
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          setBoxStatus(bayarStatusBox, 'error', result.message || 'Gagal mengunggah Bukti Bayar. Silakan coba lagi.');
+        }
+      } catch (err) {
+        if (err.name === 'AbortError') {
+          setBoxStatus(bayarStatusBox, 'error', '⏱️ Waktu unggah habis. Periksa koneksi internet Anda dan coba lagi.');
+        } else {
+          setBoxStatus(bayarStatusBox, 'error', err.message || '❌ Terjadi kesalahan saat mengunggah Bukti Bayar.');
+        }
+      } finally {
+        btnSaveBuktiBayar.disabled = false;
       }
     });
 
