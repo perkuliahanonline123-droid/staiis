@@ -7,7 +7,7 @@
   <meta name="msapplication-navbutton-color" content="#14724e" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Pendaftaran Mahasiswa Baru — STAI Imam Syafi'i Cianjur</title>
+  <title>Akun Calon Mahasiswa — STAI Imam Syafi'i Cianjur</title>
   <link rel="icon" href="https://i.ibb.co.com/fGv3qQ11/logo-staiis.webp" type="image/webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -20,6 +20,7 @@
       --primary-light: #e6f4ed;
       --primary-border: #c2e3d3;
       --gold: #d4af37;
+      --gold-soft: #f7df8b;
       --wa-green: #16a34a;
       --wa-green-dark: #15803d;
       --bg: #f4f8f6;
@@ -27,9 +28,9 @@
       --text: #111f18;
       --muted: #5a6d63;
       --danger: #b91c1c;
-      --border: rgba(20, 114, 78, 0.09);
-      --shadow-sm: 0 4px 14px rgba(15, 42, 30, 0.035);
-      --shadow-card: 0 10px 28px -4px rgba(15, 42, 30, 0.055);
+      --border: rgba(20, 114, 78, 0.1);
+      --shadow-sm: 0 4px 14px rgba(15, 42, 30, 0.04);
+      --shadow-card: 0 12px 32px -6px rgba(15, 42, 30, 0.065);
     }
 
     * {
@@ -61,12 +62,12 @@
     }
 
     @media (min-width: 1100px) {
-      html { zoom: 1.06; }
+      html { zoom: 1.04; }
       .topbar-inner { max-width: 1180px; }
     }
 
     @media (min-width: 1440px) {
-      html { zoom: 1.15; }
+      html { zoom: 1.1; }
       .topbar-inner { max-width: 1260px; }
     }
 
@@ -134,7 +135,7 @@
     .brand-sub {
       font-size: 0.67rem;
       font-weight: 700;
-      color: #f7df8b;
+      color: var(--gold-soft);
       letter-spacing: 1.1px;
       text-transform: uppercase;
       margin-top: 2px;
@@ -165,12 +166,12 @@
     }
 
     .nav-pill-solid:hover {
-      background: #f7df8b;
+      background: var(--gold-soft);
       color: var(--primary-deep);
       transform: translateY(-1px);
     }
 
-    /* Hero Greeting */
+    /* Hero Greeting (Hanya tampil saat belum login) */
     .hero {
       max-width: 820px;
       margin: 0 auto;
@@ -224,16 +225,23 @@
       line-height: 1.65;
     }
 
-    /* Main Container & Card */
+    /* Main Container */
     .main-container {
       flex: 1;
       width: 100%;
-      max-width: 580px;
+      max-width: 500px;
       margin: 0 auto;
       padding: 0 20px 56px;
+      transition: max-width 0.2s ease, padding 0.2s ease;
     }
 
-    .portal-box {
+    .main-container.dashboard-mode {
+      max-width: 1040px;
+      padding-top: 26px;
+    }
+
+    /* Auth Gate Card */
+    .auth-box {
       position: relative;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -243,7 +251,7 @@
       overflow: hidden;
     }
 
-    .portal-box::after {
+    .auth-box::after {
       content: '';
       position: absolute;
       inset: 0;
@@ -256,7 +264,6 @@
       pointer-events: none;
     }
 
-    /* Auth Gate Tabs (Login / Register) */
     .auth-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -303,7 +310,6 @@
       margin: 10px 0 6px;
     }
 
-    /* Tombol Custom "Register dengan Google" */
     .custom-gsi-shell {
       position: relative;
       width: 270px;
@@ -388,147 +394,349 @@
       line-height: 1.45;
     }
 
-    /* User Session Bar */
-    .user-session-bar {
+    /* =========================================================
+       STUDENT ACCOUNT DASHBOARD STYLING
+       ========================================================= */
+    .student-banner {
+      position: relative;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #0b4630 0%, #14724e 58%, #19895e 100%);
+      color: #ffffff;
+      padding: 24px 26px;
+      margin-bottom: 22px;
+      box-shadow: 0 14px 32px -8px rgba(11, 70, 48, 0.32);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      overflow: hidden;
+    }
+
+    .student-banner::before {
+      content: '';
+      position: absolute;
+      right: -50px;
+      top: -60px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.22) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .student-banner-inner {
+      position: relative;
+      z-index: 1;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 10px 14px;
-      border-radius: 14px;
-      background: var(--primary-light);
-      border: 1px solid var(--primary-border);
-      margin-bottom: 18px;
+      gap: 18px;
+      flex-wrap: wrap;
     }
 
-    .user-info {
+    .student-profile-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 16px;
       min-width: 0;
+      flex: 1;
     }
 
-    .user-avatar {
-      width: 36px;
-      height: 36px;
+    .student-avatar {
+      width: 66px;
+      height: 66px;
       border-radius: 50%;
-      background: var(--primary);
+      background: rgba(255, 255, 255, 0.16);
+      border: 2.5px solid var(--gold);
       color: #ffffff;
       font-weight: 800;
-      font-size: 0.85rem;
+      font-size: 1.4rem;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
       overflow: hidden;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
     }
 
-    .user-avatar img {
+    .student-avatar img {
       width: 100%;
       height: 100%;
       object-fit: cover;
     }
 
-    .user-meta {
-      display: flex;
-      flex-direction: column;
+    .student-identity {
       min-width: 0;
+      flex: 1;
     }
 
-    .user-name {
-      font-size: 0.82rem;
+    .student-role-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.68rem;
       font-weight: 800;
-      color: var(--primary-deep);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      margin-bottom: 4px;
     }
 
-    .user-email {
-      font-size: 0.74rem;
-      font-weight: 500;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    .student-name {
+      font-size: clamp(1.12rem, 2.4vw, 1.42rem);
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.2px;
+      line-height: 1.25;
+      word-break: break-word;
     }
 
-    .btn-logout {
-      border: 1px solid rgba(185, 28, 28, 0.25);
-      background: #ffffff;
-      color: var(--danger);
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 6px 11px;
+    .student-meta-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      margin-top: 8px;
+    }
+
+    .id-pendaftar-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(247, 223, 139, 0.45);
+      color: #ffffff;
+      padding: 4px 11px;
       border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      backdrop-filter: blur(4px);
+    }
+
+    .id-pendaftar-chip code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: var(--gold-soft);
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+
+    .btn-copy-id {
+      background: rgba(255, 255, 255, 0.18);
+      border: none;
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 2px 7px;
+      font-size: 0.68rem;
+      font-weight: 700;
       cursor: pointer;
-      flex-shrink: 0;
       transition: background 0.15s ease;
     }
 
-    .btn-logout:hover {
-      background: #fef2f2;
+    .btn-copy-id:hover {
+      background: rgba(255, 255, 255, 0.32);
     }
 
-    /* Progress Verifikasi Berkas Card */
-    .progress-card {
-      display: none;
+    .student-email-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .student-banner-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .account-status-badge {
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+    }
+
+    .account-status-badge.is-valid {
+      background: #dcfce7;
+      border-color: #86efac;
+      color: #14532d;
+    }
+
+    .account-status-badge.is-pending {
+      background: #fef9c3;
+      border-color: #fde047;
+      color: #854d0e;
+    }
+
+    .account-status-badge.is-rejected {
+      background: #fee2e2;
+      border-color: #fca5a5;
+      color: #991b1b;
+    }
+
+    .btn-logout-dash {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-logout-dash:hover {
+      background: #ffffff;
+      color: var(--danger);
+      border-color: #ffffff;
+    }
+
+    /* Grid 2 Kolom Dashboard */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .dash-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow-card);
       margin-bottom: 18px;
-      padding: 16px;
-      border-radius: 16px;
-      background: #f9fcfa;
-      border: 1.5px solid var(--primary-border);
     }
 
-    .progress-header {
+    .dash-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .dash-card-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid #ebf2ee;
     }
 
-    .progress-title {
-      font-size: 0.86rem;
+    .dash-card-title {
+      font-size: 0.85rem;
       font-weight: 800;
       color: var(--primary-deep);
       text-transform: uppercase;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
+    .dash-card-title::before {
+      content: '';
+      width: 4px;
+      height: 15px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, var(--primary) 0%, var(--gold) 100%);
+      display: inline-block;
+    }
+
+    /* Info List di Sidebar */
+    .info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .info-row {
+      display: flex;
+      flex-direction: column;
+      padding: 8px 11px;
+      border-radius: 11px;
+      background: #f8fbf9;
+      border: 1px solid #e7f0eb;
+    }
+
+    .info-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .info-val {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 2px;
+      word-break: break-word;
+    }
+
+    .info-val.mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: var(--primary);
+      font-size: 0.9rem;
+    }
+
+    /* Progress Stepper */
     .btn-refresh-progress {
       display: inline-flex;
       align-items: center;
       gap: 5px;
       border: 1px solid var(--primary-border);
-      background: #ffffff;
+      background: var(--primary-light);
       color: var(--primary-deep);
       font-size: 0.74rem;
       font-weight: 700;
-      padding: 5px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
       cursor: pointer;
       transition: background 0.15s ease;
     }
 
     .btn-refresh-progress:hover {
-      background: var(--primary-light);
+      background: #d6ede1;
     }
 
     .progress-steps {
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 10px;
     }
 
     .step-item {
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      padding: 9px 11px;
-      border-radius: 11px;
-      background: #ffffff;
+      padding: 10px 11px;
+      border-radius: 12px;
+      background: #f9fcfa;
       border: 1px solid #e5ece8;
+    }
+
+    .step-item.done {
+      background: #f3faf6;
+      border-color: #cbe7d8;
+    }
+
+    .step-item.pending {
+      background: #fefce8;
+      border-color: #fef08a;
+    }
+
+    .step-item.rejected {
+      background: #fef2f2;
+      border-color: #fecaca;
     }
 
     .step-badge {
@@ -550,17 +758,17 @@
     }
 
     .step-item.pending .step-badge {
-      background: #fef08a;
-      color: #854d0e;
+      background: #eab308;
+      color: #ffffff;
     }
 
     .step-item.rejected .step-badge {
-      background: #fee2e2;
-      color: var(--danger);
+      background: var(--danger);
+      color: #ffffff;
     }
 
     .step-item.idle .step-badge {
-      background: #eef2f0;
+      background: #e5ece8;
       color: var(--muted);
     }
 
@@ -576,10 +784,10 @@
     }
 
     .step-desc {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--muted);
       margin-top: 2px;
-      line-height: 1.4;
+      line-height: 1.42;
     }
 
     .status-pill {
@@ -587,7 +795,7 @@
       margin-top: 5px;
       padding: 3px 10px;
       border-radius: 999px;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 800;
       letter-spacing: 0.03em;
     }
@@ -614,23 +822,179 @@
       margin-top: 7px;
       padding: 8px 10px;
       border-radius: 8px;
-      background: #fef2f2;
+      background: #ffffff;
       border-left: 3px solid var(--danger);
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: #7f1d1d;
       line-height: 1.45;
     }
 
     .btn-revise-berkas {
       margin-top: 9px;
-      padding: 7px 13px;
+      padding: 7px 12px;
       border: none;
       border-radius: 9px;
       background: var(--primary);
       color: #ffffff;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
       cursor: pointer;
+    }
+
+    /* Kartu Grup WhatsApp */
+    .wa-card {
+      display: none;
+      padding: 20px;
+      border-radius: 20px;
+      margin-bottom: 18px;
+      background: linear-gradient(135deg, #eaf8f0 0%, #dcf5e7 100%);
+      border: 1.5px solid var(--primary);
+      box-shadow: var(--shadow-card);
+      text-align: center;
+    }
+
+    .wa-card-badge {
+      display: inline-block;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .wa-card p {
+      margin: 0 0 14px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--primary-deep);
+      line-height: 1.45;
+    }
+
+    .wa-btn-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    .btn-wa {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.93rem;
+      text-decoration: none;
+      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.25);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-wa:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.32);
+    }
+
+    .btn-wa:active {
+      background: var(--wa-green-dark);
+    }
+
+    /* Ringkasan Biodata & Berkas Terunggah */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .summary-box {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #f8fbf9;
+      border: 1px solid #e7f0eb;
+    }
+
+    .summary-box.full {
+      grid-column: 1 / -1;
+    }
+
+    .summary-box span {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .summary-box strong {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 2px;
+      word-break: break-word;
+    }
+
+    .summary-box strong.arabic-text {
+      direction: rtl;
+      text-align: right;
+      font-size: 1.05rem;
+      font-family: 'Traditional Arabic', 'Amiri', Tahoma, sans-serif;
+    }
+
+    .doc-links-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .doc-chip-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 10px;
+      border-radius: 11px;
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      color: var(--primary-deep);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.16s ease;
+    }
+
+    .doc-chip-link:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-edit-secondary {
+      margin-top: 14px;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1.5px solid var(--primary-border);
+      background: #ffffff;
+      color: var(--primary-deep);
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.16s ease;
+    }
+
+    .btn-edit-secondary:hover {
+      background: var(--primary-light);
     }
 
     /* Scan / Upload Grid */
@@ -646,7 +1010,7 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      padding: 20px 12px;
+      padding: 22px 12px;
       border: 1.5px dashed var(--primary);
       border-radius: 16px;
       background: var(--primary-light);
@@ -743,60 +1107,24 @@
       border: 1px solid #86efac;
     }
 
-    /* Kartu Usia Saat Ini */
-    .age-card {
-      display: none;
-      padding: 13px 15px;
-      border-radius: 13px;
-      margin-top: 14px;
-      border: 1px solid var(--primary-border);
-      background: #f8fafc;
-      text-align: center;
-    }
-
-    .age-card.valid {
-      background: var(--primary-light);
-      border-color: #86efac;
-      color: var(--primary);
-    }
-
-    .age-card.invalid {
-      background: #fef2f2;
-      border-color: #fca5a5;
-      color: var(--danger);
-    }
-
-    .age-title {
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      opacity: 0.85;
-    }
-
-    .age-value {
-      font-size: 1rem;
-      font-weight: 700;
-      margin-top: 3px;
-    }
-
     /* Menu Tombol Update Biodata */
     .biodata-trigger-card {
       display: none;
-      margin-top: 16px;
-      padding: 16px;
-      border-radius: 16px;
-      background: #f8fcfa;
+      padding: 20px;
+      border-radius: 20px;
+      background: var(--surface);
       border: 1.5px solid var(--primary-border);
+      box-shadow: var(--shadow-card);
       text-align: center;
+      margin-bottom: 18px;
     }
 
     .biodata-trigger-card p {
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 600;
       color: var(--primary-deep);
-      margin-bottom: 12px;
-      line-height: 1.45;
+      margin-bottom: 14px;
+      line-height: 1.5;
     }
 
     .btn-open-biodata {
@@ -805,7 +1133,8 @@
       justify-content: center;
       gap: 9px;
       width: 100%;
-      padding: 13px 16px;
+      max-width: 340px;
+      padding: 13px 18px;
       border: none;
       border-radius: 12px;
       background: linear-gradient(135deg, var(--primary) 0%, var(--primary-deep) 100%);
@@ -825,29 +1154,16 @@
     /* Form Update Biodata */
     .biodata-form-wrap {
       display: none;
-      margin-top: 16px;
-      padding-top: 18px;
-      border-top: 1.5px dashed var(--primary-border);
-    }
-
-    .biodata-head {
-      margin-bottom: 14px;
-    }
-
-    .biodata-head h3 {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--primary-deep);
     }
 
     .form-grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 11px;
+      gap: 12px;
     }
 
     .form-group {
-      margin-bottom: 12px;
+      margin-bottom: 13px;
     }
 
     .form-group label {
@@ -996,57 +1312,6 @@
       cursor: wait;
     }
 
-    /* Kartu Grup WhatsApp (Muncul setelah berkas dinyatakan VALID) */
-    .wa-card {
-      display: none;
-      padding: 18px 16px;
-      border-radius: 16px;
-      margin-top: 16px;
-      background: var(--primary-light);
-      border: 1.5px solid var(--primary);
-      text-align: center;
-    }
-
-    .wa-card p {
-      margin: 0 0 12px;
-      font-size: 0.94rem;
-      font-weight: 700;
-      color: var(--primary-deep);
-      line-height: 1.45;
-    }
-
-    .wa-btn-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .btn-wa {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 0.92rem;
-      text-decoration: none;
-      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.25);
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .btn-wa:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.32);
-    }
-
-    .btn-wa:active {
-      background: var(--wa-green-dark);
-    }
-
     /* Floating WhatsApp Helpdesk */
     .wa-float {
       position: fixed;
@@ -1114,6 +1379,12 @@
       color: var(--primary-deep);
     }
 
+    @media (max-width: 860px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media (max-width: 600px) {
       .topbar-inner { padding: 10px 16px; }
       .brand-logo-wrap { width: 38px; height: 38px; }
@@ -1122,9 +1393,13 @@
       .nav-pill { padding: 6px 12px; font-size: 0.74rem; }
       .hero { padding: 28px 16px 20px; }
       .hero p { font-size: 0.88rem; }
-      .main-container { padding: 0 16px 44px; }
-      .portal-box { padding: 20px 16px; border-radius: 18px; }
-      .form-grid-2 { grid-template-columns: 1fr; gap: 0; }
+      .main-container { padding: 0 14px 44px; }
+      .main-container.dashboard-mode { padding-top: 16px; }
+      .student-banner { padding: 18px 16px; border-radius: 18px; }
+      .student-avatar { width: 54px; height: 54px; font-size: 1.15rem; }
+      .dash-card { padding: 16px; border-radius: 16px; }
+      .form-grid-2, .summary-grid { grid-template-columns: 1fr; gap: 8px; }
+      .doc-links-row { grid-template-columns: 1fr; }
       .wa-float { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); }
       .wa-circle { width: 50px; height: 50px; }
       .wa-label { display: none; }
@@ -1154,8 +1429,8 @@
     </div>
   </nav>
 
-  <!-- Hero Greeting -->
-  <header class="hero">
+  <!-- Hero Greeting (Disembunyikan saat masuk ke Dashboard Mahasiswa) -->
+  <header id="heroSection" class="hero">
     <div class="hero-badge">
       <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
       <span>Penerimaan Mahasiswa Baru</span>
@@ -1165,291 +1440,356 @@
   </header>
 
   <!-- Main Container -->
-  <main class="main-container">
-    <div class="portal-box">
+  <main id="mainContainer" class="main-container">
 
-      <!-- =====================================================
-           1. GERBANG DAFTAR & LOGIN VIA GMAIL
-           ===================================================== -->
-      <div id="authGateSection">
-        <div class="auth-tabs">
-          <button type="button" id="tabBtnLogin" class="auth-tab-btn active" onclick="switchAuthTab('login')">
-            Login
-          </button>
-          <button type="button" id="tabBtnRegister" class="auth-tab-btn" onclick="switchAuthTab('register')">
-            Register
-          </button>
-        </div>
-
-        <!-- Panel Masuk -->
-        <div id="panelLogin" class="auth-panel active">
-          <div class="gsi-wrap">
-            <div id="gsiBtnLogin"></div>
-          </div>
-          <div class="auth-helper-note">
-            Belum memiliki akun pendaftar?
-            <button type="button" onclick="switchAuthTab('register')">Register via Gmail sekarang</button>
-          </div>
-        </div>
-
-        <!-- Panel Daftar -->
-        <div id="panelRegister" class="auth-panel">
-          <div class="gsi-wrap">
-            <div class="custom-gsi-shell">
-              <span class="custom-gsi-icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 48 48">
-                  <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
-                  <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
-                  <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
-                  <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
-                </svg>
-              </span>
-              <span class="custom-gsi-label">Register dengan Google</span>
-              <div id="gsiBtnRegister" class="gsi-overlay"></div>
-            </div>
-          </div>
-          <div class="auth-helper-note">
-            Sudah pernah mendaftar?
-            <button type="button" onclick="switchAuthTab('login')">Login di sini</button>
-          </div>
-        </div>
-
-        <div id="configWarning" class="config-warning">
-          Konfigurasi diperlukan: Isi <strong>GOOGLE_CLIENT_ID</strong> di dalam kode HTML dengan OAuth 2.0 Client ID dari Google Cloud Console agar tombol Gmail muncul.
-        </div>
-
-        <div id="authStatusBox" class="status-box"></div>
+    <!-- =====================================================
+         1. GERBANG LOGIN & REGISTER VIA GMAIL
+         ===================================================== -->
+    <div id="authGateSection" class="auth-box">
+      <div class="auth-tabs">
+        <button type="button" id="tabBtnLogin" class="auth-tab-btn active" onclick="switchAuthTab('login')">
+          Login
+        </button>
+        <button type="button" id="tabBtnRegister" class="auth-tab-btn" onclick="switchAuthTab('register')">
+          Register
+        </button>
       </div>
 
-      <!-- =====================================================
-           2. HALAMAN UTAMA SCAN KTP, PROGRESS & UPDATE BIODATA
-           ===================================================== -->
-      <div id="mainScanSection" style="display: none;">
-        <div class="user-session-bar">
-          <div class="user-info">
-            <div id="userAvatarBox" class="user-avatar">U</div>
-            <div class="user-meta">
-              <span id="userNameText" class="user-name">-</span>
-              <span id="userEmailText" class="user-email">-</span>
+      <!-- Panel Login -->
+      <div id="panelLogin" class="auth-panel active">
+        <div class="gsi-wrap">
+          <div id="gsiBtnLogin"></div>
+        </div>
+        <div class="auth-helper-note">
+          Belum memiliki akun pendaftar?
+          <button type="button" onclick="switchAuthTab('register')">Register via Gmail sekarang</button>
+        </div>
+      </div>
+
+      <!-- Panel Register -->
+      <div id="panelRegister" class="auth-panel">
+        <div class="gsi-wrap">
+          <div class="custom-gsi-shell">
+            <span class="custom-gsi-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 48 48">
+                <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+                <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+                <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+              </svg>
+            </span>
+            <span class="custom-gsi-label">Register dengan Google</span>
+            <div id="gsiBtnRegister" class="gsi-overlay"></div>
+          </div>
+        </div>
+        <div class="auth-helper-note">
+          Sudah pernah mendaftar?
+          <button type="button" onclick="switchAuthTab('login')">Login di sini</button>
+        </div>
+      </div>
+
+      <div id="configWarning" class="config-warning">
+        Konfigurasi diperlukan: Isi <strong>GOOGLE_CLIENT_ID</strong> di dalam kode HTML dengan OAuth 2.0 Client ID dari Google Cloud Console agar tombol Gmail muncul.
+      </div>
+
+      <div id="authStatusBox" class="status-box"></div>
+    </div>
+
+    <!-- =====================================================
+         2. DASHBOARD AKUN CALON MAHASISWA
+         ===================================================== -->
+    <div id="mainScanSection" style="display: none;">
+
+      <!-- Header Banner Profil Mahasiswa -->
+      <section class="student-banner">
+        <div class="student-banner-inner">
+          <div class="student-profile-left">
+            <div id="userAvatarBox" class="student-avatar">M</div>
+            <div class="student-identity">
+              <div class="student-role-tag">Akun Calon Mahasiswa</div>
+              <div id="userNameText" class="student-name">-</div>
+              <div class="student-meta-row">
+                <span class="id-pendaftar-chip">
+                  <span>ID Pendaftar:</span>
+                  <code id="idPendaftarText">-</code>
+                  <button type="button" id="btnCopyId" class="btn-copy-id" onclick="salinIdPendaftar()">Salin</button>
+                </span>
+                <span id="userEmailText" class="student-email-chip">-</span>
+              </div>
             </div>
           </div>
-          <button type="button" class="btn-logout" onclick="logoutGmail()">Keluar</button>
-        </div>
 
-        <!-- Kartu Progress Verifikasi Berkas -->
-        <div id="progressCard" class="progress-card">
-          <div class="progress-header">
-            <span class="progress-title">Progress Pendaftaran</span>
-            <button type="button" id="btnRefreshProgress" class="btn-refresh-progress" onclick="refreshProgressStatus()">
-              ↻ Cek Status
+          <div class="student-banner-right">
+            <span id="accountStatusBadge" class="account-status-badge">Memuat...</span>
+            <button type="button" class="btn-logout-dash" onclick="logoutGmail()">Keluar</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Grid 2 Kolom: Sidebar Identitas & Progress | Workspace Utama -->
+      <div class="dashboard-grid">
+
+        <!-- KOLOM KIRI: IDENTITAS & PROGRESS -->
+        <aside class="dash-sidebar">
+          <div class="dash-card">
+            <div class="dash-card-head">
+              <h2 class="dash-card-title">Identitas Akun</h2>
+            </div>
+            <div class="info-list">
+              <div class="info-row">
+                <span class="info-label">ID Pendaftar</span>
+                <span id="sideIdPendaftar" class="info-val mono">-</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Nama (Sesuai KTP)</span>
+                <span id="sideNamaKtp" class="info-val">Belum verifikasi KTP</span>
+              </div>
+              <div class="info-row" id="sideNikRow" style="display: none;">
+                <span class="info-label">NIK</span>
+                <span id="sideNik" class="info-val mono">-</span>
+              </div>
+              <div class="info-row" id="sideUsiaRow" style="display: none;">
+                <span class="info-label">Usia Saat Ini</span>
+                <span id="sideUsia" class="info-val">-</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Email Terdaftar</span>
+                <span id="sideEmail" class="info-val">-</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="progressCard" class="dash-card">
+            <div class="dash-card-head">
+              <h2 class="dash-card-title">Progress Pendaftaran</h2>
+              <button type="button" id="btnRefreshProgress" class="btn-refresh-progress" onclick="refreshProgressStatus()">
+                ↻ Cek Status
+              </button>
+            </div>
+            <div id="progressStepsList" class="progress-steps"></div>
+          </div>
+        </aside>
+
+        <!-- KOLOM KANAN: WORKSPACE PENDAFTARAN -->
+        <div class="dash-main">
+
+          <!-- Kartu Grup WhatsApp (Muncul setelah berkas dinyatakan VALID) -->
+          <div id="waGroupCard" class="wa-card">
+            <span class="wa-card-badge">✓ Berkas Terverifikasi Valid</span>
+            <p id="waGroupDesc">Silakan bergabung ke Grup WhatsApp</p>
+            <div id="waBtnList" class="wa-btn-list"></div>
+          </div>
+
+          <!-- Kartu Scan / Upload KTP -->
+          <div id="ktpUploadSection" class="dash-card">
+            <div class="dash-card-head">
+              <h2 class="dash-card-title">Verifikasi Identitas (KTP)</h2>
+            </div>
+
+            <div class="action-grid">
+              <label class="btn-source" for="inputKamera">
+                <span class="source-icon-tile">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                    <circle cx="12" cy="13" r="4"></circle>
+                  </svg>
+                </span>
+                <span>Scan Kamera KTP</span>
+                <input type="file" id="inputKamera" accept="image/*" capture="environment">
+              </label>
+
+              <label class="btn-source" for="inputUpload">
+                <span class="source-icon-tile">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                  </svg>
+                </span>
+                <span>Upload File KTP</span>
+                <input type="file" id="inputUpload" accept="image/*">
+              </label>
+            </div>
+
+            <div id="previewWrap" class="preview-wrap">
+              <img id="previewImg" alt="Pratinjau KTP">
+            </div>
+
+            <div id="statusBox" class="status-box"></div>
+          </div>
+
+          <!-- Menu Tombol Update Biodata -->
+          <div id="biodataTriggerCard" class="biodata-trigger-card">
+            <p id="biodataTriggerText">Verifikasi KTP berhasil. Silakan lengkapi biodata serta unggah Ijazah dan Bukti Bayar.</p>
+            <button type="button" id="btnOpenBiodata" class="btn-open-biodata" onclick="bukaFormBiodata()">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+              </svg>
+              <span>Update Biodata</span>
             </button>
           </div>
-          <div id="progressStepsList" class="progress-steps"></div>
-        </div>
 
-        <!-- Kartu Grup WhatsApp (Muncul setelah berkas dinyatakan VALID) -->
-        <div id="waGroupCard" class="wa-card" style="margin-top: 0; margin-bottom: 16px;">
-          <p id="waGroupDesc">Silakan bergabung ke Grup WhatsApp</p>
-          <div id="waBtnList" class="wa-btn-list"></div>
-        </div>
-
-        <!-- Menu Scan / Upload KTP -->
-        <div id="ktpUploadSection">
-          <div class="action-grid">
-            <label class="btn-source" for="inputKamera">
-              <span class="source-icon-tile">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
-                  <circle cx="12" cy="13" r="4"></circle>
-                </svg>
-              </span>
-              <span>Scan Kamera KTP</span>
-              <input type="file" id="inputKamera" accept="image/*" capture="environment">
-            </label>
-
-            <label class="btn-source" for="inputUpload">
-              <span class="source-icon-tile">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                  <polyline points="17 8 12 3 7 8"></polyline>
-                  <line x1="12" y1="3" x2="12" y2="15"></line>
-                </svg>
-              </span>
-              <span>Upload File KTP</span>
-              <input type="file" id="inputUpload" accept="image/*">
-            </label>
-          </div>
-        </div>
-
-        <div id="previewWrap" class="preview-wrap">
-          <img id="previewImg" alt="Pratinjau KTP">
-        </div>
-
-        <div id="statusBox" class="status-box"></div>
-
-        <div id="ageCard" class="age-card">
-          <div class="age-title">Usia Saat Ini</div>
-          <div id="ageCurrentValue" class="age-value">-</div>
-        </div>
-
-        <!-- Menu Tombol Update Biodata -->
-        <div id="biodataTriggerCard" class="biodata-trigger-card">
-          <p id="biodataTriggerText">Verifikasi KTP berhasil. Silakan lengkapi biodata serta unggah Ijazah dan Bukti Bayar.</p>
-          <button type="button" id="btnOpenBiodata" class="btn-open-biodata" onclick="bukaFormBiodata()">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
-              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
-            </svg>
-            <span>Update Biodata</span>
-          </button>
-        </div>
-
-        <!-- Form Update Biodata -->
-        <div id="biodataFormWrap" class="biodata-form-wrap">
-          <div class="biodata-head">
-            <h3>Update Biodata Calon Mahasiswa</h3>
-          </div>
-
-          <form id="formUpdateBiodata" novalidate>
-            <div class="form-grid-2">
-              <div class="form-group">
-                <label for="bio_nik">
-                  <span>NIK</span>
-                </label>
-                <input type="text" id="bio_nik" class="form-control" readonly>
-              </div>
-
-              <div class="form-group">
-                <label for="bio_tanggal_lahir">
-                  <span>Tanggal Lahir</span>
-                </label>
-                <input type="text" id="bio_tanggal_lahir" class="form-control" readonly>
-              </div>
+          <!-- Form Update Biodata -->
+          <div id="biodataFormWrap" class="dash-card biodata-form-wrap">
+            <div class="dash-card-head">
+              <h2 class="dash-card-title">Update Biodata Calon Mahasiswa</h2>
             </div>
 
-            <div class="form-group">
-              <label for="bio_nama">
-                <span>Nama Lengkap (Sesuai KTP/Ijazah)<span class="req-star">*</span></span>
-              </label>
-              <input type="text" id="bio_nama" class="form-control uppercase-input" required>
-            </div>
-
-            <div class="form-grid-2">
-              <div class="form-group">
-                <label for="bio_tempat_lahir">
-                  <span>Tempat Lahir<span class="req-star">*</span></span>
-                </label>
-                <input type="text" id="bio_tempat_lahir" class="form-control uppercase-input" required>
-              </div>
-
-              <div class="form-group">
-                <label for="bio_jenis_kelamin">
-                  <span>Jenis Kelamin<span class="req-star">*</span></span>
-                </label>
-                <select id="bio_jenis_kelamin" class="form-control" required>
-                  <option value="">-- Pilih --</option>
-                  <option value="LAKI-LAKI">LAKI-LAKI</option>
-                  <option value="PEREMPUAN">PEREMPUAN</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="bio_nama_arab">
-                <span>Nama Arab<span class="req-star">*</span></span>
-              </label>
-              <input type="text" id="bio_nama_arab" class="form-control arabic-input" placeholder="مثال: مولانا عبد الله فقيه" required>
-              <span class="field-hint">Tulis nama lengkap menggunakan huruf Arab.</span>
-            </div>
-
-            <div class="form-group">
-              <label for="bio_no_wa">
-                <span>No. WhatsApp<span class="req-star">*</span></span>
-              </label>
-              <input type="tel" id="bio_no_wa" class="form-control" placeholder="Contoh: 081234567890" required>
-            </div>
-
-            <div class="form-grid-2">
-              <div class="form-group">
-                <label for="bio_kewarganegaraan">
-                  <span>Kewarganegaraan<span class="req-star">*</span></span>
-                </label>
-                <select id="bio_kewarganegaraan" class="form-control" onchange="handleKewarganegaraanChange()" required>
-                  <option value="WNI">WNI</option>
-                  <option value="WNA">WNA</option>
-                </select>
-              </div>
-
-              <div class="form-group">
-                <label for="bio_negara">
-                  <span>Negara<span class="req-star">*</span></span>
-                </label>
-                <input type="text" id="bio_negara" class="form-control uppercase-input" value="INDONESIA" readonly required>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="bio_provinsi_select">
-                <span>Provinsi<span class="req-star">*</span></span>
-              </label>
-              <select id="bio_provinsi_select" class="form-control" required>
-                <option value="">-- Pilih Provinsi di Indonesia --</option>
-              </select>
-              <input type="text" id="bio_provinsi_input" class="form-control uppercase-input" placeholder="Masukkan nama provinsi / wilayah" style="display: none;">
-            </div>
-
-            <div class="form-group">
-              <label for="bio_alamat_lengkap">
-                <span>Alamat Lengkap<span class="req-star">*</span></span>
-              </label>
-              <textarea id="bio_alamat_lengkap" class="form-control uppercase-input" placeholder="Jalan/Kampung, RT/RW, Desa/Kelurahan, Kecamatan, Kab/Kota" required></textarea>
-            </div>
-
-            <div class="form-group">
-              <label for="bio_asal_sekolah">
-                <span>Asal Sekolah (SMA/SMK/MA/Sederajat)<span class="req-star">*</span></span>
-              </label>
-              <input type="text" id="bio_asal_sekolah" class="form-control uppercase-input" placeholder="Contoh: MA AL-ITTIHAD CIANJUR" required>
-            </div>
-
-            <div class="form-group">
-              <label for="inputIjazah">
-                <span>Upload Ijazah / SKL<span class="req-star">*</span></span>
-              </label>
-              <label class="file-upload-box" for="inputIjazah">
-                <div class="file-upload-info">
-                  <span>📄</span>
-                  <span id="labelFileIjazah" class="file-upload-name">Belum ada file dipilih</span>
+            <form id="formUpdateBiodata" novalidate>
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="bio_nik">
+                    <span>NIK</span>
+                  </label>
+                  <input type="text" id="bio_nik" class="form-control" readonly>
                 </div>
-                <span class="file-upload-cta">Pilih File</span>
-                <input type="file" id="inputIjazah" accept="image/*,.pdf">
-              </label>
-              <a id="existingIjazahLink" class="existing-file-link" target="_blank" rel="noopener noreferrer" style="display:none;">Lihat file Ijazah yang sudah diunggah</a>
-              <span class="field-hint">Format gambar (JPG/PNG) atau PDF, maksimal 8 MB.</span>
-            </div>
 
-            <div class="form-group">
-              <label for="inputBuktiBayar">
-                <span>Upload Bukti Bayar<span class="req-star">*</span></span>
-              </label>
-              <label class="file-upload-box" for="inputBuktiBayar">
-                <div class="file-upload-info">
-                  <span>🧾</span>
-                  <span id="labelFileBuktiBayar" class="file-upload-name">Belum ada file dipilih</span>
+                <div class="form-group">
+                  <label for="bio_tanggal_lahir">
+                    <span>Tanggal Lahir</span>
+                  </label>
+                  <input type="text" id="bio_tanggal_lahir" class="form-control" readonly>
                 </div>
-                <span class="file-upload-cta">Pilih File</span>
-                <input type="file" id="inputBuktiBayar" accept="image/*,.pdf">
-              </label>
-              <a id="existingBuktiBayarLink" class="existing-file-link" target="_blank" rel="noopener noreferrer" style="display:none;">Lihat file Bukti Bayar yang sudah diunggah</a>
-              <span class="field-hint">Format gambar (JPG/PNG) atau PDF, maksimal 8 MB.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="bio_nama">
+                  <span>Nama Lengkap (Sesuai KTP/Ijazah)<span class="req-star">*</span></span>
+                </label>
+                <input type="text" id="bio_nama" class="form-control uppercase-input" required>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="bio_tempat_lahir">
+                    <span>Tempat Lahir<span class="req-star">*</span></span>
+                  </label>
+                  <input type="text" id="bio_tempat_lahir" class="form-control uppercase-input" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="bio_jenis_kelamin">
+                    <span>Jenis Kelamin<span class="req-star">*</span></span>
+                  </label>
+                  <select id="bio_jenis_kelamin" class="form-control" required>
+                    <option value="">-- Pilih --</option>
+                    <option value="LAKI-LAKI">LAKI-LAKI</option>
+                    <option value="PEREMPUAN">PEREMPUAN</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="bio_nama_arab">
+                  <span>Nama Arab<span class="req-star">*</span></span>
+                </label>
+                <input type="text" id="bio_nama_arab" class="form-control arabic-input" placeholder="مثال: مولانا عبد الله فقيه" required>
+                <span class="field-hint">Tulis nama lengkap menggunakan huruf Arab.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="bio_no_wa">
+                  <span>No. WhatsApp<span class="req-star">*</span></span>
+                </label>
+                <input type="tel" id="bio_no_wa" class="form-control" placeholder="Contoh: 081234567890" required>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="bio_kewarganegaraan">
+                    <span>Kewarganegaraan<span class="req-star">*</span></span>
+                  </label>
+                  <select id="bio_kewarganegaraan" class="form-control" onchange="handleKewarganegaraanChange()" required>
+                    <option value="WNI">WNI</option>
+                    <option value="WNA">WNA</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="bio_negara">
+                    <span>Negara<span class="req-star">*</span></span>
+                  </label>
+                  <input type="text" id="bio_negara" class="form-control uppercase-input" value="INDONESIA" readonly required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="bio_provinsi_select">
+                  <span>Provinsi<span class="req-star">*</span></span>
+                </label>
+                <select id="bio_provinsi_select" class="form-control" required>
+                  <option value="">-- Pilih Provinsi di Indonesia --</option>
+                </select>
+                <input type="text" id="bio_provinsi_input" class="form-control uppercase-input" placeholder="Masukkan nama provinsi / wilayah" style="display: none;">
+              </div>
+
+              <div class="form-group">
+                <label for="bio_alamat_lengkap">
+                  <span>Alamat Lengkap<span class="req-star">*</span></span>
+                </label>
+                <textarea id="bio_alamat_lengkap" class="form-control uppercase-input" placeholder="Jalan/Kampung, RT/RW, Desa/Kelurahan, Kecamatan, Kab/Kota" required></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="bio_asal_sekolah">
+                  <span>Asal Sekolah (SMA/SMK/MA/Sederajat)<span class="req-star">*</span></span>
+                </label>
+                <input type="text" id="bio_asal_sekolah" class="form-control uppercase-input" placeholder="Contoh: MA AL-ITTIHAD CIANJUR" required>
+              </div>
+
+              <div class="form-group">
+                <label for="inputIjazah">
+                  <span>Upload Ijazah / SKL<span class="req-star">*</span></span>
+                </label>
+                <label class="file-upload-box" for="inputIjazah">
+                  <div class="file-upload-info">
+                    <span>📄</span>
+                    <span id="labelFileIjazah" class="file-upload-name">Belum ada file dipilih</span>
+                  </div>
+                  <span class="file-upload-cta">Pilih File</span>
+                  <input type="file" id="inputIjazah" accept="image/*,.pdf">
+                </label>
+                <a id="existingIjazahLink" class="existing-file-link" target="_blank" rel="noopener noreferrer" style="display:none;">Lihat file Ijazah yang sudah diunggah</a>
+                <span class="field-hint">Format gambar (JPG/PNG) atau PDF, maksimal 8 MB.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="inputBuktiBayar">
+                  <span>Upload Bukti Bayar<span class="req-star">*</span></span>
+                </label>
+                <label class="file-upload-box" for="inputBuktiBayar">
+                  <div class="file-upload-info">
+                    <span>🧾</span>
+                    <span id="labelFileBuktiBayar" class="file-upload-name">Belum ada file dipilih</span>
+                  </div>
+                  <span class="file-upload-cta">Pilih File</span>
+                  <input type="file" id="inputBuktiBayar" accept="image/*,.pdf">
+                </label>
+                <a id="existingBuktiBayarLink" class="existing-file-link" target="_blank" rel="noopener noreferrer" style="display:none;">Lihat file Bukti Bayar yang sudah diunggah</a>
+                <span class="field-hint">Format gambar (JPG/PNG) atau PDF, maksimal 8 MB.</span>
+              </div>
+
+              <div id="biodataStatusBox" class="status-box"></div>
+
+              <button type="submit" id="btnSaveBiodata" class="btn-save-biodata">
+                Simpan
+              </button>
+            </form>
+          </div>
+
+          <!-- Ringkasan Biodata & Berkas Terunggah (Tampil saat menunggu verifikasi / valid) -->
+          <div id="submittedSummaryCard" class="dash-card" style="display: none;">
+            <div class="dash-card-head">
+              <h2 class="dash-card-title">Ringkasan Biodata &amp; Berkas</h2>
             </div>
-
-            <div id="biodataStatusBox" class="status-box"></div>
-
-            <button type="submit" id="btnSaveBiodata" class="btn-save-biodata">
-              Simpan
+            <div id="submittedSummaryGrid" class="summary-grid"></div>
+            <div id="submittedDocsRow" class="doc-links-row"></div>
+            <button type="button" id="btnEditSubmitted" class="btn-edit-secondary" onclick="bukaFormBiodata()">
+              Perbarui Data / Unggah Ulang Berkas
             </button>
-          </form>
+          </div>
+
         </div>
       </div>
 
@@ -1502,51 +1842,65 @@
       </svg>
     `;
 
-    const authGateSection     = document.getElementById('authGateSection');
-    const mainScanSection     = document.getElementById('mainScanSection');
-    const subHeaderInfo       = document.getElementById('subHeaderInfo');
-    const authStatusBox       = document.getElementById('authStatusBox');
-    const configWarning       = document.getElementById('configWarning');
+    const heroSection          = document.getElementById('heroSection');
+    const mainContainer        = document.getElementById('mainContainer');
+    const authGateSection      = document.getElementById('authGateSection');
+    const mainScanSection      = document.getElementById('mainScanSection');
+    const subHeaderInfo        = document.getElementById('subHeaderInfo');
+    const authStatusBox        = document.getElementById('authStatusBox');
+    const configWarning        = document.getElementById('configWarning');
 
-    const progressCard        = document.getElementById('progressCard');
-    const progressStepsList   = document.getElementById('progressStepsList');
-    const btnRefreshProgress  = document.getElementById('btnRefreshProgress');
+    const accountStatusBadge   = document.getElementById('accountStatusBadge');
+    const idPendaftarText      = document.getElementById('idPendaftarText');
+    const sideIdPendaftar      = document.getElementById('sideIdPendaftar');
+    const sideNamaKtp          = document.getElementById('sideNamaKtp');
+    const sideNikRow           = document.getElementById('sideNikRow');
+    const sideNik              = document.getElementById('sideNik');
+    const sideUsiaRow          = document.getElementById('sideUsiaRow');
+    const sideUsia             = document.getElementById('sideUsia');
+    const sideEmail            = document.getElementById('sideEmail');
 
-    const ktpUploadSection    = document.getElementById('ktpUploadSection');
-    const inputKamera         = document.getElementById('inputKamera');
-    const inputUpload         = document.getElementById('inputUpload');
-    const previewWrap         = document.getElementById('previewWrap');
-    const previewImg          = document.getElementById('previewImg');
-    const statusBox           = document.getElementById('statusBox');
-    const ageCard             = document.getElementById('ageCard');
-    const ageCurrentValue     = document.getElementById('ageCurrentValue');
+    const progressStepsList    = document.getElementById('progressStepsList');
+    const btnRefreshProgress   = document.getElementById('btnRefreshProgress');
 
-    const biodataTriggerCard  = document.getElementById('biodataTriggerCard');
-    const biodataTriggerText  = document.getElementById('biodataTriggerText');
-    const biodataFormWrap     = document.getElementById('biodataFormWrap');
-    const formUpdateBiodata   = document.getElementById('formUpdateBiodata');
-    const biodataStatusBox    = document.getElementById('biodataStatusBox');
-    const btnSaveBiodata      = document.getElementById('btnSaveBiodata');
+    const ktpUploadSection     = document.getElementById('ktpUploadSection');
+    const inputKamera          = document.getElementById('inputKamera');
+    const inputUpload          = document.getElementById('inputUpload');
+    const previewWrap          = document.getElementById('previewWrap');
+    const previewImg           = document.getElementById('previewImg');
+    const statusBox            = document.getElementById('statusBox');
 
-    const inputIjazah         = document.getElementById('inputIjazah');
-    const inputBuktiBayar     = document.getElementById('inputBuktiBayar');
-    const labelFileIjazah     = document.getElementById('labelFileIjazah');
-    const labelFileBuktiBayar = document.getElementById('labelFileBuktiBayar');
-    const existingIjazahLink  = document.getElementById('existingIjazahLink');
-    const existingBuktiLink   = document.getElementById('existingBuktiBayarLink');
+    const biodataTriggerCard   = document.getElementById('biodataTriggerCard');
+    const biodataTriggerText   = document.getElementById('biodataTriggerText');
+    const biodataFormWrap      = document.getElementById('biodataFormWrap');
+    const formUpdateBiodata    = document.getElementById('formUpdateBiodata');
+    const biodataStatusBox     = document.getElementById('biodataStatusBox');
+    const btnSaveBiodata       = document.getElementById('btnSaveBiodata');
 
-    const waGroupCard         = document.getElementById('waGroupCard');
-    const waGroupDesc         = document.getElementById('waGroupDesc');
-    const waBtnList           = document.getElementById('waBtnList');
+    const submittedSummaryCard = document.getElementById('submittedSummaryCard');
+    const submittedSummaryGrid = document.getElementById('submittedSummaryGrid');
+    const submittedDocsRow     = document.getElementById('submittedDocsRow');
+    const btnEditSubmitted     = document.getElementById('btnEditSubmitted');
 
-    let currentAuthMode       = 'login';
-    let currentUser           = null;
-    let timerInterval         = null;
-    let currentPreviewUrl     = null;
-    let currentScannedData    = null;
-    let currentSavedRow       = null;
-    let existingIjazahUrl     = '';
-    let existingBuktiBayarUrl = '';
+    const inputIjazah          = document.getElementById('inputIjazah');
+    const inputBuktiBayar      = document.getElementById('inputBuktiBayar');
+    const labelFileIjazah      = document.getElementById('labelFileIjazah');
+    const labelFileBuktiBayar  = document.getElementById('labelFileBuktiBayar');
+    const existingIjazahLink   = document.getElementById('existingIjazahLink');
+    const existingBuktiLink    = document.getElementById('existingBuktiBayarLink');
+
+    const waGroupCard          = document.getElementById('waGroupCard');
+    const waGroupDesc          = document.getElementById('waGroupDesc');
+    const waBtnList            = document.getElementById('waBtnList');
+
+    let currentAuthMode        = 'login';
+    let currentUser            = null;
+    let timerInterval          = null;
+    let currentPreviewUrl      = null;
+    let currentScannedData     = null;
+    let currentSavedRow        = null;
+    let existingIjazahUrl      = '';
+    let existingBuktiBayarUrl  = '';
 
     // Populate dropdown 38 provinsi Indonesia
     (function populateProvinsi() {
@@ -1568,6 +1922,18 @@
       const file = inputBuktiBayar.files[0];
       labelFileBuktiBayar.textContent = file ? file.name : 'Belum ada file dipilih';
     });
+
+    function salinIdPendaftar() {
+      const idVal = idPendaftarText.textContent.trim();
+      if (!idVal || idVal === '-') return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(idVal).then(() => {
+          const btn = document.getElementById('btnCopyId');
+          btn.textContent = 'Tersalin ✓';
+          setTimeout(() => { btn.textContent = 'Salin'; }, 1800);
+        });
+      }
+    }
 
     function handleKewarganegaraanChange() {
       const wnaOrWni = document.getElementById('bio_kewarganegaraan').value;
@@ -1636,22 +2002,50 @@
       } catch (e) {}
     }
 
+    function perbaruiHeaderIdentitas(namaKtp, idPendaftar) {
+      const namaTampil = (namaKtp && namaKtp.trim())
+        ? namaKtp.trim().toUpperCase()
+        : ((currentUser && currentUser.name) || 'CALON MAHASISWA');
+
+      const idTampil = (idPendaftar && idPendaftar.trim())
+        ? idPendaftar.trim()
+        : ((currentUser && currentUser.idPendaftar) || '-');
+
+      document.getElementById('userNameText').textContent = namaTampil;
+      idPendaftarText.textContent = idTampil;
+      sideIdPendaftar.textContent = idTampil;
+      sideNamaKtp.textContent = (namaKtp && namaKtp.trim()) ? namaKtp.trim().toUpperCase() : 'Belum verifikasi KTP';
+
+      if (!currentUser || !currentUser.picture) {
+        const avatarBox = document.getElementById('userAvatarBox');
+        avatarBox.textContent = namaTampil.charAt(0).toUpperCase();
+      }
+    }
+
     function renderLoggedInState(userObj, progressObj = null) {
       currentUser = userObj;
-      authGateSection.style.display = 'none';
-      mainScanSection.style.display = 'block';
-      subHeaderInfo.textContent = 'Pantau progress pendaftaran dan verifikasi berkas Anda';
 
-      document.getElementById('userNameText').textContent = userObj.name || 'Calon Mahasiswa';
+      // Sembunyikan teks hero di Dashboard Mahasiswa
+      heroSection.style.display = 'none';
+      authGateSection.style.display = 'none';
+      mainContainer.classList.add('dashboard-mode');
+      mainScanSection.style.display = 'block';
+
       document.getElementById('userEmailText').textContent = userObj.email || '';
+      sideEmail.textContent = userObj.email || '-';
 
       const avatarBox = document.getElementById('userAvatarBox');
       if (userObj.picture) {
         avatarBox.innerHTML = `<img src="${userObj.picture}" alt="Foto Profil" referrerpolicy="no-referrer">`;
       } else {
-        const initial = (userObj.name || userObj.email || 'U').charAt(0).toUpperCase();
+        const initial = (userObj.name || userObj.email || 'M').charAt(0).toUpperCase();
         avatarBox.textContent = initial;
       }
+
+      perbaruiHeaderIdentitas(
+        progressObj && progressObj.namaKtp ? progressObj.namaKtp : '',
+        (progressObj && progressObj.idPendaftar) || userObj.idPendaftar || ''
+      );
 
       if (progressObj) {
         terapkanProgressUI(progressObj);
@@ -1675,6 +2069,10 @@
         if (!res.ok) throw new Error('HTTP Error: ' + res.status);
         const result = await res.json();
         if (result.status === 'success' && result.progress) {
+          if (result.progress.idPendaftar && currentUser) {
+            currentUser.idPendaftar = result.progress.idPendaftar;
+            saveUserSession(currentUser);
+          }
           terapkanProgressUI(result.progress);
         }
       } catch (ignore) {
@@ -1684,43 +2082,136 @@
       }
     }
 
+    function renderRingkasanBiodata(bio, allowEdit) {
+      if (!bio) {
+        submittedSummaryCard.style.display = 'none';
+        return;
+      }
+      submittedSummaryCard.style.display = 'block';
+      btnEditSubmitted.style.display = allowEdit ? 'block' : 'none';
+
+      submittedSummaryGrid.innerHTML = `
+        <div class="summary-box">
+          <span>Nama Lengkap (KTP)</span>
+          <strong>${escapeHtml(bio.nama || '-')}</strong>
+        </div>
+        <div class="summary-box">
+          <span>Nama Arab</span>
+          <strong class="arabic-text">${escapeHtml(bio.nama_arab || '-')}</strong>
+        </div>
+        <div class="summary-box">
+          <span>NIK</span>
+          <strong>${escapeHtml(bio.nik || '-')}</strong>
+        </div>
+        <div class="summary-box">
+          <span>Tempat, Tanggal Lahir</span>
+          <strong>${escapeHtml((bio.tempat_lahir || '-') + ', ' + (bio.tanggal_lahir || '-'))}</strong>
+        </div>
+        <div class="summary-box">
+          <span>Jenis Kelamin</span>
+          <strong>${escapeHtml(bio.jenis_kelamin || '-')}</strong>
+        </div>
+        <div class="summary-box">
+          <span>No. WhatsApp</span>
+          <strong>${escapeHtml(bio.no_wa || '-')}</strong>
+        </div>
+        <div class="summary-box">
+          <span>Kewarganegaraan / Negara</span>
+          <strong>${escapeHtml((bio.kewarganegaraan || '-') + ' — ' + (bio.negara || '-'))}</strong>
+        </div>
+        <div class="summary-box">
+          <span>Provinsi</span>
+          <strong>${escapeHtml(bio.provinsi || '-')}</strong>
+        </div>
+        <div class="summary-box full">
+          <span>Asal Sekolah</span>
+          <strong>${escapeHtml(bio.asal_sekolah || '-')}</strong>
+        </div>
+        <div class="summary-box full">
+          <span>Alamat Lengkap</span>
+          <strong>${escapeHtml(bio.alamat || '-')}</strong>
+        </div>
+      `;
+
+      const docs = [];
+      if (bio.link_ktp) {
+        docs.push(`<a href="${escapeHtml(bio.link_ktp)}" target="_blank" rel="noopener noreferrer" class="doc-chip-link">🪪 File KTP</a>`);
+      }
+      if (bio.link_ijazah) {
+        docs.push(`<a href="${escapeHtml(bio.link_ijazah)}" target="_blank" rel="noopener noreferrer" class="doc-chip-link">📄 File Ijazah</a>`);
+      }
+      if (bio.link_bukti_bayar) {
+        docs.push(`<a href="${escapeHtml(bio.link_bukti_bayar)}" target="_blank" rel="noopener noreferrer" class="doc-chip-link">🧾 Bukti Bayar</a>`);
+      }
+      submittedDocsRow.innerHTML = docs.join('');
+    }
+
     function terapkanProgressUI(progress) {
       if (!progress || !progress.stage) return;
       const stage = progress.stage;
-      progressCard.style.display = 'block';
+
+      const namaKtp = progress.namaKtp || (progress.biodata && progress.biodata.nama) || '';
+      const idPendaftar = progress.idPendaftar || (currentUser && currentUser.idPendaftar) || '-';
+      perbaruiHeaderIdentitas(namaKtp, idPendaftar);
 
       if (progress.rowIndex) currentSavedRow = progress.rowIndex;
       if (progress.biodata) {
         currentScannedData = progress.biodata;
         isiFormBiodataLengkap(progress.biodata);
+
+        if (progress.biodata.nik) {
+          sideNikRow.style.display = 'flex';
+          sideNik.textContent = progress.biodata.nik;
+        } else {
+          sideNikRow.style.display = 'none';
+        }
+      } else {
+        sideNikRow.style.display = 'none';
+      }
+
+      if (progress.usia && progress.usia.currentText) {
+        sideUsiaRow.style.display = 'flex';
+        sideUsia.textContent = progress.usia.currentText;
+      } else {
+        sideUsiaRow.style.display = 'none';
       }
 
       if (stage === 'NO_KTP') {
+        accountStatusBadge.className = 'account-status-badge';
+        accountStatusBadge.textContent = 'Belum Scan KTP';
+
         ktpUploadSection.style.display = 'block';
         biodataTriggerCard.style.display = 'none';
         biodataFormWrap.style.display = 'none';
+        submittedSummaryCard.style.display = 'none';
         hideWaGroupMenu();
-        tampilkanUsia(null);
 
         progressStepsList.innerHTML = `
-          <div class="step-item pending">
-            <div class="step-badge">1</div>
+          <div class="step-item done">
+            <div class="step-badge">✓</div>
             <div class="step-body">
-              <div class="step-label">Scan / Upload KTP</div>
-              <div class="step-desc">Belum mengunggah KTP. Silakan scan atau upload KTP Anda di bawah ini.</div>
+              <div class="step-label">1. Registrasi Akun Gmail</div>
+              <div class="step-desc">Akun aktif dengan ID ${escapeHtml(idPendaftar)}.</div>
             </div>
           </div>
-          <div class="step-item idle">
+          <div class="step-item pending">
             <div class="step-badge">2</div>
             <div class="step-body">
-              <div class="step-label">Update Biodata &amp; Upload Berkas</div>
-              <div class="step-desc">Pengisian biodata, upload Ijazah, dan Bukti Bayar.</div>
+              <div class="step-label">2. Scan / Upload KTP</div>
+              <div class="step-desc">Unggah KTP untuk verifikasi identitas &amp; usia.</div>
             </div>
           </div>
           <div class="step-item idle">
             <div class="step-badge">3</div>
             <div class="step-body">
-              <div class="step-label">Verifikasi Panitia</div>
+              <div class="step-label">3. Biodata &amp; Berkas</div>
+              <div class="step-desc">Lengkapi biodata, Ijazah, dan Bukti Bayar.</div>
+            </div>
+          </div>
+          <div class="step-item idle">
+            <div class="step-badge">4</div>
+            <div class="step-body">
+              <div class="step-label">4. Validasi Panitia</div>
               <div class="step-desc">Menunggu tahapan sebelumnya selesai.</div>
             </div>
           </div>
@@ -1729,18 +2220,28 @@
       }
 
       if (stage === 'OVER_AGE') {
+        accountStatusBadge.className = 'account-status-badge is-rejected';
+        accountStatusBadge.textContent = 'Melebihi Batas Usia';
+
         ktpUploadSection.style.display = 'none';
         biodataTriggerCard.style.display = 'none';
         biodataFormWrap.style.display = 'none';
+        submittedSummaryCard.style.display = 'none';
         hideWaGroupMenu();
-        if (progress.usia) tampilkanUsia(progress.usia);
 
         progressStepsList.innerHTML = `
+          <div class="step-item done">
+            <div class="step-badge">✓</div>
+            <div class="step-body">
+              <div class="step-label">1. Registrasi Akun Gmail</div>
+              <div class="step-desc">Selesai</div>
+            </div>
+          </div>
           <div class="step-item rejected">
             <div class="step-badge">✕</div>
             <div class="step-body">
-              <div class="step-label">Verifikasi KTP &amp; Ketentuan Usia</div>
-              <span class="status-pill pill-rejected">DITOLAK — MELEBIHI BATAS USIA</span>
+              <div class="step-label">2. Verifikasi Ketentuan Usia</div>
+              <span class="status-pill pill-rejected">MELEBIHI BATAS USIA</span>
               <div class="step-desc">Usia melebihi batas ketentuan maksimal pendaftaran.</div>
             </div>
           </div>
@@ -1749,9 +2250,12 @@
       }
 
       if (stage === 'NEED_BIODATA') {
+        accountStatusBadge.className = 'account-status-badge is-pending';
+        accountStatusBadge.textContent = 'Lengkapi Biodata';
+
         ktpUploadSection.style.display = 'none';
+        submittedSummaryCard.style.display = 'none';
         hideWaGroupMenu();
-        if (progress.usia) tampilkanUsia(progress.usia);
         biodataTriggerText.textContent = 'KTP terverifikasi. Silakan klik tombol di bawah untuk melengkapi biodata serta mengunggah Ijazah dan Bukti Bayar.';
         biodataTriggerCard.style.display = 'block';
 
@@ -1759,21 +2263,28 @@
           <div class="step-item done">
             <div class="step-badge">✓</div>
             <div class="step-body">
-              <div class="step-label">Scan / Upload KTP</div>
+              <div class="step-label">1. Registrasi Akun Gmail</div>
+              <div class="step-desc">Selesai</div>
+            </div>
+          </div>
+          <div class="step-item done">
+            <div class="step-badge">✓</div>
+            <div class="step-body">
+              <div class="step-label">2. Verifikasi KTP</div>
               <div class="step-desc">KTP valid dan memenuhi ketentuan usia.</div>
             </div>
           </div>
           <div class="step-item pending">
-            <div class="step-badge">2</div>
+            <div class="step-badge">3</div>
             <div class="step-body">
-              <div class="step-label">Update Biodata &amp; Upload Berkas</div>
-              <div class="step-desc">Menunggu pengisian biodata, upload Ijazah, dan Bukti Bayar.</div>
+              <div class="step-label">3. Biodata &amp; Berkas</div>
+              <div class="step-desc">Silakan isi biodata, upload Ijazah &amp; Bukti Bayar.</div>
             </div>
           </div>
           <div class="step-item idle">
-            <div class="step-badge">3</div>
+            <div class="step-badge">4</div>
             <div class="step-body">
-              <div class="step-label">Verifikasi Panitia</div>
+              <div class="step-label">4. Validasi Panitia</div>
               <div class="step-desc">Menunggu biodata &amp; berkas dikirim.</div>
             </div>
           </div>
@@ -1782,33 +2293,43 @@
       }
 
       if (stage === 'PENDING_VERIFICATION') {
+        accountStatusBadge.className = 'account-status-badge is-pending';
+        accountStatusBadge.textContent = 'Menunggu Verifikasi';
+
         ktpUploadSection.style.display = 'none';
         biodataTriggerCard.style.display = 'none';
         biodataFormWrap.style.display = 'none';
         hideWaGroupMenu();
-        if (progress.usia) tampilkanUsia(progress.usia);
+        renderRingkasanBiodata(progress.biodata, true);
 
         progressStepsList.innerHTML = `
           <div class="step-item done">
             <div class="step-badge">✓</div>
             <div class="step-body">
-              <div class="step-label">Scan / Upload KTP</div>
+              <div class="step-label">1. Registrasi Akun Gmail</div>
               <div class="step-desc">Selesai</div>
             </div>
           </div>
           <div class="step-item done">
             <div class="step-badge">✓</div>
             <div class="step-body">
-              <div class="step-label">Biodata, Ijazah &amp; Bukti Bayar</div>
-              <div class="step-desc">Berkas telah tersimpan di sistem.</div>
+              <div class="step-label">2. Verifikasi KTP</div>
+              <div class="step-desc">Selesai</div>
+            </div>
+          </div>
+          <div class="step-item done">
+            <div class="step-badge">✓</div>
+            <div class="step-body">
+              <div class="step-label">3. Biodata &amp; Berkas</div>
+              <div class="step-desc">Tersimpan di sistem.</div>
             </div>
           </div>
           <div class="step-item pending">
             <div class="step-badge">⏳</div>
             <div class="step-body">
-              <div class="step-label">Status Verifikasi Berkas</div>
+              <div class="step-label">4. Status Verifikasi Berkas</div>
               <span class="status-pill pill-pending">MENUNGGU VERIFIKASI</span>
-              <div class="step-desc">Panitia sedang memeriksa biodata, ijazah, dan bukti bayar Anda. Klik "Cek Status" secara berkala.</div>
+              <div class="step-desc">Panitia sedang memeriksa berkas Anda. Klik "Cek Status" secara berkala.</div>
             </div>
           </div>
         `;
@@ -1816,10 +2337,13 @@
       }
 
       if (stage === 'VALID') {
+        accountStatusBadge.className = 'account-status-badge is-valid';
+        accountStatusBadge.textContent = 'Berkas Valid';
+
         ktpUploadSection.style.display = 'none';
         biodataTriggerCard.style.display = 'none';
         biodataFormWrap.style.display = 'none';
-        if (progress.usia) tampilkanUsia(progress.usia);
+        renderRingkasanBiodata(progress.biodata, false);
 
         const noteHtml = progress.catatan
           ? `<div class="step-desc" style="margin-top:4px;color:#14532d;">Catatan: ${escapeHtml(progress.catatan)}</div>`
@@ -1829,23 +2353,30 @@
           <div class="step-item done">
             <div class="step-badge">✓</div>
             <div class="step-body">
-              <div class="step-label">Scan / Upload KTP</div>
+              <div class="step-label">1. Registrasi Akun Gmail</div>
               <div class="step-desc">Selesai</div>
             </div>
           </div>
           <div class="step-item done">
             <div class="step-badge">✓</div>
             <div class="step-body">
-              <div class="step-label">Biodata, Ijazah &amp; Bukti Bayar</div>
+              <div class="step-label">2. Verifikasi KTP</div>
               <div class="step-desc">Selesai</div>
             </div>
           </div>
           <div class="step-item done">
             <div class="step-badge">✓</div>
             <div class="step-body">
-              <div class="step-label">Status Verifikasi Berkas</div>
+              <div class="step-label">3. Biodata &amp; Berkas</div>
+              <div class="step-desc">Selesai</div>
+            </div>
+          </div>
+          <div class="step-item done">
+            <div class="step-badge">✓</div>
+            <div class="step-body">
+              <div class="step-label">4. Status Verifikasi Berkas</div>
               <span class="status-pill pill-valid">VALID</span>
-              <div class="step-desc">Selamat! Seluruh berkas pendaftaran Anda telah dinyatakan valid.</div>
+              <div class="step-desc">Seluruh berkas pendaftaran Anda telah dinyatakan valid.</div>
               ${noteHtml}
             </div>
           </div>
@@ -1857,10 +2388,13 @@
       }
 
       if (stage === 'REJECTED') {
+        accountStatusBadge.className = 'account-status-badge is-rejected';
+        accountStatusBadge.textContent = 'Berkas Ditolak';
+
         ktpUploadSection.style.display = 'none';
         biodataTriggerCard.style.display = 'none';
+        submittedSummaryCard.style.display = 'none';
         hideWaGroupMenu();
-        if (progress.usia) tampilkanUsia(progress.usia);
 
         const catatanHtml = progress.catatan
           ? `<div class="verifier-note"><strong>Alasan / Catatan:</strong> ${escapeHtml(progress.catatan)}</div>`
@@ -1870,7 +2404,7 @@
           <div class="step-item done">
             <div class="step-badge">✓</div>
             <div class="step-body">
-              <div class="step-label">Scan / Upload KTP</div>
+              <div class="step-label">1. Registrasi &amp; KTP</div>
               <div class="step-desc">Selesai</div>
             </div>
           </div>
@@ -1880,7 +2414,7 @@
               <div class="step-label">Status Verifikasi Berkas</div>
               <span class="status-pill pill-rejected">DITOLAK</span>
               ${catatanHtml}
-              <button type="button" class="btn-revise-berkas" onclick="bukaFormBiodata()">Perbaiki Biodata &amp; Unggah Ulang Berkas</button>
+              <button type="button" class="btn-revise-berkas" onclick="bukaFormBiodata()">Perbaiki &amp; Unggah Ulang</button>
             </div>
           </div>
         `;
@@ -1910,12 +2444,13 @@
       hideStatus();
       hideWaGroupMenu();
       resetBiodataUI();
-      tampilkanUsia(null);
       clearPreview();
-      progressCard.style.display = 'none';
       ktpUploadSection.style.display = 'block';
+      submittedSummaryCard.style.display = 'none';
 
       mainScanSection.style.display = 'none';
+      mainContainer.classList.remove('dashboard-mode');
+      heroSection.style.display = 'block';
       authGateSection.style.display = 'block';
       subHeaderInfo.textContent = 'Silakan daftar atau masuk menggunakan akun Gmail';
       switchAuthTab('login');
@@ -2116,6 +2651,7 @@
     }
 
     function bukaFormBiodata() {
+      submittedSummaryCard.style.display = 'none';
       biodataFormWrap.style.display = 'block';
       biodataFormWrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -2169,17 +2705,6 @@
       previewWrap.style.display = 'none';
     }
 
-    function tampilkanUsia(usiaObj) {
-      if (!usiaObj) {
-        ageCard.style.display = 'none';
-        ageCard.className = 'age-card';
-        return;
-      }
-      ageCard.style.display = 'block';
-      ageCurrentValue.textContent = usiaObj.currentText || '-';
-      ageCard.className = usiaObj.isOverLimit ? 'age-card invalid' : 'age-card valid';
-    }
-
     async function fetchWithTimeout(url, options, timeoutMs = 45000) {
       const controller = new AbortController();
       const id = setTimeout(() => controller.abort(), timeoutMs);
@@ -2199,7 +2724,6 @@
 
       hideWaGroupMenu();
       resetBiodataUI();
-      tampilkanUsia(null);
       currentScannedData = null;
       currentSavedRow = null;
       setStatus('loading', '⏳ Memproses gambar...');
@@ -2233,7 +2757,10 @@
         const result = await res.json();
 
         if (result.status === 'success') {
-          tampilkanUsia(result.usia);
+          if (result.idPendaftar && currentUser) {
+            currentUser.idPendaftar = result.idPendaftar;
+            saveUserSession(currentUser);
+          }
 
           if (result.usia && !result.usia.isOverLimit) {
             hideStatus();
@@ -2243,6 +2770,7 @@
             if (result.progress) {
               terapkanProgressUI(result.progress);
             } else {
+              perbaruiHeaderIdentitas(currentScannedData.nama || '', result.idPendaftar || '');
               biodataTriggerCard.style.display = 'block';
             }
             biodataTriggerCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -2256,7 +2784,6 @@
           hideWaGroupMenu();
           resetBiodataUI();
           setStatus('warning', 'Usia melebihi batas ketentuan maksimal');
-          tampilkanUsia(result.usia);
         } else {
           hideWaGroupMenu();
           resetBiodataUI();
@@ -2278,10 +2805,9 @@
     inputKamera.addEventListener('change', handleFileSelect);
     inputUpload.addEventListener('change', handleFileSelect);
 
-    // Helper membaca file (gambar dikompresi, PDF dibaca langsung base64)
     async function siapkanFileUpload(file) {
       if (!file) return null;
-      const maxBytes = 8 * 1024 * 1024; // 8 MB
+      const maxBytes = 8 * 1024 * 1024;
       if (file.size > maxBytes) {
         throw new Error(`Ukuran file "${file.name}" melebihi batas maksimal 8 MB.`);
       }
@@ -2310,7 +2836,6 @@
       });
     }
 
-    // Simpan Biodata & Upload Berkas
     formUpdateBiodata.addEventListener('submit', async (e) => {
       e.preventDefault();
       hideBiodataStatus();
@@ -2409,7 +2934,7 @@
           if (result.progress) {
             terapkanProgressUI(result.progress);
           }
-          progressCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          window.scrollTo({ top: 0, behavior: 'smooth' });
         } else {
           setBiodataStatus('error', result.message || 'Gagal menyimpan biodata dan berkas. Silakan coba lagi.');
         }
