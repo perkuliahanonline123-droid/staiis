@@ -436,7 +436,7 @@
       align-items: center;
       gap: 16px;
       min-width: 0;
-      flex: 1;
+      flex: 1 1 320px;
     }
 
     .student-avatar {
@@ -485,7 +485,8 @@
       color: #ffffff;
       letter-spacing: -0.2px;
       line-height: 1.25;
-      word-break: break-word;
+      overflow-wrap: break-word;
+      word-break: normal;
     }
 
     .student-meta-row {
@@ -1517,17 +1518,76 @@
     }
 
     @media (max-width: 600px) {
-      .topbar-inner { padding: 10px 16px; }
-      .brand-logo-wrap { width: 38px; height: 38px; }
-      .brand-title { font-size: 0.9rem; }
-      .brand-sub { font-size: 0.6rem; letter-spacing: 0.7px; }
-      .nav-pill { padding: 6px 12px; font-size: 0.74rem; }
+      .topbar-inner { padding: 10px 14px; gap: 8px; }
+      .brand { gap: 9px; min-width: 0; }
+      .brand-logo-wrap { width: 36px; height: 36px; }
+      .brand-title { font-size: 0.86rem; }
+      .brand-sub { font-size: 0.58rem; letter-spacing: 0.5px; }
+      .nav-pill { padding: 6px 11px; font-size: 0.72rem; white-space: nowrap; flex-shrink: 0; }
+
       .hero { padding: 28px 16px 20px; }
       .hero p { font-size: 0.88rem; }
       .main-container { padding: 0 14px 44px; }
-      .main-container.dashboard-mode { padding-top: 16px; }
-      .student-banner { padding: 18px 16px; border-radius: 18px; }
-      .student-avatar { width: 54px; height: 54px; font-size: 1.15rem; }
+      .main-container.dashboard-mode { padding-top: 14px; }
+
+      /* Tampilan Banner Profil Mahasiswa khusus HP */
+      .student-banner {
+        padding: 16px;
+        border-radius: 18px;
+      }
+      .student-banner-inner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+      }
+      .student-profile-left {
+        flex: none;
+        width: 100%;
+        align-items: flex-start;
+        gap: 12px;
+      }
+      .student-avatar {
+        width: 50px;
+        height: 50px;
+        font-size: 1.15rem;
+      }
+      .student-role-tag {
+        font-size: 0.65rem;
+        margin-bottom: 2px;
+      }
+      .student-name {
+        font-size: 1.12rem;
+        line-height: 1.25;
+      }
+      .student-meta-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        margin-top: 8px;
+      }
+      .id-pendaftar-chip {
+        font-size: 0.74rem;
+        padding: 4px 10px;
+      }
+      .student-email-chip {
+        font-size: 0.74rem;
+        word-break: break-all;
+      }
+      .student-banner-right {
+        width: 100%;
+        justify-content: space-between;
+        padding-top: 12px;
+        border-top: 1px solid rgba(255, 255, 255, 0.16);
+      }
+      .account-status-badge {
+        font-size: 0.7rem;
+        padding: 5px 11px;
+      }
+      .btn-logout-dash {
+        font-size: 0.74rem;
+        padding: 6px 13px;
+      }
+
       .dash-card { padding: 16px; border-radius: 16px; }
       .form-grid-2, .summary-grid { grid-template-columns: 1fr; gap: 8px; }
       .wa-float { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); }
