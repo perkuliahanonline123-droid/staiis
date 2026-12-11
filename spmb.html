@@ -818,6 +818,30 @@
       border: 1px solid #fca5a5;
     }
 
+    .step-note-valid {
+      margin-top: 6px;
+      padding: 6px 9px;
+      border-radius: 8px;
+      background: #ffffff;
+      border-left: 3px solid var(--primary);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #14532d;
+      line-height: 1.4;
+    }
+
+    .step-note-pending {
+      margin-top: 6px;
+      padding: 6px 9px;
+      border-radius: 8px;
+      background: #ffffff;
+      border-left: 3px solid #eab308;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #854d0e;
+      line-height: 1.4;
+    }
+
     .verifier-note {
       margin-top: 7px;
       padding: 8px 10px;
@@ -1841,7 +1865,7 @@
                 <label for="bio_nama_arab">
                   <span>Nama Arab<span class="req-star">*</span></span>
                 </label>
-                <input type="text" id="bio_nama_arab" class="form-control arabic-input" placeholder="مثال: علي زين العابدين" required>
+                <input type="text" id="bio_nama_arab" class="form-control arabic-input" placeholder="مثال: مولانا عبد الله فقيه" required>
                 <span class="field-hint">Tulis nama lengkap menggunakan huruf Arab.</span>
               </div>
 
@@ -2326,6 +2350,30 @@
       paymentUploadCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
+    function renderCatatanIjazahHtml(progress, mode = 'valid') {
+      const catatan = (progress && progress.catatanIjazah) ? progress.catatanIjazah.trim() : '';
+      if (!catatan) return '';
+      if (mode === 'rejected') {
+        return `<div class="verifier-note"><strong>Catatan Ijazah:</strong> ${escapeHtml(catatan)}</div>`;
+      }
+      if (mode === 'pending') {
+        return `<div class="step-note-pending">Catatan Ijazah: ${escapeHtml(catatan)}</div>`;
+      }
+      return `<div class="step-note-valid">Catatan Ijazah: ${escapeHtml(catatan)}</div>`;
+    }
+
+    function renderCatatanBayarHtml(progress, mode = 'valid') {
+      const catatan = (progress && progress.catatanBayar) ? progress.catatanBayar.trim() : '';
+      if (!catatan) return '';
+      if (mode === 'rejected') {
+        return `<div class="verifier-note"><strong>Catatan Bukti Bayar:</strong> ${escapeHtml(catatan)}</div>`;
+      }
+      if (mode === 'pending') {
+        return `<div class="step-note-pending">Catatan Bukti Bayar: ${escapeHtml(catatan)}</div>`;
+      }
+      return `<div class="step-note-valid">Catatan Bukti Bayar: ${escapeHtml(catatan)}</div>`;
+    }
+
     function terapkanProgressUI(progress) {
       if (!progress || !progress.stage) return;
       const stage = progress.stage;
@@ -2495,6 +2543,7 @@
             <div class="step-body">
               <div class="step-label">2. Validasi Biodata &amp; Ijazah</div>
               <span class="status-pill pill-pending">MENUNGGU VERIFIKASI IJAZAH</span>
+              ${renderCatatanIjazahHtml(progress, 'pending')}
               <div class="step-desc">Panitia sedang memeriksa biodata dan Ijazah Anda. Menu Upload Bukti Bayar akan muncul setelah Ijazah valid.</div>
             </div>
           </div>
@@ -2521,9 +2570,8 @@
         accountStatusBadge.className = 'account-status-badge is-rejected';
         accountStatusBadge.textContent = 'Ijazah Ditolak';
 
-        const catatanHtml = progress.catatan
-          ? `<div class="verifier-note"><strong>Catatan:</strong> ${escapeHtml(progress.catatan)}</div>`
-          : `<div class="verifier-note">Silakan periksa kembali data atau kejelasan file Ijazah / SKL Anda.</div>`;
+        const catatanHtml = renderCatatanIjazahHtml(progress, 'rejected')
+          || `<div class="verifier-note">Silakan periksa kembali data atau kejelasan file Ijazah / SKL Anda.</div>`;
 
         progressStepsList.innerHTML = `
           <div class="step-item done">
@@ -2573,6 +2621,7 @@
             <div class="step-body">
               <div class="step-label">2. Validasi Biodata &amp; Ijazah</div>
               <span class="status-pill pill-valid">IJAZAH VALID</span>
+              ${renderCatatanIjazahHtml(progress, 'valid')}
             </div>
           </div>
           <div class="step-item pending">
@@ -2612,6 +2661,7 @@
             <div class="step-body">
               <div class="step-label">2. Validasi Biodata &amp; Ijazah</div>
               <span class="status-pill pill-valid">IJAZAH VALID</span>
+              ${renderCatatanIjazahHtml(progress, 'valid')}
             </div>
           </div>
           <div class="step-item pending">
@@ -2619,6 +2669,7 @@
             <div class="step-body">
               <div class="step-label">3. Validasi Bukti Bayar</div>
               <span class="status-pill pill-pending">MENUNGGU VERIFIKASI</span>
+              ${renderCatatanBayarHtml(progress, 'pending')}
               <div class="step-desc">Panitia sedang memeriksa bukti bayar Anda. Link Grup WhatsApp akan muncul setelah Bukti Bayar valid.</div>
               <button type="button" class="btn-revise-berkas" onclick="bukaFormUploadBayar()">Ganti File Bukti Bayar</button>
             </div>
@@ -2640,8 +2691,8 @@
         accountStatusBadge.textContent = 'Bukti Bayar Ditolak';
         paymentUploadCard.style.display = 'block';
         rejectedBayarBanner.style.display = 'block';
-        rejectedBayarBanner.innerHTML = progress.catatan
-          ? `<strong>Bukti Bayar Ditolak:</strong> ${escapeHtml(progress.catatan)}<br>Silakan unggah ulang bukti pembayaran yang valid.`
+        rejectedBayarBanner.innerHTML = (progress.catatanBayar && progress.catatanBayar.trim())
+          ? `<strong>Bukti Bayar Ditolak:</strong> ${escapeHtml(progress.catatanBayar)}<br>Silakan unggah ulang bukti pembayaran yang valid.`
           : `<strong>Bukti Bayar Ditolak:</strong> Silakan periksa kembali dan unggah ulang bukti pembayaran yang valid.`;
         renderRingkasanBiodata(progress.biodata, false);
 
@@ -2658,6 +2709,7 @@
             <div class="step-body">
               <div class="step-label">2. Validasi Biodata &amp; Ijazah</div>
               <span class="status-pill pill-valid">IJAZAH VALID</span>
+              ${renderCatatanIjazahHtml(progress, 'valid')}
             </div>
           </div>
           <div class="step-item rejected">
@@ -2665,6 +2717,7 @@
             <div class="step-body">
               <div class="step-label">3. Validasi Bukti Bayar</div>
               <span class="status-pill pill-rejected">BUKTI BAYAR DITOLAK</span>
+              ${renderCatatanBayarHtml(progress, 'rejected')}
               <div class="step-desc">Silakan unggah ulang bukti pembayaran pada formulir di samping.</div>
             </div>
           </div>
@@ -2685,10 +2738,6 @@
         accountStatusBadge.textContent = 'Pendaftaran Valid';
         renderRingkasanBiodata(progress.biodata, false);
 
-        const noteHtml = progress.catatan
-          ? `<div class="step-desc" style="margin-top:4px;color:#14532d;">Catatan: ${escapeHtml(progress.catatan)}</div>`
-          : '';
-
         progressStepsList.innerHTML = `
           <div class="step-item done">
             <div class="step-badge">✓</div>
@@ -2702,6 +2751,7 @@
             <div class="step-body">
               <div class="step-label">2. Validasi Biodata &amp; Ijazah</div>
               <span class="status-pill pill-valid">IJAZAH VALID</span>
+              ${renderCatatanIjazahHtml(progress, 'valid')}
             </div>
           </div>
           <div class="step-item done">
@@ -2709,7 +2759,7 @@
             <div class="step-body">
               <div class="step-label">3. Validasi Bukti Bayar</div>
               <span class="status-pill pill-valid">BUKTI BAYAR VALID</span>
-              ${noteHtml}
+              ${renderCatatanBayarHtml(progress, 'valid')}
             </div>
           </div>
           <div class="step-item done">
