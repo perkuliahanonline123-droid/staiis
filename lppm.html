@@ -1432,8 +1432,8 @@
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbz730B9Zc3j1GnPyacj2uYrsbZI4Bjz6vtn3uhDQavSdcgooCk9p8Fq86u_mruoEfct/exec';
     const CACHE_KEY = 'staiis_lppm_cache_v18';
-    const ADMIN_SESSION_KEY = 'staiis_lppm_admin_auth';
-    const ADMIN_PASSWORD = 'lppm26';
+    const ADMIN_TOKEN_KEY = 'staiis_lppm_admin_token';
+    const ADMIN_TOKEN_EXP = 'staiis_lppm_admin_token_exp';
     const CACHE_TTL_MS = 365 * 24 * 60 * 60 * 1000;
     const MAX_FILE_SIZE_BYTES = 15 * 1024 * 1024;
     const KETUA_LPPM_NUPTK = '3334769670130313';
@@ -1453,7 +1453,9 @@
     let selectedRecordId = null;
 
     function isAdminUnlocked() {
-      return sessionStorage.getItem(ADMIN_SESSION_KEY) === ADMIN_PASSWORD;
+      const token = sessionStorage.getItem(ADMIN_TOKEN_KEY);
+      const exp = Number(sessionStorage.getItem(ADMIN_TOKEN_EXP) || 0);
+      return !!token && exp > Date.now();
     }
 
     function syncAdminVisibility() {
@@ -1479,24 +1481,43 @@
       }
     }
 
-    function unlockAdminPanel() {
+    async function unlockAdminPanel() {
       const input = document.getElementById('adminGatePasswordInput');
       const msg = document.getElementById('adminGateMsg');
       const val = input.value.trim();
 
-      if (val !== ADMIN_PASSWORD) {
-        msg.style.color = '#b91c1c';
-        msg.textContent = 'Sandi LPPM salah!';
-        input.focus();
-        return;
-      }
+      if (!val) return;
 
-      sessionStorage.setItem(ADMIN_SESSION_KEY, ADMIN_PASSWORD);
-      syncAdminVisibility();
+      msg.style.color = '#334155';
+      msg.textContent = 'Memeriksa...';
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'login', role: 'lppm', pin: val })
+        });
+        const data = await res.json();
+
+        if (data.status !== 'success' || !data.token) {
+          throw new Error(data.message || 'Sandi LPPM salah!');
+        }
+
+        sessionStorage.setItem(ADMIN_TOKEN_KEY, data.token);
+        sessionStorage.setItem(ADMIN_TOKEN_EXP, String(data.expiresAt || 0));
+        input.value = '';
+        msg.textContent = '';
+        syncAdminVisibility();
+      } catch (err) {
+        msg.style.color = '#b91c1c';
+        msg.textContent = err.message || 'Gagal memverifikasi sandi. Periksa koneksi.';
+        input.focus();
+      }
     }
 
     function lockAdminPanel() {
-      sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      sessionStorage.removeItem(ADMIN_TOKEN_KEY);
+      sessionStorage.removeItem(ADMIN_TOKEN_EXP);
       syncAdminVisibility();
     }
 
@@ -2181,9 +2202,8 @@
       const tahapanBaru = document.getElementById('updateTahapanSelect').value;
       const keteranganBaru = cleanKeterangan(document.getElementById('updateKeteranganInput').value);
       const adminFile = document.getElementById('updateBerkasFile').files?.[0] || null;
-      const sessionPassword = sessionStorage.getItem(ADMIN_SESSION_KEY) || '';
 
-      if (sessionPassword !== ADMIN_PASSWORD) {
+      if (!isAdminUnlocked()) {
         syncAdminVisibility();
         return;
       }
@@ -2201,7 +2221,7 @@
           tahapan: tahapanBaru,
           statusKeputusan: document.getElementById('updateStatusKeputusan').value,
           keterangan: keteranganBaru,
-          password: sessionPassword,
+          token: sessionStorage.getItem(ADMIN_TOKEN_KEY) || '',
           namaReviewer: document.getElementById('adminNamaReviewer').value.trim(),
           skReviewer: document.getElementById('adminSkReviewer').value.trim(),
           skorReview: document.getElementById('adminSkorReview').value.trim(),
@@ -2235,6 +2255,10 @@
             closeModal();
           }, 900);
         } else {
+          if (result.code === 'UNAUTHENTICATED') {
+            lockAdminPanel();
+            throw new Error('Sesi berakhir. Silakan login ulang sebagai admin LPPM.');
+          }
           throw new Error(result.message);
         }
       } catch (err) {
