@@ -234,6 +234,8 @@
   <script>
     const scriptUrlDash = "https://script.google.com/macros/s/AKfycbxMLp-QW7jpO1XFe-JHPGJIjlzLTUTmtheMWt8wz7bwtWheB-LiaaVvDCNngq1rsuAd/exec";
     const CACHE_KEY_DASH = 'dashboard_jurnal_cache_v1';
+    // Domain yang dicetak ke dalam QR verifikasi (lihat catatan di ktm.html)
+    const PUBLIC_BASE = 'https://staiis.vercel.app';
     
     let globalDataJurnal = [];
     let globalDataMhs = [];
@@ -467,7 +469,7 @@
       let showQr = false;
       
       if (kodeMK && kodeMK !== '-') {
-          const urlValidasi = `https://staiis.web.id/verifikasi.html?kode=${encodeURIComponent(kodeMK)}`;
+          const urlValidasi = `${PUBLIC_BASE}/verifikasi.html?kode=${encodeURIComponent(kodeMK)}`;
           qrImgSrc = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(urlValidasi)}`;
           showQr = true;
       }

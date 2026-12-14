@@ -356,6 +356,8 @@
   <script>
     // URL Backend Google Apps Script 
     const SCRIPT_URL_DB = 'https://script.google.com/macros/s/AKfycbxlS2O6Z0hEzUCYVnIyuZHg-v_bV12pRKF2mG-ujQE1TDEJeSmph5mnCqIX6bAS7rls0Q/exec'; 
+    // Domain yang dicetak ke dalam QR verifikasi (lihat catatan di ktm.html)
+    const PUBLIC_BASE = 'https://staiis.vercel.app';
     let globalDB = null;
     let kurikulumList = [];
     let dataASH = [];
@@ -729,7 +731,7 @@
         // Memastikan kode MK ada sebelum membuat QR
         if (kodeMK && kodeMK !== '-') {
             // Membuat URL dengan parameter kode MK
-            const urlValidasi = `https://staiis.web.id/verifikasi.html?kode=${encodeURIComponent(kodeMK)}`;
+            const urlValidasi = `${PUBLIC_BASE}/verifikasi.html?kode=${encodeURIComponent(kodeMK)}`;
             
             // Menyematkan URL tersebut ke dalam QR Code
             barcodeTtd.src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(urlValidasi)}`;

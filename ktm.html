@@ -551,6 +551,11 @@
   
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbw7pgDjQaj0hpuOXYCc1JJ5KWjd8er1_rfm9yK0_WOSv51Jvdqo54mGz0WSqGT5NCh3MA/exec";
+
+    // Domain yang dicetak ke dalam QR KTM.
+    // Sengaja memakai domain Vercel: gratis dan tidak bergantung pada perpanjangan
+    // staiis.web.id. Bila suatu saat perlu diganti, cukup ubah baris ini.
+    const PUBLIC_BASE = 'https://staiis.vercel.app';
     
     let studentsData = [];
     let cropper;
@@ -682,7 +687,7 @@
       document.getElementById("live-nama-arab").innerText = student.namaArab || "";
       
       // === TAMBAHAN UNTUK MUNCULKAN QR DI PRATINJAU ===
-      const verifikasiUrl = `https://staiis.web.id/verifikasiktm.html?nim=${student.nim}`;
+      const verifikasiUrl = `${PUBLIC_BASE}/verifikasiktm.html?nim=${student.nim}`;
       const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=0&data=${encodeURIComponent(verifikasiUrl)}`;
       
       let liveQr = document.getElementById("live-qr");
@@ -988,7 +993,7 @@
           cetakNamaLatin(ctx, student.nama.toUpperCase(), 360, 610, 45); 
 
           // === GENERATE QR CODE OTOMATIS ===
-          const verifikasiUrl = `https://staiis.web.id/verifikasiktm.html?nim=${student.nim}`;
+          const verifikasiUrl = `${PUBLIC_BASE}/verifikasiktm.html?nim=${student.nim}`;
           const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=0&data=${encodeURIComponent(verifikasiUrl)}`;
 
           const qrImg = new Image();
