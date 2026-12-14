@@ -152,7 +152,7 @@
     </div>
     
     <nav class="flex-1 p-6 space-y-4 relative z-10 mt-2 overflow-y-auto">
-      <a href="jurnal.html" class="w-full text-left px-5 py-4 rounded-2xl font-bold tab-inactive transition-all duration-300 flex items-center gap-4 group">
+      <a href="jurnalpembelajaran.html" class="w-full text-left px-5 py-4 rounded-2xl font-bold tab-inactive transition-all duration-300 flex items-center gap-4 group">
         <div class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-white/20 transition-all"><i class="fas fa-layer-group text-sm"></i></div>
         Riwayat Jurnal
       </a>
@@ -164,7 +164,7 @@
         <div class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-white/20 transition-all"><i class="fas fa-user-times text-sm"></i></div>
         Evaluasi Akademik
       </a>
-      <a href="nilaimaba.html" class="w-full text-left px-5 py-4 rounded-2xl font-bold tab-active transition-all duration-300 flex items-center gap-4">
+      <a href="nilaikelas.html" class="w-full text-left px-5 py-4 rounded-2xl font-bold tab-active transition-all duration-300 flex items-center gap-4">
         <div class="w-8 h-8 rounded-lg bg-white/20 flex items-center justify-center backdrop-blur-sm"><i class="fas fa-file-invoice text-white text-sm"></i></div>
         Daftar Nilai Kelas
       </a>
@@ -335,7 +335,7 @@
 
   <!-- NAVIGASI BOTTOM (HP) -->
   <div class="md:hidden fixed bottom-0 left-0 w-full bg-white/95 backdrop-blur-lg border-t border-slate-200/60 flex justify-around items-center pt-3 pb-4 px-2 z-50 shadow-up rounded-t-3xl">
-    <a href="jurnal.html" class="flex flex-col items-center gap-1 w-1/4 text-slate-400 hover:text-emerald-500 transition-all duration-300">
+    <a href="jurnalpembelajaran.html" class="flex flex-col items-center gap-1 w-1/4 text-slate-400 hover:text-emerald-500 transition-all duration-300">
       <div class="w-10 h-10 rounded-full flex items-center justify-center"><i class="fas fa-layer-group text-lg"></i></div>
       <span class="text-[9px] font-black tracking-widest uppercase">Jurnal</span>
     </a>
@@ -343,7 +343,7 @@
       <div class="w-10 h-10 rounded-full flex items-center justify-center"><i class="fas fa-user-shield text-lg"></i></div>
       <span class="text-[9px] font-black tracking-widest uppercase">Presensi</span>
     </a>
-    <a href="nilaimaba.html" class="flex flex-col items-center gap-1 w-1/4 text-emerald-600 transform scale-110 transition-all duration-300">
+    <a href="nilaikelas.html" class="flex flex-col items-center gap-1 w-1/4 text-emerald-600 transform scale-110 transition-all duration-300">
       <div class="bg-emerald-50 w-10 h-10 rounded-full flex items-center justify-center text-emerald-600 shadow-sm"><i class="fas fa-file-invoice text-lg"></i></div>
       <span class="text-[9px] font-black tracking-widest uppercase">Nilai</span>
     </a>
@@ -729,7 +729,7 @@
         // Memastikan kode MK ada sebelum membuat QR
         if (kodeMK && kodeMK !== '-') {
             // Membuat URL dengan parameter kode MK
-            const urlValidasi = `https://administrasiakademik.vercel.app/verifikasi.html?kode=${encodeURIComponent(kodeMK)}`;
+            const urlValidasi = `https://staiis.web.id/verifikasi.html?kode=${encodeURIComponent(kodeMK)}`;
             
             // Menyematkan URL tersebut ke dalam QR Code
             barcodeTtd.src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(urlValidasi)}`;

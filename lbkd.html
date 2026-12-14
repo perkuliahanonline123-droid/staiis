@@ -444,7 +444,7 @@
 
         function formatLink(url, label = "Buka Tautan") {
             if (!url || url.trim() === "" || url === "-") return "-";
-            return `<a href="${url}" target="_blank" class="link-text">${label}</a>`;
+            return `<a href="${url}" target="_blank" class="link-text" rel="noopener noreferrer">${label}</a>`;
         }
 
         function generateTableContent(dataRinci) {

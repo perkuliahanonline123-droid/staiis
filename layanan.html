@@ -1480,9 +1480,9 @@
                 let linkClass = "inline-flex items-center gap-1.5 text-[11px] font-bold text-blue-600 hover:text-blue-800 bg-blue-50/80 hover:bg-blue-100 px-2.5 py-1.5 rounded-md whitespace-nowrap transform transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md hover:shadow-blue-500/20 active:translate-y-0 active:shadow-sm";
 
                 let arrBerkas = [];
-                if (item.linkKTM) arrBerkas.push(`<a href="${item.linkKTM}" target="_blank" class="${linkClass}">${iconFile} KTM</a>`);
-                if (item.linkBebas) arrBerkas.push(`<a href="${item.linkBebas}" target="_blank" class="${linkClass}">${iconFile} Bebas</a>`);
-                if (item.linkIjazah) arrBerkas.push(`<a href="${item.linkIjazah}" target="_blank" class="${linkClass}">${iconFile} Ijazah</a>`);
+                if (item.linkKTM) arrBerkas.push(`<a href="${item.linkKTM}" target="_blank" class="${linkClass}" rel="noopener noreferrer">${iconFile} KTM</a>`);
+                if (item.linkBebas) arrBerkas.push(`<a href="${item.linkBebas}" target="_blank" class="${linkClass}" rel="noopener noreferrer">${iconFile} Bebas</a>`);
+                if (item.linkIjazah) arrBerkas.push(`<a href="${item.linkIjazah}" target="_blank" class="${linkClass}" rel="noopener noreferrer">${iconFile} Ijazah</a>`);
 
                 let htmlBerkas = arrBerkas.length > 0 ? `<div class="flex flex-col gap-1.5 items-center justify-center">${arrBerkas.join("")}</div>` : `<span class="text-gray-400 font-medium">-</span>`;
 
@@ -1506,7 +1506,7 @@
                 } else if (item.status.includes("Disetujui")) {
                     aksiHTML = `
                         <div class="flex justify-center gap-2">
-                            <a href="${item.linkPDF}" target="_blank" class="flex items-center gap-1 bg-sky-600 hover:bg-sky-700 text-white px-3 py-2 rounded-lg shadow-sm font-semibold text-xs transform transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-sky-600/30 active:translate-y-0 active:shadow-sm" title="Preview PDF">
+                            <a href="${item.linkPDF}" target="_blank" class="flex items-center gap-1 bg-sky-600 hover:bg-sky-700 text-white px-3 py-2 rounded-lg shadow-sm font-semibold text-xs transform transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-sky-600/30 active:translate-y-0 active:shadow-sm" title="Preview PDF" rel="noopener noreferrer">
                                 ${iconEye} Lihat
                             </a>
                             <button type="button" onclick="bukaConfirmModal('kirim', ${item.rowNumber}, 'Kirim Dokumen?', 'Dokumen PDF ini akan dikirim ke email mahasiswa.', 'Kirim Sekarang', '#059669')" class="flex items-center gap-1 bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-2 rounded-lg shadow-sm font-semibold text-xs transform transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-emerald-600/30 active:translate-y-0 active:shadow-sm" title="Kirim ke Mahasiswa">
@@ -1516,7 +1516,7 @@
                 } else if (item.status.includes("Selesai")) {
                     aksiHTML = `
                         <div class="flex justify-center">
-                            <a href="${item.linkPDF}" target="_blank" class="flex items-center gap-1.5 bg-gray-800 hover:bg-gray-900 text-white px-3.5 py-2 rounded-lg text-xs font-bold shadow-sm transform transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-gray-900/30 active:translate-y-0 active:shadow-sm" title="Buka Dokumen PDF">
+                            <a href="${item.linkPDF}" target="_blank" class="flex items-center gap-1.5 bg-gray-800 hover:bg-gray-900 text-white px-3.5 py-2 rounded-lg text-xs font-bold shadow-sm transform transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-gray-900/30 active:translate-y-0 active:shadow-sm" title="Buka Dokumen PDF" rel="noopener noreferrer">
                                 ${iconDoc} Buka PDF
                             </a>
                         </div>`;

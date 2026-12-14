@@ -431,7 +431,7 @@
                                     
                                     <!-- Kolom Kanan: Tombol Buka Artikel -->
                                     <div class="shrink-0">
-                                        <a href="${item.linkArtikel || '#'}" target="_blank" onclick="event.stopPropagation()" class="inline-flex items-center justify-center gap-2 bg-[#2563eb] hover:bg-blue-700 text-white text-xs font-bold px-4 py-2.5 rounded-lg transition-colors shadow-sm tracking-wider uppercase w-full sm:w-auto">
+                                        <a href="${item.linkArtikel || '#'}" target="_blank" onclick="event.stopPropagation()" class="inline-flex items-center justify-center gap-2 bg-[#2563eb] hover:bg-blue-700 text-white text-xs font-bold px-4 py-2.5 rounded-lg transition-colors shadow-sm tracking-wider uppercase w-full sm:w-auto" rel="noopener noreferrer">
                                             BUKA ARTIKEL <i class="fas fa-external-link-alt text-[11px]"></i>
                                         </a>
                                     </div>
@@ -472,7 +472,7 @@
                         <tr><td style="padding: 8px 10px; border: 1px solid #cbd5e1; font-weight: bold; background-color: #f8fafc;">Volume & Nomor</td><td style="padding: 8px 10px; border: 1px solid #cbd5e1;">Vol. ${data.volume || '-'}, No. ${data.nomor || '-'}</td></tr>
                         <tr><td style="padding: 8px 10px; border: 1px solid #cbd5e1; font-weight: bold; background-color: #f8fafc;">Indeksasi Jurnal</td><td style="padding: 8px 10px; border: 1px solid #cbd5e1;">${data.indeksasi || '-'}</td></tr>
                         <tr><td style="padding: 8px 10px; border: 1px solid #cbd5e1; font-weight: bold; background-color: #f8fafc;">Tanggal Terbit</td><td style="padding: 8px 10px; border: 1px solid #cbd5e1;">${data.tanggalTerbit ? new Date(data.tanggalTerbit).toLocaleDateString('id-ID', {day: 'numeric', month: 'long', year: 'numeric'}) : '-'}</td></tr>
-                        <tr><td style="padding: 8px 10px; border: 1px solid #cbd5e1; font-weight: bold; background-color: #f8fafc;">Tautan Publikasi</td><td style="padding: 8px 10px; border: 1px solid #cbd5e1;"><a href="${data.linkArtikel}" target="_blank" style="color: #0284c7; text-decoration: underline;">Buka Jurnal</a></td></tr>
+                        <tr><td style="padding: 8px 10px; border: 1px solid #cbd5e1; font-weight: bold; background-color: #f8fafc;">Tautan Publikasi</td><td style="padding: 8px 10px; border: 1px solid #cbd5e1;"><a href="${data.linkArtikel}" target="_blank" style="color: #0284c7; text-decoration: underline;" rel="noopener noreferrer">Buka Jurnal</a></td></tr>
                     </tbody>
                 </table>
             `;

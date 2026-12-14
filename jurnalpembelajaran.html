@@ -467,7 +467,7 @@
       let showQr = false;
       
       if (kodeMK && kodeMK !== '-') {
-          const urlValidasi = `https://administrasiakademik.vercel.app/verifikasi.html?kode=${encodeURIComponent(kodeMK)}`;
+          const urlValidasi = `https://staiis.web.id/verifikasi.html?kode=${encodeURIComponent(kodeMK)}`;
           qrImgSrc = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(urlValidasi)}`;
           showQr = true;
       }

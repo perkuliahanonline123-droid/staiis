@@ -101,7 +101,7 @@
     </div>
     
     <nav class="flex-1 p-6 space-y-4 relative z-10 mt-2 overflow-y-auto">
-      <a href="jurnal.html" class="w-full text-left px-5 py-4 rounded-2xl font-bold tab-inactive transition-all duration-300 flex items-center gap-4 group">
+      <a href="jurnalpembelajaran.html" class="w-full text-left px-5 py-4 rounded-2xl font-bold tab-inactive transition-all duration-300 flex items-center gap-4 group">
         <div class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-white/20 transition-all"><i class="fas fa-layer-group text-sm"></i></div>
         Riwayat Jurnal
       </a>
@@ -478,7 +478,7 @@
             const qrElement = document.getElementById('previewQRCode');
             if (qrElement) { 
                 let kodeValidasi = firstMhsData.kode || "UNKNOWN";
-                let urlVerifikasi = `https://administrasiakademik.vercel.app/verifikasi.html?kode=${encodeURIComponent(kodeValidasi)}`;
+                let urlVerifikasi = `https://staiis.web.id/verifikasi.html?kode=${encodeURIComponent(kodeValidasi)}`;
                 qrElement.src = `https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=${encodeURIComponent(urlVerifikasi)}`;
             }
         }

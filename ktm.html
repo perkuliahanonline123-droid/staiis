@@ -505,7 +505,7 @@
               </div>
               
               <!-- Tombol Hijau -->
-              <a href="https://www.photoroom.com/tools/change-background-color" target="_blank" class="btn-small-outline">
+              <a href="https://www.photoroom.com/tools/change-background-color" target="_blank" class="btn-small-outline" rel="noopener noreferrer">
                   <i class="fa-solid fa-wand-magic-sparkles"></i> aplikasi ganti background foto
               </a>
 
@@ -682,7 +682,7 @@
       document.getElementById("live-nama-arab").innerText = student.namaArab || "";
       
       // === TAMBAHAN UNTUK MUNCULKAN QR DI PRATINJAU ===
-      const verifikasiUrl = `https://administrasiakademik.vercel.app/verifikasiktm.html?nim=${student.nim}`;
+      const verifikasiUrl = `https://staiis.web.id/verifikasiktm.html?nim=${student.nim}`;
       const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=0&data=${encodeURIComponent(verifikasiUrl)}`;
       
       let liveQr = document.getElementById("live-qr");
@@ -988,7 +988,7 @@
           cetakNamaLatin(ctx, student.nama.toUpperCase(), 360, 610, 45); 
 
           // === GENERATE QR CODE OTOMATIS ===
-          const verifikasiUrl = `https://administrasiakademik.vercel.app/verifikasiktm.html?nim=${student.nim}`;
+          const verifikasiUrl = `https://staiis.web.id/verifikasiktm.html?nim=${student.nim}`;
           const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=0&data=${encodeURIComponent(verifikasiUrl)}`;
 
           const qrImg = new Image();
