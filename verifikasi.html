@@ -124,22 +124,6 @@
                         <input type="file" id="qrFileInput" accept="image/*" class="hidden" onchange="handleFileScan(event)">
                     </label>
                 </div>
-
-                <!-- Pembatas -->
-                <div class="relative flex py-1 items-center">
-                    <div class="flex-grow border-t border-slate-200"></div>
-                    <span class="flex-shrink mx-3 text-[11px] font-bold uppercase tracking-wider text-slate-400">atau input kode manual</span>
-                    <div class="flex-grow border-t border-slate-200"></div>
-                </div>
-
-                <!-- Form Input Kode Manual -->
-                <form onsubmit="handleManualSubmit(event)" class="flex gap-2">
-                    <input type="text" id="manualKodeInput" placeholder="Masukkan Kode MK / Kode Dokumen..." class="flex-grow text-sm border border-slate-200 rounded-xl px-4 py-2.5 bg-white font-medium focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent" required>
-                    <button type="submit" class="bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm px-5 py-2.5 rounded-xl transition-colors flex items-center gap-2 shrink-0">
-                        <i class="fas fa-search"></i>
-                        <span>Cek</span>
-                    </button>
-                </form>
             </div>
 
             <!-- Footer Scanner -->
@@ -420,22 +404,9 @@
             }
         }
 
-        async function handleManualSubmit(event) {
-            event.preventDefault();
-            const input = document.getElementById('manualKodeInput');
-            const kode = input.value.trim();
-            if (!kode) return;
-
-            await stopScanner();
-            const newUrl = `${window.location.pathname}?kode=${encodeURIComponent(kode)}`;
-            window.history.replaceState({}, '', newUrl);
-            verifyKode(kode);
-        }
-
         async function resetToScanner() {
             await stopScanner();
             hideScannerAlert();
-            document.getElementById('manualKodeInput').value = '';
             document.getElementById('cardContainer').classList.add('hidden');
             document.getElementById('scannerContainer').classList.remove('hidden');
             window.history.replaceState({}, '', window.location.pathname);
