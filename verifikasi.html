@@ -8,6 +8,7 @@
     <script src="https://cdn.tailwindcss.com/3.4.17"></script>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
     
     <script>
         tailwind.config = {
@@ -15,7 +16,7 @@
                 extend: {
                     fontFamily: { sans: ['Outfit', 'sans-serif'] },
                     colors: { 
-                        brand: { 900: '#064e3b', 800: '#065f46', 600: '#059669', 500: '#10b981', 100: '#d1fae5', 50: '#ecfdf5' } 
+                        brand: { 900: '#064e3b', 800: '#065f46', 700: '#047857', 600: '#059669', 500: '#10b981', 100: '#d1fae5', 50: '#ecfdf5' } 
                     }
                 }
             }
@@ -38,16 +39,29 @@
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
+        /* Merapikan tampilan video dari html5-qrcode */
+        #reader {
+            border: none !important;
+        }
+        #reader video {
+            width: 100% !important;
+            border-radius: 1rem;
+            object-fit: cover;
+        }
+        #reader__dashboard_section_csr span,
+        #reader__dashboard_section_swaplink {
+            display: none !important;
+        }
     </style>
 </head>
-<body class="font-sans text-slate-800 min-h-screen flex flex-col items-center justify-center p-4 relative">
+<body class="font-sans text-slate-800 min-h-screen flex flex-col items-center justify-center p-4 relative overflow-x-hidden">
 
     <!-- Wrapper Utama -->
-    <div class="w-full max-w-2xl animate-fade-in relative z-10">
+    <div class="w-full max-w-2xl animate-fade-in relative z-10 my-4">
         
         <!-- Header Logo -->
-        <div class="flex items-center justify-center gap-3 mb-8">
-            <img src="https://i.ibb.co.com/fGv3qQ11/logo-staiis.webp" alt="Logo STAIIS" class="w-12 h-12 object-contain drop-shadow-md">
+        <div onclick="resetToScanner()" class="flex items-center justify-center gap-3 mb-8 cursor-pointer group" title="Kembali ke Halaman Scan Dokumen">
+            <img src="https://i.ibb.co.com/fGv3qQ11/logo-staiis.webp" alt="Logo STAIIS" class="w-12 h-12 object-contain drop-shadow-md transition-transform duration-300 group-hover:scale-105">
             <div class="text-left">
                 <h1 class="font-black text-xl tracking-tight text-brand-900 leading-none">PORTAL VERIFIKASI</h1>
                 <p class="text-[10px] text-brand-600 font-bold tracking-[0.15em] uppercase mt-0.5">STAI IMAM SYAFI'I CIANJUR</p>
@@ -57,14 +71,87 @@
         <!-- Badge Title -->
         <div class="text-center mb-6">
             <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-50 border border-brand-100 text-brand-600 font-bold text-xs shadow-sm mb-3">
-                <i class="fas fa-shield-check"></i> Sistem Validasi Akademik
+                <i class="fas fa-shield-halved"></i> Sistem Validasi Akademik
             </div>
             <h2 class="text-2xl md:text-3xl font-black text-slate-800 tracking-tight">Verifikasi Dokumen</h2>
             <p class="text-sm text-slate-500 mt-2">Pangkalan Data Kurikulum & Presensi STAIIS</p>
         </div>
 
-        <!-- Card Hasil Verifikasi -->
-        <div class="glass-card rounded-[2rem] shadow-[0_10px_40px_-10px_rgba(0,0,0,0.08)] border border-slate-200/60 overflow-hidden" id="cardContainer">
+        <!-- 1. Card Scanner QR / Barcode Dokumen (Muncul jika tidak ada parameter ?kode=) -->
+        <div id="scannerContainer" class="hidden glass-card rounded-[2rem] shadow-[0_10px_40px_-10px_rgba(0,0,0,0.08)] border border-slate-200/60 overflow-hidden">
+            <div class="p-6 md:p-8 space-y-5">
+                <div class="text-center space-y-1">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-50 border border-brand-100 text-brand-600 flex items-center justify-center mx-auto mb-2">
+                        <i class="fas fa-qrcode text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-800">Scan QR / Barcode Dokumen</h3>
+                    <p class="text-xs md:text-sm text-slate-500">Arahkan kamera ke kode QR pada dokumen akademik atau unggah gambar QR untuk memverifikasi keabsahan.</p>
+                </div>
+
+                <!-- Area Kamera -->
+                <div class="relative bg-slate-900 rounded-2xl overflow-hidden min-h-[250px] flex flex-col items-center justify-center">
+                    <div id="reader" class="w-full"></div>
+
+                    <!-- Placeholder sebelum kamera aktif -->
+                    <div id="cameraPlaceholder" class="p-6 text-center text-slate-300 space-y-2.5">
+                        <i class="fas fa-camera text-3xl text-slate-400"></i>
+                        <p class="text-xs md:text-sm text-slate-300">Kamera belum aktif. Tekan tombol di bawah untuk mulai memindai.</p>
+                    </div>
+                </div>
+
+                <!-- Pilihan Kamera (muncul otomatis jika perangkat punya >1 kamera) -->
+                <div id="cameraSelectWrapper" class="hidden">
+                    <label for="cameraSelect" class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">Pilih Kamera</label>
+                    <select id="cameraSelect" onchange="switchCamera()" class="w-full text-sm border border-slate-200 rounded-xl px-3.5 py-2.5 bg-white text-slate-700 font-medium focus:outline-none focus:ring-2 focus:ring-brand-500"></select>
+                </div>
+
+                <!-- Pesan Peringatan Scanner -->
+                <div id="scannerAlert" class="hidden bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium rounded-xl p-3.5 flex items-start gap-2.5">
+                    <i class="fas fa-exclamation-circle mt-0.5 shrink-0"></i>
+                    <span id="scannerAlertText"></span>
+                </div>
+
+                <!-- Tombol Kontrol Kamera & Upload Gambar -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <button id="btnToggleCamera" type="button" onclick="toggleCamera()" class="w-full bg-gradient-to-r from-emerald-500 to-brand-600 hover:opacity-95 text-white font-bold text-sm py-3 px-4 rounded-xl shadow-sm flex items-center justify-center gap-2 transition-all">
+                        <i id="btnCameraIcon" class="fas fa-camera"></i>
+                        <span id="btnCameraLabel">Mulai Kamera</span>
+                    </button>
+
+                    <label for="qrFileInput" class="w-full bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 font-bold text-sm py-3 px-4 rounded-xl flex items-center justify-center gap-2 cursor-pointer transition-all">
+                        <i class="fas fa-image"></i>
+                        <span>Upload Foto QR</span>
+                        <input type="file" id="qrFileInput" accept="image/*" class="hidden" onchange="handleFileScan(event)">
+                    </label>
+                </div>
+
+                <!-- Pembatas -->
+                <div class="relative flex py-1 items-center">
+                    <div class="flex-grow border-t border-slate-200"></div>
+                    <span class="flex-shrink mx-3 text-[11px] font-bold uppercase tracking-wider text-slate-400">atau input kode manual</span>
+                    <div class="flex-grow border-t border-slate-200"></div>
+                </div>
+
+                <!-- Form Input Kode Manual -->
+                <form onsubmit="handleManualSubmit(event)" class="flex gap-2">
+                    <input type="text" id="manualKodeInput" placeholder="Masukkan Kode MK / Kode Dokumen..." class="flex-grow text-sm border border-slate-200 rounded-xl px-4 py-2.5 bg-white font-medium focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent" required>
+                    <button type="submit" class="bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm px-5 py-2.5 rounded-xl transition-colors flex items-center gap-2 shrink-0">
+                        <i class="fas fa-search"></i>
+                        <span>Cek</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Footer Scanner -->
+            <div class="bg-slate-50/50 px-6 py-4 border-t border-slate-100 text-center">
+                <a href="pintasanmhs.html" class="text-xs font-bold text-brand-600 hover:text-brand-800 transition-colors">
+                    <i class="fas fa-arrow-left mr-1"></i> Kembali ke Beranda Portal
+                </a>
+            </div>
+        </div>
+
+        <!-- 2. Card Hasil Verifikasi -->
+        <div class="hidden glass-card rounded-[2rem] shadow-[0_10px_40px_-10px_rgba(0,0,0,0.08)] border border-slate-200/60 overflow-hidden" id="cardContainer">
             
             <!-- Banner Status Valid (Akan berubah merah jika gagal) -->
             <div id="bannerStatus" class="bg-gradient-to-r from-emerald-500 to-brand-600 p-6 md:p-8 text-center text-white relative overflow-hidden transition-colors duration-500">
@@ -130,10 +217,13 @@
             </div>
             
             <!-- Footer Card -->
-            <div class="bg-slate-50/50 px-6 py-4 border-t border-slate-100 text-center">
-                <a href="pintasanmhs.html" class="text-xs font-bold text-brand-600 hover:text-brand-800 transition-colors">
+            <div class="bg-slate-50/50 px-6 py-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <a href="pintasanmhs.html" class="text-xs font-bold text-slate-500 hover:text-brand-700 transition-colors">
                     <i class="fas fa-arrow-left mr-1"></i> Kembali ke Beranda Portal
                 </a>
+                <button type="button" onclick="resetToScanner()" class="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-brand-600 hover:bg-brand-700 px-4 py-2 rounded-xl shadow-sm transition-colors">
+                    <i class="fas fa-qrcode"></i> Scan Dokumen Lain
+                </button>
             </div>
 
         </div>
@@ -150,112 +240,334 @@
         // URL Google Apps Script yang Anda miliki
         const scriptUrl = "https://script.google.com/macros/s/AKfycbxMLp-QW7jpO1XFe-JHPGJIjlzLTUTmtheMWt8wz7bwtWheB-LiaaVvDCNngq1rsuAd/exec";
 
-        document.addEventListener("DOMContentLoaded", () => {
-            const urlParams = new URLSearchParams(window.location.search);
-            const kodeMk = urlParams.get('kode');
+        let cachedResult = null;
+        let html5QrCode = null;
+        let isScanning = false;
+        let availableCameras = [];
 
-            if (kodeMk) {
-                fetch(scriptUrl)
-                    .then(response => response.json())
-                    .then(result => {
-                        let mkDataRaw = null;
-                        let mkData = {}; // Objek untuk menampung data yang sudah di-normalisasi
+        // Bunyi bip singkat saat QR berhasil terbaca
+        function playBeep() {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(880, ctx.currentTime);
+                gain.gain.setValueAtTime(0.1, ctx.currentTime);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.12);
+            } catch (e) {}
+        }
 
-                        // 1. CARI ARRAY DATA
-                        for (let key in result) {
-                            if (Array.isArray(result[key])) {
-                                let found = result[key].find(item => {
-                                    // Mencari di berbagai kemungkinan nama kolom kode MK
-                                    let k = item['Kode MK'] || item.kode_mk || item.kodemk || item.kode || item.KODE || item.Kode || "";
-                                    return String(k).trim().toLowerCase() === String(kodeMk).trim().toLowerCase();
-                                });
-                                
-                                if (found) {
-                                    mkDataRaw = found;
-                                    break;
-                                }
-                            }
-                        }
-
-                        if (mkDataRaw) {
-                            // 2. NORMALISASI NAMA KOLOM (Hapus spasi, ubah jadi huruf kecil semua)
-                            for (let prop in mkDataRaw) {
-                                let cleanProp = prop.toLowerCase().replace(/[^a-z0-9]/g, '');
-                                mkData[cleanProp] = mkDataRaw[prop];
-                            }
-
-                            // 3. TAMPILKAN DATA
-                            document.getElementById('iconStatus').className = "fas fa-check text-3xl text-white";
-                            document.getElementById('titleStatus').innerText = "DOKUMEN VALID";
-                            document.getElementById('descStatus').innerText = "Dokumen ini sah dan tercatat secara resmi di dalam sistem.";
-
-                            // Masukkan data mata kuliah
-                            document.getElementById('valMatkul').innerText = mkData.matakuliah || mkData.matkul || mkData.matakuliahmk || "-";
-                            document.getElementById('valKode').innerText = mkData.kodemk || mkData.kode || kodeMk;
-                            
-                            // Ekstrak SKS jika ada
-                            let sks = mkData.sks;
-                            document.getElementById('valSks').innerText = sks ? `${sks} SKS` : "";
-                            
-                            // Deteksi kolom Dosen 
-                            let namaDosen = mkData.namadosenpengampu || mkData.dosenpengampu || mkData.namadosen || mkData.dosen || "-";
-                            document.getElementById('valDosen').innerText = (typeof namaDosen === 'string' && namaDosen.trim() === "") ? "-" : namaDosen;
-                            
-                            // Prodi dan Kelas
-                            let prodi = mkData.programstudi || mkData.prodi || "-";
-                            let kelas = mkData.kelas || "-";
-                            document.getElementById('valProdiKelas').innerText = `${prodi} • Kelas ${kelas}`;
-                            
-                            // Tahun dan Semester
-                            let tahun = mkData.ta || mkData.tahunakademik || mkData.tahun || "-";
-                            let semester = mkData.semester || "-";
-                            document.getElementById('valTahun').innerText = `${tahun} (Semester ${semester})`;
-                            
-                            // ==========================================
-                            // PERBAIKAN: Nomor dan Tanggal Dokumen (SOP)
-                            // ==========================================
-                            
-                            // Mengekstrak Nomor SOP dengan prioritas pada header "Nomor SOP" (nomorsop)
-                            let noSopValue = mkData.nomorsop || mkData.nosop || mkData.nodokumen || mkData.nomorsurat || mkData.nomordokumen;
-                            
-                            let elNoDokumen = document.getElementById('valNoDokumen');
-
-                            // Validasi jika data kosong atau hanya berisi spasi
-                            if (!noSopValue || (typeof noSopValue === 'string' && noSopValue.trim() === "")) {
-                                // Jika kosong, tampilkan sebagai badge peringatan merah
-                                elNoDokumen.innerHTML = `<span class="bg-rose-100 text-rose-700 px-2.5 py-0.5 rounded text-xs font-bold border border-rose-200 inline-flex items-center gap-1.5"><i class="fas fa-exclamation-circle"></i> Tidak/Belum Diregistrasi</span>`;
-                                // Hapus font-mono agar badge tampil proporsional
-                                elNoDokumen.className = "mt-1";
-                            } else {
-                                // Jika ada nomornya, tampilkan normal
-                                elNoDokumen.innerText = noSopValue;
-                                elNoDokumen.className = "text-sm md:text-base font-bold text-slate-800 font-mono tracking-tight";
-                            }
-                            
-                            // Tanggal Pengesahan / Dokumen
-                            let tglDokumen = mkData.tgglpembuatan || mkData.tanggalpembuatan || mkData.tanggaldokumen || mkData.tglpembuatan || mkData.tanggalttd;
-                            if (!tglDokumen || (typeof tglDokumen === 'string' && tglDokumen.trim() === "")) {
-                                tglDokumen = "-";
-                            }
-                            document.getElementById('valTglDokumen').innerText = tglDokumen;
-                            
-                        } else {
-                            // JIKA TIDAK DITEMUKAN (KODE SALAH/PALSU)
-                            setTampilanGagal("DOKUMEN TIDAK VALID", `Mata kuliah dengan kode ${kodeMk} tidak ditemukan di sistem.`);
-                        }
-                    })
-                    .catch(error => {
-                        console.error("Error fetching data:", error);
-                        setTampilanGagal("GAGAL TERHUBUNG", "Tidak dapat menyinkronkan dengan server. Silakan coba beberapa saat lagi.");
-                    });
-            } else {
-                // JIKA URL TIDAK ADA PARAMETER KODE
-                setTampilanGagal("AKSES DITOLAK", "URL tidak memiliki kode verifikasi dokumen yang sah.");
+        // Ekstrak parameter kode dari URL QR Code maupun teks kode langsung
+        function extractKode(rawText) {
+            const text = String(rawText || '').trim();
+            try {
+                const parsedUrl = new URL(text);
+                const kodeFromUrl = parsedUrl.searchParams.get('kode') || parsedUrl.searchParams.get('kode_mk') || parsedUrl.searchParams.get('code');
+                if (kodeFromUrl) return kodeFromUrl.trim();
+            } catch (e) {
+                const match = text.match(/[?&](?:kode|kode_mk|code)=([^&]+)/i);
+                if (match && match[1]) return decodeURIComponent(match[1]).trim();
             }
-        });
+            return text;
+        }
+
+        function showScannerAlert(message) {
+            const alertBox = document.getElementById('scannerAlert');
+            document.getElementById('scannerAlertText').innerText = message;
+            alertBox.classList.remove('hidden');
+        }
+
+        function hideScannerAlert() {
+            document.getElementById('scannerAlert').classList.add('hidden');
+        }
+
+        function updateCameraButtonState(active) {
+            const btn = document.getElementById('btnToggleCamera');
+            const icon = document.getElementById('btnCameraIcon');
+            const label = document.getElementById('btnCameraLabel');
+            const placeholder = document.getElementById('cameraPlaceholder');
+
+            if (active) {
+                btn.classList.remove('bg-gradient-to-r', 'from-emerald-500', 'to-brand-600');
+                btn.classList.add('bg-rose-600', 'hover:bg-rose-700');
+                icon.className = 'fas fa-stop';
+                label.innerText = 'Hentikan Kamera';
+                placeholder.classList.add('hidden');
+            } else {
+                btn.classList.add('bg-gradient-to-r', 'from-emerald-500', 'to-brand-600');
+                btn.classList.remove('bg-rose-600', 'hover:bg-rose-700');
+                icon.className = 'fas fa-camera';
+                label.innerText = 'Mulai Kamera';
+                placeholder.classList.remove('hidden');
+            }
+        }
+
+        async function startScanner(cameraIdOrConfig = { facingMode: "environment" }) {
+            hideScannerAlert();
+            if (!html5QrCode) {
+                html5QrCode = new Html5Qrcode("reader");
+            }
+
+            try {
+                if (isScanning) {
+                    await stopScanner();
+                }
+
+                await html5QrCode.start(
+                    cameraIdOrConfig,
+                    {
+                        fps: 10,
+                        qrbox: { width: 230, height: 230 }
+                    },
+                    onScanSuccess,
+                    () => {}
+                );
+
+                isScanning = true;
+                updateCameraButtonState(true);
+
+                // Muat daftar kamera jika belum dimuat
+                if (availableCameras.length === 0) {
+                    const devices = await Html5Qrcode.getCameras();
+                    if (devices && devices.length > 1) {
+                        availableCameras = devices;
+                        const select = document.getElementById('cameraSelect');
+                        select.innerHTML = devices.map((cam, idx) =>
+                            `<option value="${cam.id}">${cam.label || 'Kamera ' + (idx + 1)}</option>`
+                        ).join('');
+                        const backCam = devices.find(d => /back|rear|belakang|environment/i.test(d.label));
+                        if (backCam) select.value = backCam.id;
+                        document.getElementById('cameraSelectWrapper').classList.remove('hidden');
+                    }
+                }
+            } catch (err) {
+                console.error(err);
+                isScanning = false;
+                updateCameraButtonState(false);
+                showScannerAlert("Tidak dapat mengakses kamera. Pastikan izin kamera diizinkan pada browser atau gunakan fitur Upload Foto QR.");
+            }
+        }
+
+        async function stopScanner() {
+            if (html5QrCode && isScanning) {
+                try {
+                    await html5QrCode.stop();
+                    html5QrCode.clear();
+                } catch (e) {
+                    console.warn("Gagal menghentikan kamera:", e);
+                }
+            }
+            isScanning = false;
+            updateCameraButtonState(false);
+        }
+
+        async function toggleCamera() {
+            if (isScanning) {
+                await stopScanner();
+            } else {
+                const selectedCamId = document.getElementById('cameraSelect').value;
+                await startScanner(selectedCamId || { facingMode: "environment" });
+            }
+        }
+
+        async function switchCamera() {
+            const selectedCamId = document.getElementById('cameraSelect').value;
+            if (selectedCamId && isScanning) {
+                await startScanner(selectedCamId);
+            }
+        }
+
+        async function onScanSuccess(decodedText) {
+            playBeep();
+            await stopScanner();
+
+            const kode = extractKode(decodedText);
+            if (!kode) {
+                showScannerAlert("QR Code terbaca, tetapi kode verifikasi tidak ditemukan.");
+                return;
+            }
+
+            const newUrl = `${window.location.pathname}?kode=${encodeURIComponent(kode)}`;
+            window.history.replaceState({}, '', newUrl);
+
+            verifyKode(kode);
+        }
+
+        async function handleFileScan(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            hideScannerAlert();
+            await stopScanner();
+
+            if (!html5QrCode) {
+                html5QrCode = new Html5Qrcode("reader");
+            }
+
+            try {
+                const decodedText = await html5QrCode.scanFile(file, true);
+                html5QrCode.clear();
+                await onScanSuccess(decodedText);
+            } catch (err) {
+                console.error(err);
+                showScannerAlert("QR Code atau Barcode tidak terbaca pada gambar tersebut. Pastikan gambar jelas dan tidak buram.");
+            } finally {
+                event.target.value = '';
+            }
+        }
+
+        async function handleManualSubmit(event) {
+            event.preventDefault();
+            const input = document.getElementById('manualKodeInput');
+            const kode = input.value.trim();
+            if (!kode) return;
+
+            await stopScanner();
+            const newUrl = `${window.location.pathname}?kode=${encodeURIComponent(kode)}`;
+            window.history.replaceState({}, '', newUrl);
+            verifyKode(kode);
+        }
+
+        async function resetToScanner() {
+            await stopScanner();
+            hideScannerAlert();
+            document.getElementById('manualKodeInput').value = '';
+            document.getElementById('cardContainer').classList.add('hidden');
+            document.getElementById('scannerContainer').classList.remove('hidden');
+            window.history.replaceState({}, '', window.location.pathname);
+        }
+
+        function setTampilanMemuat() {
+            document.getElementById('scannerContainer').classList.add('hidden');
+            document.getElementById('cardContainer').classList.remove('hidden');
+
+            const banner = document.getElementById('bannerStatus');
+            banner.className = "bg-gradient-to-r from-emerald-500 to-brand-600 p-6 md:p-8 text-center text-white relative overflow-hidden transition-colors duration-500";
+            document.getElementById('iconStatus').className = "fas fa-spinner fa-spin text-3xl text-white";
+            document.getElementById('titleStatus').innerText = "MEMUAT DATA...";
+            document.getElementById('descStatus').innerText = "Menyinkronkan dengan pangkalan data STAIIS.";
+
+            document.getElementById('valMatkul').innerText = "...";
+            document.getElementById('valKode').innerText = "...";
+            document.getElementById('valSks').innerText = "";
+            document.getElementById('valDosen').innerText = "...";
+            document.getElementById('valProdiKelas').innerText = "...";
+            document.getElementById('valTahun').innerText = "...";
+
+            const elNoDokumen = document.getElementById('valNoDokumen');
+            elNoDokumen.innerText = "...";
+            elNoDokumen.className = "text-sm md:text-base font-bold text-slate-800 font-mono tracking-tight";
+            document.getElementById('valTglDokumen').innerText = "...";
+        }
+
+        async function verifyKode(kodeMk) {
+            setTampilanMemuat();
+
+            try {
+                if (!cachedResult) {
+                    const response = await fetch(scriptUrl);
+                    cachedResult = await response.json();
+                }
+
+                const result = cachedResult;
+                let mkDataRaw = null;
+                let mkData = {}; // Objek untuk menampung data yang sudah di-normalisasi
+
+                // 1. CARI ARRAY DATA
+                if (Array.isArray(result)) {
+                    mkDataRaw = result.find(item => {
+                        let k = item['Kode MK'] || item.kode_mk || item.kodemk || item.kode || item.KODE || item.Kode || "";
+                        return String(k).trim().toLowerCase() === String(kodeMk).trim().toLowerCase();
+                    });
+                } else {
+                    for (let key in result) {
+                        if (Array.isArray(result[key])) {
+                            let found = result[key].find(item => {
+                                // Mencari di berbagai kemungkinan nama kolom kode MK
+                                let k = item['Kode MK'] || item.kode_mk || item.kodemk || item.kode || item.KODE || item.Kode || "";
+                                return String(k).trim().toLowerCase() === String(kodeMk).trim().toLowerCase();
+                            });
+                            
+                            if (found) {
+                                mkDataRaw = found;
+                                break;
+                            }
+                        }
+                    }
+                }
+
+                if (mkDataRaw) {
+                    // 2. NORMALISASI NAMA KOLOM (Hapus spasi, ubah jadi huruf kecil semua)
+                    for (let prop in mkDataRaw) {
+                        let cleanProp = prop.toLowerCase().replace(/[^a-z0-9]/g, '');
+                        mkData[cleanProp] = mkDataRaw[prop];
+                    }
+
+                    // 3. TAMPILKAN DATA
+                    document.getElementById('iconStatus').className = "fas fa-check text-3xl text-white";
+                    document.getElementById('titleStatus').innerText = "DOKUMEN VALID";
+                    document.getElementById('descStatus').innerText = "Dokumen ini sah dan tercatat secara resmi di dalam sistem.";
+
+                    // Masukkan data mata kuliah
+                    document.getElementById('valMatkul').innerText = mkData.matakuliah || mkData.matkul || mkData.matakuliahmk || "-";
+                    document.getElementById('valKode').innerText = mkData.kodemk || mkData.kode || kodeMk;
+                    
+                    // Ekstrak SKS jika ada
+                    let sks = mkData.sks;
+                    document.getElementById('valSks').innerText = sks ? `${sks} SKS` : "";
+                    
+                    // Deteksi kolom Dosen 
+                    let namaDosen = mkData.namadosenpengampu || mkData.dosenpengampu || mkData.namadosen || mkData.dosen || "-";
+                    document.getElementById('valDosen').innerText = (typeof namaDosen === 'string' && namaDosen.trim() === "") ? "-" : namaDosen;
+                    
+                    // Prodi dan Kelas
+                    let prodi = mkData.programstudi || mkData.prodi || "-";
+                    let kelas = mkData.kelas || "-";
+                    document.getElementById('valProdiKelas').innerText = `${prodi} • Kelas ${kelas}`;
+                    
+                    // Tahun dan Semester
+                    let tahun = mkData.ta || mkData.tahunakademik || mkData.tahun || "-";
+                    let semester = mkData.semester || "-";
+                    document.getElementById('valTahun').innerText = `${tahun} (Semester ${semester})`;
+                    
+                    // Nomor dan Tanggal Dokumen (SOP)
+                    let noSopValue = mkData.nomorsop || mkData.nosop || mkData.nodokumen || mkData.nomorsurat || mkData.nomordokumen;
+                    let elNoDokumen = document.getElementById('valNoDokumen');
+
+                    if (!noSopValue || (typeof noSopValue === 'string' && noSopValue.trim() === "")) {
+                        elNoDokumen.innerHTML = `<span class="bg-rose-100 text-rose-700 px-2.5 py-0.5 rounded text-xs font-bold border border-rose-200 inline-flex items-center gap-1.5"><i class="fas fa-exclamation-circle"></i> Tidak/Belum Diregistrasi</span>`;
+                        elNoDokumen.className = "mt-1";
+                    } else {
+                        elNoDokumen.innerText = noSopValue;
+                        elNoDokumen.className = "text-sm md:text-base font-bold text-slate-800 font-mono tracking-tight";
+                    }
+                    
+                    // Tanggal Pengesahan / Dokumen
+                    let tglDokumen = mkData.tgglpembuatan || mkData.tanggalpembuatan || mkData.tanggaldokumen || mkData.tglpembuatan || mkData.tanggalttd;
+                    if (!tglDokumen || (typeof tglDokumen === 'string' && tglDokumen.trim() === "")) {
+                        tglDokumen = "-";
+                    }
+                    document.getElementById('valTglDokumen').innerText = tglDokumen;
+                    
+                } else {
+                    // JIKA TIDAK DITEMUKAN (KODE SALAH/PALSU)
+                    setTampilanGagal("DOKUMEN TIDAK VALID", `Mata kuliah dengan kode ${kodeMk} tidak ditemukan di sistem.`);
+                }
+            } catch (error) {
+                console.error("Error fetching data:", error);
+                setTampilanGagal("GAGAL TERHUBUNG", "Tidak dapat menyinkronkan dengan server. Silakan coba beberapa saat lagi.");
+            }
+        }
 
         // Fungsi bantuan untuk mengubah tampilan ke error/merah
         function setTampilanGagal(judul, pesan) {
+            document.getElementById('scannerContainer').classList.add('hidden');
+            document.getElementById('cardContainer').classList.remove('hidden');
+
             let banner = document.getElementById('bannerStatus');
             banner.className = "bg-gradient-to-r from-rose-500 to-red-600 p-6 md:p-8 text-center text-white relative overflow-hidden transition-colors duration-500";
             document.getElementById('iconStatus').className = "fas fa-times text-3xl text-white";
@@ -276,6 +588,17 @@
             
             document.getElementById('valTglDokumen').innerText = "-";
         }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const kodeMk = urlParams.get('kode');
+
+            if (kodeMk) {
+                verifyKode(kodeMk);
+            } else {
+                document.getElementById('scannerContainer').classList.remove('hidden');
+            }
+        });
     </script>
 </body>
 </html>
