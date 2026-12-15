@@ -636,10 +636,10 @@
                 navMhsBtn.classList.remove('active');
                 navAdmBtn.classList.add('active');
 
-                const isLogged = sessionStorage.getItem('adminLoggedIn');
-                const savedPin = sessionStorage.getItem('adminPin');
+                const adminToken = sessionStorage.getItem('adminToken');
+                const adminTokenExp = Number(sessionStorage.getItem('adminTokenExp') || 0);
 
-                if (isLogged === 'true' && savedPin) {
+                if (adminToken && adminTokenExp > Date.now()) {
                     loginOverlay.style.display = 'none';
                     viewMhs.style.display = 'none';
                     viewAdm.style.display = 'block';
@@ -1282,16 +1282,16 @@
 
                 const data = await response.json();
 
-                if (data.status === 'success') {
+                if (data.status === 'success' && data.token) {
                     document.getElementById('loginOverlay').style.display = 'none';
-                    sessionStorage.setItem('adminLoggedIn', 'true');
-                    sessionStorage.setItem('adminPin', inputPin);
+                    sessionStorage.setItem('adminToken', data.token);
+                    sessionStorage.setItem('adminTokenExp', String(data.expiresAt || 0));
 
                     document.getElementById('viewMahasiswa').style.display = 'none';
                     document.getElementById('viewAdmin').style.display = 'block';
                     loadData();
                 } else {
-                    errorMsg.innerText = "PIN yang Anda masukkan salah!";
+                    errorMsg.innerText = data.message || "PIN yang Anda masukkan salah!";
                     errorMsg.classList.remove('hidden');
                     document.getElementById('inputPin').value = '';
                     document.getElementById('inputPin').focus();
@@ -1306,8 +1306,7 @@
         }
 
         async function secureFetch(url, payload) {
-            const adminPin = sessionStorage.getItem('adminPin') || "";
-            payload.pin = adminPin;
+            payload.token = sessionStorage.getItem('adminToken') || "";
 
             try {
                 const response = await fetch(url, {
@@ -1348,16 +1347,22 @@
             const tableBody = document.getElementById('adminTableBody');
             tableBody.innerHTML = '<tr><td colspan="7" class="text-center py-12 text-gray-400 font-medium">Memuat data dari server...</td></tr>';
 
-            const adminPin = sessionStorage.getItem('adminPin') || "";
-
             try {
-                const timestamp = new Date().getTime();
-                const response = await fetch(`${WEB_APP_URL}?action=getAllAdmin&pin=${encodeURIComponent(adminPin)}&nocache=${timestamp}`);
-                let rawData = await response.json();
+                let rawData;
+                try {
+                    rawData = await secureFetch(WEB_APP_URL, { action: 'getAllAdmin' });
+                } catch (authErr) {
+                    sessionStorage.removeItem('adminToken');
+                    sessionStorage.removeItem('adminTokenExp');
+                    alert("Sesi berakhir. Silakan login ulang.");
+                    switchView('admin');
+                    return;
+                }
 
-                if (rawData.status === "error") {
-                    sessionStorage.clear();
-                    alert("PIN Salah atau Sesi Berakhir.");
+                if (!rawData || rawData.status === "error") {
+                    sessionStorage.removeItem('adminToken');
+                    sessionStorage.removeItem('adminTokenExp');
+                    alert("Sesi berakhir. Silakan login ulang.");
                     switchView('admin');
                     return;
                 }
