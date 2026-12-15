@@ -104,22 +104,6 @@
                         <input type="file" id="qr-file-input" accept="image/*" class="hidden" onchange="handleFileScan(event)">
                     </label>
                 </div>
-
-                <!-- Pembatas -->
-                <div class="relative flex py-1 items-center">
-                    <div class="flex-grow border-t border-gray-200"></div>
-                    <span class="flex-shrink mx-3 text-xs text-gray-400">atau input NIM manual</span>
-                    <div class="flex-grow border-t border-gray-200"></div>
-                </div>
-
-                <!-- Form Input NIM Manual -->
-                <form onsubmit="handleManualSubmit(event)" class="flex gap-2">
-                    <input type="text" id="manual-nim-input" placeholder="Masukkan NIM mahasiswa..." class="flex-grow text-sm border border-gray-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-green-600 focus:border-transparent" required>
-                    <button type="submit" class="bg-gray-800 hover:bg-gray-900 text-white font-semibold text-sm px-4 py-2.5 rounded-xl transition-colors flex items-center gap-1.5">
-                        <i data-lucide="search" class="w-4 h-4"></i>
-                        <span>Cek</span>
-                    </button>
-                </form>
             </div>
         </div>
 
@@ -301,7 +285,7 @@
                         qrbox: { width: 230, height: 230 }
                     },
                     onScanSuccess,
-                    () => {} // Abaikan frame yang belum mendeteksi kode
+                    () => {}
                 );
 
                 isScanning = true;
@@ -316,7 +300,6 @@
                         select.innerHTML = devices.map((cam, idx) =>
                             `<option value="${cam.id}">${cam.label || 'Kamera ' + (idx + 1)}</option>`
                         ).join('');
-                        // Pilih kamera belakang jika ada
                         const backCam = devices.find(d => /back|rear|belakang|environment/i.test(d.label));
                         if (backCam) select.value = backCam.id;
                         document.getElementById('camera-select-wrapper').classList.remove('hidden');
@@ -399,22 +382,9 @@
             }
         }
 
-        async function handleManualSubmit(event) {
-            event.preventDefault();
-            const input = document.getElementById('manual-nim-input');
-            const nim = input.value.trim();
-            if (!nim) return;
-
-            await stopScanner();
-            const newUrl = `${window.location.pathname}?nim=${encodeURIComponent(nim)}`;
-            window.history.replaceState({}, '', newUrl);
-            verifyNim(nim);
-        }
-
         async function resetToScanner() {
             await stopScanner();
             hideScannerAlert();
-            document.getElementById('manual-nim-input').value = '';
             document.getElementById('card-container').classList.add('hidden');
             document.getElementById('status-message').classList.add('hidden');
             document.getElementById('scanner-section').classList.remove('hidden');
