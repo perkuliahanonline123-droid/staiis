@@ -117,10 +117,17 @@
                         </select>
                         <p class="text-[11px] font-semibold text-slate-500 mt-2"><i class="fa-solid fa-circle-info mr-1 text-emerald-600"></i> Pemilihan program studi disesuaikan dengan kuota yang tersedia.</p>
                     </div>
-                    <div class="form-group md:col-span-2">
+                    <div class="form-group md:col-span-1">
                         <label>Upload Ijazah SMA/Sederajat (PDF/JPG/PNG) <span class="text-red-500">*</span></label>
-                        <div class="border-2 border-dashed border-slate-300 rounded-xl p-4 text-center bg-slate-50 hover:bg-slate-100 transition">
+                        <div class="border-2 border-dashed border-slate-300 rounded-xl p-4 text-center bg-slate-50 hover:bg-slate-100 transition h-full">
                             <input type="file" id="fileIjazah" accept=".pdf,.jpg,.jpeg,.png" required class="w-full text-sm font-semibold text-slate-600 outline-none cursor-pointer">
+                            <p class="text-[11px] text-slate-400 mt-2">Maksimal ukuran file 5 MB.</p>
+                        </div>
+                    </div>
+                    <div class="form-group md:col-span-1">
+                        <label>Upload Kartu Keluarga (KK) (PDF/JPG/PNG) <span class="text-red-500">*</span></label>
+                        <div class="border-2 border-dashed border-slate-300 rounded-xl p-4 text-center bg-slate-50 hover:bg-slate-100 transition h-full">
+                            <input type="file" id="fileKK" accept=".pdf,.jpg,.jpeg,.png" required class="w-full text-sm font-semibold text-slate-600 outline-none cursor-pointer">
                             <p class="text-[11px] text-slate-400 mt-2">Maksimal ukuran file 5 MB.</p>
                         </div>
                     </div>
@@ -581,6 +588,14 @@
             reader.onerror = error => reject(error);
         });
 
+        function escHtml(s) {
+            return String(s === undefined || s === null ? '' : s)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
         function formatDateIndo(dateString) {
             if(!dateString) return "-";
             const parts = dateString.split("-");
@@ -591,7 +606,11 @@
         document.getElementById('pmbForm').addEventListener('submit', async function(e) {
             e.preventDefault();
             const file = document.getElementById('fileIjazah').files[0];
-            if(file.size > 5242880) return showAlert('Ukuran Ijazah maksimal 5MB!', 'error');
+            const fileKK = document.getElementById('fileKK').files[0];
+            if (!file) return showAlert('Harap pilih file Ijazah SMA/Sederajat.', 'error');
+            if (file.size > 5242880) return showAlert('Ukuran Ijazah maksimal 5MB!', 'error');
+            if (!fileKK) return showAlert('Harap pilih file Kartu Keluarga (KK).', 'error');
+            if (fileKK.size > 5242880) return showAlert('Ukuran Kartu Keluarga maksimal 5MB!', 'error');
             
             const btnSubmit = document.getElementById('btnSubmit');
             btnSubmit.disabled = true; 
@@ -600,6 +619,7 @@
             
             try {
                 const base64Data = await getBase64(file);
+                const base64KK = await getBase64(fileKK);
                 const payloadJSON = {
                     namaLengkap: document.getElementById('namaLengkap').value.trim(),
                     jenisKelamin: document.getElementById('jenisKelamin').value,
@@ -626,7 +646,10 @@
                     penghasilanIbu: document.getElementById('penghasilanIbu').value,
                     fileName: file.name,
                     mimeType: file.type || "application/octet-stream",
-                    fileData: base64Data
+                    fileData: base64Data,
+                    fileNameKK: fileKK.name,
+                    mimeTypeKK: fileKK.type || "application/octet-stream",
+                    fileDataKK: base64KK
                 };
                 
                 const response = await fetch(API_URL, {
@@ -718,6 +741,13 @@
                                 <td style="padding: 2px 0;">Penghasilan</td><td>:</td><td>${payloadJSON.penghasilanAyah.substring(3)}</td>
                                 <td style="padding: 2px 0;">Penghasilan</td><td>:</td><td>${payloadJSON.penghasilanIbu.substring(3)}</td>
                             </tr>
+                        </table>
+
+                        <!-- D. BERKAS LAMPIRAN -->
+                        <div style="font-weight: bold; padding-top: 8px; padding-bottom: 2px; border-bottom: 1px solid #000; margin-bottom: 4px; font-size: 11pt;">D. BERKAS LAMPIRAN</div>
+                        <table style="width: 100%; border-collapse: collapse; font-size: 10.5pt; line-height: 1.15;">
+                            <tr><td style="width: 25%; padding: 2px 0;">Ijazah SMA/Sederajat</td><td style="width: 2%;">:</td><td>${escHtml(payloadJSON.fileName)}</td></tr>
+                            <tr><td style="padding: 2px 0;">Kartu Keluarga (KK)</td><td>:</td><td>${escHtml(payloadJSON.fileNameKK)}</td></tr>
                         </table>
 
                         <div style="margin-top: 15px; text-align: right; margin-right: 15px; font-size: 11pt;">
