@@ -53,11 +53,11 @@
 #staiisBrandBar .sbb-title{font-size:1.02rem;font-weight:800;color:#fff;letter-spacing:.25px;text-transform:uppercase;margin:0;padding:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 #staiisBrandBar .sbb-sub{font-size:.67rem;font-weight:700;color:#f7df8b;letter-spacing:1.1px;text-transform:uppercase;margin-top:2px;padding:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 #staiisBrandBar .sbb-menubar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;flex:1 1 auto;min-width:0;}
-#staiisBrandBar .sbb-chip{display:inline-flex;align-items:center;gap:5px;padding:7px 13px;border-radius:999px;background:#fff;color:#475569;font-size:.76rem;font-weight:700;line-height:1;white-space:nowrap;text-decoration:none;border:1px solid #e2e8f0;cursor:pointer;list-style:none;transition:all .2s ease;}
+#staiisBrandBar .sbb-chip{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;background:transparent;color:rgba(255,255,255,.92);font-size:.8rem;font-weight:700;line-height:1;white-space:nowrap;text-decoration:none;border:0;cursor:pointer;list-style:none;transition:all .2s ease;}
 #staiisBrandBar summary.sbb-chip{list-style:none;}
 #staiisBrandBar summary.sbb-chip::-webkit-details-marker{display:none;}
-#staiisBrandBar .sbb-chip:hover{color:#0b6b4f;border-color:#a7f3d0;}
-#staiisBrandBar .sbb-chip.sbb-chip-active{background:#f7df8b;border-color:#f7df8b;color:#0b4630;box-shadow:0 6px 14px -8px rgba(0,0,0,.45);}
+#staiisBrandBar .sbb-chip:hover{color:#fff;background:rgba(255,255,255,.14);}
+#staiisBrandBar .sbb-chip.sbb-chip-active{background:#fff;color:#0b4630;box-shadow:0 6px 14px -8px rgba(0,0,0,.45);}
 #staiisBrandBar .sbb-caret{font-size:.6rem;transition:transform .2s;display:inline-block;}
 #staiisBrandBar details[open] > summary .sbb-caret{transform:rotate(180deg);}
 #staiisBrandBar details.sbb-drop{position:relative;flex:0 0 auto;}
@@ -99,14 +99,6 @@
       </span>
     </a>
     <div class="sbb-menubar">
-      <a class="sbb-chip" href="index.html">Semua Layanan</a>
-      <details class="sbb-drop">
-        <summary class="sbb-chip">Portal Utama <span class="sbb-caret">&#9662;</span></summary>
-        <div class="sbb-dropdown">
-          <a href="pintasanmhs.html">Portal Mahasiswa</a>
-          <a href="pintasandosen.html">Portal Dosen</a>
-        </div>
-      </details>
       <details class="sbb-drop">
         <summary class="sbb-chip">Mahasiswa <span class="sbb-caret">&#9662;</span></summary>
         <div class="sbb-dropdown">
