@@ -897,7 +897,8 @@
 @media print{#staiisBrandBar{display:none!important}}
 body{padding-top:0;}
 #staiisBrandBar{margin-left:-16px;margin-right:-16px;}
-#staiisBrandBar + .container{padding-top:24px;}
+#staiisBrandBar ~ .container{padding-top:32px;}
+@media (max-width:680px){#staiisBrandBar ~ .container{padding-top:20px;}}
 @media (max-width:680px){#staiisBrandBar{margin-left:-10px;margin-right:-10px;}}
 </style>
 </head>
