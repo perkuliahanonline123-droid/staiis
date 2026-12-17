@@ -95,10 +95,10 @@
                     </div>
                     <div class="form-group"><label>Tempat Lahir <span class="text-red-500">*</span></label><input type="text" id="tempatLahir" class="custom-input" required></div>
                     <div class="form-group"><label>Tanggal Lahir <span class="text-red-500">*</span></label><input type="date" id="tglLahir" class="custom-input" required></div>
-                    <div class="form-group"><label>NIK <span class="text-red-500">*</span></label><input type="number" id="nik" class="custom-input" required></div>
-                    <div class="form-group"><label>NISN <span class="text-red-500">*</span></label><input type="number" id="nisn" class="custom-input" required></div>
+                    <div class="form-group"><label>NIK <span class="text-red-500">*</span></label><input type="text" id="nik" class="custom-input" inputmode="numeric" maxlength="16" oninput="this.value = this.value.replace(/[^0-9]/g, '')" required></div>
+                    <div class="form-group"><label>NISN <span class="text-red-500">*</span></label><input type="text" id="nisn" class="custom-input" inputmode="numeric" maxlength="10" oninput="this.value = this.value.replace(/[^0-9]/g, '')" required></div>
                     <div class="form-group"><label>Kewarganegaraan <span class="text-red-500">*</span></label><input type="text" id="kewarganegaraan" class="custom-input" placeholder="Indonesia / WNA (Tulis nama negara)" required></div>
-                    <div class="form-group"><label>Nomor WhatsApp / Telepon <span class="text-red-500">*</span></label><input type="number" id="noTelepon" class="custom-input" placeholder="08..." required></div>
+                    <div class="form-group"><label>Nomor WhatsApp / Telepon <span class="text-red-500">*</span></label><input type="tel" id="noTelepon" class="custom-input" inputmode="numeric" maxlength="15" oninput="this.value = this.value.replace(/[^0-9]/g, '')" placeholder="08..." required></div>
                     <div class="form-group md:col-span-2"><label>Alamat Email Aktif <span class="text-red-500">*</span></label><input type="email" id="email" class="custom-input" required></div>
                     <div class="form-group md:col-span-2"><label>Alamat Lengkap (Sesuai KTP) <span class="text-red-500">*</span></label><textarea id="alamatLengkap" rows="3" class="custom-input" required></textarea></div>
                 </div>
@@ -141,7 +141,7 @@
                     <h3 class="font-bold text-slate-700 mb-4 border-b border-slate-200 pb-2">DATA AYAH</h3>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div class="form-group"><label>Nama Ayah <span class="text-red-500">*</span></label><input type="text" id="namaAyah" class="custom-input" required></div>
-                        <div class="form-group"><label>NIK Ayah <span class="text-red-500">*</span></label><input type="number" id="nikAyah" class="custom-input" required></div>
+                        <div class="form-group"><label>NIK Ayah <span class="text-red-500">*</span></label><input type="text" id="nikAyah" class="custom-input" inputmode="numeric" maxlength="16" oninput="this.value = this.value.replace(/[^0-9]/g, '')" required></div>
                         <div class="form-group"><label>Tanggal Lahir Ayah <span class="text-red-500">*</span></label><input type="date" id="tglLahirAyah" class="custom-input" required></div>
                         <div class="form-group"><label>Pekerjaan Ayah <span class="text-red-500">*</span></label><input type="text" id="pekerjaanAyah" class="custom-input" required></div>
                         <div class="form-group">
@@ -161,7 +161,7 @@
                     <h3 class="font-bold text-slate-700 mb-4 border-b border-slate-200 pb-2">DATA IBU</h3>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div class="form-group"><label>Nama Ibu <span class="text-red-500">*</span></label><input type="text" id="namaIbu" class="custom-input" required></div>
-                        <div class="form-group"><label>NIK Ibu <span class="text-red-500">*</span></label><input type="number" id="nikIbu" class="custom-input" required></div>
+                        <div class="form-group"><label>NIK Ibu <span class="text-red-500">*</span></label><input type="text" id="nikIbu" class="custom-input" inputmode="numeric" maxlength="16" oninput="this.value = this.value.replace(/[^0-9]/g, '')" required></div>
                         <div class="form-group"><label>Tanggal Lahir Ibu <span class="text-red-500">*</span></label><input type="date" id="tglLahirIbu" class="custom-input" required></div>
                         <div class="form-group"><label>Pekerjaan Ibu <span class="text-red-500">*</span></label><input type="text" id="pekerjaanIbu" class="custom-input" required></div>
                         <div class="form-group">
@@ -596,6 +596,13 @@
                 .replace(/"/g, '&quot;');
         }
 
+        function normalisasiNoHp(val) {
+            var s = String(val || '').replace(/[^0-9]/g, '');
+            if (s.indexOf('62') === 0) s = '0' + s.slice(2);
+            else if (s.charAt(0) === '8') s = '0' + s;
+            return s;
+        }
+
         function formatDateIndo(dateString) {
             if(!dateString) return "-";
             const parts = dateString.split("-");
@@ -630,7 +637,7 @@
                     alamatLengkap: document.getElementById('alamatLengkap').value.trim(),
                     nik: document.getElementById('nik').value,
                     email: document.getElementById('email').value.trim(),
-                    noTelepon: document.getElementById('noTelepon').value,
+                    noTelepon: normalisasiNoHp(document.getElementById('noTelepon').value),
                     prodiPilihan: document.getElementById('prodiPilihan').value,
                     namaAyah: document.getElementById('namaAyah').value.trim(),
                     nikAyah: document.getElementById('nikAyah').value,
