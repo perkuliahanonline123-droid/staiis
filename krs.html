@@ -895,10 +895,12 @@
   #staiisBrandBar .sbb-dropdown{left:auto;right:0;}
 }
 @media print{#staiisBrandBar{display:none!important}}
-body{padding-top:0;}
-#staiisBrandBar{margin-left:-16px;margin-right:-16px;}
-#staiisBrandBar ~ .container{padding-top:32px;}
-@media (max-width:680px){#staiisBrandBar ~ .container{padding-top:20px;}}
+body{padding:0 0 48px;}
+#staiisBrandBar ~ .container{padding:32px 16px 0;max-width:992px;}
+@media (max-width:680px){
+  body{padding:0 0 36px;}
+  #staiisBrandBar ~ .container{padding:20px 10px 0;}
+}
 @media (max-width:680px){#staiisBrandBar{margin-left:-10px;margin-right:-10px;}}
 </style>
 </head>
@@ -961,11 +963,6 @@ body{padding-top:0;}
         </div>
       </details>
     </div>
-    <div class="sbb-actions">
-      <button type="button" id="btnRefresh" class="sbb-refresh btn-icon-refresh" title="Perbarui data dari Spreadsheet" aria-label="Perbarui data">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
-      </button>
-    </div>
   </div>
 </nav>
 <script id="staiis-menu-js">
@@ -991,8 +988,11 @@ body{padding-top:0;}
 
   <div class="container">
 
-    <div style="display:flex;justify-content:flex-end;margin-bottom:12px;">
+    <div style="display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-bottom:12px;">
       <div class="time-pill"><span class="status-dot"></span><span id="liveClock">Memuat waktu...</span></div>
+      <button type="button" id="btnRefresh" class="btn-icon-refresh" title="Perbarui data dari Spreadsheet" aria-label="Perbarui data">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+      </button>
     </div>
 
     <!-- MAIN CARD -->
