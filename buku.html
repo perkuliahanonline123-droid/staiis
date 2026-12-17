@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#14724e">
+    <meta name="theme-color" content="#0b4630">
+    <meta name="description" content="Daftar buku yang telah disumbangkan untuk Perpustakaan STAI Imam Syafi'i Cianjur.">
     <title>Sumbangan Buku — STAI Imam Syafi'i Cianjur</title>
     <script src="https://cdn.tailwindcss.com/3.4.17"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,84 +13,119 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * { box-sizing: border-box; }
-        body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; background-color: #f4f7f6; background-image: radial-gradient(#dbe3ea 1px, transparent 1px); background-size: 24px 24px; }
-        .arabic { font-family: 'Traditional Arabic', 'Amiri', 'Segoe UI', Tahoma, sans-serif; direction: rtl; unicode-bidi: isolate; }
-        .card-shadow { box-shadow: 0 4px 20px -6px rgba(4, 88, 68, 0.12); }
-        @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-        .fade-up { animation: fadeUp .35s ease both; }
-        .spinner { width: 34px; height: 34px; border: 4px solid #e2e8f0; border-top-color: #0ba97b; border-radius: 50%; animation: spin 0.9s linear infinite; }
-        @keyframes spin { to { transform: rotate(360deg); } }
+        html { -webkit-text-size-adjust: 100%; }
+        body {
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            background-color: #f3f6f4;
+            background-image:
+                radial-gradient(900px 420px at 88% -8%, rgba(16, 185, 129, 0.13), transparent 60%),
+                radial-gradient(700px 360px at -10% 8%, rgba(4, 120, 87, 0.12), transparent 55%),
+                radial-gradient(#d7e1da 1px, transparent 1px);
+            background-size: auto, auto, 26px 26px;
+            background-attachment: fixed;
+        }
+        .hero-mesh {
+            background-image:
+                radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.16), transparent 28%),
+                radial-gradient(circle at 85% 80%, rgba(255, 255, 255, 0.10), transparent 32%),
+                linear-gradient(135deg, #082f22 0%, #0d5a3f 48%, #0b8a63 100%);
+        }
+        input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .fade-up { animation: fadeUp 0.45s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+        @keyframes shimmer { 100% { transform: translateX(100%); } }
+        .skeleton { position: relative; overflow: hidden; background: #e7edeb; border-radius: 8px; }
+        .skeleton::after {
+            content: ""; position: absolute; inset: 0; transform: translateX(-100%);
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
+            animation: shimmer 1.35s infinite;
+        }
     </style>
 </head>
-<body class="min-h-screen flex flex-col text-slate-800">
+<body class="min-h-screen flex flex-col text-slate-800 antialiased selection:bg-emerald-200/60">
 
     <!-- HEADER -->
-    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-200/70">
-        <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
-            <a href="index.html" class="flex items-center gap-3 group">
-                <img src="https://i.ibb.co.com/fGv3qQ11/logo-staiis.webp" alt="Logo STAIIS" class="w-10 h-10 object-contain">
-                <div class="leading-tight">
-                    <div class="text-[13px] font-extrabold text-[#045844] tracking-tight">SUMBANGAN BUKU</div>
-                    <div class="text-[10px] font-bold text-emerald-600 uppercase tracking-[0.18em]">STAI Imam Syafi'i Cianjur</div>
-                </div>
+    <header class="sticky top-0 z-40 border-b border-white/10 bg-[#062a1e]/90 backdrop-blur-xl">
+        <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+            <a href="index.html" class="flex items-center gap-3 min-w-0">
+                <span class="w-10 h-10 rounded-xl bg-white/10 ring-1 ring-white/15 flex items-center justify-center shrink-0 overflow-hidden">
+                    <img src="https://i.ibb.co.com/fGv3qQ11/logo-staiis.webp" alt="Logo STAIIS" class="w-8 h-8 object-contain">
+                </span>
+                <span class="leading-tight min-w-0">
+                    <span class="block text-[13px] font-extrabold text-white tracking-[0.08em] truncate">SUMBANGAN BUKU</span>
+                    <span class="block text-[10px] font-semibold text-emerald-200/80 tracking-[0.18em] uppercase truncate">STAI Imam Syafi'i Cianjur</span>
+                </span>
             </a>
-            <a href="index.html" class="inline-flex items-center gap-2 text-xs font-bold text-slate-500 hover:text-[#045844] transition-colors">
-                <i class="fa-solid fa-arrow-left"></i> Portal
+            <a href="index.html" class="inline-flex items-center gap-2 text-xs font-bold text-emerald-50/85 hover:text-white bg-white/5 hover:bg-white/10 ring-1 ring-white/10 px-3 py-2 rounded-xl transition-colors shrink-0">
+                <i class="fa-solid fa-arrow-left text-[10px]"></i><span class="hidden sm:inline">Portal</span>
             </a>
         </div>
     </header>
 
-    <main class="flex-1 w-full max-w-4xl mx-auto px-4 py-6 md:py-8">
+    <main class="flex-1">
 
-        <!-- HERO + STATISTIK -->
-        <section class="rounded-3xl bg-gradient-to-br from-[#0b4630] via-[#14724e] to-[#0ba97b] text-white p-6 md:p-8 card-shadow relative overflow-hidden">
-            <div class="absolute -top-10 -right-10 w-44 h-44 rounded-full bg-white/10 blur-2xl"></div>
-            <div class="absolute -bottom-12 -left-10 w-44 h-44 rounded-full bg-white/10 blur-2xl"></div>
-            <div class="relative">
-                <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-emerald-100/90 mb-2">
-                    <i class="fa-solid fa-book-open"></i> Daftar Donasi
-                </div>
-                <h1 class="text-2xl md:text-3xl font-extrabold leading-tight">Buku yang Telah Disumbangkan</h1>
-                <p class="text-sm text-emerald-50/85 font-medium mt-2 max-w-xl leading-relaxed">
-                    Terima kasih untuk setiap buku yang telah disumbangkan untuk perpustakaan STAI Imam Syafi'i Cianjur.
-                </p>
+        <!-- HERO -->
+        <section class="max-w-5xl mx-auto px-4 pt-6 md:pt-8">
+            <div class="hero-mesh relative overflow-hidden rounded-[28px] p-6 md:p-10 text-white shadow-[0_24px_60px_-24px_rgba(4,88,68,0.65)]">
+                <div class="absolute -top-24 -right-16 w-72 h-72 rounded-full bg-white/10 blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-28 -left-16 w-72 h-72 rounded-full bg-emerald-300/10 blur-3xl pointer-events-none"></div>
 
-                <div class="grid grid-cols-2 gap-3 mt-6 max-w-md">
-                    <div class="rounded-2xl bg-white/10 border border-white/15 px-4 py-3 backdrop-blur-sm">
-                        <div id="statBuku" class="text-2xl font-extrabold leading-none">—</div>
-                        <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-100/80 mt-1.5">Judul Buku</div>
-                    </div>
-                    <div class="rounded-2xl bg-white/10 border border-white/15 px-4 py-3 backdrop-blur-sm">
-                        <div id="statPenyumbang" class="text-2xl font-extrabold leading-none">—</div>
-                        <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-100/80 mt-1.5">Penyumbang</div>
+                <div class="relative">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 ring-1 ring-white/15 text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-50/90">
+                        <i class="fa-solid fa-book-bookmark text-[10px]"></i> Katalog Donasi
+                    </span>
+
+                    <h1 class="mt-4 text-[26px] md:text-4xl font-extrabold leading-[1.12] tracking-tight">
+                        Buku yang Telah Disumbangkan
+                    </h1>
+                    <p class="mt-3 text-[13px] md:text-[15px] leading-relaxed text-emerald-50/80 font-medium max-w-xl">
+                        Setiap judul di bawah ini adalah wujud dukungan untuk perpustakaan STAI Imam Syafi'i Cianjur.
+                        Terima kasih kepada seluruh penyumbang.
+                    </p>
+
+                    <div class="mt-7 grid grid-cols-2 gap-3 sm:gap-4 max-w-md">
+                        <div class="rounded-2xl bg-white/10 ring-1 ring-white/15 backdrop-blur-sm px-4 py-3.5 md:px-5">
+                            <div class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-100/75">
+                                <i class="fa-solid fa-book-open text-[10px]"></i> Judul Buku
+                            </div>
+                            <div id="statBuku" class="mt-1.5 text-3xl md:text-[34px] font-extrabold leading-none tabular-nums">—</div>
+                        </div>
+                        <div class="rounded-2xl bg-white/10 ring-1 ring-white/15 backdrop-blur-sm px-4 py-3.5 md:px-5">
+                            <div class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-100/75">
+                                <i class="fa-solid fa-hand-holding-heart text-[10px]"></i> Penyumbang
+                            </div>
+                            <div id="statPenyumbang" class="mt-1.5 text-3xl md:text-[34px] font-extrabold leading-none tabular-nums">—</div>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- PENCARIAN -->
-        <section class="mt-6">
-            <div class="relative">
-                <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-                <input id="search" type="search" autocomplete="off"
+        <section class="max-w-5xl mx-auto px-4 mt-6">
+            <div class="flex items-center gap-2 rounded-2xl border border-slate-200/80 bg-white/90 backdrop-blur px-3 sm:px-4 py-2 shadow-[0_4px_18px_-10px_rgba(15,23,42,0.22)] focus-within:border-emerald-400 focus-within:ring-4 focus-within:ring-emerald-100/70 transition">
+                <i class="fa-solid fa-magnifying-glass text-slate-400 text-sm shrink-0"></i>
+                <input id="search" type="search" autocomplete="off" aria-label="Cari buku"
                     placeholder="Cari judul buku, penulis, atau penyumbang…"
-                    class="w-full pl-11 pr-11 py-3.5 rounded-2xl border border-slate-200 bg-white text-sm font-semibold text-slate-700 placeholder:text-slate-400 placeholder:font-medium outline-none focus:border-[#0ba97b] focus:ring-4 focus:ring-emerald-100 transition">
+                    class="flex-1 min-w-0 bg-transparent py-2.5 text-sm font-semibold text-slate-700 placeholder:text-slate-400 placeholder:font-medium outline-none">
                 <button id="clearSearch" type="button" aria-label="Hapus pencarian"
-                    class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100 items-center justify-center">
+                    class="hidden w-8 h-8 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100 items-center justify-center shrink-0 transition-colors">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
-            <p id="resultInfo" class="text-xs font-bold text-slate-500 mt-3 px-1"></p>
+            <div class="flex items-center justify-between gap-3 px-1.5 mt-3">
+                <p id="resultInfo" class="text-xs font-bold text-slate-500"></p>
+                <span class="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-400">
+                    <i class="fa-solid fa-arrows-rotate text-[10px]"></i> Data langsung dari spreadsheet
+                </span>
+            </div>
         </section>
 
         <!-- DAFTAR -->
-        <section id="stateBox" class="mt-4">
-            <div id="loadingBox" class="bg-white rounded-3xl border border-slate-100 px-6 py-14 flex flex-col items-center gap-4 card-shadow">
-                <div class="spinner"></div>
-                <p class="text-sm font-bold text-slate-500">Memuat daftar buku…</p>
-            </div>
+        <section class="max-w-5xl mx-auto px-4 mt-3 pb-14">
+            <div id="loadingBox" class="space-y-3"></div>
 
-            <div id="errorBox" class="hidden bg-rose-50 border border-rose-100 rounded-3xl px-6 py-10 text-center">
+            <div id="errorBox" class="hidden bg-rose-50/90 border border-rose-100 rounded-3xl px-6 py-10 text-center">
                 <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-xl mx-auto mb-3">
                     <i class="fa-solid fa-triangle-exclamation"></i>
                 </div>
@@ -101,17 +137,21 @@
 
             <div id="list" class="space-y-3"></div>
 
-            <div id="emptyBox" class="hidden bg-white rounded-3xl border border-slate-100 px-6 py-12 text-center card-shadow">
+            <div id="emptyBox" class="hidden bg-white/90 border border-slate-200/70 rounded-3xl px-6 py-14 text-center shadow-[0_6px_24px_-14px_rgba(15,23,42,0.22)]">
                 <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center text-xl mx-auto mb-3">
                     <i class="fa-solid fa-book"></i>
                 </div>
                 <p class="text-sm font-bold text-slate-600">Tidak ada buku yang cocok dengan pencarian.</p>
+                <p class="text-xs font-medium text-slate-400 mt-1">Coba kata kunci lain.</p>
             </div>
         </section>
     </main>
 
-    <footer class="py-6 text-center text-[11px] font-semibold text-slate-400">
-        STAI Imam Syafi'i Cianjur &bull; Perpustakaan
+    <footer class="border-t border-slate-200/70 bg-white/60 backdrop-blur">
+        <div class="max-w-5xl mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] font-semibold text-slate-400">
+            <span>&copy; <span id="tahunIni"></span> STAI Imam Syafi'i Cianjur &middot; Perpustakaan</span>
+            <a href="index.html" class="hover:text-emerald-700 transition-colors">Kembali ke Portal Akademik</a>
+        </div>
     </footer>
 
     <script>
@@ -136,6 +176,23 @@
             if (mana) document.getElementById(mana).classList.remove('hidden');
         }
 
+        function buatSkeleton() {
+            const box = document.getElementById('loadingBox');
+            let html = '';
+            for (let i = 0; i < 6; i++) {
+                html +=
+                    '<div class="bg-white/90 rounded-2xl border border-slate-200/60 p-4 md:p-5 flex items-start gap-4 shadow-[0_6px_24px_-14px_rgba(15,23,42,0.2)]">' +
+                        '<div class="skeleton w-10 h-10 rounded-xl shrink-0"></div>' +
+                        '<div class="flex-1 min-w-0 space-y-2.5">' +
+                            '<div class="skeleton h-4" style="width:' + (45 + (i % 3) * 12) + '%"></div>' +
+                            '<div class="skeleton h-3" style="width:' + (25 + (i % 2) * 10) + '%"></div>' +
+                        '</div>' +
+                        '<div class="skeleton h-7 w-24 rounded-full shrink-0 hidden sm:block"></div>' +
+                    '</div>';
+            }
+            box.innerHTML = html;
+        }
+
         function render() {
             const list = document.getElementById('list');
             const info = document.getElementById('resultInfo');
@@ -151,7 +208,7 @@
             }
 
             info.textContent = q
-                ? items.length + ' hasil untuk "' + kataCari.trim() + '"'
+                ? 'Menampilkan ' + items.length + ' dari ' + semuaBuku.length + ' buku untuk "' + kataCari.trim() + '"'
                 : semuaBuku.length + ' judul buku';
 
             if (!items.length) {
@@ -163,23 +220,37 @@
             tampilkanKotak(null);
 
             list.innerHTML = items.map(function (b, i) {
-                var penulisHtml = b.penulis
-                    ? '<div class="mt-1 flex items-center gap-1.5 text-xs font-semibold text-slate-500 leading-snug">' +
+                const nomor = String(i + 1).padStart(2, '0');
+
+                const penulisHtml = b.penulis
+                    ? '<p class="mt-1.5 flex items-center gap-1.5 text-xs font-semibold text-slate-500 leading-snug">' +
                           '<i class="fa-solid fa-feather-pointed text-[10px] text-emerald-500"></i>' +
-                          '<span>Penulis: <span class="text-slate-600 font-bold">' + esc(b.penulis) + '</span></span>' +
-                      '</div>'
+                          '<span>Penulis: <span class="text-slate-700 font-bold">' + esc(b.penulis) + '</span></span>' +
+                      '</p>'
                     : '';
+
                 return '' +
-                    '<article class="fade-up bg-white rounded-2xl border border-slate-100 card-shadow p-4 flex items-start gap-3 sm:gap-4">' +
-                        '<div class="w-9 h-9 rounded-xl bg-emerald-50 text-[#0b6b4f] font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">' + (i + 1) + '</div>' +
-                        '<div class="min-w-0 flex-1 flex flex-col sm:flex-row sm:items-start sm:justify-between sm:gap-4">' +
+                    '<article class="fade-up group bg-white rounded-2xl border border-slate-200/70 p-4 md:p-5 ' +
+                        'shadow-[0_6px_24px_-14px_rgba(15,23,42,0.22)] hover:shadow-[0_16px_36px_-18px_rgba(4,120,87,0.4)] ' +
+                        'hover:border-emerald-200/90 transition-all duration-300 flex items-start gap-3.5 md:gap-4" ' +
+                        'style="animation-delay:' + Math.min(i * 30, 360) + 'ms">' +
+
+                        '<span class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-50 to-emerald-100/80 ring-1 ring-emerald-100/80 ' +
+                            'text-[#0b6b4f] font-extrabold text-[11px] flex items-center justify-center shrink-0 tabular-nums">' + nomor + '</span>' +
+
+                        '<div class="min-w-0 flex-1 flex flex-col sm:flex-row sm:items-start sm:justify-between">' +
                             '<div class="min-w-0 flex-1">' +
-                                '<h3 class="text-[14.5px] sm:text-[15px] font-extrabold text-slate-800 leading-snug">' + esc(b.judul || '-') + '</h3>' +
+                                '<h3 class="text-[14.5px] md:text-[15px] font-extrabold text-slate-800 leading-snug group-hover:text-[#0b5d45] transition-colors">' +
+                                    esc(b.judul || '-') +
+                                '</h3>' +
                                 penulisHtml +
                             '</div>' +
-                            '<div class="mt-1.5 sm:mt-0 text-right shrink-0 text-xs font-bold text-slate-600 leading-snug flex items-center justify-end gap-1.5">' +
-                                '<i class="fa-solid fa-user text-[10px] text-emerald-500"></i>' +
-                                '<span class="break-words">' + esc(b.nama || '-') + '</span>' +
+
+                            '<div class="mt-2 sm:mt-0 sm:ml-4 shrink-0 flex justify-end">' +
+                                '<span class="inline-flex items-center gap-1.5 max-w-[230px] sm:max-w-[240px] rounded-full bg-emerald-50/80 ring-1 ring-emerald-100 px-3 py-1.5 text-[11px] font-bold text-emerald-900/80" title="' + esc(b.nama || '') + '">' +
+                                    '<i class="fa-solid fa-user text-[9px] text-emerald-500 shrink-0"></i>' +
+                                    '<span class="truncate">' + esc(b.nama || '-') + '</span>' +
+                                '</span>' +
                             '</div>' +
                         '</div>' +
                     '</article>';
@@ -188,6 +259,7 @@
 
         async function muatBuku() {
             tampilkanKotak('loadingBox');
+            buatSkeleton();
             document.getElementById('list').innerHTML = '';
             document.getElementById('resultInfo').textContent = '';
             document.getElementById('statBuku').textContent = '—';
@@ -223,9 +295,16 @@
             }
         }
 
+        function perbaruiTombolHapus() {
+            const btn = document.getElementById('clearSearch');
+            const ada = document.getElementById('search').value.length > 0;
+            btn.classList.toggle('hidden', !ada);
+            btn.classList.toggle('flex', ada);
+        }
+
         document.getElementById('search').addEventListener('input', function () {
             kataCari = this.value;
-            document.getElementById('clearSearch').style.display = this.value ? 'flex' : 'none';
+            perbaruiTombolHapus();
             if (semuaBuku.length) render();
         });
 
@@ -233,12 +312,17 @@
             const el = document.getElementById('search');
             el.value = '';
             kataCari = '';
-            this.style.display = 'none';
+            perbaruiTombolHapus();
             el.focus();
             if (semuaBuku.length) render();
         });
 
-        document.addEventListener('DOMContentLoaded', muatBuku);
+        document.addEventListener('DOMContentLoaded', function () {
+            document.getElementById('tahunIni').textContent = new Date().getFullYear();
+            buatSkeleton();
+            tampilkanKotak('loadingBox');
+            muatBuku();
+        });
     </script>
 </body>
 </html>
