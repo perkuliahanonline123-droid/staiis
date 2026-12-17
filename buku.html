@@ -518,6 +518,87 @@
 
         let saranReqId = 0;
         let timerSaran = null;
+        let promiseDonasi = null;
+        const cacheSaranLokal = {};
+
+        const KUNCI_PRODI = {
+            HKI: { kode: 'HKI', nama: 'Hukum Keluarga Islam', utama: 'hukum keluarga islam', akhiran: ' hukum islam' },
+            PBA: { kode: 'PBA', nama: 'Pendidikan Bahasa Arab', utama: 'pembelajaran bahasa arab', akhiran: ' bahasa arab' }
+        };
+
+        function normalJudul(s) {
+            return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+        }
+
+        async function fetchGoogleBooks(query) {
+            try {
+                const url = 'https://www.googleapis.com/books/v1/volumes?q=' + encodeURIComponent(query) +
+                    '&langRestrict=id&printType=books&maxResults=20';
+                const res = await fetch(url);
+                if (!res.ok) return [];
+                const json = await res.json();
+                const items = Array.isArray(json.items) ? json.items : [];
+                return items.map(function (it) {
+                    const v = it.volumeInfo || {};
+                    return { judul: v.title || '', penulis: Array.isArray(v.authors) ? v.authors.join(', ') : '' };
+                }).filter(function (b) { return b.judul; });
+            } catch (e) { return []; }
+        }
+
+        async function fetchOpenLibrary(query, pakaiBahasa) {
+            try {
+                const url = 'https://openlibrary.org/search.json?q=' + encodeURIComponent(query) +
+                    '&limit=20&fields=title,author_name' + (pakaiBahasa ? '&language=ind' : '');
+                const res = await fetch(url);
+                if (!res.ok) return [];
+                const json = await res.json();
+                const docs = Array.isArray(json.docs) ? json.docs : [];
+                return docs.map(function (d) {
+                    return {
+                        judul: d.title || '',
+                        penulis: Array.isArray(d.author_name) ? d.author_name.slice(0, 2).join(', ') : ''
+                    };
+                }).filter(function (b) { return b.judul; });
+            } catch (e) { return []; }
+        }
+
+        async function cariBukuLuar(qUser, prodi) {
+            const q = String(qUser || '').trim();
+            const kunciCache = (prodi || 'ALL') + '|' + q.toLowerCase();
+            if (cacheSaranLokal[kunciCache]) return cacheSaranLokal[kunciCache];
+
+            const daftar = (prodi === 'HKI' || prodi === 'PBA') ? [prodi] : ['HKI', 'PBA'];
+
+            const hasilPerProdi = await Promise.all(daftar.map(async function (p) {
+                const k = KUNCI_PRODI[p];
+                const query = q ? (q + k.akhiran) : k.utama;
+
+                const dua = await Promise.all([
+                    fetchGoogleBooks(query),
+                    fetchOpenLibrary(query, true)
+                ]);
+                let list = [].concat(dua[0], dua[1]);
+
+                if (!list.length && q) {
+                    const ol = await Promise.all([
+                        fetchOpenLibrary(q, true),
+                        fetchOpenLibrary(q, false)
+                    ]);
+                    list = [].concat(ol[0], ol[1]);
+                }
+                if (!list.length) {
+                    list = await fetchOpenLibrary(query, false);
+                }
+
+                return list.map(function (b) {
+                    return { prodi: p, judul: b.judul, penulis: b.penulis, asal: 'google', oleh: '' };
+                });
+            }));
+
+            const hasil = [].concat.apply([], hasilPerProdi);
+            cacheSaranLokal[kunciCache] = hasil;
+            return hasil;
+        }
 
         function jadwalkanMuatSaran() {
             clearTimeout(timerSaran);
@@ -530,33 +611,59 @@
             const info = document.getElementById('saranInfo');
             const reqId = ++saranReqId;
 
-            if (!API_URL || API_URL.indexOf('ISI_') === 0) {
-                empty.classList.remove('hidden');
-                info.textContent = '';
-                return;
-            }
+            if (promiseDonasi) { try { await promiseDonasi; } catch (e) {} }
 
             info.textContent = 'Mencari saran buku…';
             box.innerHTML =
                 '<div class="text-center text-xs font-bold text-slate-400 py-10">' +
-                    '<i class="fa-solid fa-spinner fa-spin mr-1"></i> Mencari saran buku dari Google…' +
+                    '<i class="fa-solid fa-spinner fa-spin mr-1"></i> Mencari saran buku…' +
                 '</div>';
             empty.classList.add('hidden');
 
+            const q = saranCari.trim();
+
             try {
-                const url = API_URL +
-                    '?action=saran&prodi=' + encodeURIComponent(prodiAktif) +
-                    '&q=' + encodeURIComponent(saranCari.trim()) +
-                    '&t=' + Date.now();
-                const res = await fetch(url, { cache: 'no-store' });
-                const json = await res.json();
+                // 1) Usulan mahasiswa yang sudah disetujui admin (dari server)
+                let usulan = [];
+                try {
+                    const res = await fetch(API_URL + '?action=saran&prodi=' + encodeURIComponent(prodiAktif) +
+                        '&q=' + encodeURIComponent(q) + '&t=' + Date.now(), { cache: 'no-store' });
+                    const json = await res.json();
+                    if (json && json.status === 'success' && Array.isArray(json.data)) {
+                        usulan = json.data.filter(function (x) { return x && x.asal === 'usulan'; });
+                    }
+                } catch (e) {}
+
+                // 2) Pencarian buku di Google Books + Open Library langsung dari browser
+                const luar = await cariBukuLuar(q, prodiAktif);
 
                 if (reqId !== saranReqId) return;
-                if (!json || json.status !== 'success') {
-                    throw new Error((json && json.message) || 'Gagal memuat saran buku.');
-                }
 
-                semuaSaran = Array.isArray(json.data) ? json.data : [];
+                // Gabung, buang yang sudah disumbangkan & duplikat
+                const terdonasi = {};
+                semuaBuku.forEach(function (b) {
+                    const n = normalJudul(b.judul);
+                    if (n) terdonasi[n] = true;
+                });
+
+                const sudah = {};
+                const gabung = [];
+                usulan.concat(luar).forEach(function (b) {
+                    const j = String(b.judul || '').trim();
+                    if (!j) return;
+                    const n = normalJudul(j);
+                    if (!n || terdonasi[n] || sudah[n]) return;
+                    sudah[n] = true;
+                    gabung.push({
+                        prodi: b.prodi || '',
+                        judul: j,
+                        penulis: b.penulis || '',
+                        asal: b.asal || 'google',
+                        oleh: b.oleh || ''
+                    });
+                });
+
+                semuaSaran = gabung.slice(0, 60);
                 renderSaran();
             } catch (err) {
                 if (reqId !== saranReqId) return;
@@ -856,8 +963,8 @@
             document.getElementById('tahunIni').textContent = new Date().getFullYear();
             buatSkeleton();
             tampilkanKotak('loadingBox');
-            muatBuku();
-            muatSaran();
+            promiseDonasi = muatBuku();
+            promiseDonasi.then(function () { muatSaran(); });
         });
     </script>
 </body>
