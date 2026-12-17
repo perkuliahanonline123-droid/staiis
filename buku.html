@@ -71,9 +71,14 @@
                     <span class="block text-[10px] font-semibold text-emerald-200/80 tracking-[0.18em] uppercase truncate">STAI Imam Syafi'i Cianjur</span>
                 </span>
             </a>
-            <a href="index.html" class="inline-flex items-center gap-2 text-xs font-bold text-emerald-50/85 hover:text-white bg-white/5 hover:bg-white/10 ring-1 ring-white/10 px-3 py-2 rounded-xl transition-colors shrink-0">
-                <i class="fa-solid fa-arrow-left text-[10px]"></i><span class="hidden sm:inline">Portal</span>
-            </a>
+            <div class="flex items-center gap-2 shrink-0">
+                <button type="button" class="admin-open inline-flex items-center gap-1.5 text-xs font-bold text-emerald-50/85 hover:text-white bg-white/5 hover:bg-white/10 ring-1 ring-white/10 px-3 py-2 rounded-xl transition-colors">
+                    <i class="fa-solid fa-lock text-[10px]"></i><span class="hidden sm:inline">Admin</span>
+                </button>
+                <a href="index.html" class="inline-flex items-center gap-2 text-xs font-bold text-emerald-50/85 hover:text-white bg-white/5 hover:bg-white/10 ring-1 ring-white/10 px-3 py-2 rounded-xl transition-colors">
+                    <i class="fa-solid fa-arrow-left text-[10px]"></i><span class="hidden sm:inline">Portal</span>
+                </a>
+            </div>
         </div>
     </header>
 
@@ -234,7 +239,7 @@
             <span>&copy; <span id="tahunIni"></span> STAI Imam Syafi'i Cianjur &middot; Perpustakaan</span>
             <span class="flex items-center gap-4">
                 <a href="index.html" class="hover:text-emerald-700 transition-colors">Kembali ke Portal Akademik</a>
-                <button type="button" id="adminLink" class="hover:text-emerald-700 transition-colors inline-flex items-center gap-1">
+                <button type="button" class="admin-open hover:text-emerald-700 transition-colors inline-flex items-center gap-1">
                     <i class="fa-solid fa-lock text-[9px]"></i> Admin
                 </button>
             </span>
@@ -274,8 +279,8 @@
                         class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-slate-700 outline-none focus:border-emerald-400 focus:ring-4 focus:ring-emerald-100/70 focus:bg-white transition">
                 </div>
                 <div>
-                    <label for="uPenulis" class="block text-[11px] font-bold text-slate-600 mb-1.5">Penulis <span class="text-slate-400 font-semibold">(opsional)</span></label>
-                    <input id="uPenulis" type="text" maxlength="120"
+                    <label for="uPenulis" class="block text-[11px] font-bold text-slate-600 mb-1.5">Penulis <span class="text-rose-500">*</span></label>
+                    <input id="uPenulis" type="text" required maxlength="120"
                         class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-slate-700 outline-none focus:border-emerald-400 focus:ring-4 focus:ring-emerald-100/70 focus:bg-white transition">
                 </div>
                 <p id="uMsg" class="text-xs font-bold leading-relaxed"></p>
@@ -734,9 +739,9 @@
                 penulis: document.getElementById('uPenulis').value.trim()
             };
 
-            if (!payload.nama || !payload.prodi || !payload.judul) {
+            if (!payload.nama || !payload.prodi || !payload.judul || !payload.penulis) {
                 msg.className = 'text-xs font-bold leading-relaxed text-rose-600';
-                msg.textContent = 'Nama, program studi, dan judul buku wajib diisi.';
+                msg.textContent = 'Nama, program studi, judul buku, dan penulis wajib diisi.';
                 return;
             }
 
@@ -887,7 +892,7 @@
             if (ev.key === 'Enter') adminLogin();
         });
 
-        document.getElementById('adminLink').addEventListener('click', function () {
+        function bukaPanelAdmin() {
             document.getElementById('adminLoginBox').classList.add('hidden');
             document.getElementById('adminListBox').classList.add('hidden');
             document.getElementById('adminLoginMsg').textContent = '';
@@ -900,6 +905,10 @@
             }
             bukaModal('modalAdmin');
             setTimeout(function () { document.getElementById('adminPin').focus(); }, 80);
+        }
+
+        document.querySelectorAll('.admin-open').forEach(function (btn) {
+            btn.addEventListener('click', bukaPanelAdmin);
         });
 
         /* ------------------------------ PENCARIAN ------------------------------ */
