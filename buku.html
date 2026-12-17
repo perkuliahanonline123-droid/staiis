@@ -255,7 +255,7 @@
             </button>
             <h3 class="text-lg font-extrabold text-slate-800 tracking-tight pr-8">Sumbangkan Buku</h3>
             <p class="text-xs font-medium text-slate-500 mt-1 leading-relaxed">
-                Tulis buku yang ingin Anda sumbangkan. Setelah disetujui admin, buku masuk ke daftar Buku Tersumbang.
+                Judul & penulis terisi otomatis bila dipilih dari kartu saran — cukup lengkapi nama dan prodi. Buku masuk ke daftar Buku Tersumbang setelah disetujui admin.
             </p>
 
             <form id="formUsulan" class="mt-4 space-y-3">
@@ -513,10 +513,16 @@
                                 penulis + asal +
                             '</div>' +
                         '</div>' +
-                        '<a href="' + esc(link) + '" target="_blank" rel="noopener noreferrer" ' +
-                            'class="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-xl border border-orange-200 bg-orange-50 hover:bg-orange-100 text-orange-700 text-[11px] font-bold px-3 py-2 transition-colors">' +
-                            '<i class="fa-solid fa-bag-shopping text-[10px]"></i> ' + labelLink +
-                        '</a>' +
+                        '<div class="flex items-center gap-2 shrink-0">' +
+                            '<a href="' + esc(link) + '" target="_blank" rel="noopener noreferrer" ' +
+                                'class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-orange-200 bg-orange-50 hover:bg-orange-100 text-orange-700 text-[11px] font-bold px-3 py-2 transition-colors">' +
+                                '<i class="fa-solid fa-bag-shopping text-[10px]"></i> ' + labelLink +
+                            '</a>' +
+                            '<button type="button" onclick="bukaSumbanganDariSaran(' + i + ')" ' +
+                                'class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#0b6b4f] hover:bg-[#08543e] text-white text-[11px] font-bold px-3 py-2 transition-colors">' +
+                                '<i class="fa-solid fa-hand-holding-heart text-[10px]"></i> Sumbangkan' +
+                            '</button>' +
+                        '</div>' +
                     '</article>';
             }).join('');
         }
@@ -709,7 +715,23 @@
         }
 
         /* ------------------------------ FORM USULAN ------------------------------ */
+        function bukaSumbanganDariSaran(idx) {
+            const b = semuaSaran[idx];
+            if (!b) return;
+
+            document.getElementById('formUsulan').reset();
+            document.getElementById('uNama').value = '';
+            document.getElementById('uProdi').value = (b.prodi === 'HKI' || b.prodi === 'PBA') ? b.prodi : '';
+            document.getElementById('uJudul').value = b.judul || '';
+            document.getElementById('uPenulis').value = b.penulis || '';
+            document.getElementById('uMsg').textContent = '';
+
+            bukaModal('modalUsulan');
+            setTimeout(function () { document.getElementById('uNama').focus(); }, 80);
+        }
+
         document.getElementById('btnBukaUsulan').addEventListener('click', function () {
+            document.getElementById('formUsulan').reset();
             document.getElementById('uMsg').textContent = '';
             bukaModal('modalUsulan');
             setTimeout(function () { document.getElementById('uNama').focus(); }, 80);
