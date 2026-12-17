@@ -56,6 +56,7 @@
 #staiisBrandBar .sbb-text{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto;}
 #staiisBrandBar .sbb-title{font-size:clamp(15px,2.5vw,22px);font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#fff;margin:0;padding:0;line-height:1.12;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 #staiisBrandBar .sbb-sub{font-size:clamp(9px,1.7vw,12px);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#ffd966;margin:0;padding:0;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+@media print{#staiisBrandBar{display:none!important}}
 </style>
 </head>
 <body class="flex flex-col h-screen overflow-hidden text-slate-800 font-sans relative">
@@ -81,10 +82,7 @@
             <div class="absolute bottom-0 left-0 w-40 h-40 bg-brand-500/10 rounded-full blur-3xl transform -translate-x-10 translate-y-10"></div>
 
             <div class="flex items-center gap-4 p-8 border-b border-white/10 relative z-10 group cursor-default">
-                <div class="relative flex-shrink-0">
-                    <div class="absolute inset-0 bg-white/20 rounded-full blur-md opacity-40 group-hover:opacity-80 transition duration-500 animate-pulse"></div>
-                    <img src="https://i.ibb.co.com/fGv3qQ11/logo-staiis.webp" alt="Logo STAIIS" class="w-14 h-14 relative object-contain drop-shadow-[0_0_10px_rgba(255,255,255,0.4)] transform transition-all duration-300 group-hover:scale-110 group-hover:-rotate-3">
-                </div>
+                
                 <div class="text-left flex flex-col justify-center">
                     <h1 class="font-black text-[26px] tracking-tight leading-none text-transparent bg-clip-text bg-gradient-to-b from-white to-emerald-100 drop-shadow-md">AKADEMIK</h1>
                     <div class="flex items-center gap-1.5 mt-1.5">

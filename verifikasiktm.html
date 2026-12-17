@@ -42,6 +42,7 @@
 #staiisBrandBar .sbb-text{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto;}
 #staiisBrandBar .sbb-title{font-size:clamp(15px,2.5vw,22px);font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#fff;margin:0;padding:0;line-height:1.12;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 #staiisBrandBar .sbb-sub{font-size:clamp(9px,1.7vw,12px);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#ffd966;margin:0;padding:0;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+@media print{#staiisBrandBar{display:none!important}}
 </style>
 </head>
 <body class="min-h-screen flex flex-col overflow-x-hidden">
@@ -58,7 +59,7 @@
     <header class="bg-white border-b border-gray-200 py-3 px-4 md:py-4 md:px-12 flex justify-between items-center">
         <!-- Logo dan Nama Kampus -->
         <div onclick="resetToScanner()" class="flex items-center gap-3 group cursor-pointer" title="Kembali ke Halaman Scan KTM">
-            <img src="https://i.ibb.co.com/fGv3qQ11/logo-staiis.webp" alt="Logo STAIIS" class="w-10 h-10 md:w-14 md:h-14 relative object-contain drop-shadow-[0_0_10px_rgba(255,255,255,0.4)] transform transition-all duration-300 group-hover:scale-110 group-hover:-rotate-3">
+            
             <div>
                 <h1 class="font-bold text-gray-800 leading-tight text-sm md:text-base">STAI Imam Syafi'i Cianjur</h1>
                 <p class="text-xs text-green-700 font-medium">Sistem Verifikasi KTM</p>
