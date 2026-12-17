@@ -368,6 +368,7 @@
             document.getElementById('panelSaran').classList.toggle('hidden', donasi);
             document.getElementById('tabDonasi').classList.toggle('active', donasi);
             document.getElementById('tabSaran').classList.toggle('active', !donasi);
+            if (!donasi) muatSaran();
         }
 
         function buatSkeleton() {
@@ -471,34 +472,17 @@
             const box = document.getElementById('saranList');
             const empty = document.getElementById('saranEmpty');
             const info = document.getElementById('saranInfo');
-            const q = saranCari.trim().toLowerCase();
 
-            let items = semuaSaran;
-            if (prodiAktif) {
-                items = items.filter(function (b) { return b.prodi === prodiAktif; });
-            }
-            if (q) {
-                items = items.filter(function (b) {
-                    return [b.judul, b.penulis, b.prodi].some(function (v) {
-                        return String(v || '').toLowerCase().indexOf(q) !== -1;
-                    });
-                });
-            }
+            info.textContent = semuaSaran.length + ' saran buku';
 
-            if (prodiAktif || q) {
-                info.textContent = 'Menampilkan ' + items.length + ' dari ' + semuaSaran.length + ' saran buku';
-            } else {
-                info.textContent = semuaSaran.length + ' saran buku';
-            }
-
-            if (!items.length) {
+            if (!semuaSaran.length) {
                 box.innerHTML = '';
                 empty.classList.remove('hidden');
                 return;
             }
             empty.classList.add('hidden');
 
-            box.innerHTML = items.map(function (b, i) {
+            box.innerHTML = semuaSaran.map(function (b, i) {
                 const badgeCls = b.prodi === 'PBA'
                     ? 'bg-sky-50 text-sky-700 ring-sky-100'
                     : (b.prodi === 'HKI' ? 'bg-emerald-50 text-emerald-700 ring-emerald-100' : 'bg-slate-50 text-slate-600 ring-slate-200');
@@ -532,6 +516,58 @@
             }).join('');
         }
 
+        let saranReqId = 0;
+        let timerSaran = null;
+
+        function jadwalkanMuatSaran() {
+            clearTimeout(timerSaran);
+            timerSaran = setTimeout(muatSaran, 380);
+        }
+
+        async function muatSaran() {
+            const box = document.getElementById('saranList');
+            const empty = document.getElementById('saranEmpty');
+            const info = document.getElementById('saranInfo');
+            const reqId = ++saranReqId;
+
+            if (!API_URL || API_URL.indexOf('ISI_') === 0) {
+                empty.classList.remove('hidden');
+                info.textContent = '';
+                return;
+            }
+
+            info.textContent = 'Mencari saran buku…';
+            box.innerHTML =
+                '<div class="text-center text-xs font-bold text-slate-400 py-10">' +
+                    '<i class="fa-solid fa-spinner fa-spin mr-1"></i> Mencari saran buku dari Google…' +
+                '</div>';
+            empty.classList.add('hidden');
+
+            try {
+                const url = API_URL +
+                    '?action=saran&prodi=' + encodeURIComponent(prodiAktif) +
+                    '&q=' + encodeURIComponent(saranCari.trim()) +
+                    '&t=' + Date.now();
+                const res = await fetch(url, { cache: 'no-store' });
+                const json = await res.json();
+
+                if (reqId !== saranReqId) return;
+                if (!json || json.status !== 'success') {
+                    throw new Error((json && json.message) || 'Gagal memuat saran buku.');
+                }
+
+                semuaSaran = Array.isArray(json.data) ? json.data : [];
+                renderSaran();
+            } catch (err) {
+                if (reqId !== saranReqId) return;
+                box.innerHTML = '';
+                info.textContent = '';
+                empty.classList.remove('hidden');
+                const p = empty.querySelector('p');
+                if (p) p.textContent = (err && err.message) ? err.message : 'Gagal memuat saran buku. Coba lagi.';
+            }
+        }
+
         /* ------------------------------ MUAT DATA ------------------------------ */
         async function muatBuku() {
             tampilkanKotak('loadingBox');
@@ -556,7 +592,6 @@
                 }
 
                 semuaBuku = Array.isArray(json.data) ? json.data : [];
-                semuaSaran = Array.isArray(json.saran) ? json.saran : [];
 
                 document.getElementById('statBuku').textContent = semuaBuku.length;
 
@@ -566,13 +601,9 @@
                 document.getElementById('statPenyumbang').textContent = unik.size;
 
                 render();
-                renderSaran();
             } catch (err) {
                 document.getElementById('errorText').textContent = (err && err.message) ? err.message : 'Gagal terhubung ke server.';
                 tampilkanKotak('errorBox');
-                document.getElementById('saranList').innerHTML = '';
-                document.getElementById('saranInfo').textContent = '';
-                document.getElementById('saranEmpty').classList.remove('hidden');
             }
         }
 
@@ -738,6 +769,7 @@
                 }
                 await muatAdminList();
                 await muatBuku();
+                await muatSaran();
             } catch (err) {
                 alert(err.message || 'Gagal memproses usulan.');
             }
@@ -787,14 +819,14 @@
         document.getElementById('saranSearch').addEventListener('input', function () {
             saranCari = this.value;
             toggleClear('saranClear', this);
-            renderSaran();
+            jadwalkanMuatSaran();
         });
         document.getElementById('saranClear').addEventListener('click', function () {
             const el = document.getElementById('saranSearch');
             el.value = ''; saranCari = '';
             toggleClear('saranClear', el);
             el.focus();
-            renderSaran();
+            jadwalkanMuatSaran();
         });
 
         document.querySelectorAll('#chipProdi .chip-prodi').forEach(function (btn) {
@@ -802,7 +834,7 @@
                 document.querySelectorAll('#chipProdi .chip-prodi').forEach(function (b) { b.classList.remove('active'); });
                 this.classList.add('active');
                 prodiAktif = this.getAttribute('data-prodi') || '';
-                renderSaran();
+                muatSaran();
             });
         });
 
@@ -824,8 +856,8 @@
             document.getElementById('tahunIni').textContent = new Date().getFullYear();
             buatSkeleton();
             tampilkanKotak('loadingBox');
-            renderSaran();
             muatBuku();
+            muatSaran();
         });
     </script>
 </body>
