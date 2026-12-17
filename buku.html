@@ -189,12 +189,12 @@
                         <h2 class="mt-1.5 text-xl md:text-2xl font-extrabold text-slate-800 tracking-tight">Buku yang Belum Ada di Daftar</h2>
                         <p class="mt-1 text-xs md:text-sm font-medium text-slate-500 leading-relaxed max-w-xl">
                             Rekomendasi buku untuk Prodi Hukum Keluarga Islam dan Pendidikan Bahasa Arab.
-                            Pilih prodi lalu cari judulnya — atau tulis usulan buku Anda sendiri.
+                            Pilih prodi lalu cari judul yang ingin Anda sumbangkan — atau tambahkan buku lain yang sudah Anda beli.
                         </p>
                     </div>
                     <button id="btnBukaUsulan" type="button"
                         class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0b6b4f] hover:bg-[#08543e] text-white text-xs font-bold px-4 py-3 transition-colors shrink-0 shadow-[0_10px_24px_-12px_rgba(11,107,79,0.8)]">
-                        <i class="fa-solid fa-plus text-[11px]"></i> Tulis Usulan Buku
+                        <i class="fa-solid fa-plus text-[11px]"></i> Sumbangkan Buku
                     </button>
                 </div>
 
@@ -228,7 +228,7 @@
                 </div>
 
                 <p class="text-[11px] font-semibold text-slate-400 mt-5 leading-relaxed">
-                    Usulan yang dikirim mahasiswa akan tampil setelah disetujui admin.
+                    Buku yang disumbangkan akan masuk ke daftar Buku Tersumbang setelah disetujui admin.
                 </p>
             </div>
         </section>
@@ -253,9 +253,9 @@
                 class="absolute top-4 right-4 w-9 h-9 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100 flex items-center justify-center transition-colors">
                 <i class="fa-solid fa-xmark"></i>
             </button>
-            <h3 class="text-lg font-extrabold text-slate-800 tracking-tight pr-8">Tulis Usulan Buku</h3>
+            <h3 class="text-lg font-extrabold text-slate-800 tracking-tight pr-8">Sumbangkan Buku</h3>
             <p class="text-xs font-medium text-slate-500 mt-1 leading-relaxed">
-                Usulkan judul buku yang belum ada di daftar. Usulan akan tampil di halaman setelah disetujui admin.
+                Tulis buku yang ingin Anda sumbangkan. Setelah disetujui admin, buku masuk ke daftar Buku Tersumbang.
             </p>
 
             <form id="formUsulan" class="mt-4 space-y-3">
@@ -628,23 +628,12 @@
             const q = saranCari.trim();
 
             try {
-                // 1) Usulan mahasiswa yang sudah disetujui admin (dari server)
-                let usulan = [];
-                try {
-                    const res = await fetch(API_URL + '?action=saran&prodi=' + encodeURIComponent(prodiAktif) +
-                        '&q=' + encodeURIComponent(q) + '&t=' + Date.now(), { cache: 'no-store' });
-                    const json = await res.json();
-                    if (json && json.status === 'success' && Array.isArray(json.data)) {
-                        usulan = json.data.filter(function (x) { return x && x.asal === 'usulan'; });
-                    }
-                } catch (e) {}
-
-                // 2) Pencarian buku di Google Books + Open Library langsung dari browser
+                // Pencarian buku di Google Books + Open Library langsung dari browser
                 const luar = await cariBukuLuar(q, prodiAktif);
 
                 if (reqId !== saranReqId) return;
 
-                // Gabung, buang yang sudah disumbangkan & duplikat
+                // Buang yang sudah disumbangkan & duplikat
                 const terdonasi = {};
                 semuaBuku.forEach(function (b) {
                     const n = normalJudul(b.judul);
@@ -653,7 +642,7 @@
 
                 const sudah = {};
                 const gabung = [];
-                usulan.concat(luar).forEach(function (b) {
+                luar.forEach(function (b) {
                     const j = String(b.judul || '').trim();
                     if (!j) return;
                     const n = normalJudul(j);
@@ -664,7 +653,7 @@
                         judul: j,
                         penulis: b.penulis || '',
                         asal: b.asal || 'google',
-                        oleh: b.oleh || ''
+                        oleh: ''
                     });
                 });
 
