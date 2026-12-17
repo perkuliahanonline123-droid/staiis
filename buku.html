@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#14724e">
+    <title>Sumbangan Buku — STAI Imam Syafi'i Cianjur</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; background-color: #f4f7f6; background-image: radial-gradient(#dbe3ea 1px, transparent 1px); background-size: 24px 24px; }
+        .arabic { font-family: 'Traditional Arabic', 'Amiri', 'Segoe UI', Tahoma, sans-serif; direction: rtl; unicode-bidi: isolate; }
+        .card-shadow { box-shadow: 0 4px 20px -6px rgba(4, 88, 68, 0.12); }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .fade-up { animation: fadeUp .35s ease both; }
+        .spinner { width: 34px; height: 34px; border: 4px solid #e2e8f0; border-top-color: #0ba97b; border-radius: 50%; animation: spin 0.9s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800">
+
+    <!-- HEADER -->
+    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-200/70">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+            <a href="index.html" class="flex items-center gap-3 group">
+                <img src="https://i.ibb.co.com/fGv3qQ11/logo-staiis.webp" alt="Logo STAIIS" class="w-10 h-10 object-contain">
+                <div class="leading-tight">
+                    <div class="text-[13px] font-extrabold text-[#045844] tracking-tight">SUMBANGAN BUKU</div>
+                    <div class="text-[10px] font-bold text-emerald-600 uppercase tracking-[0.18em]">STAI Imam Syafi'i Cianjur</div>
+                </div>
+            </a>
+            <a href="index.html" class="inline-flex items-center gap-2 text-xs font-bold text-slate-500 hover:text-[#045844] transition-colors">
+                <i class="fa-solid fa-arrow-left"></i> Portal
+            </a>
+        </div>
+    </header>
+
+    <main class="flex-1 w-full max-w-4xl mx-auto px-4 py-6 md:py-8">
+
+        <!-- HERO + STATISTIK -->
+        <section class="rounded-3xl bg-gradient-to-br from-[#0b4630] via-[#14724e] to-[#0ba97b] text-white p-6 md:p-8 card-shadow relative overflow-hidden">
+            <div class="absolute -top-10 -right-10 w-44 h-44 rounded-full bg-white/10 blur-2xl"></div>
+            <div class="absolute -bottom-12 -left-10 w-44 h-44 rounded-full bg-white/10 blur-2xl"></div>
+            <div class="relative">
+                <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-emerald-100/90 mb-2">
+                    <i class="fa-solid fa-book-open"></i> Daftar Donasi
+                </div>
+                <h1 class="text-2xl md:text-3xl font-extrabold leading-tight">Buku yang Telah Disumbangkan</h1>
+                <p class="text-sm text-emerald-50/85 font-medium mt-2 max-w-xl leading-relaxed">
+                    Terima kasih untuk setiap buku yang telah disumbangkan untuk perpustakaan STAI Imam Syafi'i Cianjur.
+                </p>
+
+                <div class="grid grid-cols-2 gap-3 mt-6 max-w-md">
+                    <div class="rounded-2xl bg-white/10 border border-white/15 px-4 py-3 backdrop-blur-sm">
+                        <div id="statBuku" class="text-2xl font-extrabold leading-none">—</div>
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-100/80 mt-1.5">Judul Buku</div>
+                    </div>
+                    <div class="rounded-2xl bg-white/10 border border-white/15 px-4 py-3 backdrop-blur-sm">
+                        <div id="statPenyumbang" class="text-2xl font-extrabold leading-none">—</div>
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-100/80 mt-1.5">Penyumbang</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PENCARIAN -->
+        <section class="mt-6">
+            <div class="relative">
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                <input id="search" type="search" autocomplete="off"
+                    placeholder="Cari judul buku, nama penyumbang, atau angkatan…"
+                    class="w-full pl-11 pr-11 py-3.5 rounded-2xl border border-slate-200 bg-white text-sm font-semibold text-slate-700 placeholder:text-slate-400 placeholder:font-medium outline-none focus:border-[#0ba97b] focus:ring-4 focus:ring-emerald-100 transition">
+                <button id="clearSearch" type="button" aria-label="Hapus pencarian"
+                    class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100 items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <p id="resultInfo" class="text-xs font-bold text-slate-500 mt-3 px-1"></p>
+        </section>
+
+        <!-- DAFTAR -->
+        <section id="stateBox" class="mt-4">
+            <div id="loadingBox" class="bg-white rounded-3xl border border-slate-100 px-6 py-14 flex flex-col items-center gap-4 card-shadow">
+                <div class="spinner"></div>
+                <p class="text-sm font-bold text-slate-500">Memuat daftar buku…</p>
+            </div>
+
+            <div id="errorBox" class="hidden bg-rose-50 border border-rose-100 rounded-3xl px-6 py-10 text-center">
+                <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-xl mx-auto mb-3">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <p id="errorText" class="text-sm font-bold text-rose-700"></p>
+                <button type="button" onclick="muatBuku()" class="mt-4 inline-flex items-center gap-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition-colors">
+                    <i class="fa-solid fa-rotate-right"></i> Coba lagi
+                </button>
+            </div>
+
+            <div id="list" class="space-y-3"></div>
+
+            <div id="emptyBox" class="hidden bg-white rounded-3xl border border-slate-100 px-6 py-12 text-center card-shadow">
+                <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center text-xl mx-auto mb-3">
+                    <i class="fa-solid fa-book"></i>
+                </div>
+                <p class="text-sm font-bold text-slate-600">Tidak ada buku yang cocok dengan pencarian.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-6 text-center text-[11px] font-semibold text-slate-400">
+        STAI Imam Syafi'i Cianjur &bull; Perpustakaan
+    </footer>
+
+    <script>
+        const API_URL = 'ISI_DENGAN_URL_WEB_APP_APPS_SCRIPT';
+
+        let semuaBuku = [];
+        let kataCari = '';
+
+        function esc(s) {
+            return String(s === null || s === undefined ? '' : s)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function tampilkanKotak(mana) {
+            ['loadingBox', 'errorBox', 'emptyBox'].forEach(function (id) {
+                document.getElementById(id).classList.add('hidden');
+            });
+            if (mana) document.getElementById(mana).classList.remove('hidden');
+        }
+
+        function render() {
+            const list = document.getElementById('list');
+            const info = document.getElementById('resultInfo');
+            const q = kataCari.trim().toLowerCase();
+
+            let items = semuaBuku;
+            if (q) {
+                items = semuaBuku.filter(function (b) {
+                    return [b.judul, b.nama, b.angkatan].some(function (v) {
+                        return String(v || '').toLowerCase().indexOf(q) !== -1;
+                    });
+                });
+            }
+
+            info.textContent = q
+                ? items.length + ' hasil untuk "' + kataCari.trim() + '"'
+                : semuaBuku.length + ' judul buku';
+
+            if (!items.length) {
+                list.innerHTML = '';
+                tampilkanKotak('emptyBox');
+                return;
+            }
+
+            tampilkanKotak(null);
+
+            list.innerHTML = items.map(function (b, i) {
+                const arab = b.angkatan && b.angkatan !== '#N/A'
+                    ? '<span class="arabic text-slate-600">' + esc(b.angkatan) + '</span>'
+                    : '';
+                return '' +
+                    '<article class="fade-up bg-white rounded-2xl border border-slate-100 card-shadow p-4 flex items-start gap-4">' +
+                        '<div class="w-10 h-10 rounded-xl bg-emerald-50 text-[#0b6b4f] font-extrabold text-sm flex items-center justify-center shrink-0 mt-0.5">' + (i + 1) + '</div>' +
+                        '<div class="min-w-0 flex-1">' +
+                            '<h3 class="text-[15px] font-extrabold text-slate-800 leading-snug">' + esc(b.judul || '-') + '</h3>' +
+                            '<div class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500 font-semibold">' +
+                                '<span class="inline-flex items-center gap-1"><i class="fa-solid fa-user text-[10px] text-emerald-500"></i> ' + esc(b.nama || '-') + '</span>' +
+                                (arab ? '<span class="text-slate-300">&bull;</span>' + arab : '') +
+                            '</div>' +
+                        '</div>' +
+                    '</article>';
+            }).join('');
+        }
+
+        async function muatBuku() {
+            tampilkanKotak('loadingBox');
+            document.getElementById('list').innerHTML = '';
+            document.getElementById('resultInfo').textContent = '';
+            document.getElementById('statBuku').textContent = '—';
+            document.getElementById('statPenyumbang').textContent = '—';
+
+            if (!API_URL || API_URL.indexOf('ISI_') === 0) {
+                document.getElementById('errorText').textContent = 'Alamat API belum diatur (API_URL di buku.html).';
+                tampilkanKotak('errorBox');
+                return;
+            }
+
+            try {
+                const res = await fetch(API_URL + (API_URL.indexOf('?') === -1 ? '?' : '&') + 't=' + Date.now(), { cache: 'no-store' });
+                const json = await res.json();
+
+                if (!json || json.status !== 'success') {
+                    throw new Error((json && json.message) || 'Gagal memuat data.');
+                }
+
+                semuaBuku = Array.isArray(json.data) ? json.data : [];
+
+                document.getElementById('statBuku').textContent = semuaBuku.length;
+
+                const unik = new Set(
+                    semuaBuku.map(function (b) { return String(b.nama || '').trim().toLowerCase(); }).filter(Boolean)
+                );
+                document.getElementById('statPenyumbang').textContent = unik.size;
+
+                render();
+            } catch (err) {
+                document.getElementById('errorText').textContent = err && err.message ? err.message : 'Gagal terhubung ke server.';
+                tampilkanKotak('errorBox');
+            }
+        }
+
+        document.getElementById('search').addEventListener('input', function () {
+            kataCari = this.value;
+            document.getElementById('clearSearch').style.display = this.value ? 'flex' : 'none';
+            if (semuaBuku.length) render();
+        });
+
+        document.getElementById('clearSearch').addEventListener('click', function () {
+            const el = document.getElementById('search');
+            el.value = '';
+            kataCari = '';
+            this.style.display = 'none';
+            el.focus();
+            if (semuaBuku.length) render();
+        });
+
+        document.addEventListener('DOMContentLoaded', muatBuku);
+    </script>
+</body>
+</html>
