@@ -42,6 +42,20 @@
 
         .kertas-wrapper { overflow-x: auto; width: 100%; padding: 15px; }
         .kertas-a4 { background: white; width: 210mm; min-height: 297mm; margin: 0 auto; box-shadow: 0 10px 25px rgba(0,0,0,0.15); font-family: 'Times New Roman', Times, serif; color: #000; overflow: hidden;}
+        /* =========================================================
+           KOTAK UNGGAH BERKAS (IJAZAH & KK)
+           ========================================================= */
+        .upload-box { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 140px; padding: 18px 14px; border: 2px dashed #cbd5e1; border-radius: 14px; background: #f8fafc; text-align: center; cursor: pointer; transition: border-color 0.2s ease, background 0.2s ease; }
+        .upload-box:hover, .upload-box:focus-within { border-color: #0ba97b; background: #f0fdf9; }
+        .upload-box input[type="file"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+        .upload-box .up-icon { width: 44px; height: 44px; border-radius: 12px; background: #e6f7f1; color: #0ba97b; display: flex; align-items: center; justify-content: center; font-size: 18px; transition: background 0.2s ease, color 0.2s ease; }
+        .upload-box .up-title { font-size: 13px; font-weight: 800; color: #045844; line-height: 1.25; }
+        .upload-box .up-sub { font-size: 11px; font-weight: 600; color: #64748b; line-height: 1.3; }
+        .upload-box .up-name { display: none; max-width: 100%; font-size: 11.5px; font-weight: 700; color: #0f766e; line-height: 1.3; word-break: break-word; }
+        .upload-box.has-file { border-style: solid; border-color: #0ba97b; background: #f0fdf9; }
+        .upload-box.has-file .up-icon { background: #0ba97b; color: #ffffff; }
+        .upload-box.has-file .up-sub { display: none; }
+        .upload-box.has-file .up-name { display: block; }
     </style>
 </head>
 <body>
@@ -118,17 +132,23 @@
                         <p class="text-[11px] font-semibold text-slate-500 mt-2"><i class="fa-solid fa-circle-info mr-1 text-emerald-600"></i> Pemilihan program studi disesuaikan dengan kuota yang tersedia.</p>
                     </div>
                     <div class="form-group md:col-span-1">
-                        <label>Upload Ijazah SMA/Sederajat (PDF/JPG/PNG) <span class="text-red-500">*</span></label>
-                        <div class="border-2 border-dashed border-slate-300 rounded-xl p-4 text-center bg-slate-50 hover:bg-slate-100 transition h-full">
-                            <input type="file" id="fileIjazah" accept=".pdf,.jpg,.jpeg,.png" required class="w-full text-sm font-semibold text-slate-600 outline-none cursor-pointer">
-                            <p class="text-[11px] text-slate-400 mt-2">Maksimal ukuran file 5 MB.</p>
+                        <label for="fileIjazah">Ijazah SMA/Sederajat <span class="text-red-500">*</span></label>
+                        <div class="upload-box h-full">
+                            <input type="file" id="fileIjazah" accept=".pdf,.jpg,.jpeg,.png" required aria-label="Pilih file Ijazah SMA/Sederajat">
+                            <span class="up-icon"><i class="fa-solid fa-file-arrow-up"></i></span>
+                            <span class="up-title">Pilih File Ijazah</span>
+                            <span class="up-sub">PDF / JPG / PNG &middot; maks 5 MB</span>
+                            <span class="up-name" id="fileIjazahName"></span>
                         </div>
                     </div>
                     <div class="form-group md:col-span-1">
-                        <label>Upload Kartu Keluarga (KK) (PDF/JPG/PNG) <span class="text-red-500">*</span></label>
-                        <div class="border-2 border-dashed border-slate-300 rounded-xl p-4 text-center bg-slate-50 hover:bg-slate-100 transition h-full">
-                            <input type="file" id="fileKK" accept=".pdf,.jpg,.jpeg,.png" required class="w-full text-sm font-semibold text-slate-600 outline-none cursor-pointer">
-                            <p class="text-[11px] text-slate-400 mt-2">Maksimal ukuran file 5 MB.</p>
+                        <label for="fileKK">Kartu Keluarga (KK) <span class="text-red-500">*</span></label>
+                        <div class="upload-box h-full">
+                            <input type="file" id="fileKK" accept=".pdf,.jpg,.jpeg,.png" required aria-label="Pilih file Kartu Keluarga (KK)">
+                            <span class="up-icon"><i class="fa-solid fa-file-arrow-up"></i></span>
+                            <span class="up-title">Pilih File KK</span>
+                            <span class="up-sub">PDF / JPG / PNG &middot; maks 5 MB</span>
+                            <span class="up-name" id="fileKKName"></span>
                         </div>
                     </div>
                 </div>
@@ -602,6 +622,31 @@
             else if (s.charAt(0) === '8') s = '0' + s;
             return s;
         }
+
+
+        function pasangUpload(inputId, nameId, judulAwal, judulGanti) {
+            var input = document.getElementById(inputId);
+            var nameEl = document.getElementById(nameId);
+            if (!input || !nameEl) return;
+            var box = input.closest('.upload-box');
+            var titleEl = box ? box.querySelector('.up-title') : null;
+            input.addEventListener('change', function () {
+                if (input.files && input.files[0]) {
+                    nameEl.textContent = input.files[0].name;
+                    if (titleEl) titleEl.textContent = judulGanti;
+                    if (box) box.classList.add('has-file');
+                } else {
+                    nameEl.textContent = '';
+                    if (titleEl) titleEl.textContent = judulAwal;
+                    if (box) box.classList.remove('has-file');
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            pasangUpload('fileIjazah', 'fileIjazahName', 'Pilih File Ijazah', 'Ganti File Ijazah');
+            pasangUpload('fileKK', 'fileKKName', 'Pilih File KK', 'Ganti File KK');
+        });
 
         function formatDateIndo(dateString) {
             if(!dateString) return "-";
