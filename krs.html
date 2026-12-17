@@ -970,7 +970,6 @@ body{padding-top:0;}
       </details>
     </div>
     <div class="sbb-actions">
-      <span class="sbb-clock"><span class="status-dot"></span><span id="liveClock">Memuat waktu...</span></span>
       <button type="button" id="btnRefresh" class="sbb-refresh btn-icon-refresh" title="Perbarui data dari Spreadsheet" aria-label="Perbarui data">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
       </button>
@@ -999,6 +998,10 @@ body{padding-top:0;}
 </script>
 
   <div class="container">
+
+    <div style="display:flex;justify-content:flex-end;margin-bottom:12px;">
+      <div class="time-pill"><span class="status-dot"></span><span id="liveClock">Memuat waktu...</span></div>
+    </div>
 
     <!-- MAIN CARD -->
     <main class="main-card">
