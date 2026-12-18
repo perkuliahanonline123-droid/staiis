@@ -392,6 +392,34 @@
         }
 
         /* ------------------------- TAB BUKU TERSEMBANG ------------------------- */
+        function kelompokkanBuku(list) {
+            const map = {};
+            const hasil = [];
+
+            list.forEach(function (b) {
+                const judul = String(b.judul || '').trim();
+                const penulis = String(b.penulis || '').trim();
+                const kunci = normalJudul(judul) + '|' + normalJudul(penulis);
+
+                if (!map[kunci]) {
+                    map[kunci] = { judul: judul, penulis: penulis, nama: '', donors: [], jumlah: 0 };
+                    hasil.push(map[kunci]);
+                }
+
+                const g = map[kunci];
+                g.jumlah++;
+
+                const nm = String(b.nama || '').trim();
+                if (nm && g.donors.indexOf(nm) === -1) g.donors.push(nm);
+            });
+
+            hasil.forEach(function (g) {
+                g.nama = g.donors.join(', ');
+            });
+
+            return hasil;
+        }
+
         function render() {
             const list = document.getElementById('list');
             const info = document.getElementById('resultInfo');
@@ -421,17 +449,24 @@
             list.innerHTML = items.map(function (b, i) {
                 const nomor = String(i + 1).padStart(2, '0');
 
-                const penulisHtml = b.penulis
-                    ? '<p class="mt-1.5 flex items-center gap-1.5 text-xs font-semibold text-slate-500 leading-snug">' +
-                          '<i class="fa-solid fa-feather-pointed text-[10px] text-emerald-500"></i>' +
-                          '<span>Penulis: <span class="text-slate-700 font-bold">' + esc(b.penulis) + '</span></span>' +
-                      '</p>'
+                const jumlahChip = (b.jumlah > 1)
+                    ? '<span class="inline-flex items-center gap-1 rounded-full bg-amber-50 ring-1 ring-amber-200 px-2 py-0.5 text-[10px] font-extrabold text-amber-700">Jumlah: ' + b.jumlah + '</span>'
                     : '';
 
+                const penulisHtml = (b.penulis || b.jumlah > 1)
+                    ? '<div class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1.5 text-xs font-semibold text-slate-500 leading-snug">' +
+                          (b.penulis
+                              ? '<span class="flex items-center gap-1.5"><i class="fa-solid fa-feather-pointed text-[10px] text-emerald-500"></i><span>Penulis: <span class="text-slate-700 font-bold">' + esc(b.penulis) + '</span></span></span>'
+                              : '') +
+                          jumlahChip +
+                      '</div>'
+                    : '';
+
+                const banyakPenyumbang = (b.donors && b.donors.length > 1);
                 const penyumbangHtml = b.nama
                     ? '<div class="mt-2 sm:mt-0 sm:ml-4 shrink-0 flex justify-end">' +
-                          '<span class="inline-flex items-center max-w-[230px] sm:max-w-[240px] rounded-full bg-emerald-50/80 ring-1 ring-emerald-100 px-3 py-1.5 text-[11px] font-bold text-emerald-900/80" title="' + esc(b.nama) + '">' +
-                              '<span class="truncate">' + esc(b.nama) + '</span>' +
+                          '<span class="inline-flex items-center max-w-[230px] sm:max-w-[250px] ' + (banyakPenyumbang ? 'rounded-2xl text-left' : 'rounded-full') + ' bg-emerald-50/80 ring-1 ring-emerald-100 px-3 py-1.5 text-[11px] font-bold text-emerald-900/80 leading-snug" title="' + esc(b.nama) + '">' +
+                              '<span class="' + (banyakPenyumbang ? 'break-words whitespace-normal' : 'truncate') + '">' + esc(b.nama) + '</span>' +
                           '</span>' +
                       '</div>'
                     : '';
@@ -696,14 +731,15 @@
                     throw new Error((json && json.message) || 'Gagal memuat data.');
                 }
 
-                semuaBuku = Array.isArray(json.data) ? json.data : [];
-
-                document.getElementById('statBuku').textContent = semuaBuku.length;
+                const mentah = Array.isArray(json.data) ? json.data : [];
 
                 const unik = new Set(
-                    semuaBuku.map(function (b) { return String(b.nama || '').trim().toLowerCase(); }).filter(Boolean)
+                    mentah.map(function (b) { return String(b.nama || '').trim().toLowerCase(); }).filter(Boolean)
                 );
                 document.getElementById('statPenyumbang').textContent = unik.size;
+
+                semuaBuku = kelompokkanBuku(mentah);
+                document.getElementById('statBuku').textContent = semuaBuku.length;
 
                 render();
             } catch (err) {
