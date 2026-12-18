@@ -417,6 +417,9 @@
                 g.nama = g.donors.join(', ');
             });
 
+            // Urutkan dari jumlah terbanyak (stabil: yang sama jumlah tetap urut terbaru)
+            hasil.sort(function (a, b) { return b.jumlah - a.jumlah; });
+
             return hasil;
         }
 
