@@ -1618,6 +1618,85 @@
       .wa-circle { width: 50px; height: 50px; }
       .wa-label { display: none; }
     }
+    /* ===== Tombol Admin di topbar ===== */
+    .nav-pill-soft {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .nav-pill-soft:hover {
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    /* ===== MODAL ADMIN: BUKA / TUTUP PENDAFTARAN ===== */
+    .adm-backdrop {
+      position: fixed; inset: 0; z-index: 9999;
+      background: rgba(8, 26, 18, 0.55);
+      -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .adm-backdrop.open { display: flex; }
+    .adm-card {
+      position: relative; width: 100%; max-width: 440px; background: #ffffff;
+      border-radius: 22px; padding: 26px 24px 22px;
+      box-shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.45);
+      animation: admIn 0.22s ease both;
+    }
+    @keyframes admIn { from { opacity: 0; transform: translateY(8px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .adm-close {
+      position: absolute; top: 14px; right: 14px; width: 36px; height: 36px;
+      border-radius: 50%; border: 0; background: #f1f5f9; color: #475569;
+      font-size: 20px; line-height: 1; cursor: pointer;
+    }
+    .adm-close:hover { background: #e2e8f0; }
+    .adm-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 10px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--primary); background: var(--primary-light);
+      border: 1px solid var(--primary-border); border-radius: 999px; padding: 4px 10px;
+    }
+    .adm-title { margin: 10px 0 3px; font-size: 19px; font-weight: 800; color: var(--text); letter-spacing: -0.01em; }
+    .adm-desc { font-size: 12.5px; color: var(--muted); line-height: 1.55; margin: 0 0 16px; }
+    .adm-label { display: block; font-size: 11px; font-weight: 800; color: #334155; margin: 0 0 6px; }
+    .adm-input, .adm-textarea {
+      width: 100%; box-sizing: border-box; border: 1px solid #dbe3e0; background: #f8fafc;
+      border-radius: 12px; padding: 11px 13px; font-family: inherit;
+      font-size: 13.5px; font-weight: 600; color: #1e293b; outline: none; transition: 0.2s;
+    }
+    .adm-input:focus, .adm-textarea:focus {
+      border-color: #0ba97b; background: #ffffff; box-shadow: 0 0 0 4px rgba(11, 169, 123, 0.12);
+    }
+    .adm-textarea { resize: vertical; min-height: 84px; line-height: 1.5; }
+    .adm-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      width: 100%; border: 0; border-radius: 12px; padding: 12px 14px;
+      font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; transition: 0.2s;
+    }
+    .adm-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .adm-btn-primary { background: var(--primary); color: #ffffff; }
+    .adm-btn-primary:hover { background: var(--primary-deep); }
+    .adm-btn-danger { background: #b91c1c; color: #ffffff; }
+    .adm-btn-danger:hover { background: #991b1b; }
+    .adm-btn-soft { background: #eef4f1; color: #0b4630; border: 1px solid #c2e3d3; }
+    .adm-btn-soft:hover { background: #e0efe8; }
+    .adm-msg { margin: 10px 2px 0; font-size: 12px; font-weight: 700; line-height: 1.45; min-height: 16px; }
+    .adm-msg.ok { color: #047857; }
+    .adm-msg.err { color: #b91c1c; }
+    .adm-status-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: #f8fafc; border: 1px solid #e6eeea; border-radius: 14px; padding: 12px 14px; margin-bottom: 14px;
+    }
+    .adm-badge {
+      display: inline-flex; align-items: center; gap: 7px; border-radius: 999px;
+      padding: 6px 14px; font-size: 11px; font-weight: 800; letter-spacing: 0.06em;
+    }
+    .adm-badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+    .adm-badge.buka { background: #dcfce7; color: #166534; }
+    .adm-badge.tutup { background: #fee2e2; color: #991b1b; }
+    .adm-actions { display: grid; gap: 9px; margin-top: 14px; }
+
   </style>
 </head>
 <body>
@@ -1638,6 +1717,7 @@
         </div>
       </a>
       <div class="topbar-actions">
+        <button type="button" id="btnAdminStatus" class="nav-pill nav-pill-soft" onclick="bukaAdminStatus()">Admin</button>
         <a href="index.html" class="nav-pill nav-pill-solid">Portal Utama</a>
       </div>
     </div>
@@ -2069,6 +2149,40 @@
   <footer>
     <strong>STAI Imam Syafi'i Cianjur</strong> &bull; Hukum Keluarga Islam (HKI) &amp; Pendidikan Bahasa Arab (PBA)
   </footer>
+
+  <!-- ===== MODAL ADMIN: BUKA / TUTUP PENDAFTARAN ===== -->
+  <div id="adminStatusModal" class="adm-backdrop" role="dialog" aria-modal="true" aria-labelledby="admStatusTitle">
+    <div class="adm-card">
+      <button type="button" class="adm-close" aria-label="Tutup" onclick="tutupAdminStatus()">&times;</button>
+      <span class="adm-tag">Admin</span>
+      <h2 class="adm-title" id="admStatusTitle">Buka / Tutup Pendaftaran</h2>
+      <p class="adm-desc">Atur apakah pendaftaran mahasiswa baru sedang dibuka atau ditutup.</p>
+
+      <div id="admStatusLogin">
+        <label class="adm-label" for="admStatusPin">Sandi Admin</label>
+        <input id="admStatusPin" class="adm-input" type="password" autocomplete="off" placeholder="Masukkan sandi admin"
+          onkeydown="if(event.key==='Enter'){event.preventDefault();adminStatusLogin();}">
+        <p id="admStatusLoginMsg" class="adm-msg"></p>
+        <div class="adm-actions">
+          <button type="button" id="admStatusLoginBtn" class="adm-btn adm-btn-primary" onclick="adminStatusLogin()">Buka</button>
+        </div>
+      </div>
+
+      <div id="admStatusPanel" style="display:none;">
+        <div class="adm-status-row">
+          <span style="font-size:12px;font-weight:700;color:#475569;">Status saat ini</span>
+          <span id="admStatusBadge" class="adm-badge">—</span>
+        </div>
+        <label class="adm-label" for="admStatusPesan">Pesan saat pendaftaran ditutup</label>
+        <textarea id="admStatusPesan" class="adm-textarea" rows="3" maxlength="400" placeholder="Pesan yang tampil saat pendaftaran ditutup"></textarea>
+        <p id="admStatusMsg" class="adm-msg"></p>
+        <div class="adm-actions">
+          <button type="button" id="admStatusToggleBtn" class="adm-btn adm-btn-danger" onclick="adminStatusToggle()">Tutup Pendaftaran</button>
+          <button type="button" id="admStatusSaveBtn" class="adm-btn adm-btn-soft" onclick="adminStatusSimpanPesan()">Simpan Pesan</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script>
     const GAS_URL = 'https://script.google.com/macros/s/AKfycbxJUSKkzN6Fxmcop515yaIY5kBTUK_NukMFNbWldDigGG_LAPZifOntHEunKaaGV2jwfQ/exec';
@@ -3520,6 +3634,143 @@
         img.src = objectUrl;
       });
     }
+
+    // =========================================================
+    // ADMIN: BUKA / TUTUP PENDAFTARAN
+    // =========================================================
+    let spmbAdminPin = '';
+    let spmbAdminStatus = { buka: true, pesan: '' };
+
+    function bukaAdminStatus() {
+      const modal = document.getElementById('adminStatusModal');
+      document.getElementById('admStatusLoginMsg').textContent = '';
+      document.getElementById('admStatusMsg').textContent = '';
+      modal.classList.add('open');
+
+      if (spmbAdminPin) {
+        document.getElementById('admStatusLogin').style.display = 'none';
+        document.getElementById('admStatusPanel').style.display = 'block';
+        adminStatusRefresh();
+      } else {
+        document.getElementById('admStatusLogin').style.display = 'block';
+        document.getElementById('admStatusPanel').style.display = 'none';
+        setTimeout(function () { document.getElementById('admStatusPin').focus(); }, 60);
+      }
+    }
+
+    function tutupAdminStatus() {
+      document.getElementById('adminStatusModal').classList.remove('open');
+    }
+
+    function renderAdminStatus(pendaftaran) {
+      const p = pendaftaran || { buka: true, pesan: '' };
+      spmbAdminStatus = { buka: p.buka !== false, pesan: p.pesan || '' };
+
+      const badge = document.getElementById('admStatusBadge');
+      badge.textContent = spmbAdminStatus.buka ? 'BUKA' : 'TUTUP';
+      badge.className = 'adm-badge ' + (spmbAdminStatus.buka ? 'buka' : 'tutup');
+
+      document.getElementById('admStatusPesan').value = spmbAdminStatus.pesan;
+
+      const btn = document.getElementById('admStatusToggleBtn');
+      if (spmbAdminStatus.buka) {
+        btn.textContent = 'Tutup Pendaftaran';
+        btn.className = 'adm-btn adm-btn-danger';
+      } else {
+        btn.textContent = 'Buka Pendaftaran';
+        btn.className = 'adm-btn adm-btn-primary';
+      }
+
+      document.getElementById('admStatusLogin').style.display = 'none';
+      document.getElementById('admStatusPanel').style.display = 'block';
+    }
+
+    async function adminStatusLogin() {
+      const pinEl = document.getElementById('admStatusPin');
+      const msg = document.getElementById('admStatusLoginMsg');
+      const btn = document.getElementById('admStatusLoginBtn');
+      const pin = pinEl.value.trim();
+      if (!pin) { msg.className = 'adm-msg err'; msg.textContent = 'Sandi wajib diisi.'; return; }
+
+      btn.disabled = true;
+      msg.className = 'adm-msg';
+      msg.textContent = 'Memeriksa...';
+
+      try {
+        const res = await fetchWithTimeout(GAS_URL, {
+          method: 'POST',
+          body: JSON.stringify({ action: 'admin_status', pin: pin })
+        }, 20000);
+        const result = await res.json();
+        if (result.status !== 'success') throw new Error(result.message || 'Sandi admin salah.');
+
+        spmbAdminPin = pin;
+        pinEl.value = '';
+        msg.textContent = '';
+        renderAdminStatus(result.pendaftaran);
+      } catch (err) {
+        msg.className = 'adm-msg err';
+        msg.textContent = (err && err.message) ? err.message : 'Gagal memeriksa sandi.';
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function adminStatusRefresh() {
+      try {
+        const res = await fetchWithTimeout(GAS_URL, {
+          method: 'POST',
+          body: JSON.stringify({ action: 'admin_status', pin: spmbAdminPin })
+        }, 20000);
+        const result = await res.json();
+        if (result.status === 'success' && result.pendaftaran) renderAdminStatus(result.pendaftaran);
+      } catch (e) {}
+    }
+
+    async function adminStatusKirim(payload) {
+      const msg = document.getElementById('admStatusMsg');
+      msg.className = 'adm-msg';
+      msg.textContent = 'Menyimpan...';
+      payload.pin = spmbAdminPin;
+
+      try {
+        const res = await fetchWithTimeout(GAS_URL, {
+          method: 'POST',
+          body: JSON.stringify(payload)
+        }, 20000);
+        const result = await res.json();
+        if (result.status !== 'success') throw new Error(result.message || 'Gagal menyimpan.');
+
+        renderAdminStatus(result.pendaftaran);
+        terapkanStatusPendaftaranUI(result.pendaftaran);
+        msg.className = 'adm-msg ok';
+        msg.textContent = result.message || 'Tersimpan.';
+      } catch (err) {
+        msg.className = 'adm-msg err';
+        msg.textContent = (err && err.message) ? err.message : 'Gagal menyimpan.';
+      }
+    }
+
+    function adminStatusToggle() {
+      const pesan = document.getElementById('admStatusPesan').value.trim();
+      if (spmbAdminStatus.buka) {
+        adminStatusKirim({ action: 'set_status_pendaftaran', buka: false, pesan: pesan });
+      } else {
+        adminStatusKirim({ action: 'set_status_pendaftaran', buka: true });
+      }
+    }
+
+    function adminStatusSimpanPesan() {
+      const pesan = document.getElementById('admStatusPesan').value.trim();
+      adminStatusKirim({ action: 'set_status_pendaftaran', pesan: pesan });
+    }
+
+    document.getElementById('adminStatusModal').addEventListener('click', function (e) {
+      if (e.target === this) tutupAdminStatus();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') tutupAdminStatus();
+    });
   </script>
 </body>
 </html>
