@@ -275,6 +275,30 @@
       margin-bottom: 20px;
     }
 
+    .auth-tabs.register-closed {
+      grid-template-columns: 1fr;
+    }
+
+    .pendaftaran-closed-banner {
+      display: none;
+      margin-bottom: 18px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: #fef2f2;
+      border: 1px solid #fca5a5;
+      color: #991b1b;
+      font-size: 0.84rem;
+      font-weight: 600;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .pendaftaran-closed-banner strong {
+      display: block;
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
     .auth-tab-btn {
       border: none;
       background: transparent;
@@ -1636,6 +1660,11 @@
          1. GERBANG LOGIN & REGISTER VIA GMAIL
          ===================================================== -->
     <div id="authGateSection" class="auth-box">
+      <div id="pendaftaranClosedBanner" class="pendaftaran-closed-banner">
+        <strong>Pendaftaran Ditutup</strong>
+        <span id="pendaftaranClosedMessage">Pendaftaran sedang ditutup. Silakan coba lagi saat pendaftaran dibuka kembali.</span>
+      </div>
+
       <div class="auth-tabs">
         <button type="button" id="tabBtnLogin" class="auth-tab-btn active" onclick="switchAuthTab('login')">
           Login
@@ -2132,6 +2161,7 @@
     let currentSavedRow        = null;
     let existingIjazahUrl      = '';
     let existingBuktiBayarUrl  = '';
+    let pendaftaranInfo        = { buka: true, pesan: '' };
 
     // Populate dropdown 38 provinsi Indonesia
     (function populateProvinsi() {
@@ -2237,6 +2267,14 @@
     }
 
     function switchAuthTab(mode) {
+      if (mode === 'register' && pendaftaranInfo && pendaftaranInfo.buka === false) {
+        setBoxStatus(
+          authStatusBox,
+          'warning',
+          pendaftaranInfo.pesan || 'Pendaftaran sedang ditutup. Silakan coba lagi saat pendaftaran dibuka kembali.'
+        );
+        return;
+      }
       currentAuthMode = mode;
       hideBoxStatus(authStatusBox);
 
@@ -2244,6 +2282,52 @@
       document.getElementById('tabBtnRegister').classList.toggle('active', mode === 'register');
       document.getElementById('panelLogin').classList.toggle('active', mode === 'login');
       document.getElementById('panelRegister').classList.toggle('active', mode === 'register');
+    }
+
+    function terapkanStatusPendaftaranUI(pendaftaran) {
+      const info = pendaftaran || { buka: true, pesan: '' };
+      const buka = info.buka !== false;
+      pendaftaranInfo = { buka: buka, pesan: info.pesan || '' };
+
+      const banner = document.getElementById('pendaftaranClosedBanner');
+      const bannerMsg = document.getElementById('pendaftaranClosedMessage');
+      const tabs = document.querySelector('.auth-tabs');
+      const tabRegister = document.getElementById('tabBtnRegister');
+      const panelRegister = document.getElementById('panelRegister');
+
+      if (buka) {
+        banner.style.display = 'none';
+        tabs.classList.remove('register-closed');
+        tabRegister.style.display = '';
+        return;
+      }
+
+      bannerMsg.textContent = pendaftaranInfo.pesan ||
+        'Pendaftaran sedang ditutup. Silakan coba lagi saat pendaftaran dibuka kembali.';
+      banner.style.display = 'block';
+      tabs.classList.add('register-closed');
+      tabRegister.style.display = 'none';
+      panelRegister.classList.remove('active');
+      if (currentAuthMode === 'register') {
+        currentAuthMode = 'login';
+      }
+      document.getElementById('tabBtnLogin').classList.add('active');
+      document.getElementById('panelLogin').classList.add('active');
+    }
+
+    async function cekStatusPendaftaran() {
+      try {
+        const res = await fetchWithTimeout(GAS_URL, {
+          method: 'POST',
+          body: JSON.stringify({ action: 'get_status_pendaftaran' })
+        }, 20000);
+        if (!res.ok) return;
+        const result = await res.json();
+        if (result.status === 'success') {
+          const info = result.pendaftaran || { buka: result.buka, pesan: result.pesan };
+          terapkanStatusPendaftaranUI(info);
+        }
+      } catch (ignore) {}
     }
 
     function getSavedUser() {
@@ -2899,6 +2983,9 @@
           hideBoxStatus(authStatusBox);
           saveUserSession(result.user);
           renderLoggedInState(result.user, result.progress || null);
+        } else if (result.status === 'closed') {
+          terapkanStatusPendaftaranUI(result.pendaftaran || { buka: false, pesan: result.message });
+          setBoxStatus(authStatusBox, 'warning', result.message || 'Pendaftaran sedang ditutup.');
         } else if (result.status === 'not_registered') {
           switchAuthTab('register');
           setBoxStatus(authStatusBox, 'warning', result.message || 'Email Gmail belum terdaftar. Silakan klik tombol Register di bawah.');
@@ -2941,7 +3028,10 @@
     if (existingSession && existingSession.email) {
       renderLoggedInState(existingSession, null);
     }
-    window.addEventListener('load', initGoogleSignIn);
+    window.addEventListener('load', function () {
+      initGoogleSignIn();
+      cekStatusPendaftaran();
+    });
 
     // =========================================================
     // FUNGSI SCAN / UPLOAD KTP, UPDATE BIODATA & UPLOAD BAYAR
