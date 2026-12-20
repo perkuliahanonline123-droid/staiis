@@ -399,8 +399,8 @@
     </main>
 
     <footer class="w-full text-center py-6 text-zinc-600 text-xs font-semibold tracking-wider mt-auto bg-transparent z-10 border-t border-zinc-900">
-        &copy; 2026 Layanan Administrasi Akademik
-    </footer>
+        &copy; 2026 Layanan Administrasi Akademik <span id="staiisVisitor" aria-label="Jumlah pengunjung" style="display:inline-flex;align-items:center;gap:5px;margin-left:6px;white-space:nowrap;vertical-align:middle;font-size:inherit;opacity:.8;"><span aria-hidden="true" style="opacity:.6;">&middot;</span><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><span id="staiisVisitorCount">…</span> pengunjung</span>
+  </footer>
 
     <!-- MODAL PRATINJAU PDF -->
     <div id="preview-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm overflow-y-auto flex items-start justify-center pt-8 pb-10 px-4">
@@ -763,5 +763,28 @@
             });
         }
     </script>
+
+  <script>
+  (function () {
+    var el = document.getElementById('staiisVisitorCount');
+    if (!el) return;
+    var CACHE_KEY = 'staiis_visitor_count_v1';
+    try {
+      var cached = localStorage.getItem(CACHE_KEY);
+      if (cached) el.textContent = Number(cached).toLocaleString('id-ID');
+    } catch (e) {}
+    fetch('https://abacus.jasoncameron.dev/hit/staiis/pengunjung', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+      .then(function (d) {
+        if (d && typeof d.value === 'number') {
+          el.textContent = d.value.toLocaleString('id-ID');
+          try { localStorage.setItem(CACHE_KEY, String(d.value)); } catch (e) {}
+        }
+      })
+      .catch(function () {
+        if (!el.textContent || el.textContent === '…') el.textContent = '—';
+      });
+  })();
+  </script>
 </body>
 </html>
