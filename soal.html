@@ -31,7 +31,7 @@
             --shadow-card: 0 12px 32px -6px rgba(15, 42, 30, 0.065);
         }
         * { box-sizing: border-box; }
-        html { scroll-behavior: smooth; background-color: var(--primary); }
+        html { scroll-behavior: smooth; background-color: var(--bg); }
         body {
             font-family: 'Plus Jakarta Sans', 'Amiri', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
             background-color: var(--bg);
@@ -42,6 +42,7 @@
             background-size: 100% 100%, 100% 100%, 24px 24px;
             color: var(--text);
             margin: 0;
+            min-height: 100vh;
             -webkit-font-smoothing: antialiased;
         }
         .topbar {
@@ -136,7 +137,12 @@
             font-weight: 700;
             color: #FFFFFF;
         }
-        .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+        .badges {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+            gap: 8px 10px; direction: ltr;
+        }
+        .badges-kiri { display: flex; flex-wrap: wrap; gap: 8px; direction: ltr; }
+        .badges-kanan { display: flex; flex-wrap: wrap; gap: 8px; direction: rtl; margin-left: auto; }
         .badge {
             display: inline-flex; align-items: center; gap: 7px;
             font-size: 12.5px; font-weight: 600;
@@ -146,6 +152,7 @@
             padding: 7px 12px; border-radius: 999px;
         }
         .badge i { color: #f7df8b; }
+        .badge.urgent { background: #7f1418; border-color: #f7df8b; }
 
         .body { padding: 24px 30px 28px; }
 
@@ -491,11 +498,17 @@
         <!-- TAHAP 1: PILIHAN GANDA -->
         <section id="stateMc" class="hidden">
             <div class="hero">
-                <span class="eyebrow"><i class="fa-solid fa-pen-nib"></i> القسم الأول: اختيار من متعدد</span>
+                <span class="eyebrow"><i class="fa-solid fa-pen-nib"></i> <span id="mAtas">القسم الأول: اختيار من متعدد</span></span>
                 <h1 class="task-title" id="mJudul">الاختبار</h1>
                 <div class="badges">
-                    <span class="badge" id="mBadgeJumlah"><i class="fa-solid fa-list-ol"></i> <span>—</span></span>
-                    <span class="badge" id="mBadgeDerajat"><i class="fa-solid fa-star"></i> <span>—</span></span>
+                    <div class="badges-kiri" dir="ltr">
+                        <span class="badge hidden" id="mBadgeBatas"><i class="fa-regular fa-clock"></i> <span>—</span></span>
+                        <span class="badge hidden" id="mBadgeSisa"><i class="fa-solid fa-hourglass-half"></i> <span>—</span></span>
+                    </div>
+                    <div class="badges-kanan" dir="rtl">
+                        <span class="badge" id="mBadgeJumlah"><i class="fa-solid fa-list-ol"></i> <span>—</span></span>
+                        <span class="badge" id="mBadgeDerajat"><i class="fa-solid fa-star"></i> <span>—</span></span>
+                    </div>
                 </div>
             </div>
             <div class="body">
@@ -619,7 +632,8 @@
         loading: $('stateLoading'), error: $('stateError'), closed: $('stateClosed'),
         mc: $('stateMc'), insya: $('stateInsya'), success: $('stateSuccess'),
         errorText: $('errorText'), btnReload: $('btnReload'),
-        mJudul: $('mJudul'), mBadgeJumlah: $('mBadgeJumlah'), mBadgeDerajat: $('mBadgeDerajat'),
+        mJudul: $('mJudul'), mAtas: $('mAtas'), mBadgeJumlah: $('mBadgeJumlah'), mBadgeDerajat: $('mBadgeDerajat'),
+        mBadgeBatas: $('mBadgeBatas'), mBadgeSisa: $('mBadgeSisa'),
         inpNama: $('inpNama'), inpId: $('inpId'), saran: $('saranPeserta'),
         areaSoal: $('areaSoal'), mcHint: $('mcHint'),
         areaSandi: $('areaSandi'), inpSandi: $('inpSandi'), btnBukaSoal: $('btnBukaSoal'),
@@ -650,6 +664,8 @@
     let sedangKirimPg = false;
     let sedangKirimInsya = false;
     let mcMulai = 0;
+    let timerSisa = null;
+    let batasSelesaiMs = 0;
 
     // metrik insya
     let jumlahKata = 0;
@@ -686,7 +702,52 @@
     }
 
     function keTutup() {
+        if (timerSisa) { clearInterval(timerSisa); timerSisa = null; }
         tampilkan('closed');
+    }
+
+    // ====== BADGE BATAS & SISA WAKTU ======
+    function formatSisaWaktu(ms) {
+        if (ms <= 0) return 'Waktu habis';
+        const totalDetik = Math.floor(ms / 1000);
+        const hari = Math.floor(totalDetik / 86400);
+        const jam = Math.floor((totalDetik % 86400) / 3600);
+        const menit = Math.floor((totalDetik % 3600) / 60);
+        const detik = totalDetik % 60;
+        if (hari > 0) return 'Sisa ' + hari + ' hari ' + jam + ' jam';
+        if (jam > 0) return 'Sisa ' + jam + ' jam ' + menit + ' menit';
+        if (menit > 0) return 'Sisa ' + menit + ' menit ' + detik + ' detik';
+        return 'Sisa ' + detik + ' detik';
+    }
+
+    function perbaruiSisaWaktu() {
+        if (!batasSelesaiMs) return;
+        const sisa = batasSelesaiMs - Date.now();
+        el.mBadgeSisa.querySelector('span').textContent = formatSisaWaktu(sisa);
+        el.mBadgeSisa.classList.toggle('urgent', sisa > 0 && sisa <= 30 * 60 * 1000);
+        if (sisa <= 0) {
+            if (timerSisa) { clearInterval(timerSisa); timerSisa = null; }
+            const diUjian = !el.mc.classList.contains('hidden') || !el.insya.classList.contains('hidden');
+            if (!selesai && diUjian) keTutup();
+        }
+    }
+
+    function aturJadwalBadge(info) {
+        if (timerSisa) { clearInterval(timerSisa); timerSisa = null; }
+        batasSelesaiMs = 0;
+        const iso = info && info.selesaiISO ? info.selesaiISO : '';
+        const t = iso ? new Date(iso).getTime() : NaN;
+        if (!isNaN(t)) {
+            batasSelesaiMs = t;
+            el.mBadgeBatas.querySelector('span').textContent = 'Batas: ' + (info.selesaiTeks || info.selesai || '');
+            el.mBadgeBatas.classList.remove('hidden');
+            el.mBadgeSisa.classList.remove('hidden');
+            perbaruiSisaWaktu();
+            if (batasSelesaiMs > Date.now()) timerSisa = setInterval(perbaruiSisaWaktu, 1000);
+        } else {
+            el.mBadgeBatas.classList.add('hidden');
+            el.mBadgeSisa.classList.add('hidden');
+        }
     }
 
     function hitungKata(teks) {
@@ -713,12 +774,18 @@
                 soalTerbuka = false;
                 tiket = '';
 
+                const labelJumlah = info.labelJumlahSoal || 'عدد الأسئلة';
+                const labelMaks = info.labelNilaiMaksimal || 'الدرجة الكاملة';
+                cfg.labelJumlahSoal = labelJumlah;
+                cfg.labelNilaiMaksimal = labelMaks;
                 document.title = (info.namaUjian || 'الاختبار') + ' | STAIIS';
                 el.mJudul.textContent = info.namaUjian || 'الاختبار';
+                el.mAtas.textContent = info.keteranganAtas || 'القسم الأول: اختيار من متعدد';
                 el.iJudul.textContent = info.judulInsya || 'الإنشاء';
                 totalPoin = Number(info.totalPoin) || 0;
-                el.mBadgeJumlah.querySelector('span').textContent = 'عدد الأسئلة: ' + (Number(info.jumlahSoal) || 0);
-                el.mBadgeDerajat.querySelector('span').textContent = 'الدرجة الكاملة: ' + totalPoin;
+                el.mBadgeJumlah.querySelector('span').textContent = labelJumlah + ': ' + (Number(info.jumlahSoal) || 0);
+                el.mBadgeDerajat.querySelector('span').textContent = labelMaks + ': ' + totalPoin;
+                aturJadwalBadge(info);
 
                 tampilkan('mc');
                 perbaruiTampilanSoal(false);
@@ -853,8 +920,8 @@
                     return;
                 }
                 totalPoin = soal.reduce(function (a, s) { return a + (Number(s.poin) || 1); }, 0);
-                el.mBadgeJumlah.querySelector('span').textContent = 'عدد الأسئلة: ' + soal.length;
-                el.mBadgeDerajat.querySelector('span').textContent = 'الدرجة الكاملة: ' + totalPoin;
+                el.mBadgeJumlah.querySelector('span').textContent = ((cfg && cfg.labelJumlahSoal) || 'عدد الأسئلة') + ': ' + soal.length;
+                el.mBadgeDerajat.querySelector('span').textContent = ((cfg && cfg.labelNilaiMaksimal) || 'الدرجة الكاملة') + ': ' + totalPoin;
                 renderSoal();
                 jawaban = {};
                 perbaruiMc();
@@ -1151,6 +1218,7 @@
     el.btnKirimInsya.addEventListener('click', kirimInsya);
 
     function tampilkanSukses(res) {
+        if (timerSisa) { clearInterval(timerSisa); timerSisa = null; }
         tampilkan('success');
         el.successText.textContent = 'شكراً لك، ' + el.inpNama.value.trim() + '. لقد تم حفظ إجابات الاختبار والإنشاء.';
         el.successMeta.innerHTML = '';
@@ -1168,14 +1236,20 @@
 
     el.btnReload.addEventListener('click', muatAwal);
 
-    // ====== Cek berkala: kalau admin menutup ujian ======
+    // ====== Cek berkala: tutup otomatis / buka otomatis sesuai jadwal ======
     setInterval(function () {
         if (selesai) return;
         fetch(API_URL + '?action=getInfo&t=' + Date.now(), { cache: 'no-store', redirect: 'follow' })
             .then(function (r) { return r.json(); })
             .then(function (info) {
-                if (info && info.status === 'success' && info.statusUjian === 'TUTUP' && !selesai) {
-                    keTutup(info.alasan || 'الاختبار مغلق حالياً.');
+                if (!info || info.status !== 'success' || selesai) return;
+                const sedangDiUjian = !el.mc.classList.contains('hidden') || !el.insya.classList.contains('hidden');
+                const sedangDitutup = !el.closed.classList.contains('hidden');
+                if (!info.bolehMulai) {
+                    if (sedangDiUjian) keTutup(info.alasan || 'الاختبار مغلق حالياً.');
+                } else if (sedangDitutup) {
+                    // jadwal Mulai tiba (atau admin membuka lagi) → muat ulang halaman ujian
+                    muatAwal();
                 }
             })
             .catch(function () { /* coba lagi nanti */ });
