@@ -474,6 +474,69 @@
             .passage { font-size: 18px; padding: 14px 14px; }
             .submit-row button.primary { width: 100%; }
         }
+        /* ===== PANEL ADMIN ===== */
+        .nav-pill-admin {
+            background: rgba(255,255,255,.16); color: #ffffff;
+            border: 1px solid rgba(255,255,255,.32);
+            cursor: pointer; font-family: inherit; padding: 8px 11px;
+        }
+        .nav-pill-admin:hover { background: rgba(255,255,255,.28); }
+        .adm-overlay {
+            position: fixed; inset: 0; z-index: 100;
+            display: none; align-items: center; justify-content: center;
+            padding: 16px; background: rgba(6, 28, 19, .55);
+            -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+            direction: ltr;
+        }
+        .adm-overlay.open { display: flex; }
+        .adm-modal {
+            position: relative; width: 100%; max-width: 560px;
+            max-height: 92vh; overflow-y: auto;
+            background: var(--surface); border-radius: 20px;
+            box-shadow: 0 24px 60px -18px rgba(0,0,0,.45);
+            padding: 24px 22px 22px;
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+            color: var(--text); text-align: left;
+            animation: admIn .2s ease both;
+        }
+        @keyframes admIn { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+        .adm-close {
+            position: absolute; top: 12px; right: 12px; width: 36px; height: 36px;
+            border-radius: 50%; border: 0; background: var(--soft); color: var(--primary-deep);
+            font-size: 22px; line-height: 1; cursor: pointer;
+        }
+        .adm-close:hover { background: var(--primary-light); }
+        .adm-badge {
+            display: inline-flex; align-items: center; gap: 6px;
+            font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+            color: var(--primary-deep); background: var(--primary-light);
+            border: 1px solid var(--primary-border); border-radius: 999px; padding: 4px 10px;
+        }
+        .adm-modal h2 { margin: 10px 0 4px; font-size: 19px; font-weight: 800; color: var(--text); }
+        .adm-modal .adm-desc { margin: 0 0 14px; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+        .adm-label { display: block; margin: 12px 0 5px; font-size: 11px; font-weight: 800; color: #33443b; }
+        .adm-input {
+            width: 100%; box-sizing: border-box; border: 1px solid var(--border-light);
+            background: #fbfdfc; border-radius: 11px; padding: 10px 12px;
+            font-family: inherit; font-size: 13.5px; font-weight: 600; color: var(--text);
+            outline: none; transition: .15s;
+        }
+        .adm-input:focus { border-color: var(--primary); background: #ffffff; box-shadow: 0 0 0 3px rgba(20,114,78,.12); }
+        .adm-ar { text-align: right; }
+        .adm-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        @media (max-width: 520px) { .adm-row { grid-template-columns: 1fr; gap: 0; } }
+        .adm-hint { margin: 5px 0 0; font-size: 11px; color: var(--muted); line-height: 1.45; }
+        .adm-btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+            width: 100%; margin-top: 16px; border: 0; border-radius: 12px;
+            padding: 12px 14px; font-family: inherit; font-size: 13.5px; font-weight: 800;
+            color: #ffffff; background: var(--primary); cursor: pointer; transition: .15s;
+        }
+        .adm-btn:hover { background: var(--primary-deep); }
+        .adm-btn:disabled { opacity: .55; cursor: not-allowed; }
+        .adm-msg { min-height: 16px; margin: 10px 0 0; font-size: 12px; font-weight: 700; line-height: 1.45; }
+        .adm-msg.ok { color: #166534; }
+        .adm-msg.err { color: var(--danger); }
     </style>
 </head>
 <body>
@@ -489,6 +552,7 @@
             </span>
         </a>
         <div class="topbar-actions">
+            <button type="button" class="nav-pill nav-pill-admin" onclick="bukaAdminSoal()" aria-label="Panel Admin" title="Panel Admin"><i class="fa-solid fa-user-shield"></i></button>
             <a href="index.html" class="nav-pill nav-pill-solid">Portal Utama</a>
         </div>
     </div>
@@ -639,6 +703,70 @@
     </footer>
 </div>
 
+<!-- ===== MODAL PANEL ADMIN SOAL ===== -->
+<div id="admSoalOverlay" class="adm-overlay" role="dialog" aria-modal="true" aria-labelledby="admSoalTitle">
+    <div class="adm-modal">
+        <button type="button" class="adm-close" aria-label="Tutup" onclick="tutupAdminSoal()">&times;</button>
+        <span class="adm-badge"><i class="fa-solid fa-user-shield"></i> Admin</span>
+        <h2 id="admSoalTitle">Pengaturan Ujian</h2>
+        <p class="adm-desc">Atur buka/tutup, jadwal, judul, label, dan sandi ujian.</p>
+
+        <div id="admLoginView" class="adm-body">
+            <label class="adm-label" for="admSandi">Sandi Admin</label>
+            <input id="admSandi" class="adm-input" type="password" autocomplete="current-password" placeholder="Masukkan sandi admin">
+            <div id="admLoginMsg" class="adm-msg"></div>
+            <button type="button" id="admLoginBtn" class="adm-btn" onclick="loginAdminSoal()">Masuk</button>
+        </div>
+
+        <div id="admPanelView" class="adm-body hidden">
+            <label class="adm-label" for="admStatus">Status Ujian</label>
+            <select id="admStatus" class="adm-input">
+                <option value="BUKA">BUKA — peserta bisa mulai</option>
+                <option value="TUTUP">TUTUP — peserta tidak bisa mulai</option>
+            </select>
+            <p class="adm-hint" id="admEfektif"></p>
+
+            <div class="adm-row">
+                <div>
+                    <label class="adm-label" for="admMulai">Mulai (WIB)</label>
+                    <input id="admMulai" class="adm-input" type="datetime-local">
+                </div>
+                <div>
+                    <label class="adm-label" for="admSelesai">Selesai / Batas Waktu (WIB)</label>
+                    <input id="admSelesai" class="adm-input" type="datetime-local">
+                </div>
+            </div>
+            <p class="adm-hint">Kosongkan jadwal bila tidak dipakai. Batas waktu tampil di halaman peserta.</p>
+
+            <label class="adm-label" for="admNamaUjian">Judul Ujian</label>
+            <input id="admNamaUjian" class="adm-input adm-ar" type="text" dir="auto" placeholder="اختبار اللغة العربية">
+
+            <label class="adm-label" for="admKeterangan">Keterangan Atas (teks kecil di atas judul)</label>
+            <input id="admKeterangan" class="adm-input adm-ar" type="text" dir="auto" placeholder="القسم الأول: اختيار من متعدد">
+
+            <div class="adm-row">
+                <div>
+                    <label class="adm-label" for="admLabelJumlah">Label Jumlah Soal</label>
+                    <input id="admLabelJumlah" class="adm-input adm-ar" type="text" dir="auto">
+                </div>
+                <div>
+                    <label class="adm-label" for="admLabelMaks">Label Nilai Maksimal</label>
+                    <input id="admLabelMaks" class="adm-input adm-ar" type="text" dir="auto">
+                </div>
+            </div>
+
+            <label class="adm-label" for="admJudulInsya">Judul Soal Insya'</label>
+            <input id="admJudulInsya" class="adm-input adm-ar" type="text" dir="auto">
+
+            <label class="adm-label" for="admSandiSoal">Sandi Membuka Soal</label>
+            <input id="admSandiSoal" class="adm-input" type="text" autocomplete="off">
+            <p class="adm-hint">Sandi yang diminta peserta sebelum melihat soal.</p>
+
+            <div id="admSaveMsg" class="adm-msg"></div>
+            <button type="button" id="admSaveBtn" class="adm-btn" onclick="simpanAdminSoal()">Simpan Pengaturan</button>
+        </div>
+    </div>
+</div>
 
 <script>
 (function () {
@@ -1286,7 +1414,175 @@
         }
     });
 
+    window.__muatAwalSoal = muatAwal;
     muatAwal();
+})();
+</script>
+
+<script>
+(function () {
+    'use strict';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbzjqUohhyd_nQeuxRhqZto7cHV-oVbLchO_l0DER-TMiaYQgBo_EE2qXw2UaR3s7Ug/exec';
+    let adminSandi = '';
+
+    function el(id) { return document.getElementById(id); }
+    function nilai(id) { return el(id) ? el(id).value : ''; }
+    function keInputWaktu(v) { return v ? String(v).replace(' ', 'T') : ''; }
+    function dariInputWaktu(v) { return v ? String(v).replace('T', ' ') : ''; }
+
+    function tampilLoginAdmin() {
+        el('admLoginView').classList.remove('hidden');
+        el('admPanelView').classList.add('hidden');
+    }
+    function tampilPanelAdmin() {
+        el('admLoginView').classList.add('hidden');
+        el('admPanelView').classList.remove('hidden');
+    }
+
+    window.bukaAdminSoal = function () {
+        const ov = el('admSoalOverlay');
+        ov.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        el('admLoginMsg').textContent = '';
+        el('admLoginMsg').className = 'adm-msg';
+        el('admSaveMsg').textContent = '';
+        el('admSaveMsg').className = 'adm-msg';
+        if (adminSandi) {
+            tampilPanelAdmin();
+            muatPengaturanAdmin();
+        } else {
+            tampilLoginAdmin();
+            setTimeout(function () { el('admSandi').focus(); }, 80);
+        }
+    };
+
+    window.tutupAdminSoal = function () {
+        el('admSoalOverlay').classList.remove('open');
+        document.body.style.overflow = '';
+    };
+
+    function isiFormAdmin(p, efektif) {
+        el('admStatus').value = p.status === 'TUTUP' ? 'TUTUP' : 'BUKA';
+        el('admMulai').value = keInputWaktu(p.mulai);
+        el('admSelesai').value = keInputWaktu(p.selesai);
+        el('admNamaUjian').value = p.namaUjian || '';
+        el('admKeterangan').value = p.keteranganAtas || '';
+        el('admLabelJumlah').value = p.labelJumlahSoal || '';
+        el('admLabelMaks').value = p.labelNilaiMaksimal || '';
+        el('admJudulInsya').value = p.judulInsya || '';
+        el('admSandiSoal').value = p.sandiSoal || '';
+        if (efektif) {
+            el('admEfektif').textContent = 'Efektif saat ini: ' + (efektif.bolehMulai ? 'BUKA' : 'TUTUP') +
+                (efektif.alasan ? ' — ' + efektif.alasan : '');
+        }
+    }
+
+    function mintaAdminInfo() {
+        return fetch(API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'adminInfo', sandi: adminSandi }),
+            redirect: 'follow', cache: 'no-store'
+        }).then(function (r) { return r.json(); });
+    }
+
+    function muatPengaturanAdmin() {
+        mintaAdminInfo().then(function (res) {
+            if (res && res.status === 'success' && res.pengaturan) {
+                isiFormAdmin(res.pengaturan, res.efektif);
+            } else if (res && res.code === 'AKSES') {
+                adminSandi = '';
+                tampilLoginAdmin();
+                el('admLoginMsg').className = 'adm-msg err';
+                el('admLoginMsg').textContent = res.message || 'Sesi admin berakhir, masukkan sandi lagi.';
+            }
+        }).catch(function () {});
+    }
+
+    window.loginAdminSoal = function () {
+        const sandi = nilai('admSandi').trim();
+        const msg = el('admLoginMsg');
+        if (!sandi) { msg.className = 'adm-msg err'; msg.textContent = 'Sandi admin wajib diisi.'; return; }
+        const btn = el('admLoginBtn');
+        btn.disabled = true;
+        msg.className = 'adm-msg'; msg.textContent = 'Memeriksa...';
+        fetch(API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'adminInfo', sandi: sandi }),
+            redirect: 'follow', cache: 'no-store'
+        }).then(function (r) { return r.json(); }).then(function (res) {
+            btn.disabled = false;
+            if (res && res.status === 'success' && res.pengaturan) {
+                adminSandi = sandi;
+                el('admSandi').value = '';
+                msg.textContent = '';
+                isiFormAdmin(res.pengaturan, res.efektif);
+                tampilPanelAdmin();
+            } else {
+                msg.className = 'adm-msg err';
+                msg.textContent = (res && res.message) || 'Sandi admin salah.';
+            }
+        }).catch(function () {
+            btn.disabled = false;
+            msg.className = 'adm-msg err';
+            msg.textContent = 'Gagal menghubungi server.';
+        });
+    };
+
+    window.simpanAdminSoal = function () {
+        const msg = el('admSaveMsg');
+        const btn = el('admSaveBtn');
+        btn.disabled = true;
+        msg.className = 'adm-msg'; msg.textContent = 'Menyimpan...';
+        const payload = {
+            action: 'adminUpdate',
+            sandi: adminSandi,
+            status: nilai('admStatus'),
+            mulai: dariInputWaktu(nilai('admMulai')),
+            selesai: dariInputWaktu(nilai('admSelesai')),
+            namaUjian: nilai('admNamaUjian').trim(),
+            keteranganAtas: nilai('admKeterangan').trim(),
+            labelJumlahSoal: nilai('admLabelJumlah').trim(),
+            labelNilaiMaksimal: nilai('admLabelMaks').trim(),
+            judulInsya: nilai('admJudulInsya').trim()
+        };
+        const sandiSoal = nilai('admSandiSoal').trim();
+        if (sandiSoal) payload.sandiSoal = sandiSoal;
+        fetch(API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload),
+            redirect: 'follow', cache: 'no-store'
+        }).then(function (r) { return r.json(); }).then(function (res) {
+            btn.disabled = false;
+            if (res && res.status === 'success') {
+                msg.className = 'adm-msg ok'; msg.textContent = 'Pengaturan tersimpan.';
+                muatPengaturanAdmin();
+                if (typeof window.__muatAwalSoal === 'function') window.__muatAwalSoal();
+            } else {
+                msg.className = 'adm-msg err';
+                msg.textContent = (res && res.message) || 'Gagal menyimpan pengaturan.';
+            }
+        }).catch(function () {
+            btn.disabled = false;
+            msg.className = 'adm-msg err';
+            msg.textContent = 'Gagal menghubungi server.';
+        });
+    };
+
+    el('admSoalOverlay').addEventListener('click', function (ev) {
+        if (ev.target === this) window.tutupAdminSoal();
+    });
+    el('admSandi').addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter') { ev.preventDefault(); window.loginAdminSoal(); }
+    });
+    document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape') window.tutupAdminSoal();
+    });
+    if (new URLSearchParams(location.search).get('admin') === '1') {
+        setTimeout(window.bukaAdminSoal, 120);
+    }
 })();
 </script>
 
