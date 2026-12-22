@@ -1006,6 +1006,25 @@
   #staiisBrandBar .sbb-menubar .sbb-dropdown a{padding:11px 18px 11px 30px;font-size:.86rem;border-radius:0;}
   #staiisBrandBar .sbb-menubar .sbb-caret{font-size:.72rem;}
 }
+
+/* ===== Menu garis tiga di semua ukuran layar (drawer kanan) ===== */
+#staiisBrandBar .sbb-menubar{display:none;}
+#staiisBrandBar .sbb-toggle{display:inline-flex;margin-left:auto;}
+#staiisBrandBar .sbb-backdrop{position:fixed;inset:0;z-index:94;background:rgba(8,26,18,.48);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s ease;}
+#staiisBrandBar .sbb-backdrop.open{opacity:1;visibility:visible;}
+#staiisBrandBar.sbb-mobile-open .sbb-menubar{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;position:fixed;top:0;right:0;bottom:0;left:auto;width:300px;max-width:84vw;z-index:95;background:#ffffff;padding:0;overflow-y:auto;min-width:0;flex:none;box-shadow:-8px 0 30px rgba(15,23,42,.28);border-left:1px solid #e2e8f0;}
+#staiisBrandBar.sbb-mobile-open .sbb-mhead{display:flex;flex:0 0 auto;}
+#staiisBrandBar .sbb-menubar .sbb-chip{width:100%;justify-content:space-between;padding:15px 18px;border-radius:0;background:transparent;color:#0f172a;font-size:.95rem;font-weight:700;border:0;border-bottom:1px solid #f1f5f9;text-align:left;}
+#staiisBrandBar .sbb-menubar .sbb-chip:hover{background:#f8fafc;color:#0b6b4f;}
+#staiisBrandBar .sbb-menubar details.sbb-drop{width:100%;display:block;position:static;flex:none;}
+#staiisBrandBar .sbb-menubar .sbb-dropdown{position:static;left:auto;right:auto;top:auto;min-width:0;max-width:none;max-height:none;border:0;border-radius:0;box-shadow:none;background:#f8fafc;padding:4px 0 6px;overflow:visible;}
+#staiisBrandBar .sbb-menubar .sbb-dropdown a{padding:11px 18px 11px 30px;font-size:.86rem;border-radius:0;color:#334155;}
+#staiisBrandBar .sbb-menubar .sbb-dropdown a:hover{background:#eef6f2;color:#0b6b4f;}
+#staiisBrandBar .sbb-menubar .sbb-caret{font-size:.72rem;}
+@media (max-width:820px){
+  #staiisBrandBar.sbb-mobile-open .sbb-menubar{width:84vw;max-width:84vw;top:0;right:0;bottom:0;left:auto;}
+}
+@media print{#staiisBrandBar .sbb-toggle,#staiisBrandBar .sbb-backdrop{display:none!important;}}
 </style>
 </head>
 <body>
@@ -1092,14 +1111,22 @@
   var drops = bar.querySelectorAll('details.sbb-drop');
   var toggle = bar.querySelector('.sbb-toggle');
   var mclose = bar.querySelector('.sbb-mclose');
+  var backdrop = bar.querySelector('.sbb-backdrop');
+  if (!backdrop) {
+    backdrop = document.createElement('div');
+    backdrop.className = 'sbb-backdrop';
+    bar.appendChild(backdrop);
+  }
 
   function bukaMenu() {
     bar.classList.add('sbb-mobile-open');
+    backdrop.classList.add('open');
     document.body.style.overflow = 'hidden';
     if (toggle) toggle.setAttribute('aria-expanded', 'true');
   }
   function tutupMenu() {
     bar.classList.remove('sbb-mobile-open');
+    backdrop.classList.remove('open');
     document.body.style.overflow = '';
     if (toggle) toggle.setAttribute('aria-expanded', 'false');
     drops.forEach(function (d) { d.open = false; });
@@ -1111,6 +1138,7 @@
     });
   }
   if (mclose) mclose.addEventListener('click', tutupMenu);
+  backdrop.addEventListener('click', tutupMenu);
 
   drops.forEach(function (d) {
     d.addEventListener('toggle', function () {
@@ -1127,9 +1155,6 @@
       drops.forEach(function (d) { d.open = false; });
       if (bar.classList.contains('sbb-mobile-open')) tutupMenu();
     }
-  });
-  window.addEventListener('resize', function () {
-    if (window.innerWidth > 820 && bar.classList.contains('sbb-mobile-open')) tutupMenu();
   });
 })();
 </script>
