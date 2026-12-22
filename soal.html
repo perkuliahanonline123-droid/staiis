@@ -537,6 +537,127 @@
         .adm-msg { min-height: 16px; margin: 10px 0 0; font-size: 12px; font-weight: 700; line-height: 1.45; }
         .adm-msg.ok { color: #166534; }
         .adm-msg.err { color: var(--danger); }
+        /* ===== LAYAR TERTUTUP: JADWAL & HITUNG MUNDUR ===== */
+        .closed-jadwal { display: flex; flex-direction: column; align-items: center; gap: 2px; margin-top: 10px; }
+        .closed-jadwal-line {
+            font-family: 'Amiri', serif; font-size: 18px; line-height: 1.8;
+            color: var(--primary-deep); direction: rtl; text-align: center;
+        }
+        .closed-countdown { display: flex; align-items: flex-start; justify-content: center; gap: 6px; margin-top: 18px; direction: ltr; }
+        .cd-box {
+            min-width: 62px; padding: 10px 8px 8px; border-radius: 14px;
+            background: var(--soft); border: 1px solid var(--border-light);
+            display: flex; flex-direction: column; align-items: center;
+        }
+        .cd-val { font-size: 26px; font-weight: 800; color: var(--primary-deep); line-height: 1.1; font-variant-numeric: tabular-nums; }
+        .cd-lbl { font-size: 10.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-top: 3px; }
+        .cd-sep { font-size: 22px; font-weight: 800; color: var(--primary); padding-top: 10px; }
+        @media (max-width: 720px) {
+            .closed-jadwal-line { font-size: 15px; }
+            .cd-box { min-width: 50px; padding: 8px 4px 6px; }
+            .cd-val { font-size: 22px; }
+            .cd-sep { padding-top: 10px; }
+        }
+
+        /* ===== PANEL ADMIN: TAB, RIWAYAT & DETAIL ===== */
+        .adm-modal { max-width: 760px; }
+        .adm-tabs { display: flex; gap: 6px; margin: 14px 0 16px; padding: 4px; background: var(--soft); border: 1px solid var(--border-light); border-radius: 12px; }
+        .adm-tab {
+            flex: 1 1 0; appearance: none; border: 0; background: transparent; cursor: pointer;
+            font-family: inherit; font-size: 12.5px; font-weight: 800; color: var(--muted);
+            padding: 9px 10px; border-radius: 9px; transition: .15s; white-space: nowrap;
+        }
+        .adm-tab.active { background: var(--surface); color: var(--primary-deep); box-shadow: 0 2px 8px rgba(15,42,30,.1); }
+        .adm-field { margin-bottom: 12px; }
+        .adm-field label { display: block; margin: 0 0 5px; font-size: 11px; font-weight: 800; color: #33443b; }
+        .adm-help { font-size: 11.5px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+        .adm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .adm-status {
+            font-size: 12px; font-weight: 700; color: var(--primary-deep);
+            background: var(--soft); border: 1px solid var(--border-light);
+            border-radius: 11px; padding: 10px 12px; margin-bottom: 14px; line-height: 1.55;
+        }
+        .adm-actions { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+        .adm-actions .adm-btn { margin-top: 0; }
+        .adm-chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+        .adm-chip {
+            font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 999px;
+            background: var(--soft); color: var(--primary-deep); border: 1px solid var(--border-light);
+        }
+        .adm-chip.green { background: #e7f7ee; color: #166534; border-color: #bfe3cf; }
+        .adm-chip.red { background: #fdecec; color: #991b1b; border-color: #f3c2c6; }
+        .adm-riwayat-toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; align-items: center; justify-content: space-between; }
+        .adm-riwayat-toolbar .left { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; flex: 1 1 auto; }
+        .adm-riwayat-toolbar input, .adm-riwayat-toolbar select {
+            font-family: inherit; font-size: 13px; padding: 9px 11px; border-radius: 9px;
+            border: 1px solid var(--border-light); background: #fbfdfc; color: var(--text);
+            outline: none; max-width: 100%;
+        }
+        .adm-riwayat-toolbar input { flex: 1 1 180px; min-width: 0; }
+        .adm-btn-small {
+            appearance: none; border: 1px solid var(--border-light); background: #ffffff;
+            color: var(--primary-deep); font-family: inherit; font-size: 12px; font-weight: 800;
+            padding: 8px 13px; border-radius: 999px; cursor: pointer;
+            display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+        }
+        .adm-btn-small:hover { background: var(--soft); }
+        .adm-muted { color: var(--muted); font-size: 13px; text-align: center; }
+        .adm-riwayat-list { display: flex; flex-direction: column; gap: 10px; }
+        .adm-sub-item {
+            display: grid; grid-template-columns: 1fr auto; gap: 10px 14px; align-items: center;
+            border: 1px solid var(--border-light); border-radius: 14px; padding: 12px 14px; background: #fbfdfc;
+        }
+        .adm-sub-name { font-size: 14px; font-weight: 800; color: var(--text); line-height: 1.4; word-break: break-word; }
+        .adm-sub-meta { font-size: 11.5px; color: var(--muted); line-height: 1.55; margin-top: 3px; }
+        .adm-sub-right { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; align-items: center; }
+        .adm-pill { font-size: 11px; font-weight: 800; padding: 5px 10px; border-radius: 999px; white-space: nowrap; }
+        .adm-pill.green { background: #e7f7ee; color: #166534; border: 1px solid #bfe3cf; }
+        .adm-pill.red { background: #fdecec; color: #991b1b; border: 1px solid #f3c2c6; }
+        .adm-pill.gold { background: #fff6e5; color: #8a5a0b; border: 1px solid #f0d9a8; }
+        .adm-detail-bar { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+        .adm-detail-name { font-family: 'Amiri', 'Plus Jakarta Sans', serif; font-size: 20px; color: var(--primary-deep); margin: 4px 0; line-height: 1.5; }
+        .adm-detail-meta { font-size: 12px; color: var(--muted); margin: 0 0 10px; line-height: 1.65; }
+        .adm-detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 10px; margin: 12px 0 16px; }
+        .adm-detail-box { background: var(--soft); border: 1px solid var(--border-light); border-radius: 12px; padding: 10px 12px; }
+        .adm-detail-box .k { font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--gold-ink); font-weight: 800; }
+        .adm-detail-box .v { font-size: 13.5px; font-weight: 800; color: var(--text); margin-top: 3px; word-break: break-word; }
+        .adm-answer-list { display: flex; flex-direction: column; gap: 10px; }
+        .adm-answer-item { border: 1px solid var(--border-light); border-left: 4px solid #bfe3cf; border-radius: 12px; padding: 11px 13px; background: #fbfdfc; }
+        .adm-answer-item.salah { border-left-color: #f3c2c6; }
+        .adm-answer-item.kosong { border-left-color: var(--border-light); }
+        .adm-answer-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+        .adm-answer-no { font-weight: 800; color: var(--primary-deep); font-size: 12.5px; }
+        .adm-answer-passage { font-family: 'Amiri', serif; font-size: 16px; line-height: 1.8; color: var(--muted); direction: rtl; text-align: right; margin: 0 0 6px; white-space: pre-wrap; }
+        .adm-answer-q { font-family: 'Amiri', serif; font-size: 18px; line-height: 1.8; color: var(--text); direction: rtl; text-align: right; margin: 2px 0 8px; }
+        .adm-answer-row { font-size: 12px; color: var(--muted); line-height: 1.7; display: flex; flex-wrap: wrap; gap: 6px 16px; }
+        .adm-answer-row strong { color: var(--text); font-weight: 800; }
+        .adm-answer-row .arab { font-family: 'Amiri', serif; font-size: 16px; direction: rtl; unicode-bidi: plaintext; }
+        .adm-insya-block { margin-top: 18px; border-top: 1px dashed var(--border-light); padding-top: 14px; }
+        .adm-insya-block h3 { margin: 0 0 8px; font-size: 14px; font-weight: 800; color: var(--primary-deep); }
+        .adm-insya-text {
+            font-family: 'Amiri', serif; font-size: 18px; line-height: 2; direction: rtl; text-align: right;
+            white-space: pre-wrap; word-break: break-word; background: #fbfdfc;
+            border: 1px solid var(--border-light); border-radius: 12px; padding: 13px 15px; color: var(--text);
+        }
+        .adm-pill.badge-ok { background: #e7f7ee; color: #166534; border: 1px solid #bfe3cf; }
+        .adm-pill.badge-no { background: var(--soft); color: var(--muted); border: 1px solid var(--border-light); }
+        .nav-pill-admin.spinning i { animation: spin 0.9s linear infinite; }
+        .soal-toast {
+            position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(16px);
+            z-index: 120; max-width: calc(100vw - 28px); padding: 11px 16px; border-radius: 12px;
+            background: var(--primary-deep); color: #ffffff; font-size: 12.5px; font-weight: 700;
+            box-shadow: 0 12px 30px rgba(0,0,0,.25); opacity: 0; visibility: hidden; transition: .2s; direction: ltr; text-align: center;
+        }
+        .soal-toast.show { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+        .soal-toast.error { background: #b91c1c; }
+        @media (max-width: 720px) {
+            .adm-tabs { flex-direction: column; }
+            .adm-grid { grid-template-columns: 1fr; gap: 0; }
+            .adm-sub-item { grid-template-columns: 1fr; }
+            .adm-sub-right { justify-content: flex-start; }
+            .adm-riwayat-toolbar .left { width: 100%; }
+            .adm-modal { padding: 20px 16px 18px; }
+        }
     </style>
 </head>
 <body>
@@ -552,6 +673,7 @@
             </span>
         </a>
         <div class="topbar-actions">
+            <button type="button" id="btnRefreshSoal" class="nav-pill nav-pill-admin" title="Muat ulang data untuk semua perangkat" aria-label="Refresh data"><i class="fa-solid fa-rotate"></i></button>
             <button type="button" class="nav-pill nav-pill-admin" onclick="bukaAdminSoal()" aria-label="Panel Admin" title="Panel Admin"><i class="fa-solid fa-user-shield"></i></button>
             <a href="index.html" class="nav-pill nav-pill-solid">Portal Utama</a>
         </div>
@@ -577,7 +699,19 @@
         <!-- DITUTUP -->
         <section id="stateClosed" class="center-state hidden">
             <div class="icon-wrap"><i class="fa-solid fa-lock"></i></div>
-            <h2>الاختبار مغلق حالياً</h2>
+            <h2 id="closedTitle">الاختبار مغلق حالياً</h2>
+            <div class="closed-jadwal hidden" id="closedJadwal">
+                <div class="closed-jadwal-line" id="closedJadwalTeks" dir="rtl" lang="ar"></div>
+            </div>
+            <div class="closed-countdown hidden" id="closedCountdown" aria-label="Hitung mundur menuju pembukaan ujian">
+                <div class="cd-box"><div class="cd-val" id="cdHari">00</div><div class="cd-lbl">Hari</div></div>
+                <div class="cd-sep">:</div>
+                <div class="cd-box"><div class="cd-val" id="cdJam">00</div><div class="cd-lbl">Jam</div></div>
+                <div class="cd-sep">:</div>
+                <div class="cd-box"><div class="cd-val" id="cdMenit">00</div><div class="cd-lbl">Menit</div></div>
+                <div class="cd-sep">:</div>
+                <div class="cd-box"><div class="cd-val" id="cdDetik">00</div><div class="cd-lbl">Detik</div></div>
+            </div>
         </section>
 
         <!-- TAHAP 1: PILIHAN GANDA -->
@@ -708,8 +842,8 @@
     <div class="adm-modal">
         <button type="button" class="adm-close" aria-label="Tutup" onclick="tutupAdminSoal()">&times;</button>
         <span class="adm-badge"><i class="fa-solid fa-user-shield"></i> Admin</span>
-        <h2 id="admSoalTitle">Pengaturan Ujian</h2>
-        <p class="adm-desc">Atur buka/tutup, jadwal, judul, label, dan sandi ujian.</p>
+        <h2 id="admSoalTitle">Panel Admin — Pengaturan Ujian</h2>
+        <p class="adm-desc">Atur buka/tutup, jadwal, judul, teks ujian, dan lihat riwayat pengerjaan peserta.</p>
 
         <div id="admLoginView" class="adm-body">
             <label class="adm-label" for="admSandi">Sandi Admin</label>
@@ -719,54 +853,99 @@
         </div>
 
         <div id="admPanelView" class="adm-body hidden">
-            <label class="adm-label" for="admStatus">Status Ujian</label>
-            <select id="admStatus" class="adm-input">
-                <option value="BUKA">BUKA — peserta bisa mulai</option>
-                <option value="TUTUP">TUTUP — peserta tidak bisa mulai</option>
-            </select>
-            <p class="adm-hint" id="admEfektif"></p>
-
-            <div class="adm-row">
-                <div>
-                    <label class="adm-label" for="admMulai">Mulai (WIB)</label>
-                    <input id="admMulai" class="adm-input" type="datetime-local">
-                </div>
-                <div>
-                    <label class="adm-label" for="admSelesai">Selesai / Batas Waktu (WIB)</label>
-                    <input id="admSelesai" class="adm-input" type="datetime-local">
-                </div>
-            </div>
-            <p class="adm-hint">Kosongkan jadwal bila tidak dipakai. Batas waktu tampil di halaman peserta.</p>
-
-            <label class="adm-label" for="admNamaUjian">Judul Ujian</label>
-            <input id="admNamaUjian" class="adm-input adm-ar" type="text" dir="auto" placeholder="اختبار اللغة العربية">
-
-            <label class="adm-label" for="admKeterangan">Keterangan Atas (teks kecil di atas judul)</label>
-            <input id="admKeterangan" class="adm-input adm-ar" type="text" dir="auto" placeholder="القسم الأول: اختيار من متعدد">
-
-            <div class="adm-row">
-                <div>
-                    <label class="adm-label" for="admLabelJumlah">Label Jumlah Soal</label>
-                    <input id="admLabelJumlah" class="adm-input adm-ar" type="text" dir="auto">
-                </div>
-                <div>
-                    <label class="adm-label" for="admLabelMaks">Label Nilai Maksimal</label>
-                    <input id="admLabelMaks" class="adm-input adm-ar" type="text" dir="auto">
-                </div>
+            <div id="admTabs" class="adm-tabs" role="tablist" aria-label="Menu panel admin">
+                <button type="button" class="adm-tab active" id="admTabSetting" role="tab" aria-selected="true"><i class="fa-solid fa-sliders"></i> Pengaturan Ujian</button>
+                <button type="button" class="adm-tab" id="admTabRiwayat" role="tab" aria-selected="false"><i class="fa-solid fa-chart-column"></i> Riwayat &amp; Nilai</button>
             </div>
 
-            <label class="adm-label" for="admJudulInsya">Judul Soal Insya'</label>
-            <input id="admJudulInsya" class="adm-input adm-ar" type="text" dir="auto">
+            <div id="admSettingWrap">
+                <div class="adm-status" id="admStatusInfo">Memuat pengaturan…</div>
 
-            <label class="adm-label" for="admSandiSoal">Sandi Membuka Soal</label>
-            <input id="admSandiSoal" class="adm-input" type="text" autocomplete="off">
-            <p class="adm-hint">Sandi yang diminta peserta sebelum melihat soal.</p>
+                <div class="adm-field" style="max-width:260px">
+                    <label for="admStatus">Status</label>
+                    <select id="admStatus" class="adm-input">
+                        <option value="BUKA">BUKA</option>
+                        <option value="TUTUP">TUTUP</option>
+                    </select>
+                    <div class="adm-help">TUTUP manual selalu menang atas jadwal Mulai/Selesai.</div>
+                </div>
 
-            <div id="admSaveMsg" class="adm-msg"></div>
-            <button type="button" id="admSaveBtn" class="adm-btn" onclick="simpanAdminSoal()">Simpan Pengaturan</button>
+                <div class="adm-grid">
+                    <div class="adm-field">
+                        <label for="admMulai">Mulai (WIB)</label>
+                        <input id="admMulai" class="adm-input" type="datetime-local">
+                        <div class="adm-help">Kosongkan bila tidak dibatasi.</div>
+                    </div>
+                    <div class="adm-field">
+                        <label for="admSelesai">Selesai (WIB)</label>
+                        <input id="admSelesai" class="adm-input" type="datetime-local">
+                        <div class="adm-help">Batas akhir pengerjaan; kosongkan bila tidak dibatasi.</div>
+                    </div>
+                </div>
+
+                <div class="adm-field">
+                    <label for="admNamaUjian">Judul ujian (NamaUjian)</label>
+                    <input id="admNamaUjian" class="adm-input adm-ar" type="text" dir="auto">
+                </div>
+                <div class="adm-field">
+                    <label for="admKeterangan">Keterangan atas (KeteranganAtas)</label>
+                    <input id="admKeterangan" class="adm-input adm-ar" type="text" dir="auto">
+                </div>
+                <div class="adm-grid">
+                    <div class="adm-field">
+                        <label for="admLabelJumlah">Label jumlah soal</label>
+                        <input id="admLabelJumlah" class="adm-input adm-ar" type="text" dir="auto">
+                    </div>
+                    <div class="adm-field">
+                        <label for="admLabelMaks">Label nilai maksimal</label>
+                        <input id="admLabelMaks" class="adm-input adm-ar" type="text" dir="auto">
+                    </div>
+                </div>
+
+                <div class="adm-field">
+                    <label for="admJudulInsya">Judul soal insya' (JudulInsya)</label>
+                    <input id="admJudulInsya" class="adm-input adm-ar" type="text" dir="auto">
+                </div>
+                <div class="adm-field">
+                    <label for="admSandiSoal">Sandi membuka soal</label>
+                    <input id="admSandiSoal" class="adm-input" type="text" autocomplete="off">
+                    <div class="adm-help">Sandi yang diminta peserta sebelum melihat soal.</div>
+                </div>
+
+                <div id="admSaveMsg" class="adm-msg"></div>
+                <div class="adm-actions">
+                    <button type="button" id="admSaveBtn" class="adm-btn" onclick="simpanAdminSoal()" style="max-width:280px;"><i class="fa-solid fa-floppy-disk"></i> <span id="admSaveBtnText">Simpan Perubahan</span></button>
+                </div>
+            </div>
+
+            <div id="admRiwayatWrap" class="hidden">
+                <div class="adm-chip-row" id="admRiwayatChips"></div>
+                <div class="adm-riwayat-toolbar">
+                    <div class="left">
+                        <input id="admRiwayatSearch" type="text" placeholder="Cari nama / no. pendaftaran / token…" autocomplete="off">
+                        <select id="admRiwayatFilter" aria-label="Filter nilai">
+                            <option value="">Semua nilai</option>
+                            <option value="tinggi">Nilai ≥ 60%</option>
+                            <option value="rendah">Nilai &lt; 60%</option>
+                        </select>
+                    </div>
+                    <button type="button" class="adm-btn-small" id="admRiwayatReload"><i class="fa-solid fa-rotate"></i> Muat ulang</button>
+                </div>
+                <div class="adm-riwayat-list" id="admRiwayatList"></div>
+                <p class="adm-muted hidden" id="admRiwayatEmpty">Belum ada peserta yang mengirim jawaban.</p>
+            </div>
+
+            <div id="admDetailWrap" class="hidden">
+                <div class="adm-detail-bar">
+                    <button type="button" class="adm-btn-small" id="admDetailBack"><i class="fa-solid fa-arrow-left"></i> Kembali ke daftar</button>
+                </div>
+                <div id="admDetail"></div>
+            </div>
         </div>
     </div>
 </div>
+
+<div id="soalToast" class="soal-toast" role="status" aria-live="polite"></div>
 
 <script>
 (function () {
@@ -781,6 +960,8 @@
         loading: $('stateLoading'), error: $('stateError'), closed: $('stateClosed'),
         mc: $('stateMc'), insya: $('stateInsya'), success: $('stateSuccess'),
         errorText: $('errorText'), btnReload: $('btnReload'),
+        closedTitle: $('closedTitle'), closedJadwal: $('closedJadwal'), closedJadwalTeks: $('closedJadwalTeks'),
+        closedCountdown: $('closedCountdown'), cdHari: $('cdHari'), cdJam: $('cdJam'), cdMenit: $('cdMenit'), cdDetik: $('cdDetik'),
         mJudul: $('mJudul'), mAtas: $('mAtas'), mBadgeJumlah: $('mBadgeJumlah'), mBadgeDerajat: $('mBadgeDerajat'),
         mBadgeBatas: $('mBadgeBatas'), mBadgeSisa: $('mBadgeSisa'),
         inpNama: $('inpNama'), inpId: $('inpId'), saran: $('saranPeserta'),
@@ -792,31 +973,30 @@
         iJudul: $('iJudul'), iTransition: $('iTransition'), teks: $('teksInsya'),
         iWordCount: $('iWordCount'), iAlert: $('iAlert'),
         btnKirimInsya: $('btnKirimInsya'), btnKirimInsyaText: $('btnKirimInsyaText'),
-        successText: $('successText'), successMeta: $('successMeta')
+        successText: $('successText'), successMeta: $('successMeta'),
+        btnRefreshSoal: $('btnRefreshSoal'), toast: $('soalToast')
     };
 
     let cfg = null;
     let soal = [];
-    let jawaban = {};            // { no: 'A' }
+    let jawaban = {};
     let totalPoin = 0;
     let token = '';
     let selesai = false;
     let terkirimPg = false;
-    let tiket = '';               // tiket sesi dari bukaSoal (wajib untuk kirimPg)
-    let soalTerbuka = false;      // sandi sudah benar & soal sudah dimuat
+    let tiket = '';
+    let soalTerbuka = false;
     let sedangBukaSoal = false;
+    let timerSisa = null;
+    let batasSelesaiMs = 0;
+    let infoJadwalTerakhir = null;
+    let timerHitungMundur = null;
     let saranTimer = null;
-    const cacheSaran = new Map();   // kueri (lowercase) → hasil saran
-    let pemanasanPeserta = false;   // panggilan pemanas cache server (sekali per halaman)
-
-    // status pengiriman
+    const cacheSaran = new Map();
+    let pemanasanPeserta = false;
     let sedangKirimPg = false;
     let sedangKirimInsya = false;
     let mcMulai = 0;
-    let timerSisa = null;
-    let batasSelesaiMs = 0;
-
-    // metrik insya
     let jumlahKata = 0;
     let jumlahPaste = 0;
     let jumlahKetukan = 0;
@@ -824,6 +1004,14 @@
     let waktuMulai = 0;
     let waktuTerakhir = 0;
     let durasiAktifMs = 0;
+
+    const DRAFT_KEY = 'staiis_soal_draft_v1';
+    const INFO_CACHE_KEY = 'staiis_soal_info_v1';
+    const CACHE_DURATION = 365 * 24 * 60 * 60 * 1000;
+    let modeOffline = false;
+    let infoCacheTerakhir = null;
+    let draftTimer = null;
+    let toastTimer = null;
 
     // ====== UTIL ======
     function esc(teks) {
@@ -850,8 +1038,104 @@
         box.innerHTML = '';
     }
 
-    function keTutup() {
+    function tampilToast(pesan, error) {
+        if (!el.toast) return;
+        el.toast.textContent = pesan || '';
+        el.toast.className = 'soal-toast show' + (error ? ' error' : '');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+            el.toast.className = 'soal-toast' + (error ? ' error' : '');
+        }, 3500);
+    }
+
+    // ====== JADWAL TERTUTUP: TEKS ARAB & HITUNG MUNDUR ======
+    function bagianWaktuArab(iso) {
+        if (!iso) return null;
+        const d = new Date(iso);
+        if (isNaN(d.getTime())) return null;
+        try {
+            const parts = {};
+            new Intl.DateTimeFormat('en-GB', {
+                timeZone: 'Asia/Jakarta', weekday: 'short', day: 'numeric', month: 'numeric',
+                year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+            }).formatToParts(d).forEach(function (p) { parts[p.type] = p.value; });
+            const hariIng = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            const hariAr = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+            const bulanAr = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+            return {
+                hari: hariAr[hariIng.indexOf(parts.weekday)] || '',
+                tgl: Number(parts.day),
+                bulan: bulanAr[Number(parts.month) - 1] || '',
+                tahun: parts.year,
+                jam: parts.hour + ':' + parts.minute
+            };
+        } catch (e) { return null; }
+    }
+
+    function tanggalArab(x) {
+        return x.hari + '، ' + x.tgl + ' ' + x.bulan + ' ' + x.tahun;
+    }
+
+    function teksJadwalArab(info) {
+        const m = bagianWaktuArab(info && info.mulaiISO);
+        const sel = bagianWaktuArab(info && info.selesaiISO);
+        if (m && sel) {
+            if (m.tgl === sel.tgl && m.bulan === sel.bulan && m.tahun === sel.tahun) {
+                return 'يبدأ الاختبار: ' + tanggalArab(m) + '، الساعة ' + m.jam + ' — وينتهي: الساعة ' + sel.jam;
+            }
+            return 'يبدأ الاختبار: ' + tanggalArab(m) + '، الساعة ' + m.jam +
+                ' — وينتهي: ' + tanggalArab(sel) + '، الساعة ' + sel.jam;
+        }
+        if (m) return 'يبدأ الاختبار: ' + tanggalArab(m) + '، الساعة ' + m.jam;
+        if (sel) return 'ينتهي الاختبار: ' + tanggalArab(sel) + '، الساعة ' + sel.jam;
+        return '';
+    }
+
+    function aturJadwalTutup(info) {
+        const teks = teksJadwalArab(info);
+        if (el.closedJadwalTeks) el.closedJadwalTeks.textContent = teks;
+        if (el.closedJadwal) el.closedJadwal.classList.toggle('hidden', !teks);
+    }
+
+    function hentikanHitungMundur() {
+        if (timerHitungMundur) { clearInterval(timerHitungMundur); timerHitungMundur = null; }
+        if (el.closedCountdown) el.closedCountdown.classList.add('hidden');
+    }
+
+    function mulaiHitungMundur(info) {
+        hentikanHitungMundur();
+        if (!el.closedCountdown || !info) return;
+        const alasan = String(info.alasan || '');
+        if (alasan.indexOf('يبدأ') < 0) return;
+        const target = info.mulaiISO ? new Date(info.mulaiISO).getTime() : NaN;
+        if (isNaN(target) || target <= Date.now()) return;
+
+        function duaDigit(n) { return ('0' + n).slice(-2); }
+        function perbarui() {
+            const sisa = target - Date.now();
+            if (sisa <= 0) {
+                el.cdHari.textContent = '00'; el.cdJam.textContent = '00';
+                el.cdMenit.textContent = '00'; el.cdDetik.textContent = '00';
+                hentikanHitungMundur();
+                setTimeout(function () { if (!selesai) muatAwal(); }, 800);
+                return;
+            }
+            const totalDetik = Math.floor(sisa / 1000);
+            el.cdHari.textContent = duaDigit(Math.floor(totalDetik / 86400));
+            el.cdJam.textContent = duaDigit(Math.floor((totalDetik % 86400) / 3600));
+            el.cdMenit.textContent = duaDigit(Math.floor((totalDetik % 3600) / 60));
+            el.cdDetik.textContent = duaDigit(totalDetik % 60);
+        }
+        el.closedCountdown.classList.remove('hidden');
+        perbarui();
+        timerHitungMundur = setInterval(perbarui, 1000);
+    }
+
+    function keTutup(pesan) {
+        el.closedTitle.textContent = pesan || 'الاختبار مغلق حالياً.';
+        aturJadwalTutup(infoJadwalTerakhir);
         if (timerSisa) { clearInterval(timerSisa); timerSisa = null; }
+        mulaiHitungMundur(infoJadwalTerakhir);
         tampilkan('closed');
     }
 
@@ -877,18 +1161,23 @@
         if (sisa <= 0) {
             if (timerSisa) { clearInterval(timerSisa); timerSisa = null; }
             const diUjian = !el.mc.classList.contains('hidden') || !el.insya.classList.contains('hidden');
-            if (!selesai && diUjian) keTutup();
+            if (!selesai && diUjian) keTutup('انتهى وقت الاختبار.');
         }
     }
 
+    function teksBatasWaktu(info) {
+        return (info && (info.selesaiTeks || info.selesai)) || '';
+    }
+
     function aturJadwalBadge(info) {
+        infoJadwalTerakhir = info;
         if (timerSisa) { clearInterval(timerSisa); timerSisa = null; }
         batasSelesaiMs = 0;
         const iso = info && info.selesaiISO ? info.selesaiISO : '';
         const t = iso ? new Date(iso).getTime() : NaN;
         if (!isNaN(t)) {
             batasSelesaiMs = t;
-            el.mBadgeBatas.querySelector('span').textContent = 'Batas: ' + (info.selesaiTeks || info.selesai || '');
+            el.mBadgeBatas.querySelector('span').textContent = 'Batas: ' + teksBatasWaktu(info);
             el.mBadgeBatas.classList.remove('hidden');
             el.mBadgeSisa.classList.remove('hidden');
             perbaruiSisaWaktu();
@@ -908,48 +1197,403 @@
         return kata ? kata.length : 0;
     }
 
-    // ====== MUAT INFO & SOAL ======
-    function muatAwal() {
-        tampilkan('loading');
-        fetch(API_URL + '?action=getInfo&t=' + Date.now(), { cache: 'no-store', redirect: 'follow' })
+    // ====== DRAF OTOMATIS (localStorage) ======
+    function ambilDraftUjian() {
+        try {
+            const raw = localStorage.getItem(DRAFT_KEY);
+            if (!raw) return null;
+            const d = JSON.parse(raw);
+            return (d && typeof d === 'object') ? d : null;
+        } catch (e) { return null; }
+    }
+
+    function hapusDraftUjian() {
+        if (draftTimer) { clearTimeout(draftTimer); draftTimer = null; }
+        try { localStorage.removeItem(DRAFT_KEY); } catch (e) { /* abaikan */ }
+    }
+
+    function adaIsiDraftUjian(d) {
+        if (!d) return false;
+        return !!((d.nama && String(d.nama).trim()) ||
+                  (d.idPeserta && String(d.idPeserta).trim()) ||
+                  (Array.isArray(d.soal) && d.soal.length > 0) ||
+                  (d.jawaban && typeof d.jawaban === 'object' && Object.keys(d.jawaban).length > 0) ||
+                  (d.teksInsya && String(d.teksInsya).trim()) ||
+                  d.token || d.terkirimPg);
+    }
+
+    function buatDataDraftUjian() {
+        const adaSoal = Array.isArray(soal) && soal.length > 0 &&
+            (soalTerbuka || terkirimPg || Object.keys(jawaban).length > 0 ||
+             (el.teks.value && el.teks.value.trim() !== ''));
+        return {
+            versi: 1,
+            nama: el.inpNama.value || '',
+            idPeserta: el.inpId.value || '',
+            namaUjian: (cfg && cfg.namaUjian) || (infoJadwalTerakhir && infoJadwalTerakhir.namaUjian) || '',
+            tiket: tiket || '',
+            token: token || '',
+            terkirimPg: !!terkirimPg,
+            mcMulai: mcMulai || 0,
+            soal: adaSoal ? soal : [],
+            jawaban: adaSoal ? jawaban : {},
+            teksInsya: el.teks.value || '',
+            metaInsya: {
+                jumlahPaste: jumlahPaste,
+                jumlahKetukan: jumlahKetukan,
+                charSebelumnya: charSebelumnya,
+                waktuMulai: waktuMulai,
+                waktuTerakhir: waktuTerakhir,
+                durasiAktifMs: durasiAktifMs
+            },
+            cfg: cfg ? {
+                namaUjian: cfg.namaUjian || '',
+                keteranganAtas: cfg.keteranganAtas || '',
+                labelJumlahSoal: cfg.labelJumlahSoal || 'عدد الأسئلة',
+                labelNilaiMaksimal: cfg.labelNilaiMaksimal || 'الدرجة الكاملة',
+                judulInsya: cfg.judulInsya || '',
+                jumlahSoal: Number(cfg.jumlahSoal) || 0,
+                totalPoin: totalPoin || 0,
+                mulaiISO: cfg.mulaiISO || '',
+                selesaiISO: cfg.selesaiISO || '',
+                mulaiTeks: cfg.mulaiTeks || '',
+                selesaiTeks: cfg.selesaiTeks || '',
+                selesaiSingkat: cfg.selesaiSingkat || '',
+                mulaiArab: cfg.mulaiArab || '',
+                selesaiArab: cfg.selesaiArab || ''
+            } : null,
+            tersimpan: Date.now()
+        };
+    }
+
+    function simpanDraftUjian() {
+        if (selesai) return;
+        const data = buatDataDraftUjian();
+        if (!adaIsiDraftUjian(data)) { hapusDraftUjian(); return; }
+        try { localStorage.setItem(DRAFT_KEY, JSON.stringify(data)); } catch (e) { /* penyimpanan penuh / diblokir */ }
+    }
+
+    function jadwalkanSimpanDraft() {
+        if (draftTimer) clearTimeout(draftTimer);
+        draftTimer = setTimeout(function () { draftTimer = null; simpanDraftUjian(); }, 350);
+    }
+
+    function pulihkanDraftUjian() {
+        const d = ambilDraftUjian();
+        if (!adaIsiDraftUjian(d)) return false;
+        const judulSekarang = (cfg && cfg.namaUjian) || '';
+        if (d.namaUjian && judulSekarang && d.namaUjian !== judulSekarang) {
+            const lanjut = window.confirm('توجد إجابات محفوظة لاختبار سابق. هل تريد استئنافها؟');
+            if (!lanjut) { hapusDraftUjian(); return false; }
+        }
+        el.inpNama.value = d.nama || '';
+        el.inpId.value = d.idPeserta || '';
+        if (Array.isArray(d.soal) && d.soal.length > 0 &&
+            (d.soalTerbuka !== false) && (d.terkirimPg || d.tiket || (d.jawaban && Object.keys(d.jawaban).length) || d.teksInsya)) {
+            const soalSah = d.soal.filter(function (s) { return s && s.no !== undefined && s.no !== null; });
+            if (soalSah.length > 0) {
+                const jwb = (d.jawaban && typeof d.jawaban === 'object') ? d.jawaban : {};
+                const opsiSah = ['A', 'B', 'C', 'D'];
+                soal = soalSah;
+                jawaban = {};
+                soal.forEach(function (s) {
+                    const p = String(jwb[s.no] || '').toUpperCase();
+                    if (opsiSah.indexOf(p) >= 0) jawaban[s.no] = p;
+                });
+                tiket = d.tiket || '';
+                mcMulai = Number(d.mcMulai) || Date.now();
+                soalTerbuka = true;
+                totalPoin = soal.reduce(function (a, s) { return a + (Number(s.poin) || 1); }, 0);
+                const labelJumlah = (cfg && cfg.labelJumlahSoal) || 'عدد الأسئلة';
+                const labelMaks = (cfg && cfg.labelNilaiMaksimal) || 'الدرجة الكاملة';
+                el.mBadgeJumlah.querySelector('span').textContent = labelJumlah + ': ' + soal.length;
+                el.mBadgeDerajat.querySelector('span').textContent = labelMaks + ': ' + totalPoin;
+                renderSoal();
+                if (d.terkirimPg && d.token) {
+                    token = d.token;
+                    terkirimPg = true;
+                    [el.inpNama, el.inpId, el.inpSandi, el.btnBukaSoal].forEach(function (i) { i.disabled = true; });
+                    document.querySelectorAll('#soalList input[type="radio"]').forEach(function (i) { i.disabled = true; });
+                    el.teks.value = d.teksInsya || '';
+                    const m = d.metaInsya || {};
+                    jumlahPaste = Number(m.jumlahPaste) || 0;
+                    jumlahKetukan = Number(m.jumlahKetukan) || 0;
+                    charSebelumnya = Number(m.charSebelumnya) || el.teks.value.length;
+                    waktuMulai = Number(m.waktuMulai) || 0;
+                    waktuTerakhir = Number(m.waktuTerakhir) || 0;
+                    durasiAktifMs = Number(m.durasiAktifMs) || 0;
+                    el.iJudul.textContent = (cfg && cfg.judulInsya) || 'الإنشاء';
+                    tampilkan('insya');
+                    perbaruiInsya();
+                    return 'insya';
+                }
+                return 'soal';
+            }
+        }
+        return 'identitas';
+    }
+
+    // ====== CACHE GLOBAL 1 TAHUN & SINKRONISASI VERSI ======
+    function bacaCacheInfoUjian() {
+        try {
+            const raw = localStorage.getItem(INFO_CACHE_KEY);
+            if (!raw) return null;
+            const c = JSON.parse(raw);
+            if (!c || !c.data || !c.ts) return null;
+            if (Date.now() - Number(c.ts) > CACHE_DURATION) {
+                localStorage.removeItem(INFO_CACHE_KEY);
+                return null;
+            }
+            return c;
+        } catch (e) { return null; }
+    }
+
+    function simpanCacheInfoUjian(info, versi) {
+        const c = {
+            ts: Date.now(),
+            version: String(versi || (info && info.cacheVersion) || (infoCacheTerakhir && infoCacheTerakhir.version) || ''),
+            data: info
+        };
+        try { localStorage.setItem(INFO_CACHE_KEY, JSON.stringify(c)); } catch (e) { /* penyimpanan penuh/diblokir */ }
+        infoCacheTerakhir = c;
+        return c;
+    }
+
+    function infoSesuaiWaktu(info) {
+        if (!info) return info;
+        const x = Object.assign({}, info);
+        const now = Date.now();
+        const mulai = x.mulaiISO ? new Date(x.mulaiISO).getTime() : NaN;
+        const selesai = x.selesaiISO ? new Date(x.selesaiISO).getTime() : NaN;
+        const alasanAsli = String(info.alasan || '');
+        const dariJadwal = info.bolehMulai === true || alasanAsli.indexOf('يبدأ') >= 0 || alasanAsli.indexOf('انتهى') >= 0;
+        if (!dariJadwal) return x;
+        if (!isNaN(mulai) && now < mulai) {
+            x.bolehMulai = false; x.statusUjian = 'TUTUP'; x.alasan = 'لم يبدأ الاختبار بعد.';
+        } else if (!isNaN(selesai) && now > selesai) {
+            x.bolehMulai = false; x.statusUjian = 'TUTUP'; x.alasan = 'انتهى وقت الاختبار.';
+        } else if (Number(x.jumlahSoal) > 0) {
+            x.bolehMulai = true; x.statusUjian = 'BUKA'; x.alasan = '';
+        } else {
+            x.bolehMulai = false; x.statusUjian = 'TUTUP'; x.alasan = 'لا توجد أسئلة.';
+        }
+        return x;
+    }
+
+    function sedangMengerjakanUjian() {
+        const layarUjian = !el.mc.classList.contains('hidden') || !el.insya.classList.contains('hidden');
+        return !!cfg && layarUjian &&
+            (el.inpNama.value.trim() !== '' || el.inpId.value.trim() !== '' ||
+                soalTerbuka || Object.keys(jawaban).length > 0 || terkirimPg ||
+                (el.teks.value && el.teks.value.trim() !== ''));
+    }
+
+    function terapkanInfoBaru(normal) {
+        if (sedangMengerjakanUjian() && normal.bolehMulai) {
+            cfg = Object.assign({}, cfg, normal);
+            infoJadwalTerakhir = normal;
+            const labelJumlah = normal.labelJumlahSoal || 'عدد الأسئلة';
+            const labelMaks = normal.labelNilaiMaksimal || 'الدرجة الكاملة';
+            cfg.labelJumlahSoal = labelJumlah;
+            cfg.labelNilaiMaksimal = labelMaks;
+            document.title = (normal.namaUjian || 'الاختبار') + ' | STAIIS';
+            el.mJudul.textContent = normal.namaUjian || 'الاختبار';
+            el.mAtas.textContent = normal.keteranganAtas || 'القسم الأول: اختيار من متعدد';
+            el.iJudul.textContent = normal.judulInsya || 'الإنشاء';
+            el.mBadgeJumlah.querySelector('span').textContent = labelJumlah + ': ' + (soal.length || Number(normal.jumlahSoal) || 0);
+            el.mBadgeDerajat.querySelector('span').textContent = labelMaks + ': ' + (totalPoin || Number(normal.totalPoin) || 0);
+            aturJadwalBadge(normal);
+            return;
+        }
+        terapkanInfoUjian(normal);
+    }
+
+    function terapkanInfoUjian(info) {
+        infoJadwalTerakhir = info;
+        if (!info.bolehMulai) { keTutup(info.alasan || 'الاختبار مغلق حالياً.'); return; }
+
+        cfg = info;
+        soal = [];
+        jawaban = {};
+        soalTerbuka = false;
+        tiket = '';
+        token = '';
+        terkirimPg = false;
+        selesai = false;
+        modeOffline = false;
+
+        const labelJumlah = info.labelJumlahSoal || 'عدد الأسئلة';
+        const labelMaks = info.labelNilaiMaksimal || 'الدرجة الكاملة';
+        cfg.labelJumlahSoal = labelJumlah;
+        cfg.labelNilaiMaksimal = labelMaks;
+        document.title = (info.namaUjian || 'الاختبار') + ' | STAIIS';
+        el.mJudul.textContent = info.namaUjian || 'الاختبار';
+        el.mAtas.textContent = info.keteranganAtas || 'القسم الأول: اختيار من متعدد';
+        el.iJudul.textContent = info.judulInsya || 'الإنشاء';
+        totalPoin = Number(info.totalPoin) || 0;
+        el.mBadgeJumlah.querySelector('span').textContent = labelJumlah + ': ' + (Number(info.jumlahSoal) || 0);
+        el.mBadgeDerajat.querySelector('span').textContent = labelMaks + ': ' + totalPoin;
+        aturJadwalBadge(info);
+        hentikanHitungMundur();
+
+        [el.inpNama, el.inpId, el.inpSandi, el.btnBukaSoal].forEach(function (i) { i.disabled = false; });
+        el.btnBukaSoalText.textContent = 'دخول';
+        el.btnBukaSoal.querySelector('i').className = 'fa-solid fa-lock-open';
+
+        tampilkan('mc');
+        const hasilPulih = pulihkanDraftUjian();
+        if (hasilPulih !== 'insya') {
+            perbaruiTampilanSoal(false);
+            perbaruiMc();
+        }
+        if (hasilPulih === 'soal') {
+            tampilToast('تم استئناف إجاباتك المحفوظة على هذا الجهاز.');
+        } else if (hasilPulih === 'insya') {
+            tampilToast('تم استئناف إنشائك المحفوظ على هذا الجهاز.');
+        }
+        if (!pemanasanPeserta) {
+            pemanasanPeserta = true;
+            fetch(API_URL + '?action=cariPeserta&q=aaa&t=' + Date.now(), { cache: 'no-store', redirect: 'follow' }).catch(function () {});
+        }
+    }
+
+    function tanganiGagalMuatUjian() {
+        const cache = bacaCacheInfoUjian();
+        if (cache) {
+            modeOffline = true;
+            terapkanInfoUjian(infoSesuaiWaktu(cache.data));
+            if (!el.mc.classList.contains('hidden') && !selesai && !terkirimPg) {
+                tampilAlert(el.mcAlert, 'لا يوجد اتصال بالإنترنت — يتم عرض البيانات المحفوظة على هذا الجهاز.', 'error');
+            }
+            return;
+        }
+        const d = ambilDraftUjian();
+        if (adaIsiDraftUjian(d) && d.cfg && Array.isArray(d.soal) && d.soal.length > 0) {
+            modeOffline = true;
+            cfg = Object.assign({}, d.cfg, { bolehMulai: true });
+            cfg.labelJumlahSoal = cfg.labelJumlahSoal || 'عدد الأسئلة';
+            cfg.labelNilaiMaksimal = cfg.labelNilaiMaksimal || 'الدرجة الكاملة';
+            infoJadwalTerakhir = {
+                status: 'success', namaUjian: cfg.namaUjian || 'الاختبار',
+                keteranganAtas: cfg.keteranganAtas || 'القسم الأول: اختيار من متعدد',
+                labelJumlahSoal: cfg.labelJumlahSoal, labelNilaiMaksimal: cfg.labelNilaiMaksimal,
+                judulInsya: cfg.judulInsya || '', bolehMulai: true, alasan: '', jumlahSoal: d.soal.length,
+                totalPoin: cfg.totalPoin || 0,
+                mulaiISO: cfg.mulaiISO || '', selesaiISO: cfg.selesaiISO || '',
+                mulaiTeks: cfg.mulaiTeks || '', selesaiTeks: cfg.selesaiTeks || '',
+                selesaiSingkat: cfg.selesaiSingkat || ''
+            };
+            document.title = (cfg.namaUjian || 'الاختبار') + ' | STAIIS';
+            el.mJudul.textContent = cfg.namaUjian || 'الاختبار';
+            el.mAtas.textContent = cfg.keteranganAtas || 'القسم الأول: اختيار من متعدد';
+            el.iJudul.textContent = cfg.judulInsya || 'الإنشاء';
+            hentikanHitungMundur();
+            tampilkan('mc');
+            aturJadwalBadge(infoJadwalTerakhir);
+            const hasilPulih = pulihkanDraftUjian();
+            if (hasilPulih !== 'insya') {
+                perbaruiTampilanSoal(false);
+                perbaruiMc();
+                if (!el.mc.classList.contains('hidden')) {
+                    tampilAlert(el.mcAlert, 'لا يوجد اتصال بالإنترنت — تم استئناف أسئلتك وإجاباتك المحفوظة على هذا الجهاز.', 'error');
+                }
+            }
+            return;
+        }
+        el.errorText.textContent = adaIsiDraftUjian(d)
+            ? 'تعذّر الاتصال بالخادم. بياناتك المحفوظة على هذا الجهاز آمنة، وسيتم استئنافها تلقائياً عند عودة الاتصال.'
+            : 'تعذّر الاتصال بالخادم. تحقّق من اتصالك بالإنترنت ثم حاول مرة أخرى.';
+        tampilkan('error');
+    }
+
+    function ambilInfoServer(opts) {
+        opts = opts || {};
+        const url = API_URL + '?action=getInfo&t=' + Date.now() + (opts.forceRefresh ? '&forceRefresh=true' : '');
+        return fetch(url, { cache: 'no-store', redirect: 'follow' })
             .then(function (r) { return r.json(); })
             .then(function (info) {
                 if (!info || info.status !== 'success') throw new Error('info');
-                if (!info.bolehMulai) { keTutup(info.alasan); return; }
-
-                cfg = info;
-                soal = [];
-                jawaban = {};
-                soalTerbuka = false;
-                tiket = '';
-
-                const labelJumlah = info.labelJumlahSoal || 'عدد الأسئلة';
-                const labelMaks = info.labelNilaiMaksimal || 'الدرجة الكاملة';
-                cfg.labelJumlahSoal = labelJumlah;
-                cfg.labelNilaiMaksimal = labelMaks;
-                document.title = (info.namaUjian || 'الاختبار') + ' | STAIIS';
-                el.mJudul.textContent = info.namaUjian || 'الاختبار';
-                el.mAtas.textContent = info.keteranganAtas || 'القسم الأول: اختيار من متعدد';
-                el.iJudul.textContent = info.judulInsya || 'الإنشاء';
-                totalPoin = Number(info.totalPoin) || 0;
-                el.mBadgeJumlah.querySelector('span').textContent = labelJumlah + ': ' + (Number(info.jumlahSoal) || 0);
-                el.mBadgeDerajat.querySelector('span').textContent = labelMaks + ': ' + totalPoin;
-                aturJadwalBadge(info);
-
-                tampilkan('mc');
-                perbaruiTampilanSoal(false);
-                perbaruiMc();
-                // pemanas cache daftar peserta di server (sekali per halaman, tidak menunggu)
-                if (!pemanasanPeserta) {
-                    pemanasanPeserta = true;
-                    fetch(API_URL + '?action=cariPeserta&q=aaa&t=' + Date.now(), { cache: 'no-store', redirect: 'follow' }).catch(function () {});
-                }
-            }).catch(function () {
-                el.errorText.textContent = 'تعذّر الاتصال بالخادم. تحقّق من اتصالك بالإنترنت ثم حاول مرة أخرى.';
-                tampilkan('error');
+                const versi = opts.versi || info.cacheVersion || (infoCacheTerakhir && infoCacheTerakhir.version) || '';
+                simpanCacheInfoUjian(info, versi);
+                modeOffline = false;
+                if (!opts.silent) terapkanInfoUjian(infoSesuaiWaktu(info));
+                return info;
             });
     }
 
+    function cekVersiDanPerbarui(versiLokal) {
+        return fetch(API_URL + '?action=cek_versi&t=' + Date.now(), { cache: 'no-store', redirect: 'follow' })
+            .then(function (r) { return r.json(); })
+            .then(function (res) {
+                if (!res || res.status !== 'success' || selesai) return null;
+                const versiServer = res.cacheVersion ? String(res.cacheVersion) : '';
+                const versiLama = versiLokal ? String(versiLokal) : '';
+                if (versiServer && versiServer !== versiLama) {
+                    return ambilInfoServer({ versi: versiServer, silent: true }).then(function (info) {
+                        terapkanInfoBaru(infoSesuaiWaktu(info));
+                        return null;
+                    }).catch(function () { return null; });
+                }
+                const cache = bacaCacheInfoUjian();
+                if (cache) {
+                    const infoBaru = infoSesuaiWaktu(cache.data);
+                    const berubah = (!!infoBaru.bolehMulai !== !!cache.data.bolehMulai) ||
+                        (String(infoBaru.alasan || '') !== String(cache.data.alasan || ''));
+                    if (berubah) {
+                        simpanCacheInfoUjian(infoBaru, cache.version);
+                        terapkanInfoBaru(infoBaru);
+                    }
+                }
+                return null;
+            })
+            .catch(function () { return null; });
+    }
+
+    function muatAwal(paksa) {
+        if (!paksa) {
+            const cache = bacaCacheInfoUjian();
+            if (cache) {
+                infoCacheTerakhir = cache;
+                const infoTampil = infoSesuaiWaktu(cache.data);
+                if (!!infoTampil.bolehMulai !== !!cache.data.bolehMulai || infoTampil.alasan !== cache.data.alasan) {
+                    simpanCacheInfoUjian(infoTampil, cache.version);
+                }
+                terapkanInfoUjian(infoTampil);
+                cekVersiDanPerbarui(cache.version || '');
+                return;
+            }
+        }
+        tampilkan('loading');
+        ambilInfoServer({}).catch(tanganiGagalMuatUjian);
+    }
+
+    async function refreshDataSemua() {
+        try {
+            const info = await ambilInfoServer({ forceRefresh: true, silent: true });
+            terapkanInfoBaru(infoSesuaiWaktu(info));
+            return { message: 'Data ujian berhasil diperbarui untuk semua perangkat.' };
+        } catch (err) {
+            throw new Error('Gagal memperbarui data. Periksa koneksi internet Anda.');
+        }
+    }
+    window.staiisRefreshAll = refreshDataSemua;
+
+    if (el.btnRefreshSoal) {
+        el.btnRefreshSoal.addEventListener('click', function () {
+            const btn = el.btnRefreshSoal;
+            if (btn.classList.contains('spinning')) return;
+            btn.classList.add('spinning');
+            refreshDataSemua().then(function (res) {
+                btn.classList.remove('spinning');
+                tampilToast((res && res.message) || 'Data berhasil diperbarui.');
+            }).catch(function (err) {
+                btn.classList.remove('spinning');
+                tampilToast((err && err.message) || 'Gagal memperbarui data.', true);
+            });
+        });
+    }
+
+    // ====== RENDER SOAL ======
     function renderSoal() {
         let html = '';
         let teksSebelumnya = null;
@@ -962,7 +1606,8 @@
                 if (teks) html += '<div class="passage" lang="ar" dir="rtl">' + esc(teks) + '</div>';
                 teksSebelumnya = teks;
             }
-            html += '<article class="q-card" id="q-' + esc(s.no) + '" data-no="' + esc(s.no) + '">' +
+            const sudahDijawab = !!jawaban[s.no];
+            html += '<article class="q-card' + (sudahDijawab ? ' answered' : '') + '" id="q-' + esc(s.no) + '" data-no="' + esc(s.no) + '">' +
                 '<div class="q-head">' +
                     '<span class="q-no">' + esc(s.no) + '</span>' +
                     '<div class="q-text" lang="ar" dir="rtl">' + esc(s.pertanyaan) + '</div>' +
@@ -970,8 +1615,9 @@
                 '<div class="options">';
             huruf.forEach(function (h) {
                 const isi = (s.opsi && s.opsi[h]) ? s.opsi[h] : '';
+                const dicek = (jawaban[s.no] === h) ? ' checked' : '';
                 html += '<label class="opt">' +
-                    '<input type="radio" name="q_' + esc(s.no) + '" value="' + h + '" data-no="' + esc(s.no) + '">' +
+                    '<input type="radio" name="q_' + esc(s.no) + '" value="' + h + '" data-no="' + esc(s.no) + '"' + dicek + '>' +
                     '<span class="opt-body">' +
                         '<span class="opt-letter">' + hurufArab[h] + '</span>' +
                         '<span class="opt-text" lang="ar" dir="rtl">' + esc(isi) + '</span>' +
@@ -1011,6 +1657,7 @@
         jawaban[no] = t.value;
         const kartu = document.getElementById('q-' + no);
         if (kartu) kartu.classList.add('answered');
+        simpanDraftUjian();
         sembunyiAlert(el.mcAlert);
         perbaruiMc();
     });
@@ -1020,7 +1667,6 @@
     }
 
     // ====== SARAN NAMA PESERTA (mulai 1 huruf → muncul nama yang sesuai) ======
-
     function tutupSaran() {
         el.saran.classList.add('hidden');
         el.saran.innerHTML = '';
@@ -1033,6 +1679,7 @@
         sembunyiAlert(el.mcAlert);
         sembunyiAlert(el.sandiAlert);
         el.inpSandi.value = '';
+        simpanDraftUjian();
         perbaruiTampilanSoal(true);
         perbaruiMc();
     }
@@ -1063,21 +1710,28 @@
             el.btnBukaSoal.querySelector('i').className = 'fa-solid fa-lock-open';
             if (res && res.status === 'success') {
                 tiket = res.tiket || '';
+                const jawabanLama = jawaban || {};
                 soal = res.soal || [];
                 if (!soal.length) {
                     tampilAlert(el.sandiAlert, 'لا توجد أسئلة.', 'error');
                     return;
                 }
+                jawaban = {};
+                const opsiSah = ['A', 'B', 'C', 'D'];
+                soal.forEach(function (s) {
+                    const p = String(jawabanLama[s.no] || '').toUpperCase();
+                    if (opsiSah.indexOf(p) >= 0) jawaban[s.no] = p;
+                });
                 totalPoin = soal.reduce(function (a, s) { return a + (Number(s.poin) || 1); }, 0);
                 el.mBadgeJumlah.querySelector('span').textContent = ((cfg && cfg.labelJumlahSoal) || 'عدد الأسئلة') + ': ' + soal.length;
                 el.mBadgeDerajat.querySelector('span').textContent = ((cfg && cfg.labelNilaiMaksimal) || 'الدرجة الكاملة') + ': ' + totalPoin;
-                renderSoal();
-                jawaban = {};
-                perbaruiMc();
                 soalTerbuka = true;
-                mcMulai = Date.now();
+                if (!mcMulai) mcMulai = Date.now();
+                renderSoal();
+                perbaruiMc();
                 el.inpSandi.value = '';
                 perbaruiTampilanSoal(true);
+                simpanDraftUjian();
                 return;
             }
             if (res && res.code === 'TUTUP') { keTutup(res.message); return; }
@@ -1137,7 +1791,7 @@
             .then(function (res) {
                 const hasil = (res && res.status === 'success' && Array.isArray(res.hasil)) ? res.hasil : [];
                 cacheSaran.set(kunci, hasil);
-                if (el.inpNama.value.trim().toLowerCase() !== kunci) return; // input sudah berubah
+                if (el.inpNama.value.trim().toLowerCase() !== kunci) return;
                 tampilkanSaran(hasil);
             })
             .catch(function () { tutupSaran(); });
@@ -1151,7 +1805,6 @@
     });
 
     el.inpNama.addEventListener('input', function () {
-        // Nama diubah manual → kosongkan رقم التسجيل dan tutup kembali soal sampai memilih nama & sandi lagi
         el.inpId.value = '';
         sembunyiAlert(el.mcAlert);
         sembunyiAlert(el.sandiAlert);
@@ -1159,8 +1812,10 @@
             soalTerbuka = false;
             tiket = '';
             jawaban = {};
+            mcMulai = 0;
             perbaruiKataSoalReset();
         }
+        simpanDraftUjian();
         perbaruiTampilanSoal(false);
         perbaruiMc();
         jadwalkanCariPeserta();
@@ -1172,7 +1827,12 @@
     el.inpNama.addEventListener('blur', function () {
         setTimeout(tutupSaran, 180);
     });
-    el.inpId.addEventListener('input', function () { sembunyiAlert(el.mcAlert); perbaruiTampilanSoal(false); perbaruiMc(); });
+    el.inpId.addEventListener('input', function () {
+        sembunyiAlert(el.mcAlert);
+        simpanDraftUjian();
+        perbaruiTampilanSoal(false);
+        perbaruiMc();
+    });
 
     function jumlahTerjawab() {
         let n = 0;
@@ -1194,8 +1854,6 @@
         }
     }
 
-
-
     function kirimPg() {
         if (sedangKirimPg || terkirimPg || !cfg) return;
         if (!identitasMcLengkap()) {
@@ -1213,6 +1871,7 @@
         sembunyiAlert(el.mcAlert);
         sedangKirimPg = true;
         perbaruiMc();
+        simpanDraftUjian();
 
         const payload = {
             action: 'kirimPg',
@@ -1239,9 +1898,9 @@
             }
             if (res && res.code === 'TUTUP') { keTutup(res.message); return; }
             if (res && res.code === 'SANDI') {
-                // sesi/tiket kedaluwarsa → minta sandi lagi
                 tiket = '';
                 soalTerbuka = false;
+                simpanDraftUjian();
                 perbaruiTampilanSoal(true);
                 tampilAlert(el.sandiAlert, res.message || 'انتهت الجلسة، يرجى إدخال كلمة السر مرة أخرى.', 'error');
                 return;
@@ -1250,6 +1909,7 @@
         }).catch(function () {
             sedangKirimPg = false;
             perbaruiMc();
+            simpanDraftUjian();
             tampilAlert(el.mcAlert, 'تعذّر الاتصال بالخادم. تحقّق من اتصالك ثم حاول مرة أخرى.', 'error');
         });
     }
@@ -1262,8 +1922,9 @@
         tutupSaran();
         document.querySelectorAll('#soalList input[type="radio"]').forEach(function (i) { i.disabled = true; });
         tampilkan('insya');
-        el.iWordCount.textContent = '0';
-        el.btnKirimInsya.disabled = true;
+        el.iWordCount.textContent = String(hitungKata(el.teks.value || ''));
+        perbaruiInsya();
+        simpanDraftUjian();
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1327,6 +1988,7 @@
     el.teks.addEventListener('input', function () {
         catatKetukan(el.teks.value);
         perbaruiInsya();
+        jadwalkanSimpanDraft();
     });
 
     function kirimInsya() {
@@ -1351,6 +2013,7 @@
             perbaruiInsya();
             if (res && res.status === 'success') {
                 selesai = true;
+                hapusDraftUjian();
                 tampilkanSukses(res);
                 return;
             }
@@ -1360,6 +2023,7 @@
         }).catch(function () {
             sedangKirimInsya = false;
             perbaruiInsya();
+            simpanDraftUjian();
             tampilAlert(el.iAlert, 'تعذّر الاتصال بالخادم. تحقّق من اتصالك ثم حاول مرة أخرى.', 'error');
         });
     }
@@ -1367,6 +2031,8 @@
     el.btnKirimInsya.addEventListener('click', kirimInsya);
 
     function tampilkanSukses(res) {
+        hapusDraftUjian();
+        hentikanHitungMundur();
         if (timerSisa) { clearInterval(timerSisa); timerSisa = null; }
         tampilkan('success');
         el.successText.textContent = 'شكراً لك، ' + el.inpNama.value.trim() + '. لقد تم حفظ إجابات الاختبار والإنشاء.';
@@ -1383,35 +2049,35 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    el.btnReload.addEventListener('click', muatAwal);
+    el.btnReload.addEventListener('click', function () { muatAwal(true); });
 
-    // ====== Cek berkala: tutup otomatis / buka otomatis sesuai jadwal ======
+    // ====== Cek berkala versi global (ringan; hanya muat ulang data bila ada perubahan) ======
     setInterval(function () {
         if (selesai) return;
-        fetch(API_URL + '?action=getInfo&t=' + Date.now(), { cache: 'no-store', redirect: 'follow' })
-            .then(function (r) { return r.json(); })
-            .then(function (info) {
-                if (!info || info.status !== 'success' || selesai) return;
-                const sedangDiUjian = !el.mc.classList.contains('hidden') || !el.insya.classList.contains('hidden');
-                const sedangDitutup = !el.closed.classList.contains('hidden');
-                if (!info.bolehMulai) {
-                    if (sedangDiUjian) keTutup(info.alasan || 'الاختبار مغلق حالياً.');
-                } else if (sedangDitutup) {
-                    // jadwal Mulai tiba (atau admin membuka lagi) → muat ulang halaman ujian
-                    muatAwal();
-                }
-            })
-            .catch(function () { /* coba lagi nanti */ });
+        const cache = bacaCacheInfoUjian();
+        if (cache) cekVersiDanPerbarui(cache.version || '');
     }, REFRESH_MS);
 
-    // Peringatan bila halaman ditutup sebelum selesai
+    // ====== SIMPAN DRAF: refresh / tutup halaman / tab disembunyikan ======
     window.addEventListener('beforeunload', function (ev) {
+        simpanDraftUjian();
         if (selesai) return;
         const adaProgres = Object.keys(jawaban).length > 0 || el.teks.value.trim().length > 0 || el.inpNama.value.trim() !== '';
         if (adaProgres || terkirimPg) {
             ev.preventDefault();
             ev.returnValue = '';
         }
+    });
+    window.addEventListener('pagehide', function () { simpanDraftUjian(); });
+    document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'hidden') simpanDraftUjian();
+        else if (!selesai) {
+            const cache = bacaCacheInfoUjian();
+            if (cache) cekVersiDanPerbarui(cache.version || '');
+        }
+    });
+    window.addEventListener('online', function () {
+        if (modeOffline && !selesai) { modeOffline = false; muatAwal(); }
     });
 
     window.__muatAwalSoal = muatAwal;
@@ -1424,123 +2090,171 @@
     'use strict';
     const API_URL = 'https://script.google.com/macros/s/AKfycbzjqUohhyd_nQeuxRhqZto7cHV-oVbLchO_l0DER-TMiaYQgBo_EE2qXw2UaR3s7Ug/exec';
     let adminSandi = '';
+    let adminAdaPerubahan = false;
+    let adminMenyimpan = false;
+    let adminRiwayat = [];
 
-    function el(id) { return document.getElementById(id); }
-    function nilai(id) { return el(id) ? el(id).value : ''; }
-    function keInputWaktu(v) { return v ? String(v).replace(' ', 'T') : ''; }
-    function dariInputWaktu(v) { return v ? String(v).replace('T', ' ') : ''; }
-
-    function tampilLoginAdmin() {
-        el('admLoginView').classList.remove('hidden');
-        el('admPanelView').classList.add('hidden');
+    function gr(id) { return document.getElementById(id); }
+    function esc(teks) {
+        return String(teks === undefined || teks === null ? '' : teks).replace(/[&<>"']/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
     }
-    function tampilPanelAdmin() {
-        el('admLoginView').classList.add('hidden');
-        el('admPanelView').classList.remove('hidden');
-    }
+    function nilai(id) { const e = gr(id); return e ? e.value : ''; }
 
-    window.bukaAdminSoal = function () {
-        const ov = el('admSoalOverlay');
-        ov.classList.add('open');
-        document.body.style.overflow = 'hidden';
-        el('admLoginMsg').textContent = '';
-        el('admLoginMsg').className = 'adm-msg';
-        el('admSaveMsg').textContent = '';
-        el('admSaveMsg').className = 'adm-msg';
-        if (adminSandi) {
-            tampilPanelAdmin();
-            muatPengaturanAdmin();
-        } else {
-            tampilLoginAdmin();
-            setTimeout(function () { el('admSandi').focus(); }, 80);
-        }
-    };
-
-    window.tutupAdminSoal = function () {
-        el('admSoalOverlay').classList.remove('open');
-        document.body.style.overflow = '';
-    };
-
-    function isiFormAdmin(p, efektif) {
-        el('admStatus').value = p.status === 'TUTUP' ? 'TUTUP' : 'BUKA';
-        el('admMulai').value = keInputWaktu(p.mulai);
-        el('admSelesai').value = keInputWaktu(p.selesai);
-        el('admNamaUjian').value = p.namaUjian || '';
-        el('admKeterangan').value = p.keteranganAtas || '';
-        el('admLabelJumlah').value = p.labelJumlahSoal || '';
-        el('admLabelMaks').value = p.labelNilaiMaksimal || '';
-        el('admJudulInsya').value = p.judulInsya || '';
-        el('admSandiSoal').value = p.sandiSoal || '';
-        if (efektif) {
-            el('admEfektif').textContent = 'Efektif saat ini: ' + (efektif.bolehMulai ? 'BUKA' : 'TUTUP') +
-                (efektif.alasan ? ' — ' + efektif.alasan : '');
-        }
+    function admAlert(id, pesan, jenis) {
+        const box = gr(id);
+        if (!box) return;
+        box.className = 'adm-msg ' + (jenis === 'ok' || jenis === 'success' ? 'ok' : jenis ? 'err' : '');
+        box.textContent = pesan || '';
     }
 
-    function mintaAdminInfo() {
+    function keInputDatetime(teks) {
+        const s = String(teks || '').trim();
+        const m = s.match(/^(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2})/);
+        return m ? (m[1] + 'T' + m[2]) : '';
+    }
+    function dariInputDatetime(v) {
+        return String(v || '').replace('T', ' ').trim();
+    }
+
+    function adminPost(action, extra) {
+        const payload = Object.assign({ action: action, sandi: adminSandi }, extra || {});
         return fetch(API_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ action: 'adminInfo', sandi: adminSandi }),
+            body: JSON.stringify(payload),
             redirect: 'follow', cache: 'no-store'
         }).then(function (r) { return r.json(); });
     }
 
-    function muatPengaturanAdmin() {
-        mintaAdminInfo().then(function (res) {
-            if (res && res.status === 'success' && res.pengaturan) {
-                isiFormAdmin(res.pengaturan, res.efektif);
+    function tampilLoginAdmin() {
+        gr('admLoginView').classList.remove('hidden');
+        gr('admPanelView').classList.add('hidden');
+    }
+    function tampilPanelAdmin() {
+        gr('admLoginView').classList.add('hidden');
+        gr('admPanelView').classList.remove('hidden');
+        tampilTabSetting();
+    }
+
+    function tampilTabSetting() {
+        gr('admTabSetting').classList.add('active');
+        gr('admTabSetting').setAttribute('aria-selected', 'true');
+        gr('admTabRiwayat').classList.remove('active');
+        gr('admTabRiwayat').setAttribute('aria-selected', 'false');
+        gr('admSettingWrap').classList.remove('hidden');
+        gr('admRiwayatWrap').classList.add('hidden');
+        gr('admDetailWrap').classList.add('hidden');
+        gr('admSoalTitle').textContent = 'Panel Admin — Pengaturan Ujian';
+    }
+
+    function tampilTabRiwayat() {
+        gr('admTabSetting').classList.remove('active');
+        gr('admTabSetting').setAttribute('aria-selected', 'false');
+        gr('admTabRiwayat').classList.add('active');
+        gr('admTabRiwayat').setAttribute('aria-selected', 'true');
+        gr('admSettingWrap').classList.add('hidden');
+        gr('admRiwayatWrap').classList.remove('hidden');
+        gr('admDetailWrap').classList.add('hidden');
+        gr('admSoalTitle').textContent = 'Panel Admin — Riwayat & Nilai';
+    }
+
+    function isiFormAdmin(res) {
+        const d = res.data || {};
+        gr('admStatus').value = d.statusManual === 'TUTUP' ? 'TUTUP' : 'BUKA';
+        gr('admMulai').value = keInputDatetime(d.mulai);
+        gr('admSelesai').value = keInputDatetime(d.selesai);
+        gr('admNamaUjian').value = d.namaUjian || '';
+        gr('admKeterangan').value = d.keteranganAtas || '';
+        gr('admLabelJumlah').value = d.labelJumlahSoal || '';
+        gr('admLabelMaks').value = d.labelNilaiMaksimal || '';
+        gr('admJudulInsya').value = d.judulInsya || '';
+        gr('admSandiSoal').value = d.sandiSoal || '';
+        const e = res.efektif || {};
+        gr('admStatusInfo').textContent = 'Status efektif sekarang: ' + (e.bolehMulai ? 'BUKA' : 'TUTUP') +
+            (e.alasan ? ' — ' + e.alasan : '') +
+            ' · ' + (e.jumlahSoal || 0) + ' soal · nilai maksimal ' + (e.totalPoin || 0) +
+            (e.selesaiTeks ? ' · Selesai: ' + e.selesaiTeks : '');
+    }
+
+    function muatInfoAdmin() {
+        admAlert('admSaveMsg', '');
+        adminPost('adminInfo').then(function (res) {
+            if (res && res.status === 'success') {
+                isiFormAdmin(res);
             } else if (res && res.code === 'AKSES') {
                 adminSandi = '';
                 tampilLoginAdmin();
-                el('admLoginMsg').className = 'adm-msg err';
-                el('admLoginMsg').textContent = res.message || 'Sesi admin berakhir, masukkan sandi lagi.';
+                admAlert('admLoginMsg', 'Sandi admin tidak valid. Silakan masukkan lagi.', 'err');
+            } else {
+                admAlert('admSaveMsg', (res && res.message) || 'Gagal memuat pengaturan.', 'err');
             }
-        }).catch(function () {});
+        }).catch(function () { admAlert('admSaveMsg', 'Gagal terhubung ke server.', 'err'); });
     }
+
+    window.bukaAdminSoal = function () {
+        gr('admSoalOverlay').classList.add('open');
+        document.body.style.overflow = 'hidden';
+        admAlert('admLoginMsg', '');
+        admAlert('admSaveMsg', '');
+        gr('admDetailWrap').classList.add('hidden');
+        if (adminSandi) {
+            tampilPanelAdmin();
+            muatInfoAdmin();
+        } else {
+            tampilLoginAdmin();
+            setTimeout(function () { gr('admSandi').focus(); }, 80);
+        }
+    };
+
+    window.tutupAdminSoal = function () {
+        gr('admSoalOverlay').classList.remove('open');
+        document.body.style.overflow = '';
+        if (adminAdaPerubahan) {
+            adminAdaPerubahan = false;
+            if (typeof window.__muatAwalSoal === 'function') window.__muatAwalSoal(true);
+        }
+    };
 
     window.loginAdminSoal = function () {
         const sandi = nilai('admSandi').trim();
-        const msg = el('admLoginMsg');
-        if (!sandi) { msg.className = 'adm-msg err'; msg.textContent = 'Sandi admin wajib diisi.'; return; }
-        const btn = el('admLoginBtn');
+        if (!sandi) { admAlert('admLoginMsg', 'Sandi admin wajib diisi.', 'err'); return; }
+        const btn = gr('admLoginBtn');
         btn.disabled = true;
-        msg.className = 'adm-msg'; msg.textContent = 'Memeriksa...';
-        fetch(API_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ action: 'adminInfo', sandi: sandi }),
-            redirect: 'follow', cache: 'no-store'
-        }).then(function (r) { return r.json(); }).then(function (res) {
+        admAlert('admLoginMsg', 'Memeriksa...', '');
+        adminSandi = sandi;
+        adminPost('adminInfo').then(function (res) {
             btn.disabled = false;
-            if (res && res.status === 'success' && res.pengaturan) {
-                adminSandi = sandi;
-                el('admSandi').value = '';
-                msg.textContent = '';
-                isiFormAdmin(res.pengaturan, res.efektif);
+            if (res && res.status === 'success') {
+                gr('admSandi').value = '';
+                admAlert('admLoginMsg', '');
+                admAlert('admSaveMsg', '');
+                isiFormAdmin(res);
                 tampilPanelAdmin();
             } else {
-                msg.className = 'adm-msg err';
-                msg.textContent = (res && res.message) || 'Sandi admin salah.';
+                adminSandi = '';
+                admAlert('admLoginMsg', (res && res.message) || 'Sandi admin salah.', 'err');
             }
         }).catch(function () {
             btn.disabled = false;
-            msg.className = 'adm-msg err';
-            msg.textContent = 'Gagal menghubungi server.';
+            adminSandi = '';
+            admAlert('admLoginMsg', 'Gagal terhubung ke server.', 'err');
         });
     };
 
     window.simpanAdminSoal = function () {
-        const msg = el('admSaveMsg');
-        const btn = el('admSaveBtn');
-        btn.disabled = true;
-        msg.className = 'adm-msg'; msg.textContent = 'Menyimpan...';
+        if (adminMenyimpan) return;
+        adminMenyimpan = true;
+        const btn = gr('admSaveBtn');
+        const btnTxt = gr('admSaveBtnText');
+        if (btn) btn.disabled = true;
+        if (btnTxt) btnTxt.textContent = 'Menyimpan…';
+        admAlert('admSaveMsg', '');
         const payload = {
-            action: 'adminUpdate',
-            sandi: adminSandi,
             status: nilai('admStatus'),
-            mulai: dariInputWaktu(nilai('admMulai')),
-            selesai: dariInputWaktu(nilai('admSelesai')),
+            mulai: dariInputDatetime(nilai('admMulai')),
+            selesai: dariInputDatetime(nilai('admSelesai')),
             namaUjian: nilai('admNamaUjian').trim(),
             keteranganAtas: nilai('admKeterangan').trim(),
             labelJumlahSoal: nilai('admLabelJumlah').trim(),
@@ -1549,32 +2263,257 @@
         };
         const sandiSoal = nilai('admSandiSoal').trim();
         if (sandiSoal) payload.sandiSoal = sandiSoal;
-        fetch(API_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify(payload),
-            redirect: 'follow', cache: 'no-store'
-        }).then(function (r) { return r.json(); }).then(function (res) {
-            btn.disabled = false;
+        adminPost('adminUpdate', payload).then(function (res) {
+            adminMenyimpan = false;
+            if (btn) btn.disabled = false;
+            if (btnTxt) btnTxt.textContent = 'Simpan Perubahan';
             if (res && res.status === 'success') {
-                msg.className = 'adm-msg ok'; msg.textContent = 'Pengaturan tersimpan.';
-                muatPengaturanAdmin();
-                if (typeof window.__muatAwalSoal === 'function') window.__muatAwalSoal();
-            } else {
-                msg.className = 'adm-msg err';
-                msg.textContent = (res && res.message) || 'Gagal menyimpan pengaturan.';
+                adminAdaPerubahan = true;
+                admAlert('admSaveMsg', 'Pengaturan berhasil disimpan.', 'ok');
+                adminPost('adminInfo').then(function (r2) {
+                    if (r2 && r2.status === 'success') isiFormAdmin(r2);
+                }).catch(function () {});
+                return;
             }
+            if (res && res.code === 'AKSES') {
+                adminSandi = '';
+                tampilLoginAdmin();
+                admAlert('admLoginMsg', 'Sesi admin berakhir, masukkan sandi lagi.', 'err');
+                return;
+            }
+            admAlert('admSaveMsg', (res && res.message) || 'Gagal menyimpan pengaturan.', 'err');
         }).catch(function () {
-            btn.disabled = false;
-            msg.className = 'adm-msg err';
-            msg.textContent = 'Gagal menghubungi server.';
+            adminMenyimpan = false;
+            if (btn) btn.disabled = false;
+            if (btnTxt) btnTxt.textContent = 'Simpan Perubahan';
+            admAlert('admSaveMsg', 'Gagal terhubung ke server. Periksa koneksi internet.', 'err');
         });
     };
 
-    el('admSoalOverlay').addEventListener('click', function (ev) {
+    // ====== RIWAYAT PENGERJAAN & NILAI (ADMIN) ======
+    function formatWaktuAdmin(nilaiWaktu) {
+        if (!nilaiWaktu) return '-';
+        const teks = String(nilaiWaktu).trim();
+        if (/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}/.test(teks)) return /WIB$/.test(teks) ? teks : teks + ' WIB';
+        const d = new Date(teks);
+        if (isNaN(d.getTime())) return teks;
+        try {
+            const f = new Intl.DateTimeFormat('sv-SE', {
+                timeZone: 'Asia/Jakarta', year: 'numeric', month: '2-digit', day: '2-digit',
+                hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+            }).format(d);
+            return f + ' WIB';
+        } catch (e) { return teks; }
+    }
+
+    function formatDurasiAdmin(detik) {
+        const total = Math.max(0, Math.round(Number(detik) || 0));
+        const menit = Math.floor(total / 60);
+        const sisa = total % 60;
+        if (menit > 0) return menit + ' menit ' + sisa + ' detik';
+        return sisa + ' detik';
+    }
+
+    function persenNilaiAdmin(d) {
+        const maks = Number(d && d.nilaiMaksimal) || 0;
+        return maks > 0 ? ((Number(d.nilai) || 0) / maks) * 100 : 0;
+    }
+
+    function muatRiwayatAdmin() {
+        if (!adminSandi) return;
+        gr('admRiwayatEmpty').classList.add('hidden');
+        gr('admRiwayatList').innerHTML = '<p class="adm-muted">Memuat data…</p>';
+        adminPost('adminDaftar').then(function (res) {
+            if (res && res.status === 'success') {
+                adminRiwayat = res.data || [];
+                renderRiwayatAdmin();
+            } else if (res && res.code === 'AKSES') {
+                adminSandi = '';
+                tampilLoginAdmin();
+                admAlert('admLoginMsg', 'Sesi admin berakhir, masukkan sandi lagi.', 'err');
+            } else {
+                gr('admRiwayatList').innerHTML = '';
+                gr('admRiwayatEmpty').textContent = (res && res.message) || 'Gagal memuat riwayat.';
+                gr('admRiwayatEmpty').classList.remove('hidden');
+            }
+        }).catch(function () {
+            gr('admRiwayatList').innerHTML = '';
+            gr('admRiwayatEmpty').textContent = 'Gagal terhubung ke server. Periksa koneksi internet.';
+            gr('admRiwayatEmpty').classList.remove('hidden');
+        });
+    }
+
+    function renderRiwayatAdmin() {
+        const q = (nilai('admRiwayatSearch') || '').toLowerCase().trim();
+        const f = nilai('admRiwayatFilter') || '';
+        const total = adminRiwayat.length;
+        let jumlah = 0, tertinggi = -Infinity, terendah = Infinity;
+        adminRiwayat.forEach(function (d) {
+            const n = Number(d.nilai) || 0;
+            jumlah += n;
+            if (n > tertinggi) tertinggi = n;
+            if (n < terendah) terendah = n;
+        });
+        gr('admRiwayatChips').innerHTML =
+            '<span class="adm-chip">Total: ' + total + ' peserta</span>' +
+            (total ? '<span class="adm-chip green">Rata-rata: ' + (jumlah / total).toFixed(1) + '</span>' +
+                '<span class="adm-chip">Tertinggi: ' + tertinggi + '</span>' +
+                '<span class="adm-chip">Terendah: ' + terendah + '</span>' : '');
+
+        const rows = adminRiwayat.filter(function (d) {
+            const persen = persenNilaiAdmin(d);
+            if (f === 'tinggi' && persen < 60) return false;
+            if (f === 'rendah' && persen >= 60) return false;
+            if (!q) return true;
+            return [d.namaArab, d.namaLatin, d.noPendaftaran, d.token, d.waktu].join(' ').toLowerCase().indexOf(q) >= 0;
+        }).slice().sort(function (a, b) {
+            return (Number(b.baris) || 0) - (Number(a.baris) || 0);
+        });
+
+        gr('admRiwayatEmpty').classList.toggle('hidden', rows.length > 0);
+        gr('admRiwayatEmpty').textContent = total ? 'Tidak ada data yang cocok dengan pencarian/filter.' : 'Belum ada peserta yang mengirim jawaban.';
+        gr('admRiwayatList').innerHTML = rows.map(function (d) {
+            const namaUtama = d.namaArab || d.namaLatin || '-';
+            const persen = persenNilaiAdmin(d);
+            const kelas = persen >= 60 ? 'green' : 'red';
+            const statusInsya = String(d.statusInsya || '').toUpperCase();
+            return '<div class="adm-sub-item">' +
+                '<div>' +
+                    '<div class="adm-sub-name" dir="auto">' + esc(namaUtama) + '</div>' +
+                    '<div class="adm-sub-meta">' +
+                        (d.namaLatin && d.namaLatin !== d.namaArab ? esc(d.namaLatin) + ' · ' : '') +
+                        'No. Pendaftaran: ' + esc(d.noPendaftaran || '-') +
+                        ' · ' + esc(formatWaktuAdmin(d.waktu)) +
+                        ' · Durasi PG: ' + esc(formatDurasiAdmin(d.durasiDetik)) +
+                        ' · Insya: ' + esc(statusInsya || 'BELUM') +
+                    '</div>' +
+                '</div>' +
+                '<div class="adm-sub-right">' +
+                    '<span class="adm-pill ' + kelas + '">Nilai ' + esc(d.nilai) + ' / ' + esc(d.nilaiMaksimal) + '</span>' +
+                    '<span class="adm-pill gold">Benar ' + esc(d.jumlahBenar) + ' / ' + esc(d.jumlahSoal) + '</span>' +
+                    '<button type="button" class="adm-btn-small" data-baris="' + esc(d.baris) + '">' +
+                        '<i class="fa-solid fa-list-check"></i> Lihat Jawaban</button>' +
+                '</div>' +
+            '</div>';
+        }).join('');
+    }
+
+    function kotakDetailAdmin(k, v) {
+        return '<div class="adm-detail-box"><div class="k">' + esc(k) + '</div><div class="v">' + esc(v) + '</div></div>';
+    }
+
+    function bukaDetailAdmin(baris) {
+        gr('admRiwayatWrap').classList.add('hidden');
+        gr('admDetailWrap').classList.remove('hidden');
+        gr('admDetail').innerHTML = '<p class="adm-muted">Memuat…</p>';
+        adminPost('adminDetail', { baris: baris }).then(function (res) {
+            if (!res || res.status !== 'success') {
+                gr('admDetail').innerHTML = '<p class="adm-muted">' + esc((res && res.message) || 'Gagal memuat detail.') + '</p>';
+                return;
+            }
+            renderDetailAdmin(res.data || {});
+        }).catch(function () {
+            gr('admDetail').innerHTML = '<p class="adm-muted">Gagal terhubung ke server.</p>';
+        });
+    }
+
+    function renderDetailAdmin(d) {
+        const nama = d.namaArab || d.namaLatin || '-';
+        const persen = d.nilaiMaksimal > 0 ? ((Number(d.nilai) || 0) / Number(d.nilaiMaksimal)) * 100 : 0;
+        let html = '<h3 class="adm-detail-name" dir="auto">' + esc(nama) + '</h3>' +
+            '<p class="adm-detail-meta">' +
+                (d.namaLatin && d.namaLatin !== d.namaArab ? 'Nama Latin: ' + esc(d.namaLatin) + ' · ' : '') +
+                'No. Pendaftaran: ' + esc(d.noPendaftaran || '-') +
+                ' · Dikirim: ' + esc(formatWaktuAdmin(d.waktu)) +
+                (d.token ? ' · Token: ' + esc(d.token) : '') +
+            '</p>' +
+            '<div class="adm-detail-grid">' +
+                kotakDetailAdmin('Nilai', d.nilai + ' / ' + d.nilaiMaksimal) +
+                kotakDetailAdmin('Jawaban Benar', d.jumlahBenar + ' / ' + d.jumlahSoal) +
+                kotakDetailAdmin('Persentase', persen.toFixed(1) + '%') +
+                kotakDetailAdmin('Durasi PG', formatDurasiAdmin(d.durasiDetik)) +
+                kotakDetailAdmin('Status Insya', d.statusInsya || 'BELUM') +
+                kotakDetailAdmin('Skor Kecurigaan', (Number(d.skorKecurigaan) || 0) + '') +
+            '</div>';
+
+        const rincian = Array.isArray(d.rincian) ? d.rincian : [];
+        if (!rincian.length) {
+            html += '<p class="adm-muted">Rincian jawaban tidak tersedia untuk data ini.</p>';
+        } else {
+            let passageSebelumnya = '';
+            html += '<div class="adm-answer-list">';
+            rincian.forEach(function (x) {
+                const teks = String(x.teks || '').trim();
+                const passageHtml = (teks && teks !== passageSebelumnya)
+                    ? '<div class="adm-answer-passage" lang="ar" dir="rtl">' + esc(teks) + '</div>' : '';
+                if (teks) passageSebelumnya = teks;
+                const statusKelas = x.benar === true ? 'benar' : (x.pilih ? 'salah' : 'kosong');
+                const pillKelas = x.benar === true ? 'green' : (x.pilih ? 'red' : 'gold');
+                const statusTeks = x.benar === true ? 'Benar' : (x.pilih ? 'Salah' : 'Tidak dijawab');
+                html += '<div class="adm-answer-item ' + statusKelas + '">' +
+                    '<div class="adm-answer-head">' +
+                        '<span class="adm-answer-no">Soal ' + esc(x.no) + '</span>' +
+                        '<span class="adm-pill ' + pillKelas + '">' + statusTeks + (x.poin ? ' · ' + esc(x.poin) + ' poin' : '') + '</span>' +
+                    '</div>' +
+                    passageHtml +
+                    (x.pertanyaan ? '<div class="adm-answer-q" lang="ar" dir="rtl">' + esc(x.pertanyaan) + '</div>' : '') +
+                    '<div class="adm-answer-row">' +
+                        '<span>Jawaban peserta: <strong>' + esc(x.pilih || '-') + '</strong>' +
+                            (x.teksPilih ? ' <span class="arab" lang="ar" dir="rtl">' + esc(x.teksPilih) + '</span>' : '') +
+                        '</span>' +
+                        (x.kunci ? '<span>Kunci: <strong>' + esc(x.kunci) + '</strong>' +
+                            (x.teksKunci ? ' <span class="arab" lang="ar" dir="rtl">' + esc(x.teksKunci) + '</span>' : '') +
+                        '</span>' : '') +
+                    '</div>' +
+                '</div>';
+            });
+            html += '</div>';
+        }
+
+        const teksInsya = String(d.teksInsya || '').trim();
+        if (teksInsya || String(d.statusInsya || '').toUpperCase() === 'SUDAH') {
+            html += '<div class="adm-insya-block">' +
+                '<h3>Insya\' — ' + esc(d.statusInsya || 'BELUM') + '</h3>' +
+                '<div class="adm-detail-grid">' +
+                    kotakDetailAdmin('Durasi Insya', formatDurasiAdmin(d.durasiInsya)) +
+                    kotakDetailAdmin('Durasi Aktif', formatDurasiAdmin(d.durasiAktifInsya)) +
+                    kotakDetailAdmin('Jumlah Ketukan', String(d.jumlahKetukan || 0)) +
+                    kotakDetailAdmin('Jumlah Paste', String(d.jumlahPaste || 0)) +
+                    kotakDetailAdmin('Status Tinjau', d.statusTinjau || '-') +
+                    kotakDetailAdmin('Jumlah Kata', String((teksInsya.match(/[\u0621-\u063A\u0641-\u064A\u0671-\u06D3]+/g) || []).length)) +
+                '</div>' +
+                (teksInsya
+                    ? '<div class="adm-insya-text" lang="ar" dir="rtl">' + esc(teksInsya) + '</div>'
+                    : '<p class="adm-muted">Teks insya belum dikirim.</p>') +
+                (d.catatanDeteksi ? '<p class="adm-detail-meta" style="margin-top:8px;">Catatan deteksi: ' + esc(d.catatanDeteksi) + '</p>' : '') +
+                (d.infoPerangkat ? '<p class="adm-detail-meta">Perangkat: ' + esc(d.infoPerangkat) + '</p>' : '') +
+            '</div>';
+        }
+        gr('admDetail').innerHTML = html;
+    }
+
+    // ====== EVENT LISTENERS ======
+    gr('admTabSetting').addEventListener('click', tampilTabSetting);
+    gr('admTabRiwayat').addEventListener('click', function () {
+        tampilTabRiwayat();
+        muatRiwayatAdmin();
+    });
+    gr('admRiwayatSearch').addEventListener('input', renderRiwayatAdmin);
+    gr('admRiwayatFilter').addEventListener('change', renderRiwayatAdmin);
+    gr('admRiwayatReload').addEventListener('click', muatRiwayatAdmin);
+    gr('admRiwayatList').addEventListener('click', function (ev) {
+        const btn = ev.target.closest ? ev.target.closest('button[data-baris]') : null;
+        if (!btn) return;
+        bukaDetailAdmin(Number(btn.getAttribute('data-baris')));
+    });
+    gr('admDetailBack').addEventListener('click', function () {
+        gr('admDetailWrap').classList.add('hidden');
+        gr('admRiwayatWrap').classList.remove('hidden');
+    });
+    gr('admSoalOverlay').addEventListener('click', function (ev) {
         if (ev.target === this) window.tutupAdminSoal();
     });
-    el('admSandi').addEventListener('keydown', function (ev) {
+    gr('admSandi').addEventListener('keydown', function (ev) {
         if (ev.key === 'Enter') { ev.preventDefault(); window.loginAdminSoal(); }
     });
     document.addEventListener('keydown', function (ev) {
