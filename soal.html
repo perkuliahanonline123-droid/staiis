@@ -432,6 +432,13 @@
         }
         footer strong { color: var(--primary-deep); }
         .ftr-copy { text-align: center; line-height: 1.55; }
+        .ftr-admin {
+            appearance: none; background: none; border: 0; padding: 0; margin: 0;
+            font: inherit; font-weight: 800; color: var(--primary-deep);
+            cursor: pointer; line-height: inherit; text-align: inherit;
+            text-decoration: none; -webkit-tap-highlight-color: transparent;
+        }
+        .ftr-admin:hover, .ftr-admin:active { text-decoration: underline; }
 
         @media (max-width: 720px) {
             footer {
@@ -674,7 +681,6 @@
         </a>
         <div class="topbar-actions">
             <button type="button" id="btnRefreshSoal" class="nav-pill nav-pill-admin" title="Muat ulang data untuk semua perangkat" aria-label="Refresh data"><i class="fa-solid fa-rotate"></i></button>
-            <button type="button" class="nav-pill nav-pill-admin" onclick="bukaAdminSoal()" aria-label="Panel Admin" title="Panel Admin"><i class="fa-solid fa-user-shield"></i></button>
             <a href="index.html" class="nav-pill nav-pill-solid">Portal Utama</a>
         </div>
     </div>
@@ -832,7 +838,7 @@
     </main>
 
     <footer style="display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:nowrap;">
-        <span class="ftr-copy"><strong>STAI Imam Syafi'i Cianjur</strong><span class="ftr-sep"> &bull; </span><span class="ftr-sub">Hukum Keluarga Islam (HKI) &amp; Pendidikan Bahasa Arab (PBA)</span></span>
+        <span class="ftr-copy"><button type="button" id="adminLinkFooter" class="ftr-admin" title="Panel Admin">STAI Imam Syafi'i Cianjur</button><span class="ftr-sep"> &bull; </span><span class="ftr-sub">Hukum Keluarga Islam (HKI) &amp; Pendidikan Bahasa Arab (PBA)</span></span>
         <span id="staiisVisitor" aria-label="Jumlah pengunjung" style="display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;white-space:nowrap;vertical-align:middle;font-size:inherit;opacity:.8;"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><span id="staiisVisitorCount">…</span> pengunjung</span>
     </footer>
 </div>
@@ -2493,6 +2499,11 @@
     }
 
     // ====== EVENT LISTENERS ======
+    const footerAdminLink = gr('adminLinkFooter');
+    if (footerAdminLink) footerAdminLink.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        window.bukaAdminSoal();
+    });
     gr('admTabSetting').addEventListener('click', tampilTabSetting);
     gr('admTabRiwayat').addEventListener('click', function () {
         tampilTabRiwayat();
