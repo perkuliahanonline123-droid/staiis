@@ -259,6 +259,121 @@
       if (bar.classList.contains('sbb-mobile-open')) tutupMenu();
     }
   });
+
+  // ===== Kunci menu selain Mahasiswa dengan sandi dosen26 (hanya lewat menu) =====
+  var AUTH_PASS = 'dosen26';
+  var AUTH_KEY = 'staiis_dosen_device_auth_v1';
+  var authOverlay = null, authInput = null, authErr = null, authTarget = null;
+  var pendingAction = null, pendingHref = '';
+
+  function sudahUnlock() {
+    try { return localStorage.getItem(AUTH_KEY) === AUTH_PASS; } catch (e) { return false; }
+  }
+  function tandaiUnlock() {
+    try { localStorage.setItem(AUTH_KEY, AUTH_PASS); } catch (e) {}
+  }
+  function buatAuthModal() {
+    if (authOverlay) return;
+    if (!document.getElementById('sbbAuthStyle')) {
+      var st = document.createElement('style');
+      st.id = 'sbbAuthStyle';
+      st.textContent =
+        '#sbbAuthModal{position:fixed;inset:0;z-index:300;background:rgba(6,28,18,.55);display:none;align-items:center;justify-content:center;padding:18px;direction:ltr;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);}' +
+        '#sbbAuthModal.open{display:flex;}' +
+        '#sbbAuthModal .sbb-auth-card{position:relative;width:100%;max-width:380px;background:#fff;border-radius:22px;padding:26px 22px 22px;text-align:center;box-shadow:0 24px 60px -18px rgba(0,0,0,.45);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#111f18;}' +
+        '#sbbAuthModal .sbb-auth-close{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;border:0;background:#eef6f2;color:#0b4630;font-size:20px;line-height:1;cursor:pointer;}' +
+        '#sbbAuthModal .sbb-auth-icon{width:54px;height:54px;margin:0 auto 10px;border-radius:50%;background:#e6f4ed;border:1px solid #c2e3d3;color:#0b4630;display:flex;align-items:center;justify-content:center;}' +
+        '#sbbAuthModal h3{margin:0 0 8px;font-size:17px;font-weight:800;color:#111f18;}' +
+        '#sbbAuthModal .sbb-auth-target{display:inline-flex;align-items:center;max-width:100%;background:#eef6f2;border:1px solid #c2e3d3;color:#0b4630;font-size:11.5px;font-weight:800;border-radius:999px;padding:5px 12px;margin-bottom:10px;}' +
+        '#sbbAuthModal p{margin:0 0 14px;font-size:12.5px;line-height:1.55;color:#5a6d63;}' +
+        '#sbbAuthModal input{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:12px;border:1px solid #d7e6de;background:#f8fbf9;font:inherit;font-size:14px;font-weight:600;color:#111f18;outline:none;text-align:center;letter-spacing:.08em;}' +
+        '#sbbAuthModal input:focus{border-color:#14724e;background:#fff;box-shadow:0 0 0 4px rgba(20,114,78,.12);}' +
+        '#sbbAuthModal .sbb-auth-error{display:none;margin:8px 0 0;font-size:12px;font-weight:700;color:#b91c1c;}' +
+        '#sbbAuthModal .sbb-auth-submit{width:100%;margin-top:14px;border:0;border-radius:12px;padding:12px 16px;background:#14724e;color:#fff;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;}' +
+        '#sbbAuthModal .sbb-auth-submit:hover{background:#0b4630;}';
+      document.head.appendChild(st);
+    }
+    authOverlay = document.createElement('div');
+    authOverlay.id = 'sbbAuthModal';
+    authOverlay.setAttribute('role', 'dialog');
+    authOverlay.setAttribute('aria-modal', 'true');
+    authOverlay.innerHTML =
+      '<div class="sbb-auth-card">' +
+        '<button type="button" class="sbb-auth-close" aria-label="Tutup">&times;</button>' +
+        '<div class="sbb-auth-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2.5"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></div>' +
+        '<h3>Akses Khusus Dosen &amp; LPPM</h3>' +
+        '<div class="sbb-auth-target"></div>' +
+        '<p>Masukkan sandi akses untuk membuka menu ini.</p>' +
+        '<input type="password" id="sbbAuthInput" placeholder="Masukkan sandi..." autocomplete="off">' +
+        '<div class="sbb-auth-error">Sandi salah! Silakan periksa kembali.</div>' +
+        '<button type="button" class="sbb-auth-submit">Masuk</button>' +
+      '</div>';
+    document.body.appendChild(authOverlay);
+    authInput = authOverlay.querySelector('#sbbAuthInput');
+    authErr = authOverlay.querySelector('.sbb-auth-error');
+    authTarget = authOverlay.querySelector('.sbb-auth-target');
+    authOverlay.querySelector('.sbb-auth-close').addEventListener('click', tutupAuth);
+    authOverlay.querySelector('.sbb-auth-submit').addEventListener('click', cobaMasuk);
+    authOverlay.addEventListener('click', function (ev) { if (ev.target === authOverlay) tutupAuth(); });
+    authInput.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter') { ev.preventDefault(); cobaMasuk(); }
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && authOverlay && authOverlay.classList.contains('open')) tutupAuth();
+    });
+  }
+  function bukaAuth(judul, aksi, href) {
+    buatAuthModal();
+    pendingAction = aksi || null;
+    pendingHref = href || '';
+    authTarget.textContent = judul || 'Menu';
+    authErr.style.display = 'none';
+    authInput.value = '';
+    authOverlay.classList.add('open');
+    setTimeout(function () { authInput.focus(); }, 60);
+  }
+  function tutupAuth() {
+    if (authOverlay) authOverlay.classList.remove('open');
+    pendingAction = null; pendingHref = '';
+  }
+  function cobaMasuk() {
+    var val = authInput.value.trim();
+    if (val !== AUTH_PASS) {
+      authErr.style.display = 'block';
+      authInput.focus(); authInput.select();
+      return;
+    }
+    tandaiUnlock();
+    var aksi = pendingAction, href = pendingHref;
+    pendingAction = null; pendingHref = '';
+    if (authOverlay) authOverlay.classList.remove('open');
+    if (aksi) aksi();
+    if (href) window.location.href = href;
+  }
+
+  drops.forEach(function (d) {
+    var summary = d.querySelector('summary');
+    var label = summary ? summary.textContent.replace(/[\u25be\s]+$/g, '').trim() : 'Menu';
+    var isMahasiswa = /^mahasiswa\b/i.test(label);
+    if (isMahasiswa) return;
+    if (summary) {
+      summary.addEventListener('click', function (ev) {
+        if (sudahUnlock()) return;
+        ev.preventDefault();
+        bukaAuth('Akses ' + label, function () {
+          drops.forEach(function (o) { if (o !== d) o.open = false; });
+          d.open = true;
+        }, '');
+      });
+    }
+    d.querySelectorAll('.sbb-dropdown a').forEach(function (a) {
+      a.addEventListener('click', function (ev) {
+        if (sudahUnlock()) return;
+        ev.preventDefault();
+        bukaAuth(a.textContent.trim(), null, a.getAttribute('href'));
+      });
+    });
+  });
 })();
 </script>
 
