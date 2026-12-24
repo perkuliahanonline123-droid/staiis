@@ -112,6 +112,25 @@
       background: rgba(255, 255, 255, 0.25);
     }
 
+    .btn-arsip {
+      background: var(--primary-light);
+      color: var(--primary-deep);
+      border: 1px solid #c2e3d3;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn-arsip:hover { background: #d8efe3; }
+    .btn-arsip.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+    .filter-bar select:disabled { opacity: 0.55; cursor: not-allowed; }
+
     /* Statistik Ringkas */
     .stats-grid {
       display: grid;
@@ -1534,7 +1553,10 @@
     <section class="card">
       <div class="card-title">
         <span>Daftar Rekap Penelitian &amp; PkM</span>
-        <span style="font-size:0.76rem; font-weight:500; color:var(--muted);">Klik baris untuk unduh Surat Tugas/Review/Monev, kirim revisi, &amp; update tahap</span>
+        <div style="display:flex; align-items:center; justify-content:flex-end; gap:8px; flex-wrap:wrap;">
+          <span id="rekapHint" style="font-size:0.76rem; font-weight:500; color:var(--muted);">Klik baris untuk unduh Surat Tugas/Review/Monev, kirim revisi, &amp; update tahap</span>
+          <button type="button" id="btnToggleArsip" class="btn-arsip" onclick="toggleArsipView()" title="Usulan yang sudah memiliki Surat Keterangan Selesai"><i class="fas fa-box-archive"></i> <span id="arsipCount">Arsip (0)</span></button>
+        </div>
       </div>
 
       <div class="filter-bar">
@@ -1550,7 +1572,6 @@
           <option value="Review Proposal">2. Review Proposal</option>
           <option value="Penetapan Penerimaan">3. Penetapan Penerimaan</option>
           <option value="Monev LPPM">4. Monev LPPM</option>
-          <option value="Laporan Akhir">5. Laporan Akhir</option>
           <option value="Proposal Ditolak">Proposal Ditolak</option>
         </select>
       </div>
@@ -1784,8 +1805,11 @@
 
     let allRecords = [];
     let latestRecords = [];
+    let activeRecords = [];
+    let archivedRecords = [];
     let historyByKey = {};
     let selectedRecordId = null;
+    let isArchiveView = false;
 
     function isAdminUnlocked() {
       const token = sessionStorage.getItem(ADMIN_TOKEN_KEY);
@@ -1995,6 +2019,13 @@
       ].join('||');
     }
 
+    function isRecordArsip(item) {
+      const tahap = String((item && item.Tahapan) || '').trim().toLowerCase();
+      if (tahap.includes('laporan akhir')) return true;
+      const ket = cleanKeterangan(item && item.Keterangan).toLowerCase();
+      return tahap.includes('selesai') || ket.startsWith('[selesai]');
+    }
+
     function processRecords(records) {
       allRecords = records || [];
       latestRecords = [];
@@ -2008,6 +2039,33 @@
         }
         historyByKey[key].push(item);
       });
+
+      // Pisahkan arsip (sudah ada Surat Keterangan Selesai / tahap Laporan Akhir)
+      // dari daftar rekap aktif. Data asli di allRecords/latestRecords tidak diubah.
+      activeRecords = latestRecords.filter(item => !isRecordArsip(item));
+      archivedRecords = latestRecords.filter(isRecordArsip);
+    }
+
+    function updateArsipBadge() {
+      const btn = document.getElementById('btnToggleArsip');
+      const label = document.getElementById('arsipCount');
+      const hint = document.getElementById('rekapHint');
+      if (label) label.textContent = isArchiveView ? 'Kembali ke Rekap' : 'Arsip (' + archivedRecords.length + ')';
+      if (btn) btn.classList.toggle('active', isArchiveView);
+      if (hint) hint.textContent = isArchiveView
+        ? 'Arsip usulan yang sudah memiliki Surat Keterangan Selesai.'
+        : 'Klik baris untuk unduh Surat Tugas/Review/Monev, kirim revisi, & update tahap';
+    }
+
+    function toggleArsipView() {
+      isArchiveView = !isArchiveView;
+      const selTahap = document.getElementById('filterTahapan');
+      if (selTahap) {
+        selTahap.disabled = isArchiveView;
+        if (isArchiveView) selTahap.value = '';
+      }
+      updateArsipBadge();
+      applyFilter();
     }
 
     async function loadData(forceRefresh = false) {
@@ -2067,6 +2125,7 @@
       document.getElementById('statTotal').textContent = latestRecords.length;
       document.getElementById('statPenelitian').textContent = latestRecords.filter(r => r.Jenis === 'Penelitian').length;
       document.getElementById('statPkm').textContent = latestRecords.filter(r => r.Jenis === 'PkM').length;
+      updateArsipBadge();
     }
 
     function applyFilter() {
@@ -2074,9 +2133,10 @@
       const fJenis = document.getElementById('filterJenis').value;
       const fTahap = document.getElementById('filterTahapan').value;
 
-      const filtered = latestRecords.filter(item => {
+      const source = isArchiveView ? archivedRecords : activeRecords;
+      const filtered = source.filter(item => {
         const matchJenis = !fJenis || item.Jenis === fJenis;
-        const matchTahap = !fTahap || item.Tahapan === fTahap;
+        const matchTahap = isArchiveView || !fTahap || item.Tahapan === fTahap;
         const ketBersih = cleanKeterangan(item.Keterangan).toLowerCase();
         const matchQuery = !q ||
           (item.Judul || '').toLowerCase().includes(q) ||
@@ -2095,7 +2155,8 @@
     function renderList(items) {
       const container = document.getElementById('listContainer');
       if (!items || items.length === 0) {
-        container.innerHTML = '<p style="font-size:0.85rem; color:var(--muted);">Belum ada data sesuai filter.</p>';
+        container.innerHTML = '<p style="font-size:0.85rem; color:var(--muted);">' +
+          (isArchiveView ? 'Belum ada arsip.' : 'Belum ada data sesuai filter.') + '</p>';
         return;
       }
 
