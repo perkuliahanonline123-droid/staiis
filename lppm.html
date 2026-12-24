@@ -1626,7 +1626,7 @@
       <div id="modalHistoryBox"></div>
 
       <!-- PANEL KHUSUS DOSEN -->
-      <div class="dosen-panel">
+      <div class="dosen-panel" id="dosenPanel">
         <span class="dosen-badge">UNTUK DOSEN / KETUA PELAKSANA</span>
         <p class="admin-hint">
           Lengkapi berkas revisi, data pelaksana/waktu/tempat Surat Tugas, laporan kemajuan, atau laporan akhir sesuai tahapan saat ini.
@@ -2423,6 +2423,12 @@
       selectedRecordId = item.ID;
       const detail = parseDetail(item);
       const anggotaList = getNormalizedAnggotaList(detail);
+      const penolakanModal = getPenolakanInfo(item, detail);
+      const finalDitolak = !!penolakanModal && !penolakanModal.isRekomendasi;
+      const sembunyikanPanelDosen = finalDitolak && (
+        currentIdx >= 2 ||
+        /penetapan|penerimaan|ditolak/i.test(String(item.Tahapan || ''))
+      );
 
       document.getElementById('dosenStatusMsg').textContent = '';
       document.getElementById('modalStatusMsg').textContent = '';
@@ -2432,6 +2438,10 @@
 
       // Sinkronkan status kunci panel admin saat membuka detail
       syncAdminVisibility();
+
+      // Bila sudah sampai tahap Penetapan Penerimaan dan ditolak, tidak ada tahap dosen selanjutnya
+      const panelDosen = document.getElementById('dosenPanel');
+      if (panelDosen) panelDosen.style.display = sembunyikanPanelDosen ? 'none' : '';
 
       // Render 5-Stage Progress Stepper
       const currentIdx = mapStageIndex(item.Tahapan);
@@ -2504,7 +2514,6 @@
         : '<em>Pelaksana Tunggal (Tanpa Anggota)</em>';
 
       const ketBersih = cleanKeterangan(item.Keterangan);
-      const penolakanModal = getPenolakanInfo(item, detail);
 
       document.getElementById('modalContent').innerHTML = `
         <div class="detail-row"><span>ID &amp; Tahapan Saat Ini</span><strong>${escapeHtml(item.ID)} &bull; ${escapeHtml(item.Tahapan)}</strong></div>
@@ -2520,6 +2529,7 @@
         ${(item.NomorSK || detail.nomorSK) ? `<div class="detail-row"><span>Nomor Surat Tugas / SK &amp; Dana</span><strong>${escapeHtml(item.NomorSK || detail.nomorSK)} &bull; ${escapeHtml(item.Dana || '-')}</strong></div>` : `<div class="detail-row"><span>Anggaran / Nilai Dana</span><strong>${escapeHtml(item.Dana || '-')}</strong></div>`}
         <div class="detail-row"><span>Berkas &amp; Dokumentasi Tersimpan</span><div>${linksHtml}</div></div>
         <div class="detail-row"><span>Keterangan Terakhir</span><strong>${escapeHtml(ketBersih || '-')}</strong></div>
+        ${sembunyikanPanelDosen ? `<div class="detail-row"><span>Tindak Lanjut</span><strong style="color:#b91c1c;">Ditolak pada tahap Penetapan Penerimaan — tidak ada tahap dosen selanjutnya.</strong></div>` : ''}
       `;
 
       // Kotak Unduh Surat Resmi Otomatis
