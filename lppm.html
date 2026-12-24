@@ -2327,7 +2327,7 @@
               ? `<div class="${penilaianReview.layak ? 'row-layak' : 'row-tidak-layak'}"><i class="fas ${penilaianReview.layak ? 'fa-circle-check' : 'fa-circle-xmark'}"></i>${penilaianReview.layak ? 'Layak' : 'Tidak Layak'}${penilaianReview.catatan ? ': ' + escapeHtml(penilaianReview.catatan) : ''}</div>`
               : ''}
             ${isDitolak
-              ? `<div class="row-ditolak"><i class="fas fa-circle-xmark"></i>${escapeHtml(penolakan.objek)} DINYATAKAN DITOLAK${penolakan.alasan ? ': ' + escapeHtml(penolakan.alasan) : ''} <span style="font-weight:600;">(tahap: ${escapeHtml(tahapTampil || '-')})</span></div>`
+              ? `<div class="row-ditolak"><i class="fas fa-circle-xmark"></i>${escapeHtml(penolakan.objek)} DINYATAKAN DITOLAK${penolakan.alasan ? ': ' + escapeHtml(penolakan.alasan) : ''}</div>`
               : ''}
             ${ketBersih && ketBersih !== '-' && !(adalahReview && penilaianReview && penilaianReview.layak !== null) ? `<div class="row-note${isDitolak ? ' reviewer-note' : ''}">Keterangan: ${escapeHtml(ketBersih)}</div>` : ''}
           </div>
