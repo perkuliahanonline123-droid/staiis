@@ -224,16 +224,16 @@
                             </p>
                         </div>
                         
-                        <div>
+                        <div id="wrapTempatLahir">
                             <label class="block text-sm font-semibold text-gray-700 mb-2">Tempat Lahir <span class="text-red-500">*</span></label>
                             <input type="text" id="tempatLahir" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-4 focus:ring-primary/10 focus:border-primary outline-none transition-all bg-gray-50 focus:bg-white text-sm" placeholder="Kota lahir" required>
                         </div>
-                        <div>
+                        <div id="wrapTanggalLahir">
                             <label class="block text-sm font-semibold text-gray-700 mb-2">Tanggal Lahir <span class="text-red-500">*</span></label>
                             <input type="date" id="tanggalLahir" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-4 focus:ring-primary/10 focus:border-primary outline-none transition-all bg-gray-50 focus:bg-white text-sm" required>
                         </div>
                         
-                        <div class="col-span-1 md:col-span-2 lg:col-span-1">
+                        <div id="wrapProdi" class="col-span-1 md:col-span-2 lg:col-span-1">
                             <label class="block text-sm font-semibold text-gray-700 mb-2">Program Studi <span class="text-red-500">*</span></label>
                             <select id="prodi" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-4 focus:ring-primary/10 focus:border-primary outline-none transition-all bg-gray-50 focus:bg-white text-sm cursor-pointer" required>
                                 <option value="" disabled selected>-- Pilih Program Studi --</option>
@@ -1265,6 +1265,26 @@
                     const ktmWrap = document.getElementById('ktmUploadWrap');
                     if (ktmWrap) ktmWrap.style.display = isMunaqosahDipilih ? 'none' : '';
                     if (fileKTM) fileKTM.required = !isMunaqosahDipilih;
+
+                    // Khusus Munaqosah: tidak perlu Tempat Lahir, Tanggal Lahir, Prodi, & Sanah
+                    const wrapTempatLahir = document.getElementById('wrapTempatLahir');
+                    const wrapTanggalLahir = document.getElementById('wrapTanggalLahir');
+                    const wrapProdi = document.getElementById('wrapProdi');
+                    const elTempatLahir = document.getElementById('tempatLahir');
+                    const elTanggalLahir = document.getElementById('tanggalLahir');
+                    if (wrapTempatLahir) wrapTempatLahir.style.display = isMunaqosahDipilih ? 'none' : '';
+                    if (wrapTanggalLahir) wrapTanggalLahir.style.display = isMunaqosahDipilih ? 'none' : '';
+                    if (wrapProdi) wrapProdi.style.display = isMunaqosahDipilih ? 'none' : '';
+                    if (elTempatLahir) elTempatLahir.required = !isMunaqosahDipilih;
+                    if (elTanggalLahir) elTanggalLahir.required = !isMunaqosahDipilih;
+                    if (inputProdi) inputProdi.required = !isMunaqosahDipilih;
+                    if (isMunaqosahDipilih) {
+                        if (wrapperSanah) wrapperSanah.style.display = 'none';
+                        if (inputSanah) inputSanah.required = false;
+                    } else if (inputProdi && inputProdi.value) {
+                        if (wrapperSanah) wrapperSanah.style.display = inputProdi.value === 'Program Tamhidi' ? 'none' : 'block';
+                        if (inputSanah) inputSanah.required = inputProdi.value !== 'Program Tamhidi';
+                    }
 
                     if (val.includes('Mutasi')) {
                         if (fieldMutasi) fieldMutasi.style.display = 'grid';
