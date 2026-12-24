@@ -579,6 +579,29 @@
       text-overflow: ellipsis;
     }
 
+    .row-item.is-ditolak {
+      border-color: #fca5a5;
+      background: #fffafa;
+    }
+    .row-item.is-ditolak:hover {
+      border-color: #dc2626;
+      background: #fff5f5;
+    }
+    .row-ditolak {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 5px 9px;
+      border-radius: 8px;
+      border: 1px solid #fecaca;
+      background: #fee2e2;
+      color: #991b1b;
+      font-size: 0.78rem;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+    .row-ditolak i { margin-right: 4px; }
+    .row-note.reviewer-note { white-space: normal; }
+
     .badge {
       flex-shrink: 0;
       font-size: 0.72rem;
@@ -2198,10 +2221,10 @@
 
       container.innerHTML = items.map(item => {
         const d = parseDetail(item);
-        const tahapLower = (item.Tahapan || '').toLowerCase();
         const ketRawLower = (item.Keterangan || '').toLowerCase();
         const statusLower = (d.statusKeputusan || '').toLowerCase();
-        const isDitolak = tahapLower.includes('ditolak') || ketRawLower.startsWith('[ditolak]') || statusLower === 'ditolak';
+        const penolakan = getPenolakanInfo(item, d);
+        const isDitolak = !!penolakan;
         const isRevisi = ketRawLower.includes('revisi') || statusLower.includes('revisi');
 
         let badgeClass = 'badge';
@@ -2209,19 +2232,23 @@
         else if (isRevisi) badgeClass = 'badge badge-warn';
         else if (item.Jenis === 'PkM') badgeClass = 'badge badge-pkm';
 
+        const badgeText = isDitolak
+          ? 'DITOLAK — ' + penolakan.objek
+          : item.Tahapan;
         const skInfo = item.NomorSK ? ` &bull; No. Surat: ${escapeHtml(item.NomorSK)}` : '';
         const ketBersih = cleanKeterangan(item.Keterangan);
 
         return `
-          <div class="row-item" onclick="openDetail('${escapeHtml(item.ID)}')">
+          <div class="row-item${isDitolak ? ' is-ditolak' : ''}" onclick="openDetail('${escapeHtml(item.ID)}')">
             <div class="row-line">
               <div class="row-title">${escapeHtml(item.Judul)}</div>
-              <span class="${badgeClass}">${escapeHtml(item.Tahapan)}</span>
+              <span class="${badgeClass}">${escapeHtml(badgeText)}</span>
             </div>
             <div class="row-sub">
               <strong>${escapeHtml(item.Jenis)}</strong> &bull; ${escapeHtml(item.Ketua)} (${escapeHtml(item.Prodi)})${skInfo} &bull; ${escapeHtml(item.Waktu)}
             </div>
-            ${ketBersih && ketBersih !== '-' ? `<div class="row-note">Keterangan: ${escapeHtml(ketBersih)}</div>` : ''}
+            ${isDitolak ? `<div class="row-ditolak"><i class="fas fa-circle-xmark"></i>${escapeHtml(penolakan.objek)} DINYATAKAN DITOLAK${penolakan.alasan ? ': ' + escapeHtml(penolakan.alasan) : ''} <span style="font-weight:600;">(tahap: ${escapeHtml(item.Tahapan || '-')})</span></div>` : ''}
+            ${ketBersih && ketBersih !== '-' ? `<div class="row-note${isDitolak ? ' reviewer-note' : ''}">Keterangan: ${escapeHtml(ketBersih)}</div>` : ''}
           </div>
         `;
       }).join('');
