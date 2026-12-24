@@ -888,7 +888,6 @@
           </div>
           <h2>Memeriksa Data&hellip;</h2>
           <p>Mencocokkan nama dengan pangkalan data resmi STAI Imam Syafi'i Cianjur.</p>
-          <div class="state-query">${escapeHtml(query)}</div>
         </div>
       `;
     }
@@ -941,8 +940,9 @@
         ['Program Studi', d.prodi]
       ].filter(([, v]) => v !== undefined && v !== null && String(v).trim() !== '');
 
+      const hasNuptk = String(d.nuptk || '').trim() !== '' && String(d.nuptk || '').trim() !== '-';
       const rightRows = [
-        ['NIDN', d.nidn],
+        ...(!hasNuptk ? [['NIDN', d.nidn]] : []),
         ['NUPTK', d.nuptk],
         ['Pendidikan Terakhir', d.pendidikanTerakhir],
         ['Jabatan Akademik', d.jabatanAkademik],
@@ -1080,7 +1080,7 @@
 
       lastQuery = q;
       lastValidationUrl = location.origin + '/sign.html?nama=' + encodeURIComponent(q);
-      document.title = 'Memeriksa ' + q + ' — Verifikasi STAIIS';
+      document.title = 'Memeriksa Data — Verifikasi STAIIS';
       landingSection.classList.add('hidden');
       resultSection.classList.remove('hidden');
       setLoading(q);
