@@ -2423,6 +2423,7 @@
       selectedRecordId = item.ID;
       const detail = parseDetail(item);
       const anggotaList = getNormalizedAnggotaList(detail);
+      const currentIdx = mapStageIndex(item.Tahapan);
       const penolakanModal = getPenolakanInfo(item, detail);
       const finalDitolak = !!penolakanModal && !penolakanModal.isRekomendasi;
       const sembunyikanPanelDosen = finalDitolak && (
@@ -2444,7 +2445,6 @@
       if (panelDosen) panelDosen.style.display = sembunyikanPanelDosen ? 'none' : '';
 
       // Render 5-Stage Progress Stepper
-      const currentIdx = mapStageIndex(item.Tahapan);
       document.getElementById('modalStepper').innerHTML = STAGES_5.map((st, idx) => {
         let cls = 'step-pill';
         if (idx < currentIdx) cls += ' done';
