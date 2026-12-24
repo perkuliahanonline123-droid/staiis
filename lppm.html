@@ -1395,10 +1395,10 @@
         </div>
         <div class="flow-step">
           <div>
-            <strong>4. Monev LPPM</strong>
-            Unggah laporan kemajuan &amp; logbook, lalu evaluasi Monev.
+            <strong>4. Monitoring &amp; Evaluasi</strong>
+            Unggah laporan kemajuan &amp; logbook, lalu lakukan Monitoring &amp; Evaluasi.
           </div>
-          <small>Bukti: Berita Acara Monev</small>
+          <small>Bukti: Berita Acara Monitoring &amp; Evaluasi</small>
         </div>
         <div class="flow-step">
           <div>
@@ -1463,12 +1463,12 @@
               </td>
             </tr>
             <tr>
-              <td class="sch-stage">4. Monev LPPM</td>
+              <td class="sch-stage">4. Monitoring &amp; Evaluasi</td>
               <td class="sch-time" data-label="Perkiraan Waktu">Minggu 1 &ndash; 3 Maret</td>
               <td class="sch-acad" data-label="Posisi Akademik">Awal Semester Genap</td>
               <td class="sch-act">
-                Dosen mengunggah laporan kemajuan (50&ndash;70%) &amp; <em>logbook</em>, diikuti evaluasi Monev oleh tim LPPM.
-                <span class="sch-proof">Bukti: Berita Acara Monev</span>
+                Dosen mengunggah laporan kemajuan (50&ndash;70%) &amp; <em>logbook</em>, diikuti Monitoring &amp; Evaluasi oleh tim LPPM.
+                <span class="sch-proof">Bukti: Berita Acara Monitoring &amp; Evaluasi</span>
               </td>
             </tr>
             <tr class="sch-subphase">
@@ -1605,7 +1605,7 @@
       <div class="card-title">
         <span>Daftar Rekap Penelitian &amp; PkM</span>
         <div style="display:flex; align-items:center; justify-content:flex-end; gap:8px; flex-wrap:wrap;">
-          <span id="rekapHint" style="font-size:0.76rem; font-weight:500; color:var(--muted);">Klik baris untuk unduh Surat Tugas/Review/Monev, kirim revisi, &amp; update tahap</span>
+          <span id="rekapHint" style="font-size:0.76rem; font-weight:500; color:var(--muted);">Klik baris untuk unduh Surat Tugas/Review/Monitoring &amp; Evaluasi, kirim revisi, &amp; update tahap</span>
           <button type="button" id="btnToggleArsip" class="btn-arsip" onclick="toggleArsipView()" title="Usulan yang sudah memiliki Surat Keterangan Selesai"><i class="fas fa-box-archive"></i> <span id="arsipCount">Arsip (0)</span></button>
         </div>
       </div>
@@ -1622,7 +1622,7 @@
           <option value="Pengajuan Proposal">1. Pengajuan Proposal</option>
           <option value="Review Proposal">2. Review Proposal</option>
           <option value="Penetapan &amp; Kontrak">3. Penetapan &amp; Kontrak</option>
-          <option value="Monev LPPM">4. Monev LPPM</option>
+          <option value="Monitoring &amp; Evaluasi">4. Monitoring &amp; Evaluasi</option>
           <option value="Laporan Akhir">5. Laporan Akhir</option>
         </select>
       </div>
@@ -1665,7 +1665,7 @@
           <select id="dosenModeSelect" onchange="renderDosenDynamicFields()">
             <option value="revisi">1. Kirim Berkas Revisi Proposal / Dokumen</option>
             <option value="tim_mou">2. Tahap Penetapan &amp; Kontrak: Kelengkapan Tim, Waktu, Tempat &amp; MoU Mitra</option>
-            <option value="monev_logbook">3. Tahap Monev: Upload Laporan Kemajuan &amp; Logbook</option>
+            <option value="monev_logbook">3. Tahap Monitoring &amp; Evaluasi: Upload Laporan Kemajuan &amp; Logbook</option>
             <option value="laporan_akhir">4. Tahap Laporan Akhir: Upload Laporan Akhir &amp; Bukti Luaran</option>
           </select>
         </div>
@@ -1725,7 +1725,7 @@
             <option value="Pengajuan Proposal">1. Pengajuan Proposal</option>
             <option value="Review Proposal">2. Review Proposal (Nilai &amp; Catatan Reviewer)</option>
             <option value="Penetapan &amp; Kontrak">3. Penetapan &amp; Kontrak (Surat Tugas / SK &amp; Kontrak)</option>
-            <option value="Monev LPPM">4. Monev LPPM (Berita Acara Monev)</option>
+            <option value="Monitoring &amp; Evaluasi">4. Monitoring &amp; Evaluasi (Berita Acara Monitoring &amp; Evaluasi)</option>
             <option value="Laporan Akhir">5. Laporan Akhir (Surat Keterangan Selesai)</option>
           </select>
         </div>
@@ -1786,11 +1786,11 @@
           </div>
         </div>
 
-        <!-- Field Khusus Tahap 4: Monev LPPM -->
+        <!-- Field Khusus Tahap 4: Monitoring & Evaluasi -->
         <div id="adminMonevFields" style="display:none;">
           <div class="form-grid field-space">
             <div>
-              <label for="adminHasilMonev">Status Hasil Monev</label>
+              <label for="adminHasilMonev">Status Hasil Monitoring &amp; Evaluasi</label>
               <select id="adminHasilMonev">
                 <option value="">-- Belum Dinilai --</option>
                 <option value="Sangat Baik / Sesuai Target">Sangat Baik / Sesuai Target</option>
@@ -1846,7 +1846,7 @@
       'Pengajuan Proposal',
       'Review Proposal',
       'Penetapan & Kontrak',
-      'Monev LPPM',
+      'Monitoring & Evaluasi',
       'Laporan Akhir'
     ];
 
@@ -1952,7 +1952,7 @@
     function cleanKeterangan(raw) {
       let s = String(raw || '').trim();
       s = s.replace(/^\[[^\]]+\]\s*/i, '');
-      s = s.replace(/^Hasil\s+(Pengajuan Proposal|Review Proposal|Penetapan\s*(?:&|dan)?\s*(?:Kontrak|Penerimaan)|Monev LPPM|Laporan Akhir|Proposal Ditolak)\s*:\s*/i, '');
+      s = s.replace(/^Hasil\s+(Pengajuan Proposal|Review Proposal|Penetapan\s*(?:&|dan)?\s*(?:Kontrak|Penerimaan)|Monitoring\s*&\s*Evaluasi|Monev LPPM|Laporan Akhir|Proposal Ditolak)\s*:\s*/i, '');
       return s.trim();
     }
 
@@ -1971,6 +1971,7 @@
       if (/^penetapan\s*(?:&|dan)?\s*penerimaan$/i.test(s)) return 'Penetapan & Kontrak';
       if (/^penetapan\s*&\s*kontrak$/i.test(s)) return 'Penetapan & Kontrak';
       if (/^proposal ditolak$/i.test(s)) return 'Penetapan & Kontrak';
+      if (/^monev lppm$/i.test(s)) return 'Monitoring & Evaluasi';
       return s;
     }
 
@@ -2021,7 +2022,7 @@
       const alasan = cleanKeterangan(item.Keterangan);
       let objek = 'Usulan Penetapan & Kontrak';
       if (/laporan akhir/.test(tahapLower)) objek = 'Laporan Akhir';
-      else if (/monev/.test(tahapLower)) objek = 'Laporan Kemajuan / Monev';
+      else if (/monev|monitoring/.test(tahapLower)) objek = 'Laporan Kemajuan / Monitoring & Evaluasi';
       return {
         objek: objek,
         alasan: (alasan && alasan !== '-') ? alasan : '',
@@ -2069,6 +2070,7 @@
       if (idx >= 0) return idx;
       if (s === 'Desk Evaluation') return 1;
       if (/kontrak|pelaksanaan|penetapan|penerimaan/i.test(s) || /ditolak/i.test(String(stageName || ''))) return 2;
+      if (/monev|monitoring/i.test(s)) return 3;
       if (s.includes('Review Laporan') || s.includes('Berita Acara')) return 4;
       return 0;
     }
@@ -2175,7 +2177,7 @@
       if (btn) btn.classList.toggle('active', isArchiveView);
       if (hint) hint.textContent = isArchiveView
         ? 'Arsip usulan yang sudah memiliki Surat Keterangan Selesai.'
-        : 'Klik baris untuk unduh Surat Tugas/Review/Monev, kirim revisi, & update tahap';
+        : 'Klik baris untuk unduh Surat Tugas/Review/Monitoring & Evaluasi, kirim revisi, & update tahap';
     }
 
     function toggleArsipView() {
@@ -2304,7 +2306,7 @@
         if (adalahReview && penilaianReview && penilaianReview.layak !== null) {
           badgeText = 'Review Proposal — ' + (penilaianReview.layak ? 'Layak' : 'Tidak Layak');
         } else if (isDitolak) {
-          badgeText = 'DITOLAK — ' + penolakan.objek;
+          badgeText = 'Ditolak';
         } else if (isRevisi) {
           badgeText = tahapTampil + ' — Revisi';
         }
@@ -2437,7 +2439,7 @@
           <div class="field-space">
             <label for="dosenFilePrimary">Upload Laporan Kemajuan &amp; Logbook Kegiatan (PDF/Word)</label>
             <input type="file" id="dosenFilePrimary" accept=".pdf,.doc,.docx,.zip,.rar" />
-            <span class="field-subhint">Unggah laporan kemajuan &amp; catatan logbook sebelum penilaian Monev LPPM.</span>
+            <span class="field-subhint">Unggah laporan kemajuan &amp; catatan logbook sebelum penilaian Monitoring &amp; Evaluasi.</span>
           </div>
         `;
       } else if (mode === 'laporan_akhir') {
@@ -2479,7 +2481,7 @@
       const isReview = stage === 'Review Proposal';
       document.getElementById('adminReviewFields').style.display = isReview ? 'block' : 'none';
       document.getElementById('adminSkFields').style.display = stage === 'Penetapan & Kontrak' ? 'block' : 'none';
-      document.getElementById('adminMonevFields').style.display = stage === 'Monev LPPM' ? 'block' : 'none';
+      document.getElementById('adminMonevFields').style.display = stage === 'Monitoring & Evaluasi' ? 'block' : 'none';
       // Reviewer hanya memberi nilai & catatan; keputusan akhir (status) di tahap Penetapan & Kontrak dst.
       const statusWrap = document.getElementById('statusKeputusanWrap');
       if (statusWrap) statusWrap.style.display = isReview ? 'none' : '';
@@ -2501,6 +2503,7 @@
       const adalahReview = tahapTampil === 'Review Proposal';
       const penilaianReview = adalahReview ? getPenilaianReviewInfo(item, detail) : null;
       const penolakanModal = getPenolakanInfo(item, detail);
+      const ketBersih = cleanKeterangan(item.Keterangan);
       const finalDitolak = !!penolakanModal;
       const sembunyikanPanelDosen = finalDitolak && (
         currentIdx >= 2 ||
@@ -2531,7 +2534,7 @@
       // Otomatis pilih mode formulir dosen sesuai tahapan saat ini
       const dosenMode = document.getElementById('dosenModeSelect');
       if (tahapTampil === 'Penetapan & Kontrak') dosenMode.value = 'tim_mou';
-      else if (tahapTampil === 'Monev LPPM') dosenMode.value = 'monev_logbook';
+      else if (tahapTampil === 'Monitoring & Evaluasi') dosenMode.value = 'monev_logbook';
       else if (tahapTampil === 'Laporan Akhir') dosenMode.value = 'laporan_akhir';
       else dosenMode.value = 'revisi';
 
@@ -2578,7 +2581,7 @@
         linksHtml += `<a href="${escapeHtml(detail.tautanMoU)}" target="_blank" rel="noopener" class="link-btn">Berkas MoU Mitra &rarr;</a>`;
       }
       if (detail.tautanLogbook) {
-        linksHtml += `<a href="${escapeHtml(detail.tautanLogbook)}" target="_blank" rel="noopener" class="link-btn">Logbook Monev &rarr;</a>`;
+        linksHtml += `<a href="${escapeHtml(detail.tautanLogbook)}" target="_blank" rel="noopener" class="link-btn">Logbook Monitoring &amp; Evaluasi &rarr;</a>`;
       }
       if (item.TautanLuaran || detail.tautanLuaran) {
         const uLuaran = item.TautanLuaran || detail.tautanLuaran;
@@ -2593,8 +2596,6 @@
       const anggotaHtml = anggotaList.length > 0
         ? anggotaList.map((a, idx) => `${idx + 1}. ${escapeHtml(a.nama)} <em>(${escapeHtml(a.peran)})</em>`).join('<br/>')
         : '<em>Pelaksana Tunggal (Tanpa Anggota)</em>';
-
-      const ketBersih = cleanKeterangan(item.Keterangan);
 
       document.getElementById('modalContent').innerHTML = `
         <div class="detail-row"><span>ID &amp; Tahapan Saat Ini</span><strong>${escapeHtml(item.ID)} &bull; ${escapeHtml(tahapTampil)}</strong></div>
@@ -2623,7 +2624,7 @@
         docButtons.push(`<button type="button" class="btn-doc" onclick="printSuratTugasSK('${escapeHtml(item.ID)}')">${penolakanModal ? 'Unduh Surat Keterangan Penolakan' : 'Unduh Surat Tugas / Kontrak'}</button>`);
       }
       if (detail.hasilMonev || currentIdx >= 3) {
-        docButtons.push(`<button type="button" class="btn-doc" onclick="printBeritaAcaraMonev('${escapeHtml(item.ID)}')">${penolakanModal ? 'Unduh Berita Acara Monev (Ditolak)' : 'Unduh Berita Acara Monev'}</button>`);
+        docButtons.push(`<button type="button" class="btn-doc" onclick="printBeritaAcaraMonev('${escapeHtml(item.ID)}')">${penolakanModal ? 'Unduh Berita Acara Monitoring &amp; Evaluasi (Ditolak)' : 'Unduh Berita Acara Monitoring &amp; Evaluasi'}</button>`);
       }
       if (currentIdx >= 4) {
         docButtons.push(`<button type="button" class="btn-doc" onclick="printSuratKeteranganAkhir('${escapeHtml(item.ID)}')">${penolakanModal ? 'Unduh Surat Keterangan Penolakan Laporan Akhir' : 'Unduh Surat Keterangan Selesai'}</button>`);
@@ -3319,7 +3320,7 @@
         ${kotakHasil}
 
         <div class="kotak-catatan">
-          <strong>Catatan / Alasan Penilaian Reviewer:</strong><br/>
+          <strong>Catatan Reviewer:</strong><br/>
           ${escapeHtml(catatanBersih || '-')}
         </div>
 
@@ -3366,7 +3367,7 @@
         ${penolakan ? kotakPenolakanHtml(item, d) + `<p class="isi"><strong>${escapeHtml(penolakan.objek)} dinyatakan DITOLAK</strong> dan tidak dapat dilanjutkan ke tahap berikutnya.</p>` : ''}
 
         <div class="kotak-catatan">
-          <strong>Catatan &amp; Rekomendasi Tindak Lanjut Monev:</strong><br/>
+          <strong>Catatan &amp; Rekomendasi Tindak Lanjut Monitoring &amp; Evaluasi:</strong><br/>
           ${escapeHtml(catatanBersih || (penolakan && penolakan.alasan) || '-')}
         </div>
 
@@ -3457,7 +3458,7 @@
           <li><strong>Pengajuan Proposal:</strong> Ketua pelaksana mengisi identitas usulan, susunan anggota tim (jika berkelompok), waktu/tempat pelaksanaan, dan mengunggah berkas proposal PDF.</li>
           <li><strong>Review Proposal:</strong> Tim reviewer menilai kelayakan substansi dan metodologi usulan serta menerbitkan Surat Hasil Penilaian &amp; Review.</li>
           <li><strong>Penetapan &amp; Kontrak:</strong> LPPM menetapkan keputusan akhir (diterima/ditolak) serta menerbitkan Surat Tugas/Kontrak resmi beserta susunan pelaksana, tema, waktu, dan lokasi kegiatan.</li>
-          <li><strong>Monitoring &amp; Evaluasi (Monev):</strong> Pelaksana mengunggah laporan kemajuan dan logbook; LPPM menerbitkan Berita Acara Monev.</li>
+          <li><strong>Monitoring &amp; Evaluasi:</strong> Pelaksana mengunggah laporan kemajuan dan logbook; LPPM menerbitkan Berita Acara Monitoring &amp; Evaluasi.</li>
           <li><strong>Laporan Akhir &amp; Luaran:</strong> Pelaksana mengunggah Laporan Akhir PDF beserta bukti luaran (artikel jurnal ber-DOI/LoA, buku, sertifikat HKI, atau dokumentasi produk) dan menerima Surat Keterangan Selesai.</li>
         </ol>
         <p class="isi"><strong>B. Rubrik Penilaian Proposal Penelitian &amp; PkM:</strong></p>
