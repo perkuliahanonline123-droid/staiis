@@ -1919,6 +1919,41 @@
       }
     }
 
+    function isItemDitolak(item, detail) {
+      if (!item) return false;
+      const d = detail || parseDetail(item);
+      const tahapLower = String(item.Tahapan || '').trim().toLowerCase();
+      const ketRawLower = String(item.Keterangan || '').trim().toLowerCase();
+      const statusLower = String((d && d.statusKeputusan) || '').trim().toLowerCase();
+      return tahapLower.includes('ditolak') || ketRawLower.startsWith('[ditolak]') || statusLower.includes('ditolak');
+    }
+
+    function getPenolakanInfo(item, detail) {
+      if (!isItemDitolak(item, detail)) return null;
+      const d = detail || parseDetail(item);
+      const tahap = String(item.Tahapan || '').trim();
+      const alasan = cleanKeterangan(item.Keterangan);
+      const konteks = (tahap + ' ' + alasan + ' ' + String((d && d.statusKeputusan) || '')).toLowerCase();
+      let objek = 'Proposal';
+      if (/laporan akhir/.test(konteks)) objek = 'Laporan Akhir';
+      else if (/monev|kemajuan|logbook/.test(konteks)) objek = 'Laporan Kemajuan / Monev';
+      else if (/penetapan|penerimaan/.test(konteks)) objek = 'Usulan Penetapan Penerimaan';
+      return {
+        objek: objek,
+        alasan: (alasan && alasan !== '-') ? alasan : '',
+        status: String((d && d.statusKeputusan) || 'Ditolak').trim() || 'Ditolak',
+        tahap: tahap || 'Proposal Ditolak'
+      };
+    }
+
+    function kotakPenolakanHtml(item, detail) {
+      const p = getPenolakanInfo(item, detail);
+      if (!p) return '';
+      return `<div class="kotak-penolakan">KEPUTUSAN: ${escapeHtml(p.objek)} DINYATAKAN DITOLAK` +
+        (p.alasan ? `<small>Alasan / Catatan: ${escapeHtml(p.alasan)}</small>` : '') +
+        `</div>`;
+    }
+
     function formatTodayIndo() {
       const bulan = [
         'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
@@ -2021,6 +2056,7 @@
 
     function isRecordArsip(item) {
       const tahap = String((item && item.Tahapan) || '').trim().toLowerCase();
+      if (isItemDitolak(item)) return false;
       if (tahap.includes('laporan akhir')) return true;
       const ket = cleanKeterangan(item && item.Keterangan).toLowerCase();
       return tahap.includes('selesai') || ket.startsWith('[selesai]');
@@ -2427,9 +2463,11 @@
         : '<em>Pelaksana Tunggal (Tanpa Anggota)</em>';
 
       const ketBersih = cleanKeterangan(item.Keterangan);
+      const penolakanModal = getPenolakanInfo(item, detail);
 
       document.getElementById('modalContent').innerHTML = `
         <div class="detail-row"><span>ID &amp; Tahapan Saat Ini</span><strong>${escapeHtml(item.ID)} &bull; ${escapeHtml(item.Tahapan)}</strong></div>
+        ${penolakanModal ? `<div class="detail-row"><span>Keputusan</span><strong style="color:#b91c1c;">${escapeHtml(penolakanModal.objek)} DINYATAKAN DITOLAK</strong></div>` : ''}
         <div class="detail-row"><span>Jenis &amp; Program Studi</span><strong>${escapeHtml(item.Jenis)} &mdash; ${escapeHtml(item.Prodi)}</strong></div>
         <div class="detail-row"><span>Ketua Pelaksana</span><strong>${escapeHtml(item.Ketua)}</strong></div>
         <div class="detail-row"><span>Anggota Tim</span><strong>${anggotaHtml}</strong></div>
@@ -2443,17 +2481,17 @@
 
       // Kotak Unduh Surat Resmi Otomatis
       const docButtons = [];
-      if (detail.namaReviewer || detail.skorReview || currentIdx >= 1) {
-        docButtons.push(`<button type="button" class="btn-doc" onclick="printLembarReview('${escapeHtml(item.ID)}')">Unduh Surat Hasil Review</button>`);
+      if (detail.namaReviewer || detail.skorReview || currentIdx >= 1 || penolakanModal) {
+        docButtons.push(`<button type="button" class="btn-doc" onclick="printLembarReview('${escapeHtml(item.ID)}')">${penolakanModal ? 'Unduh Surat Hasil Penilaian / Penolakan' : 'Unduh Surat Hasil Review'}</button>`);
       }
       if (item.NomorSK || detail.nomorSK || currentIdx >= 2) {
-        docButtons.push(`<button type="button" class="btn-doc" onclick="printSuratTugasSK('${escapeHtml(item.ID)}')">Unduh Surat Tugas</button>`);
+        docButtons.push(`<button type="button" class="btn-doc" onclick="printSuratTugasSK('${escapeHtml(item.ID)}')">${penolakanModal ? 'Unduh Surat Keterangan Penolakan' : 'Unduh Surat Tugas'}</button>`);
       }
       if (detail.hasilMonev || currentIdx >= 3) {
-        docButtons.push(`<button type="button" class="btn-doc" onclick="printBeritaAcaraMonev('${escapeHtml(item.ID)}')">Unduh Berita Acara Monev</button>`);
+        docButtons.push(`<button type="button" class="btn-doc" onclick="printBeritaAcaraMonev('${escapeHtml(item.ID)}')">${penolakanModal ? 'Unduh Berita Acara Monev (Ditolak)' : 'Unduh Berita Acara Monev'}</button>`);
       }
       if (currentIdx >= 4) {
-        docButtons.push(`<button type="button" class="btn-doc" onclick="printSuratKeteranganAkhir('${escapeHtml(item.ID)}')">Unduh Surat Keterangan Selesai</button>`);
+        docButtons.push(`<button type="button" class="btn-doc" onclick="printSuratKeteranganAkhir('${escapeHtml(item.ID)}')">${penolakanModal ? 'Unduh Surat Keterangan Penolakan Laporan Akhir' : 'Unduh Surat Keterangan Selesai'}</button>`);
       }
 
       document.getElementById('modalDocActions').innerHTML = docButtons.length > 0 ? `
@@ -2913,6 +2951,28 @@
         .col-status { width: 120px; text-align: center; }
         .col-jabatan { width: 145px; text-align: center; }
 
+        /* KOTAK KEPUTUSAN PENOLAKAN */
+        .kotak-penolakan {
+          border: 2px solid #b91c1c;
+          color: #b91c1c;
+          padding: 8px 10px;
+          margin: 9px 0;
+          font-size: 11.5pt;
+          font-weight: 800;
+          text-align: center;
+          text-transform: uppercase;
+          line-height: 1.35;
+          page-break-inside: avoid;
+        }
+        .kotak-penolakan small {
+          display: block;
+          margin-top: 3px;
+          font-size: 9.5pt;
+          font-weight: 600;
+          color: #111111;
+          text-transform: none;
+        }
+
         /* KOTAK CATATAN / EVALUASI RESMI */
         .kotak-catatan {
           border: 1px solid #000000;
@@ -2999,8 +3059,30 @@
       if (!item) return;
 
       const d = parseDetail(item);
+      const penolakan = getPenolakanInfo(item, d);
       const isPenelitian = String(item.Jenis || '').trim() === 'Penelitian';
       const noSurat = item.NomorSK || d.nomorSK || '002/LPPM-ST/STAIIS/XII/26';
+      if (penolakan) {
+        const namaJenisTolak = isPenelitian ? 'Penelitian' : 'Pengabdian kepada Masyarakat (PkM)';
+        const bodyTolak = `
+          <div class="judul-surat">
+            <h4>SURAT KETERANGAN PENOLAKAN</h4>
+            <div class="nomor">Nomor: ${escapeHtml(noSurat)}</div>
+          </div>
+          <p class="isi">
+            Ketua Lembaga Penelitian dan Pengabdian kepada Masyarakat (LPPM) STAI Imam Syafi’i Cianjur dengan ini menerangkan bahwa usulan kegiatan ${namaJenisTolak} yang diajukan oleh:
+          </p>
+          ${buildPelaksanaTableHtml(item, d)}
+          <p class="isi">
+            Dengan tema/judul &ldquo;<strong>${escapeHtml(item.Judul || '')}</strong>&rdquo;, <strong>${escapeHtml(penolakan.objek)} DINYATAKAN DITOLAK</strong> dan tidak dapat dilanjutkan ke tahap berikutnya.
+          </p>
+          ${kotakPenolakanHtml(item, d)}
+          <p class="isi">Demikian surat keterangan penolakan ini diterbitkan untuk dipergunakan sebagaimana mestinya.</p>
+          ${getSignatureBlockHtml(d.tanggalSK || formatTodayIndo())}
+        `;
+        openOfficialLetterWindow('Surat Keterangan Penolakan - ' + item.Ketua, bodyTolak);
+        return;
+      }
       const isSK = noSurat.includes('/LPPM-SK/');
       const judulDokumen = isSK ? 'SURAT KEPUTUSAN' : 'SURAT TUGAS';
       const tglSurat = d.tanggalSK || formatTodayIndo();
@@ -3060,6 +3142,8 @@
         : '001/LPPM-Dok/STAIIS/XII/26';
       const tglSurat = formatTodayIndo();
       const catatanBersih = cleanKeterangan(item.Keterangan);
+      const penolakan = getPenolakanInfo(item, d);
+      const predikat = d.skorReview || d.statusKeputusan || (penolakan ? 'TIDAK MEMENUHI SYARAT' : 'Layak Dilaksanakan');
 
       const bodyHtml = `
         <div class="judul-surat">
@@ -3074,12 +3158,17 @@
         ${buildPelaksanaTableHtml(item, d)}
 
         <p class="isi">
-          Dengan tema/judul &ldquo;<strong>${escapeHtml(item.Judul)}</strong>&rdquo;, menyatakan hasil penilaian reviewer (${escapeHtml(d.namaReviewer || 'Tim Reviewer LPPM STAIIS')}) dengan skor/predikat <strong>${escapeHtml(d.skorReview || d.statusKeputusan || 'Layak Dilaksanakan')}</strong>.
+          Dengan tema/judul &ldquo;<strong>${escapeHtml(item.Judul)}</strong>&rdquo;, menyatakan hasil penilaian reviewer (${escapeHtml(d.namaReviewer || 'Tim Reviewer LPPM STAIIS')}) dengan skor/predikat <strong>${escapeHtml(predikat)}</strong>.
         </p>
+
+        ${penolakan ? `<div class="kotak-penolakan">KEPUTUSAN: ${escapeHtml(penolakan.objek)} DINYATAKAN DITOLAK` +
+          (penolakan.alasan ? `<small>Alasan / Catatan: ${escapeHtml(penolakan.alasan)}</small>` : '') +
+          `</div>
+        <p class="isi">Berdasarkan hasil penilaian tersebut, <strong>${escapeHtml(penolakan.objek)} dengan judul &ldquo;${escapeHtml(item.Judul)}&rdquo; dinyatakan DITOLAK</strong> dan tidak dapat dilanjutkan ke tahap berikutnya.</p>` : ''}
 
         <div class="kotak-catatan">
           <strong>Catatan &amp; Rekomendasi Reviewer:</strong><br/>
-          ${escapeHtml(catatanBersih || '-')}
+          ${escapeHtml(catatanBersih || (penolakan && penolakan.alasan) || '-')}
         </div>
 
         <p class="isi">Demikian surat hasil penilaian dan review proposal ini diterbitkan untuk dipergunakan sebagaimana mestinya.</p>
@@ -3087,7 +3176,7 @@
         ${getSignatureBlockHtml(tglSurat)}
       `;
 
-      openOfficialLetterWindow('Surat Hasil Review - ' + item.Ketua, bodyHtml);
+      openOfficialLetterWindow((penolakan ? 'Surat Hasil Review (Ditolak) - ' : 'Surat Hasil Review - ') + item.Ketua, bodyHtml);
     }
 
     // 3. BERITA ACARA MONITORING DAN EVALUASI (TAHAP 4 — KODE Dok)
@@ -3104,6 +3193,7 @@
       const tglMonev = d.tanggalMonev || formatTodayIndo();
       const noSuratTugas = item.NomorSK || d.nomorSK || '-';
       const catatanBersih = cleanKeterangan(item.Keterangan);
+      const penolakan = getPenolakanInfo(item, d);
 
       const bodyHtml = `
         <div class="judul-surat">
@@ -3121,9 +3211,14 @@
           Dengan tema &ldquo;<strong>${escapeHtml(item.Judul)}</strong>&rdquo;${buildKlausaWaktuTempat(d)} Berdasarkan pemeriksaan laporan kemajuan dan logbook kegiatan, diperoleh capaian kemajuan sebesar <strong>${escapeHtml(d.skorMonev || '-')}</strong> dengan status evaluasi <strong>${escapeHtml(d.hasilMonev || 'Telah Dimonev')}</strong>.
         </p>
 
+        ${penolakan ? `<div class="kotak-penolakan">KEPUTUSAN: ${escapeHtml(penolakan.objek)} DINYATAKAN DITOLAK` +
+          (penolakan.alasan ? `<small>Alasan / Catatan: ${escapeHtml(penolakan.alasan)}</small>` : '') +
+          `</div>
+        <p class="isi"><strong>${escapeHtml(penolakan.objek)} dinyatakan DITOLAK</strong> dan tidak dapat dilanjutkan ke tahap berikutnya.</p>` : ''}
+
         <div class="kotak-catatan">
           <strong>Catatan &amp; Rekomendasi Tindak Lanjut Monev:</strong><br/>
-          ${escapeHtml(catatanBersih || '-')}
+          ${escapeHtml(catatanBersih || (penolakan && penolakan.alasan) || '-')}
         </div>
 
         <p class="isi">Demikian berita acara monitoring dan evaluasi ini dibuat dengan sebenar-benarnya untuk dipergunakan sebagaimana mestinya.</p>
@@ -3148,6 +3243,34 @@
       const tglSKet = d.tanggalSKetAkhir || formatTodayIndo();
       const luaranText = d.jenisLuaran ? ` dengan luaran berupa ${escapeHtml(d.jenisLuaran)}` : '';
       const doiText = (item.LinkDOI || d.linkDOI) ? ` (${escapeHtml(item.LinkDOI || d.linkDOI)})` : '';
+      const penolakan = getPenolakanInfo(item, d);
+
+      if (penolakan) {
+        const bodyTolak = `
+          <div class="judul-surat">
+            <h4>SURAT KETERANGAN PENOLAKAN ${escapeHtml(penolakan.objek.toUpperCase())}</h4>
+            <div class="nomor">Nomor: ${escapeHtml(noSKet)}</div>
+          </div>
+
+          <p class="isi">
+            Ketua Lembaga Penelitian dan Pengabdian kepada Masyarakat (LPPM) STAI Imam Syafi’i Cianjur dengan ini menerangkan bahwa:
+          </p>
+
+          ${buildPelaksanaTableHtml(item, d)}
+
+          <p class="isi">
+            Berdasarkan hasil pemeriksaan ${escapeHtml(penolakan.objek)} untuk kegiatan ${namaJenisLengkap} dengan tema &ldquo;<strong>${escapeHtml(item.Judul)}</strong>&rdquo;, <strong>${escapeHtml(penolakan.objek)} DINYATAKAN DITOLAK</strong> dan belum dapat diterima sebagai luaran yang sah.
+          </p>
+
+          ${kotakPenolakanHtml(item, d)}
+
+          <p class="isi">Demikian surat keterangan penolakan ini diterbitkan untuk dipergunakan sebagaimana mestinya.</p>
+
+          ${getSignatureBlockHtml(tglSKet)}
+        `;
+        openOfficialLetterWindow('Surat Keterangan Penolakan - ' + item.Ketua, bodyTolak);
+        return;
+      }
 
       const bodyHtml = `
         <div class="judul-surat">
