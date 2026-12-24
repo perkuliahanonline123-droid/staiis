@@ -53,9 +53,223 @@
         #reader__dashboard_section_swaplink {
             display: none !important;
         }
-    </style>
+    
+    /* ===== Menu garis tiga (drawer kanan) ===== */
+    .menu-toggle {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 50;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: #047857;
+      color: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 6px 18px -6px rgba(4, 120, 87, 0.55);
+      transition: background 0.2s ease;
+    }
+    .menu-toggle:hover { background: #065f46; }
+    .menu-toggle svg { width: 20px; height: 20px; display: block; }
+    .menu-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(8, 26, 18, 0.48);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+    }
+    .menu-backdrop.open { opacity: 1; visibility: visible; }
+    .menu-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 300px;
+      max-width: 84vw;
+      z-index: 61;
+      background: #ffffff;
+      box-shadow: -8px 0 30px rgba(15, 23, 42, 0.28);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      transform: translateX(105%);
+      transition: transform 0.25s ease;
+    }
+    .menu-drawer.open { transform: translateX(0); }
+    .menu-drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 14px;
+      border-bottom: 1px solid #e2e8f0;
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+    .menu-mbrand { display: flex; align-items: center; gap: 10px; text-decoration: none; min-width: 0; }
+    .menu-mlogo {
+      width: 38px;
+      height: 38px;
+      flex: 0 0 38px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .menu-mlogo img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 50%; }
+    .menu-mtext { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+    .menu-mtitle {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      text-transform: uppercase;
+      color: #064e3b;
+      line-height: 1.2;
+    }
+    .menu-msub {
+      font-size: 0.56rem;
+      font-weight: 700;
+      color: #64748b;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+    .menu-close {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      flex: 0 0 34px;
+      border-radius: 9px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #475569;
+      font-size: 1rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .menu-close:hover { background: #ecfdf5; color: #047857; }
+    .menu-group { border-bottom: 1px solid #f1f5f9; }
+    .menu-group summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .menu-group summary::-webkit-details-marker { display: none; }
+    .menu-group summary::after { content: '\25BE'; font-size: 0.72rem; color: #64748b; transition: transform 0.2s ease; }
+    .menu-group[open] summary::after { transform: rotate(180deg); }
+    .menu-group summary:hover { background: #f8fafc; color: #047857; }
+    .menu-links { background: #f8fafc; padding: 4px 0 6px; }
+    .menu-links a {
+      display: block;
+      padding: 11px 18px 11px 30px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: #334155;
+      text-decoration: none;
+      line-height: 1.4;
+    }
+    .menu-links a:hover { background: #eef6f2; color: #047857; }
+    .menu-links a.active { background: #d1fae5; color: #047857; font-weight: 700; }
+    body.menu-open { overflow: hidden; }
+    @media (max-width: 480px) {
+      .menu-toggle { top: 10px; right: 10px; width: 40px; height: 40px; }
+    }
+    @media print {
+      .menu-toggle, .menu-backdrop, .menu-drawer { display: none !important; }
+    }
+
+  </style>
 </head>
 <body class="font-sans text-slate-800 min-h-screen flex flex-col items-center justify-center p-4 relative overflow-x-hidden">
+
+  <button type="button" class="menu-toggle" id="menuToggle" aria-label="Buka menu" aria-expanded="false" aria-controls="menuDrawer">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+
+  <div class="menu-backdrop" id="menuBackdrop"></div>
+  <aside class="menu-drawer" id="menuDrawer" aria-label="Menu navigasi">
+    <div class="menu-drawer-head">
+      <a class="menu-mbrand" href="index.html">
+        <span class="menu-mlogo"><img src="https://i.ibb.co.com/fGv3qQ11/logo-staiis.webp" alt="Logo STAI Imam Syafi'i Cianjur" /></span>
+        <span class="menu-mtext">
+          <span class="menu-mtitle">Verifikasi Berkas &amp; Data</span>
+          <span class="menu-msub">STAI Imam Syafi'i Cianjur</span>
+        </span>
+      </a>
+      <button type="button" class="menu-close" id="menuClose" aria-label="Tutup menu">&#10005;</button>
+    </div>
+    <details class="menu-group">
+      <summary>Mahasiswa</summary>
+      <div class="menu-links">
+        <a href="ktm.html">Cetak KTM</a>
+        <a href="krs.html">Kartu Rencana Studi (KRS)</a>
+        <a href="khs.html">Hasil Studi (KHS)</a>
+        <a href="tugas.html">Tugas Kuliah</a>
+        <a href="remidi.html">Tugas Remedial</a>
+        <a href="perbaikannilai.html">Perbaikan Nilai</a>
+        <a href="layanan.html">Layanan Akademik</a>
+        <a href="laporanpplkkn.html">Laporan PPL &amp; KKN</a>
+        <a href="buku.html">Sumbangan Buku</a>
+      </div>
+    </details>
+    <details class="menu-group">
+      <summary>Dosen &amp; Perkuliahan</summary>
+      <div class="menu-links">
+        <a href="presensi.html">Daftar Hadir Perkuliahan</a>
+        <a href="rekappresensi.html">Rekap Kehadiran Mahasiswa</a>
+        <a href="jurnalpembelajaran.html">Jurnal Perkuliahan</a>
+        <a href="inputnilai.html">Input Nilai Mahasiswa</a>
+        <a href="nilaikelas.html">Daftar Nilai Akhir</a>
+        <a href="evaluasi.html">Evaluasi Perkuliahan</a>
+        <a href="rps.html">Rencana Pembelajaran (RPS)</a>
+        <a href="lbkd.html">Laporan Beban Kerja (LBKD)</a>
+        <a href="publikasi.html">Publikasi Ilmiah</a>
+        <a href="https://drive.google.com/drive/folders/1t8qr9wLFla1MVWhz7xeNZvEQcM01N14T?usp=sharing" target="_blank" rel="noopener noreferrer">Surat Tugas Mengajar</a>
+        <a href="https://drive.google.com/drive/folders/199vPMILIVewt9Opy_Fu3y6HPpXkg10Xh" target="_blank" rel="noopener noreferrer">Surat Tugas Penelitian &amp; PkM</a>
+      </div>
+    </details>
+    <details class="menu-group" open>
+      <summary>SPMB &amp; Verifikasi</summary>
+      <div class="menu-links">
+        <a href="spmb.html">Pendaftaran Mahasiswa Baru</a>
+        <a href="soal.html">Ujian Seleksi SPMB</a>
+        <a href="pilihanprodi.html">Pemilihan Program Studi</a>
+        <a href="uktmaba.html">Administrasi UKT Maba</a>
+        <a href="verifikasi.html" class="active" aria-current="page">Verifikasi Berkas &amp; Data</a>
+        <a href="verifikasiktm.html">Verifikasi Keabsahan KTM</a>
+        <a href="sign.html">Verifikasi Tanda Tangan</a>
+      </div>
+    </details>
+    <details class="menu-group">
+      <summary>LPPM &amp; Kelembagaan</summary>
+      <div class="menu-links">
+        <a href="lppm.html">Penelitian &amp; PkM (LPPM)</a>
+        <a href="proker.html">Program Kerja (Proker)</a>
+      </div>
+    </details>
+  </aside>
+
 
     <!-- Wrapper Utama -->
     <div class="w-full max-w-2xl animate-fade-in relative z-10 my-4">
@@ -600,5 +814,38 @@
       });
   })();
   </script>
+
+  <script>
+  (function () {
+    var drawer = document.getElementById('menuDrawer');
+    var backdrop = document.getElementById('menuBackdrop');
+    var toggle = document.getElementById('menuToggle');
+    var closeBtn = document.getElementById('menuClose');
+    if (!drawer || !backdrop || !toggle) return;
+
+    function openMenu() {
+      drawer.classList.add('open');
+      backdrop.classList.add('open');
+      document.body.classList.add('menu-open');
+      toggle.setAttribute('aria-expanded', 'true');
+    }
+    function closeMenu() {
+      drawer.classList.remove('open');
+      backdrop.classList.remove('open');
+      document.body.classList.remove('menu-open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+    toggle.addEventListener('click', openMenu);
+    if (closeBtn) closeBtn.addEventListener('click', closeMenu);
+    backdrop.addEventListener('click', closeMenu);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeMenu();
+    });
+    drawer.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', closeMenu);
+    });
+  })();
+  </script>
+
 </body>
 </html>
