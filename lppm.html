@@ -1595,7 +1595,7 @@
           <option value="Review Proposal">2. Review Proposal</option>
           <option value="Penetapan Penerimaan">3. Penetapan Penerimaan</option>
           <option value="Monev LPPM">4. Monev LPPM</option>
-          <option value="Proposal Ditolak">Proposal Ditolak</option>
+          <option value="Proposal Ditolak">Penetapan Penerimaan — Ditolak</option>
         </select>
       </div>
 
@@ -1699,25 +1699,22 @@
             <option value="Penetapan Penerimaan">3. Penetapan Penerimaan (Terbit Surat Tugas)</option>
             <option value="Monev LPPM">4. Monev LPPM (Berita Acara Monev)</option>
             <option value="Laporan Akhir">5. Laporan Akhir (Surat Keterangan Selesai)</option>
-            <option value="Proposal Ditolak">Proposal Ditolak</option>
+            <option value="Proposal Ditolak">Penetapan Penerimaan — Ditolak (final)</option>
           </select>
         </div>
 
         <!-- Field Khusus Tahap 2: Review Proposal -->
         <div id="adminReviewFields" style="display:none;">
+          <input type="hidden" id="adminNamaReviewer" value="" />
           <div class="form-grid field-space">
-            <div>
-              <label for="adminNamaReviewer">Nama Reviewer</label>
-              <input type="text" id="adminNamaReviewer" placeholder="Nama lengkap & gelar reviewer..." />
-            </div>
             <div>
               <label for="adminSkReviewer">Nomor Surat Hasil Review (Kosong = Otomatis)</label>
               <input type="text" id="adminSkReviewer" placeholder="Otomatis: 001/LPPM-Dok/STAIIS/..." />
             </div>
-          </div>
-          <div class="field-space">
-            <label for="adminSkorReview">Skor / Hasil Penilaian Reviewer</label>
-            <input type="text" id="adminSkorReview" placeholder="Contoh: 86,5 (Layak Didanai dengan Revisi Minor)" />
+            <div>
+              <label for="adminSkorReview">Nilai / Skor Penilaian Reviewer</label>
+              <input type="text" id="adminSkorReview" placeholder="Contoh: 86,5 (Nilai &amp; predikat)" />
+            </div>
           </div>
         </div>
 
@@ -1782,7 +1779,7 @@
         </div>
 
         <div class="field-space">
-          <label for="updateStatusKeputusan">Status Evaluasi / Keputusan</label>
+          <label for="updateStatusKeputusan" id="labelStatusKeputusan">Status Evaluasi / Rekomendasi / Keputusan</label>
           <select id="updateStatusKeputusan">
             <option value="Diterima">Diterima</option>
             <option value="Revisi Minor">Revisi Minor</option>
@@ -1793,7 +1790,7 @@
         </div>
 
         <div class="field-space">
-          <label for="updateKeteranganInput">Catatan / Rekomendasi Evaluasi LPPM (Opsional)</label>
+          <label for="updateKeteranganInput">Alasan Pemberian Nilai / Catatan Rekomendasi (Opsional)</label>
           <textarea id="updateKeteranganInput" rows="2" placeholder="Tuliskan catatan penilaian, revisi, atau rekomendasi jika ada..."></textarea>
         </div>
 
@@ -1955,23 +1952,34 @@
       if (!isItemDitolak(item, detail)) return null;
       const d = detail || parseDetail(item);
       const tahap = String(item.Tahapan || '').trim();
+      const tahapLower = tahap.toLowerCase();
       const alasan = cleanKeterangan(item.Keterangan);
       const konteks = (tahap + ' ' + alasan + ' ' + String((d && d.statusKeputusan) || '')).toLowerCase();
-      let objek = 'Proposal';
+      // Tahap Review Proposal: Ditolak = REKOMENDASI reviewer, bukan keputusan akhir.
+      const isRekomendasi = tahapLower.includes('review proposal');
+      let objek = 'Usulan Penetapan Penerimaan';
       if (/laporan akhir/.test(konteks)) objek = 'Laporan Akhir';
       else if (/monev|kemajuan|logbook/.test(konteks)) objek = 'Laporan Kemajuan / Monev';
       else if (/penetapan|penerimaan/.test(konteks)) objek = 'Usulan Penetapan Penerimaan';
+      else if (/review proposal/.test(konteks)) objek = 'Proposal';
       return {
         objek: objek,
         alasan: (alasan && alasan !== '-') ? alasan : '',
         status: String((d && d.statusKeputusan) || 'Ditolak').trim() || 'Ditolak',
-        tahap: tahap || 'Proposal Ditolak'
+        tahap: tahap || 'Proposal Ditolak',
+        isRekomendasi: isRekomendasi
       };
     }
 
     function kotakPenolakanHtml(item, detail) {
       const p = getPenolakanInfo(item, detail);
       if (!p) return '';
+      if (p.isRekomendasi) {
+        return `<div class="kotak-penolakan">REKOMENDASI REVIEWER: DITOLAK` +
+          `<small>Rekomendasi ini bukan keputusan akhir. Keputusan penetapan diterbitkan pada tahap Penetapan Penerimaan.</small>` +
+          (p.alasan ? `<small>Alasan / Catatan: ${escapeHtml(p.alasan)}</small>` : '') +
+          `</div>`;
+      }
       return `<div class="kotak-penolakan">KEPUTUSAN: ${escapeHtml(p.objek)} DINYATAKAN DITOLAK` +
         (p.alasan ? `<small>Alasan / Catatan: ${escapeHtml(p.alasan)}</small>` : '') +
         `</div>`;
@@ -2233,7 +2241,7 @@
         else if (item.Jenis === 'PkM') badgeClass = 'badge badge-pkm';
 
         const badgeText = isDitolak
-          ? 'DITOLAK — ' + penolakan.objek
+          ? (penolakan.isRekomendasi ? 'REKOMENDASI: DITOLAK' : 'DITOLAK — ' + penolakan.objek)
           : item.Tahapan;
         const skInfo = item.NomorSK ? ` &bull; No. Surat: ${escapeHtml(item.NomorSK)}` : '';
         const ketBersih = cleanKeterangan(item.Keterangan);
@@ -2247,7 +2255,9 @@
             <div class="row-sub">
               <strong>${escapeHtml(item.Jenis)}</strong> &bull; ${escapeHtml(item.Ketua)} (${escapeHtml(item.Prodi)})${skInfo} &bull; ${escapeHtml(item.Waktu)}
             </div>
-            ${isDitolak ? `<div class="row-ditolak"><i class="fas fa-circle-xmark"></i>${escapeHtml(penolakan.objek)} DINYATAKAN DITOLAK${penolakan.alasan ? ': ' + escapeHtml(penolakan.alasan) : ''} <span style="font-weight:600;">(tahap: ${escapeHtml(item.Tahapan || '-')})</span></div>` : ''}
+            ${isDitolak ? (penolakan.isRekomendasi
+              ? `<div class="row-ditolak"><i class="fas fa-circle-xmark"></i>Rekomendasi Reviewer: DITOLAK${penolakan.alasan ? ': ' + escapeHtml(penolakan.alasan) : ''} <span style="font-weight:600;">(bukan keputusan akhir — menunggu tahap Penetapan Penerimaan)</span></div>`
+              : `<div class="row-ditolak"><i class="fas fa-circle-xmark"></i>${escapeHtml(penolakan.objek)} DINYATAKAN DITOLAK${penolakan.alasan ? ': ' + escapeHtml(penolakan.alasan) : ''} <span style="font-weight:600;">(tahap: ${escapeHtml(item.Tahapan || '-')})</span></div>`) : ''}
             ${ketBersih && ketBersih !== '-' ? `<div class="row-note${isDitolak ? ' reviewer-note' : ''}">Keterangan: ${escapeHtml(ketBersih)}</div>` : ''}
           </div>
         `;
@@ -2400,6 +2410,10 @@
       document.getElementById('adminReviewFields').style.display = stage === 'Review Proposal' ? 'block' : 'none';
       document.getElementById('adminSkFields').style.display = stage === 'Penetapan Penerimaan' ? 'block' : 'none';
       document.getElementById('adminMonevFields').style.display = stage === 'Monev LPPM' ? 'block' : 'none';
+      const lbl = document.getElementById('labelStatusKeputusan');
+      if (lbl) lbl.textContent = stage === 'Review Proposal'
+        ? 'Rekomendasi Reviewer (Diterima / Ditolak / Revisi — bukan keputusan akhir)'
+        : 'Status Evaluasi / Keputusan';
     }
 
     function openDetail(id) {
@@ -2494,13 +2508,15 @@
 
       document.getElementById('modalContent').innerHTML = `
         <div class="detail-row"><span>ID &amp; Tahapan Saat Ini</span><strong>${escapeHtml(item.ID)} &bull; ${escapeHtml(item.Tahapan)}</strong></div>
-        ${penolakanModal ? `<div class="detail-row"><span>Keputusan</span><strong style="color:#b91c1c;">${escapeHtml(penolakanModal.objek)} DINYATAKAN DITOLAK</strong></div>` : ''}
+        ${penolakanModal ? (penolakanModal.isRekomendasi
+          ? `<div class="detail-row"><span>Rekomendasi Reviewer</span><strong style="color:#b91c1c;">DITOLAK — rekomendasi reviewer, bukan keputusan akhir (menunggu tahap Penetapan Penerimaan)</strong></div>`
+          : `<div class="detail-row"><span>Keputusan</span><strong style="color:#b91c1c;">${escapeHtml(penolakanModal.objek)} DINYATAKAN DITOLAK</strong></div>`) : ''}
         <div class="detail-row"><span>Jenis &amp; Program Studi</span><strong>${escapeHtml(item.Jenis)} &mdash; ${escapeHtml(item.Prodi)}</strong></div>
         <div class="detail-row"><span>Ketua Pelaksana</span><strong>${escapeHtml(item.Ketua)}</strong></div>
         <div class="detail-row"><span>Anggota Tim</span><strong>${anggotaHtml}</strong></div>
         <div class="detail-row"><span>Tema / Judul Kegiatan</span><strong>${escapeHtml(item.Judul)}</strong></div>
         ${detail.waktuPelaksanaan ? `<div class="detail-row"><span>Waktu &amp; Tempat Pelaksanaan</span><strong>${escapeHtml(detail.waktuPelaksanaan)} &bull; ${escapeHtml(detail.tempatPelaksanaan || '-')}</strong></div>` : ''}
-        ${detail.namaReviewer ? `<div class="detail-row"><span>Reviewer &amp; No. Surat Review</span><strong>${escapeHtml(detail.namaReviewer)} (${escapeHtml(detail.skReviewer || '-')}) &bull; Nilai: ${escapeHtml(detail.skorReview || '-')}</strong></div>` : ''}
+        ${(detail.skorReview || detail.skReviewer || currentIdx >= 1) ? `<div class="detail-row"><span>Surat Review &amp; Nilai</span><strong>${detail.skReviewer ? 'No. ' + escapeHtml(detail.skReviewer) + ' &bull; ' : ''}Nilai: ${escapeHtml(detail.skorReview || '-')}${detail.statusKeputusan ? ' &bull; Status/Rekomendasi: ' + escapeHtml(detail.statusKeputusan) : ''}</strong></div>` : ''}
         ${(item.NomorSK || detail.nomorSK) ? `<div class="detail-row"><span>Nomor Surat Tugas / SK &amp; Dana</span><strong>${escapeHtml(item.NomorSK || detail.nomorSK)} &bull; ${escapeHtml(item.Dana || '-')}</strong></div>` : `<div class="detail-row"><span>Anggaran / Nilai Dana</span><strong>${escapeHtml(item.Dana || '-')}</strong></div>`}
         <div class="detail-row"><span>Berkas &amp; Dokumentasi Tersimpan</span><div>${linksHtml}</div></div>
         <div class="detail-row"><span>Keterangan Terakhir</span><strong>${escapeHtml(ketBersih || '-')}</strong></div>
@@ -2508,17 +2524,17 @@
 
       // Kotak Unduh Surat Resmi Otomatis
       const docButtons = [];
-      if (detail.namaReviewer || detail.skorReview || currentIdx >= 1 || penolakanModal) {
-        docButtons.push(`<button type="button" class="btn-doc" onclick="printLembarReview('${escapeHtml(item.ID)}')">${penolakanModal ? 'Unduh Surat Hasil Penilaian / Penolakan' : 'Unduh Surat Hasil Review'}</button>`);
+      if (detail.skorReview || detail.skReviewer || currentIdx >= 1 || penolakanModal) {
+        docButtons.push(`<button type="button" class="btn-doc" onclick="printLembarReview('${escapeHtml(item.ID)}')">${penolakanModal ? 'Unduh Surat Hasil Penilaian / Rekomendasi' : 'Unduh Surat Hasil Review'}</button>`);
       }
-      if (item.NomorSK || detail.nomorSK || currentIdx >= 2) {
+      if (item.NomorSK || detail.nomorSK || currentIdx >= 2 || (penolakanModal && !penolakanModal.isRekomendasi)) {
         docButtons.push(`<button type="button" class="btn-doc" onclick="printSuratTugasSK('${escapeHtml(item.ID)}')">${penolakanModal ? 'Unduh Surat Keterangan Penolakan' : 'Unduh Surat Tugas'}</button>`);
       }
       if (detail.hasilMonev || currentIdx >= 3) {
         docButtons.push(`<button type="button" class="btn-doc" onclick="printBeritaAcaraMonev('${escapeHtml(item.ID)}')">${penolakanModal ? 'Unduh Berita Acara Monev (Ditolak)' : 'Unduh Berita Acara Monev'}</button>`);
       }
       if (currentIdx >= 4) {
-        docButtons.push(`<button type="button" class="btn-doc" onclick="printSuratKeteranganAkhir('${escapeHtml(item.ID)}')">${penolakanModal ? 'Unduh Surat Keterangan Penolakan Laporan Akhir' : 'Unduh Surat Keterangan Selesai'}</button>`);
+        docButtons.push(`<button type="button" class="btn-doc" onclick="printSuratKeteranganAkhir('${escapeHtml(item.ID)}')">${(penolakanModal && !penolakanModal.isRekomendasi) ? 'Unduh Surat Keterangan Penolakan Laporan Akhir' : 'Unduh Surat Keterangan Selesai'}</button>`);
       }
 
       document.getElementById('modalDocActions').innerHTML = docButtons.length > 0 ? `
@@ -3171,6 +3187,7 @@
       const catatanBersih = cleanKeterangan(item.Keterangan);
       const penolakan = getPenolakanInfo(item, d);
       const predikat = d.skorReview || d.statusKeputusan || (penolakan ? 'TIDAK MEMENUHI SYARAT' : 'Layak Dilaksanakan');
+      const rekomendasi = penolakan ? 'Ditolak' : String(d.statusKeputusan || '').trim();
 
       const bodyHtml = `
         <div class="judul-surat">
@@ -3185,16 +3202,19 @@
         ${buildPelaksanaTableHtml(item, d)}
 
         <p class="isi">
-          Dengan tema/judul &ldquo;<strong>${escapeHtml(item.Judul)}</strong>&rdquo;, menyatakan hasil penilaian reviewer (${escapeHtml(d.namaReviewer || 'Tim Reviewer LPPM STAIIS')}) dengan skor/predikat <strong>${escapeHtml(predikat)}</strong>.
+          Dengan tema/judul &ldquo;<strong>${escapeHtml(item.Judul)}</strong>&rdquo;, menyatakan hasil penilaian reviewer dengan skor/predikat <strong>${escapeHtml(predikat)}</strong>.
         </p>
 
-        ${penolakan ? `<div class="kotak-penolakan">KEPUTUSAN: ${escapeHtml(penolakan.objek)} DINYATAKAN DITOLAK` +
-          (penolakan.alasan ? `<small>Alasan / Catatan: ${escapeHtml(penolakan.alasan)}</small>` : '') +
-          `</div>
-        <p class="isi">Berdasarkan hasil penilaian tersebut, <strong>${escapeHtml(penolakan.objek)} dengan judul &ldquo;${escapeHtml(item.Judul)}&rdquo; dinyatakan DITOLAK</strong> dan tidak dapat dilanjutkan ke tahap berikutnya.</p>` : ''}
+        ${rekomendasi ? (penolakan
+          ? `<div class="kotak-penolakan">REKOMENDASI REVIEWER: DITOLAK` +
+            `<small>Rekomendasi ini bukan keputusan akhir. Keputusan penetapan diterbitkan pada tahap Penetapan Penerimaan.</small>` +
+            (penolakan.alasan ? `<small>Alasan / Catatan: ${escapeHtml(penolakan.alasan)}</small>` : '') +
+            `</div>
+        <p class="isi">Berdasarkan hasil penilaian tersebut, reviewer <strong>merekomendasikan agar proposal dengan judul &ldquo;${escapeHtml(item.Judul)}&rdquo; DITOLAK</strong>. Keputusan akhir diterbitkan oleh LPPM pada tahap <strong>Penetapan Penerimaan</strong>.</p>`
+          : `<div class="kotak-catatan"><strong>Rekomendasi Reviewer:</strong> ${escapeHtml(rekomendasi)}</div>`) : ''}
 
         <div class="kotak-catatan">
-          <strong>Catatan &amp; Rekomendasi Reviewer:</strong><br/>
+          <strong>Alasan Pemberian Nilai / Catatan Reviewer:</strong><br/>
           ${escapeHtml(catatanBersih || (penolakan && penolakan.alasan) || '-')}
         </div>
 
@@ -3203,7 +3223,7 @@
         ${getSignatureBlockHtml(tglSurat)}
       `;
 
-      openOfficialLetterWindow((penolakan ? 'Surat Hasil Review (Ditolak) - ' : 'Surat Hasil Review - ') + item.Ketua, bodyHtml);
+      openOfficialLetterWindow('Surat Hasil Review - ' + item.Ketua, bodyHtml);
     }
 
     // 3. BERITA ACARA MONITORING DAN EVALUASI (TAHAP 4 — KODE Dok)
@@ -3238,10 +3258,9 @@
           Dengan tema &ldquo;<strong>${escapeHtml(item.Judul)}</strong>&rdquo;${buildKlausaWaktuTempat(d)} Berdasarkan pemeriksaan laporan kemajuan dan logbook kegiatan, diperoleh capaian kemajuan sebesar <strong>${escapeHtml(d.skorMonev || '-')}</strong> dengan status evaluasi <strong>${escapeHtml(d.hasilMonev || 'Telah Dimonev')}</strong>.
         </p>
 
-        ${penolakan ? `<div class="kotak-penolakan">KEPUTUSAN: ${escapeHtml(penolakan.objek)} DINYATAKAN DITOLAK` +
-          (penolakan.alasan ? `<small>Alasan / Catatan: ${escapeHtml(penolakan.alasan)}</small>` : '') +
-          `</div>
-        <p class="isi"><strong>${escapeHtml(penolakan.objek)} dinyatakan DITOLAK</strong> dan tidak dapat dilanjutkan ke tahap berikutnya.</p>` : ''}
+        ${penolakan ? kotakPenolakanHtml(item, d) + (penolakan.isRekomendasi
+          ? `<p class="isi">Rekomendasi reviewer tersebut bukan keputusan akhir dan akan ditetapkan pada tahap Penetapan Penerimaan.</p>`
+          : `<p class="isi"><strong>${escapeHtml(penolakan.objek)} dinyatakan DITOLAK</strong> dan tidak dapat dilanjutkan ke tahap berikutnya.</p>`) : ''}
 
         <div class="kotak-catatan">
           <strong>Catatan &amp; Rekomendasi Tindak Lanjut Monev:</strong><br/>
