@@ -1840,7 +1840,8 @@
     const CACHE_TTL_MS = 365 * 24 * 60 * 60 * 1000;
     const MAX_FILE_SIZE_BYTES = 15 * 1024 * 1024;
     const KETUA_LPPM_NUPTK = '3334769670130313';
-    const KETUA_LPPM_QR_URL = 'https://api.qrserver.com/v1/create-qr-code/?size=140x140&margin=1&data=' + encodeURIComponent(KETUA_LPPM_NUPTK);
+    const KETUA_LPPM_QR_TARGET = 'https://staiis.vercel.app/sign.html?nama=moh.%20ahsin';
+    const KETUA_LPPM_QR_URL = 'https://api.qrserver.com/v1/create-qr-code/?size=140x140&margin=1&data=' + encodeURIComponent(KETUA_LPPM_QR_TARGET);
 
     const STAGES_5 = [
       'Pengajuan Proposal',
@@ -3123,7 +3124,7 @@
           text-align: justify;
         }
 
-        /* BLOK TANDA TANGAN KANAN BAWAH DENGAN QR CODE NUPTK 3334769670130313 */
+        /* BLOK TANDA TANGAN KANAN BAWAH DENGAN QR VERIFIKASI TANDA TANGAN */
         .ttd-container {
           margin-top: 12px;
           display: flex;
@@ -3185,7 +3186,7 @@
             Cianjur, ${escapeHtml(tanggalStr)}<br/>
             Ketua LPPM,
             <div class="ttd-qr-wrap">
-              <img src="${KETUA_LPPM_QR_URL}" alt="QR ${KETUA_LPPM_NUPTK}" class="ttd-qr" />
+              <img src="${KETUA_LPPM_QR_URL}" alt="QR Verifikasi Tanda Tangan" class="ttd-qr" />
             </div>
             <div class="ttd-nama">Moh. Ahsin, S.H.I., M.H.</div>
             <div>NUPTK: ${KETUA_LPPM_NUPTK}</div>
