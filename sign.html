@@ -599,11 +599,37 @@
     .detail-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px 28px;
+      gap: 16px;
+      align-items: start;
     }
 
+    .detail-col {
+      background: #fbfdfc;
+      border: 1px solid #e3efe8;
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .detail-col-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e3efe8;
+      font-size: 0.71rem;
+      font-weight: 800;
+      letter-spacing: 0.55px;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .detail-col-title svg { width: 14px; height: 14px; flex-shrink: 0; }
+
     .detail-item { padding: 0; min-width: 0; }
-    .detail-item.full { grid-column: 1 / -1; }
 
     .detail-label {
       font-size: 0.68rem;
@@ -907,32 +933,49 @@
         ? `<div class="avatar"><img src="${escapeHtml(fotoUrl)}" alt="Foto ${escapeHtml(namaLengkap)}" onerror="this.remove(); this.parentElement.textContent='${escapeHtml(initial)}';" /></div>`
         : `<div class="avatar" aria-hidden="true">${escapeHtml(initial)}</div>`;
 
-      const rows = [
+      const leftRows = [
         ['Nama Lengkap', d.nama],
         ['Gelar', d.gelar],
         ['Kategori', d.kategori],
         ['Jabatan', d.jabatan],
-        ['Program Studi', d.prodi],
+        ['Program Studi', d.prodi]
+      ].filter(([, v]) => v !== undefined && v !== null && String(v).trim() !== '');
+
+      const rightRows = [
         ['NIDN', d.nidn],
         ['NUPTK', d.nuptk],
         ['Pendidikan Terakhir', d.pendidikanTerakhir],
         ['Jabatan Akademik', d.jabatanAkademik],
         ['Golongan', d.golongan],
-        ['Tanggal Mulai Masuk', d.tanggalMulaiMasuk],
-        ['Nomor Registrasi', d.no]
+        ['Tanggal Mulai Masuk', d.tanggalMulaiMasuk]
       ].filter(([, v]) => v !== undefined && v !== null && String(v).trim() !== '');
 
-      const detailHtml = rows.map(([label, value]) => {
-        const isFull = label === 'Nama Lengkap' || label === 'Program Studi';
+      const renderDetailItems = (rows) => rows.map(([label, value]) => {
         const isMono = label === 'NIDN' || label === 'NUPTK';
-        const val = String(value).trim() === '-' ? '-' : value;
         return `
-          <div class="detail-item${isFull ? ' full' : ''}">
+          <div class="detail-item">
             <div class="detail-label">${escapeHtml(label)}</div>
-            <div class="detail-value${isMono ? ' mono' : ''}">${escapeHtml(val)}</div>
+            <div class="detail-value${isMono ? ' mono' : ''}">${escapeHtml(value)}</div>
           </div>
         `;
       }).join('');
+
+      const detailHtml = `
+        <div class="detail-col">
+          <div class="detail-col-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            Identitas
+          </div>
+          ${renderDetailItems(leftRows) || '<div class="detail-value">-</div>'}
+        </div>
+        <div class="detail-col">
+          <div class="detail-col-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+            Data Kepegawaian &amp; Akademik
+          </div>
+          ${renderDetailItems(rightRows) || '<div class="detail-value">-</div>'}
+        </div>
+      `;
 
       const metaPills = [
         d.kategori ? `<span class="meta-pill">${escapeHtml(d.kategori)}</span>` : '',
