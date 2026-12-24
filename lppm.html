@@ -2324,12 +2324,12 @@
               <strong>${escapeHtml(item.Jenis)}</strong> &bull; ${escapeHtml(item.Ketua)} (${escapeHtml(item.Prodi)})${skInfo} &bull; ${escapeHtml(item.Waktu)}
             </div>
             ${adalahReview && penilaianReview && penilaianReview.layak !== null
-              ? `<div class="${penilaianReview.layak ? 'row-layak' : 'row-tidak-layak'}"><i class="fas ${penilaianReview.layak ? 'fa-circle-check' : 'fa-circle-xmark'}"></i>Penilaian Reviewer: ${penilaianReview.skor !== null ? 'Nilai ' + escapeHtml(penilaianReview.skor) + ' — ' : ''}${penilaianReview.layak ? 'LAYAK' : 'TIDAK LAYAK'}${penilaianReview.catatan ? ': ' + escapeHtml(penilaianReview.catatan) : ''} <span style="font-weight:600;">(bukan keputusan akhir — keputusan di tahap Penetapan &amp; Kontrak)</span></div>`
+              ? `<div class="${penilaianReview.layak ? 'row-layak' : 'row-tidak-layak'}"><i class="fas ${penilaianReview.layak ? 'fa-circle-check' : 'fa-circle-xmark'}"></i>${penilaianReview.layak ? 'Layak' : 'Tidak Layak'}${penilaianReview.catatan ? ': ' + escapeHtml(penilaianReview.catatan) : ''}</div>`
               : ''}
             ${isDitolak
               ? `<div class="row-ditolak"><i class="fas fa-circle-xmark"></i>${escapeHtml(penolakan.objek)} DINYATAKAN DITOLAK${penolakan.alasan ? ': ' + escapeHtml(penolakan.alasan) : ''} <span style="font-weight:600;">(tahap: ${escapeHtml(tahapTampil || '-')})</span></div>`
               : ''}
-            ${ketBersih && ketBersih !== '-' ? `<div class="row-note${(isDitolak || adalahReview) ? ' reviewer-note' : ''}">Keterangan: ${escapeHtml(ketBersih)}</div>` : ''}
+            ${ketBersih && ketBersih !== '-' && !(adalahReview && penilaianReview && penilaianReview.layak !== null) ? `<div class="row-note${isDitolak ? ' reviewer-note' : ''}">Keterangan: ${escapeHtml(ketBersih)}</div>` : ''}
           </div>
         `;
       }).join('');
@@ -2600,7 +2600,7 @@
       document.getElementById('modalContent').innerHTML = `
         <div class="detail-row"><span>ID &amp; Tahapan Saat Ini</span><strong>${escapeHtml(item.ID)} &bull; ${escapeHtml(tahapTampil)}</strong></div>
         ${adalahReview && penilaianReview && penilaianReview.layak !== null
-          ? `<div class="detail-row"><span>Penilaian Reviewer</span><strong style="color:${penilaianReview.layak ? '#166534' : '#b91c1c'};">${penilaianReview.skor !== null ? 'Nilai ' + escapeHtml(penilaianReview.skor) + ' — ' : ''}${penilaianReview.layak ? 'LAYAK' : 'TIDAK LAYAK'} (bukan keputusan akhir)</strong></div>`
+          ? `<div class="detail-row"><span>Penilaian Reviewer</span><strong style="color:${penilaianReview.layak ? '#166534' : '#b91c1c'};">${penilaianReview.layak ? 'LAYAK' : 'TIDAK LAYAK'}${penilaianReview.catatan ? ': ' + escapeHtml(penilaianReview.catatan) : ''}</strong></div>`
           : ''}
         ${penolakanModal ? `<div class="detail-row"><span>Keputusan</span><strong style="color:#b91c1c;">${escapeHtml(penolakanModal.objek)} DINYATAKAN DITOLAK</strong></div>` : ''}
         <div class="detail-row"><span>Jenis &amp; Program Studi</span><strong>${escapeHtml(item.Jenis)} &mdash; ${escapeHtml(item.Prodi)}</strong></div>
@@ -3292,12 +3292,10 @@
       const kotakHasil = (layak !== null)
         ? (layak
           ? `<div class="kotak-catatan">
-              <strong>HASIL PENILAIAN REVIEWER: LAYAK (Nilai ${escapeHtml(skorTeks)})</strong><br/>
-              <span style="font-size:9.5pt;">Penilaian reviewer hanya berupa nilai dan catatan; keputusan akhir (diterima/ditolak) ditetapkan pada tahap Penetapan &amp; Kontrak.</span>
+              <strong>HASIL PENILAIAN REVIEWER: LAYAK</strong>
             </div>`
           : `<div class="kotak-penolakan">
-              HASIL PENILAIAN REVIEWER: TIDAK LAYAK (NILAI ${escapeHtml(skorTeks)})
-              <small>Penilaian reviewer hanya berupa nilai dan catatan; keputusan akhir (diterima/ditolak) ditetapkan pada tahap Penetapan &amp; Kontrak.</small>
+              HASIL PENILAIAN REVIEWER: TIDAK LAYAK
             </div>`)
         : '';
 
