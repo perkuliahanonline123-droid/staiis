@@ -276,6 +276,7 @@
                                 <option value="Keterangan Mutasi">Surat Keterangan Mutasi</option>
                                 <option value="Keterangan Lulus">Surat Keterangan Lulus</option>
                                 <option value="Rekomendasi">Surat Rekomendasi</option>
+                                <option value="Keputusan Sidang Munaqosah">Keputusan Sidang Munaqosah</option>
                             </select>
                         </div>
                         <div>
@@ -312,6 +313,139 @@
                         <div><label class="block text-sm font-semibold text-gray-700 mb-2">Lokasi Kegiatan *</label><input type="text" id="lokasiKegiatan" class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white text-sm focus:border-blue-600 outline-none"></div>
                         <div><label class="block text-sm font-semibold text-gray-700 mb-2">Tgl Mulai *</label><input type="date" id="tglMulaiKegiatan" class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white text-sm focus:border-blue-600 outline-none"></div>
                         <div><label class="block text-sm font-semibold text-gray-700 mb-2">Tgl Selesai (Opsional)</label><input type="date" id="tglSelesaiKegiatan" class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white text-sm focus:border-blue-600 outline-none"></div>
+                    </div>
+
+                    <div id="fieldMunaqosah" class="bg-teal-50 border border-teal-200 border-dashed rounded-xl p-6 mb-8 grid grid-cols-1 md:grid-cols-2 gap-5" style="display: none;">
+                        <div class="col-span-1 md:col-span-2"><h4 class="text-sm font-bold text-teal-700 border-b border-teal-200 pb-2">بيانات قرار لجنة المناقشة — Keputusan Sidang Munaqosah</h4></div>
+                        <div class="col-span-1 md:col-span-2">
+                            <label class="block text-sm font-semibold text-gray-700 mb-2" for="munaqosahNamaArab">اسم الطالب (Nama Mahasiswa - Bahasa Arab) <span class="text-red-500">*</span></label>
+                            <input type="text" id="munaqosahNamaArab" dir="rtl" lang="ar" class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white text-base focus:border-teal-600 outline-none" placeholder="بخاري بن يحيي">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2" for="munaqosahTakhossus">التخصص (Takhossus) <span class="text-red-500">*</span></label>
+                            <select id="munaqosahTakhossus" dir="rtl" lang="ar" class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white text-base focus:border-teal-600 outline-none">
+                                <option value="" disabled selected>-- اختر التخصص --</option>
+                                <option value="الأحوال الشخصية">الأحوال الشخصية</option>
+                                <option value="تعليم اللغة العربية">تعليم اللغة العربية</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2" for="munaqosahTanggal">تاريخ المناقشة (Tanggal Munaqosah) <span class="text-red-500">*</span></label>
+                            <input type="date" id="munaqosahTanggal" class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white text-sm focus:border-teal-600 outline-none">
+                        </div>
+                        <div class="col-span-1 md:col-span-2">
+                            <label class="block text-sm font-semibold text-gray-700 mb-2" for="munaqosahJudul">عنوان البحث (Judul Penelitian) <span class="text-red-500">*</span></label>
+                            <textarea id="munaqosahJudul" rows="3" dir="rtl" lang="ar" class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white text-base leading-8 focus:border-teal-600 outline-none" placeholder="تعليق الدُّرَّة الشَّنوانية على شرح الآجرومية ... (دراسة وتحقيق)"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2" for="munaqosahNilai">الدرجة (Nilai Munaqosah) <span class="text-red-500">*</span></label>
+                            <input type="number" id="munaqosahNilai" min="0" max="100" step="0.01" class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white text-sm focus:border-teal-600 outline-none" placeholder="90">
+                        </div>
+                        <div class="hidden md:block"></div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2" for="munaqosahM1">المناقش الأول (Penguji I) <span class="text-red-500">*</span></label>
+                            <select id="munaqosahM1" dir="rtl" lang="ar" class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white text-base focus:border-teal-600 outline-none">
+                                <option value="" disabled selected>-- اختر المناقش --</option>
+<option value="الشيخ أحمد الكناص">الشيخ أحمد الكناص</option>
+<option value="الشيخ زكي سيف العالم">الشيخ زكي سيف العالم</option>
+<option value="الشيخ سوبدر علوي">الشيخ سوبدر علوي</option>
+<option value="الشيخ عبد الحكيم">الشيخ عبد الحكيم</option>
+<option value="الشيخ عبد الواحد">الشيخ عبد الواحد</option>
+<option value="الشيخ علاء الأكرم">الشيخ علاء الأكرم</option>
+<option value="الشيخ علي جبر">الشيخ علي جبر</option>
+<option value="الشيخ لقمان الفطين">الشيخ لقمان الفطين</option>
+<option value="الشيخ محروس علي شفاء">الشيخ محروس علي شفاء</option>
+<option value="الشيخ محمد أحسن">الشيخ محمد أحسن</option>
+<option value="الشيخ محمد درويش">الشيخ محمد درويش</option>
+<option value="الشيخ محمد رفيقي هداية الله">الشيخ محمد رفيقي هداية الله</option>
+<option value="الشيخ محمد سعيد">الشيخ محمد سعيد</option>
+<option value="الشيخ محمد شادي عربش">الشيخ محمد شادي عربش</option>
+<option value="الشيخ محمد فضيلة أكبري">الشيخ محمد فضيلة أكبري</option>
+<option value="الشيخ محمد مجتبى العميق">الشيخ محمد مجتبى العميق</option>
+<option value="الشيخ محمد مشفق خازن">الشيخ محمد مشفق خازن</option>
+<option value="الشيخ مرعي حسن الرشيد">الشيخ مرعي حسن الرشيد</option>
+<option value="الشيخ وحيو">الشيخ وحيو</option>
+<option value="الشيخ يوسف فتح العباد">الشيخ يوسف فتح العباد</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2" for="munaqosahM2">المناقش الثاني (Penguji II)</label>
+                            <select id="munaqosahM2" dir="rtl" lang="ar" class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white text-base focus:border-teal-600 outline-none">
+                                <option value="" disabled selected>-- اختر المناقش --</option>
+<option value="الشيخ أحمد الكناص">الشيخ أحمد الكناص</option>
+<option value="الشيخ زكي سيف العالم">الشيخ زكي سيف العالم</option>
+<option value="الشيخ سوبدر علوي">الشيخ سوبدر علوي</option>
+<option value="الشيخ عبد الحكيم">الشيخ عبد الحكيم</option>
+<option value="الشيخ عبد الواحد">الشيخ عبد الواحد</option>
+<option value="الشيخ علاء الأكرم">الشيخ علاء الأكرم</option>
+<option value="الشيخ علي جبر">الشيخ علي جبر</option>
+<option value="الشيخ لقمان الفطين">الشيخ لقمان الفطين</option>
+<option value="الشيخ محروس علي شفاء">الشيخ محروس علي شفاء</option>
+<option value="الشيخ محمد أحسن">الشيخ محمد أحسن</option>
+<option value="الشيخ محمد درويش">الشيخ محمد درويش</option>
+<option value="الشيخ محمد رفيقي هداية الله">الشيخ محمد رفيقي هداية الله</option>
+<option value="الشيخ محمد سعيد">الشيخ محمد سعيد</option>
+<option value="الشيخ محمد شادي عربش">الشيخ محمد شادي عربش</option>
+<option value="الشيخ محمد فضيلة أكبري">الشيخ محمد فضيلة أكبري</option>
+<option value="الشيخ محمد مجتبى العميق">الشيخ محمد مجتبى العميق</option>
+<option value="الشيخ محمد مشفق خازن">الشيخ محمد مشفق خازن</option>
+<option value="الشيخ مرعي حسن الرشيد">الشيخ مرعي حسن الرشيد</option>
+<option value="الشيخ وحيو">الشيخ وحيو</option>
+<option value="الشيخ يوسف فتح العباد">الشيخ يوسف فتح العباد</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2" for="munaqosahM3">المناقش الثالث (Penguji III)</label>
+                            <select id="munaqosahM3" dir="rtl" lang="ar" class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white text-base focus:border-teal-600 outline-none">
+                                <option value="" disabled selected>-- اختر المناقش --</option>
+<option value="الشيخ أحمد الكناص">الشيخ أحمد الكناص</option>
+<option value="الشيخ زكي سيف العالم">الشيخ زكي سيف العالم</option>
+<option value="الشيخ سوبدر علوي">الشيخ سوبدر علوي</option>
+<option value="الشيخ عبد الحكيم">الشيخ عبد الحكيم</option>
+<option value="الشيخ عبد الواحد">الشيخ عبد الواحد</option>
+<option value="الشيخ علاء الأكرم">الشيخ علاء الأكرم</option>
+<option value="الشيخ علي جبر">الشيخ علي جبر</option>
+<option value="الشيخ لقمان الفطين">الشيخ لقمان الفطين</option>
+<option value="الشيخ محروس علي شفاء">الشيخ محروس علي شفاء</option>
+<option value="الشيخ محمد أحسن">الشيخ محمد أحسن</option>
+<option value="الشيخ محمد درويش">الشيخ محمد درويش</option>
+<option value="الشيخ محمد رفيقي هداية الله">الشيخ محمد رفيقي هداية الله</option>
+<option value="الشيخ محمد سعيد">الشيخ محمد سعيد</option>
+<option value="الشيخ محمد شادي عربش">الشيخ محمد شادي عربش</option>
+<option value="الشيخ محمد فضيلة أكبري">الشيخ محمد فضيلة أكبري</option>
+<option value="الشيخ محمد مجتبى العميق">الشيخ محمد مجتبى العميق</option>
+<option value="الشيخ محمد مشفق خازن">الشيخ محمد مشفق خازن</option>
+<option value="الشيخ مرعي حسن الرشيد">الشيخ مرعي حسن الرشيد</option>
+<option value="الشيخ وحيو">الشيخ وحيو</option>
+<option value="الشيخ يوسف فتح العباد">الشيخ يوسف فتح العباد</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2" for="munaqosahM4">المناقش الرابع (Penguji IV)</label>
+                            <select id="munaqosahM4" dir="rtl" lang="ar" class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white text-base focus:border-teal-600 outline-none">
+                                <option value="" disabled selected>-- اختر المناقش --</option>
+<option value="الشيخ أحمد الكناص">الشيخ أحمد الكناص</option>
+<option value="الشيخ زكي سيف العالم">الشيخ زكي سيف العالم</option>
+<option value="الشيخ سوبدر علوي">الشيخ سوبدر علوي</option>
+<option value="الشيخ عبد الحكيم">الشيخ عبد الحكيم</option>
+<option value="الشيخ عبد الواحد">الشيخ عبد الواحد</option>
+<option value="الشيخ علاء الأكرم">الشيخ علاء الأكرم</option>
+<option value="الشيخ علي جبر">الشيخ علي جبر</option>
+<option value="الشيخ لقمان الفطين">الشيخ لقمان الفطين</option>
+<option value="الشيخ محروس علي شفاء">الشيخ محروس علي شفاء</option>
+<option value="الشيخ محمد أحسن">الشيخ محمد أحسن</option>
+<option value="الشيخ محمد درويش">الشيخ محمد درويش</option>
+<option value="الشيخ محمد رفيقي هداية الله">الشيخ محمد رفيقي هداية الله</option>
+<option value="الشيخ محمد سعيد">الشيخ محمد سعيد</option>
+<option value="الشيخ محمد شادي عربش">الشيخ محمد شادي عربش</option>
+<option value="الشيخ محمد فضيلة أكبري">الشيخ محمد فضيلة أكبري</option>
+<option value="الشيخ محمد مجتبى العميق">الشيخ محمد مجتبى العميق</option>
+<option value="الشيخ محمد مشفق خازن">الشيخ محمد مشفق خازن</option>
+<option value="الشيخ مرعي حسن الرشيد">الشيخ مرعي حسن الرشيد</option>
+<option value="الشيخ وحيو">الشيخ وحيو</option>
+<option value="الشيخ يوسف فتح العباد">الشيخ يوسف فتح العباد</option>
+                            </select>
+                        </div>
                     </div>
 
                     <!-- UPLOAD KTM -->
@@ -565,6 +699,120 @@
                     <div><label class="block text-xs font-bold text-gray-700 mb-1 uppercase">Tgl Selesai</label><input type="date" id="editTglSelesai" class="w-full px-4 py-2.5 bg-gray-50 border border-gray-300 rounded-lg text-sm outline-none"></div>
                 </div>
 
+                <div id="blokMunaqosah" style="display: none;" class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-6">
+                    <div class="sm:col-span-2"><label class="block text-xs font-bold text-gray-700 mb-1 uppercase">اسم الطالب (Nama Arab)</label><input type="text" id="editMunaqosahNamaArab" dir="rtl" lang="ar" class="w-full px-4 py-2.5 bg-gray-50 border border-gray-300 rounded-lg text-sm outline-none"></div>
+                    <div><label class="block text-xs font-bold text-gray-700 mb-1 uppercase">التخصص (Takhossus)</label>
+                        <select id="editMunaqosahTakhossus" dir="rtl" lang="ar" class="w-full px-4 py-2.5 bg-gray-50 border border-gray-300 rounded-lg text-sm outline-none">
+                            <option value="الأحوال الشخصية">الأحوال الشخصية</option>
+                            <option value="تعليم اللغة العربية">تعليم اللغة العربية</option>
+                        </select>
+                    </div>
+                    <div><label class="block text-xs font-bold text-gray-700 mb-1 uppercase">تاريخ المناقشة (Tanggal Munaqosah)</label><input type="date" id="editMunaqosahTanggal" class="w-full px-4 py-2.5 bg-gray-50 border border-gray-300 rounded-lg text-sm outline-none"></div>
+                    <div class="sm:col-span-2"><label class="block text-xs font-bold text-gray-700 mb-1 uppercase">عنوان البحث (Judul Penelitian)</label><textarea id="editMunaqosahJudul" rows="2" dir="rtl" lang="ar" class="w-full px-4 py-2.5 bg-gray-50 border border-gray-300 rounded-lg text-sm outline-none"></textarea></div>
+                    <div><label class="block text-xs font-bold text-gray-700 mb-1 uppercase">الدرجة (Nilai)</label><input type="number" id="editMunaqosahNilai" min="0" max="100" step="0.01" class="w-full px-4 py-2.5 bg-gray-50 border border-gray-300 rounded-lg text-sm outline-none"></div>
+                    <div class="hidden sm:block"></div>
+                    <div><label class="block text-xs font-bold text-gray-700 mb-1 uppercase">المناقش الأول</label>
+                        <select id="editMunaqosahM1" dir="rtl" lang="ar" class="w-full px-4 py-2.5 bg-gray-50 border border-gray-300 rounded-lg text-base outline-none">
+                            <option value="" disabled selected>-- اختر المناقش --</option>
+<option value="الشيخ أحمد الكناص">الشيخ أحمد الكناص</option>
+<option value="الشيخ زكي سيف العالم">الشيخ زكي سيف العالم</option>
+<option value="الشيخ سوبدر علوي">الشيخ سوبدر علوي</option>
+<option value="الشيخ عبد الحكيم">الشيخ عبد الحكيم</option>
+<option value="الشيخ عبد الواحد">الشيخ عبد الواحد</option>
+<option value="الشيخ علاء الأكرم">الشيخ علاء الأكرم</option>
+<option value="الشيخ علي جبر">الشيخ علي جبر</option>
+<option value="الشيخ لقمان الفطين">الشيخ لقمان الفطين</option>
+<option value="الشيخ محروس علي شفاء">الشيخ محروس علي شفاء</option>
+<option value="الشيخ محمد أحسن">الشيخ محمد أحسن</option>
+<option value="الشيخ محمد درويش">الشيخ محمد درويش</option>
+<option value="الشيخ محمد رفيقي هداية الله">الشيخ محمد رفيقي هداية الله</option>
+<option value="الشيخ محمد سعيد">الشيخ محمد سعيد</option>
+<option value="الشيخ محمد شادي عربش">الشيخ محمد شادي عربش</option>
+<option value="الشيخ محمد فضيلة أكبري">الشيخ محمد فضيلة أكبري</option>
+<option value="الشيخ محمد مجتبى العميق">الشيخ محمد مجتبى العميق</option>
+<option value="الشيخ محمد مشفق خازن">الشيخ محمد مشفق خازن</option>
+<option value="الشيخ مرعي حسن الرشيد">الشيخ مرعي حسن الرشيد</option>
+<option value="الشيخ وحيو">الشيخ وحيو</option>
+<option value="الشيخ يوسف فتح العباد">الشيخ يوسف فتح العباد</option>
+                        </select>
+                    </div>
+                    <div><label class="block text-xs font-bold text-gray-700 mb-1 uppercase">المناقش الثاني</label>
+                        <select id="editMunaqosahM2" dir="rtl" lang="ar" class="w-full px-4 py-2.5 bg-gray-50 border border-gray-300 rounded-lg text-base outline-none">
+                            <option value="" disabled selected>-- اختر المناقش --</option>
+<option value="الشيخ أحمد الكناص">الشيخ أحمد الكناص</option>
+<option value="الشيخ زكي سيف العالم">الشيخ زكي سيف العالم</option>
+<option value="الشيخ سوبدر علوي">الشيخ سوبدر علوي</option>
+<option value="الشيخ عبد الحكيم">الشيخ عبد الحكيم</option>
+<option value="الشيخ عبد الواحد">الشيخ عبد الواحد</option>
+<option value="الشيخ علاء الأكرم">الشيخ علاء الأكرم</option>
+<option value="الشيخ علي جبر">الشيخ علي جبر</option>
+<option value="الشيخ لقمان الفطين">الشيخ لقمان الفطين</option>
+<option value="الشيخ محروس علي شفاء">الشيخ محروس علي شفاء</option>
+<option value="الشيخ محمد أحسن">الشيخ محمد أحسن</option>
+<option value="الشيخ محمد درويش">الشيخ محمد درويش</option>
+<option value="الشيخ محمد رفيقي هداية الله">الشيخ محمد رفيقي هداية الله</option>
+<option value="الشيخ محمد سعيد">الشيخ محمد سعيد</option>
+<option value="الشيخ محمد شادي عربش">الشيخ محمد شادي عربش</option>
+<option value="الشيخ محمد فضيلة أكبري">الشيخ محمد فضيلة أكبري</option>
+<option value="الشيخ محمد مجتبى العميق">الشيخ محمد مجتبى العميق</option>
+<option value="الشيخ محمد مشفق خازن">الشيخ محمد مشفق خازن</option>
+<option value="الشيخ مرعي حسن الرشيد">الشيخ مرعي حسن الرشيد</option>
+<option value="الشيخ وحيو">الشيخ وحيو</option>
+<option value="الشيخ يوسف فتح العباد">الشيخ يوسف فتح العباد</option>
+                        </select>
+                    </div>
+                    <div><label class="block text-xs font-bold text-gray-700 mb-1 uppercase">المناقش الثالث</label>
+                        <select id="editMunaqosahM3" dir="rtl" lang="ar" class="w-full px-4 py-2.5 bg-gray-50 border border-gray-300 rounded-lg text-base outline-none">
+                            <option value="" disabled selected>-- اختر المناقش --</option>
+<option value="الشيخ أحمد الكناص">الشيخ أحمد الكناص</option>
+<option value="الشيخ زكي سيف العالم">الشيخ زكي سيف العالم</option>
+<option value="الشيخ سوبدر علوي">الشيخ سوبدر علوي</option>
+<option value="الشيخ عبد الحكيم">الشيخ عبد الحكيم</option>
+<option value="الشيخ عبد الواحد">الشيخ عبد الواحد</option>
+<option value="الشيخ علاء الأكرم">الشيخ علاء الأكرم</option>
+<option value="الشيخ علي جبر">الشيخ علي جبر</option>
+<option value="الشيخ لقمان الفطين">الشيخ لقمان الفطين</option>
+<option value="الشيخ محروس علي شفاء">الشيخ محروس علي شفاء</option>
+<option value="الشيخ محمد أحسن">الشيخ محمد أحسن</option>
+<option value="الشيخ محمد درويش">الشيخ محمد درويش</option>
+<option value="الشيخ محمد رفيقي هداية الله">الشيخ محمد رفيقي هداية الله</option>
+<option value="الشيخ محمد سعيد">الشيخ محمد سعيد</option>
+<option value="الشيخ محمد شادي عربش">الشيخ محمد شادي عربش</option>
+<option value="الشيخ محمد فضيلة أكبري">الشيخ محمد فضيلة أكبري</option>
+<option value="الشيخ محمد مجتبى العميق">الشيخ محمد مجتبى العميق</option>
+<option value="الشيخ محمد مشفق خازن">الشيخ محمد مشفق خازن</option>
+<option value="الشيخ مرعي حسن الرشيد">الشيخ مرعي حسن الرشيد</option>
+<option value="الشيخ وحيو">الشيخ وحيو</option>
+<option value="الشيخ يوسف فتح العباد">الشيخ يوسف فتح العباد</option>
+                        </select>
+                    </div>
+                    <div><label class="block text-xs font-bold text-gray-700 mb-1 uppercase">المناقش الرابع</label>
+                        <select id="editMunaqosahM4" dir="rtl" lang="ar" class="w-full px-4 py-2.5 bg-gray-50 border border-gray-300 rounded-lg text-base outline-none">
+                            <option value="" disabled selected>-- اختر المناقش --</option>
+<option value="الشيخ أحمد الكناص">الشيخ أحمد الكناص</option>
+<option value="الشيخ زكي سيف العالم">الشيخ زكي سيف العالم</option>
+<option value="الشيخ سوبدر علوي">الشيخ سوبدر علوي</option>
+<option value="الشيخ عبد الحكيم">الشيخ عبد الحكيم</option>
+<option value="الشيخ عبد الواحد">الشيخ عبد الواحد</option>
+<option value="الشيخ علاء الأكرم">الشيخ علاء الأكرم</option>
+<option value="الشيخ علي جبر">الشيخ علي جبر</option>
+<option value="الشيخ لقمان الفطين">الشيخ لقمان الفطين</option>
+<option value="الشيخ محروس علي شفاء">الشيخ محروس علي شفاء</option>
+<option value="الشيخ محمد أحسن">الشيخ محمد أحسن</option>
+<option value="الشيخ محمد درويش">الشيخ محمد درويش</option>
+<option value="الشيخ محمد رفيقي هداية الله">الشيخ محمد رفيقي هداية الله</option>
+<option value="الشيخ محمد سعيد">الشيخ محمد سعيد</option>
+<option value="الشيخ محمد شادي عربش">الشيخ محمد شادي عربش</option>
+<option value="الشيخ محمد فضيلة أكبري">الشيخ محمد فضيلة أكبري</option>
+<option value="الشيخ محمد مجتبى العميق">الشيخ محمد مجتبى العميق</option>
+<option value="الشيخ محمد مشفق خازن">الشيخ محمد مشفق خازن</option>
+<option value="الشيخ مرعي حسن الرشيد">الشيخ مرعي حسن الرشيد</option>
+<option value="الشيخ وحيو">الشيخ وحيو</option>
+<option value="الشيخ يوسف فتح العباد">الشيخ يوسف فتح العباد</option>
+                        </select>
+                    </div>
+                </div>
+
                 <div class="flex justify-end gap-3 mt-8 pt-4 border-t border-gray-100">
                     <button type="button" onclick="closeModal()" class="px-5 py-2.5 rounded-xl border border-gray-300 text-gray-600 font-semibold hover:bg-gray-50 text-sm transform transition-all duration-300 hover:-translate-y-0.5 hover:shadow-sm active:translate-y-0">Batal</button>
                     <button type="submit" id="btnSetujui" class="px-6 py-2.5 rounded-xl bg-primary hover:bg-primary-light text-white font-bold text-sm transform transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-primary/30 active:translate-y-0 active:shadow-sm">Setujui</button>
@@ -746,6 +994,7 @@
             const fieldMutasi = document.getElementById('fieldMutasi');
             const fieldLulus = document.getElementById('fieldLulus');
             const fieldRekomendasi = document.getElementById('fieldRekomendasi');
+            const fieldMunaqosah = document.getElementById('fieldMunaqosah');
 
             const btnSubmit = document.getElementById('btnSubmit');
             const btnText = document.getElementById('btnText');
@@ -813,7 +1062,8 @@
                 "Keterangan Aktif Kuliah",
                 "Keterangan Lulus",
                 "Rekomendasi",
-                "Keterangan Mutasi"
+                "Keterangan Mutasi",
+                "Keputusan Sidang Munaqosah"
             ];
 
             const suratTamhidi = [
@@ -989,13 +1239,19 @@
 
             // Form Dinamis Berdasarkan Jenis Surat
             if (jenisSurat) {
+                const munaqosahRequiredIds = ['munaqosahNamaArab', 'munaqosahTakhossus', 'munaqosahTanggal', 'munaqosahJudul', 'munaqosahNilai', 'munaqosahM1'];
                 jenisSurat.addEventListener('change', function() {
                     if (fieldMutasi) fieldMutasi.style.display = 'none';
                     if (fieldLulus) fieldLulus.style.display = 'none';
                     if (fieldRekomendasi) fieldRekomendasi.style.display = 'none';
+                    if (fieldMunaqosah) fieldMunaqosah.style.display = 'none';
 
                     if (fileIjazah) fileIjazah.required = false;
                     if (fileBebas) fileBebas.required = false;
+                    munaqosahRequiredIds.forEach(function(id) {
+                        const elReq = document.getElementById(id);
+                        if (elReq) elReq.required = false;
+                    });
 
                     const val = this.value;
 
@@ -1007,6 +1263,12 @@
                         if (fileIjazah) fileIjazah.required = true;
                     } else if (val.includes('Rekomendasi')) {
                         if (fieldRekomendasi) fieldRekomendasi.style.display = 'grid';
+                    } else if (val.includes('Munaqosah')) {
+                        if (fieldMunaqosah) fieldMunaqosah.style.display = 'grid';
+                        munaqosahRequiredIds.forEach(function(id) {
+                            const elReq = document.getElementById(id);
+                            if (elReq) elReq.required = true;
+                        });
                     }
                 });
             }
@@ -1074,7 +1336,18 @@
 
                             tahun_masuk: "",
                             alamat_tujuan: alamatLengkap,
-                            tanggal_munaqosyah: document.getElementById('tanggalMunaqosyah') ? document.getElementById('tanggalMunaqosyah').value : "",
+                            tanggal_munaqosyah: jenisSurat.value.includes('Munaqosah')
+                                ? (document.getElementById('munaqosahTanggal') ? document.getElementById('munaqosahTanggal').value : "")
+                                : (document.getElementById('tanggalMunaqosyah') ? document.getElementById('tanggalMunaqosyah').value : ""),
+
+                            munaqosah_nama_arab: document.getElementById('munaqosahNamaArab') ? document.getElementById('munaqosahNamaArab').value.trim() : "",
+                            munaqosah_takhossus: document.getElementById('munaqosahTakhossus') ? document.getElementById('munaqosahTakhossus').value : "",
+                            munaqosah_judul: document.getElementById('munaqosahJudul') ? document.getElementById('munaqosahJudul').value.trim() : "",
+                            munaqosah_nilai: document.getElementById('munaqosahNilai') ? document.getElementById('munaqosahNilai').value.trim() : "",
+                            munaqosah_m1: document.getElementById('munaqosahM1') ? document.getElementById('munaqosahM1').value : "",
+                            munaqosah_m2: document.getElementById('munaqosahM2') ? document.getElementById('munaqosahM2').value : "",
+                            munaqosah_m3: document.getElementById('munaqosahM3') ? document.getElementById('munaqosahM3').value : "",
+                            munaqosah_m4: document.getElementById('munaqosahM4') ? document.getElementById('munaqosahM4').value : "",
 
                             nama_kegiatan: document.getElementById('namaKegiatan') ? document.getElementById('namaKegiatan').value : "",
                             lokasi_kegiatan: document.getElementById('lokasiKegiatan') ? document.getElementById('lokasiKegiatan').value : "",
@@ -1589,6 +1862,7 @@
             document.getElementById('blokMutasi').style.display = 'none';
             document.getElementById('blokLulus').style.display = 'none';
             document.getElementById('blokRekomendasi').style.display = 'none';
+            document.getElementById('blokMunaqosah').style.display = 'none';
 
             const js = data.jenisSurat.toLowerCase();
 
@@ -1609,6 +1883,17 @@
                 document.getElementById('editLokasiKegiatan').value = data.lokasiKegiatan || '';
                 document.getElementById('editTglMulai').value = data.tglMulaiRaw ? data.tglMulaiRaw.split('T')[0] : '';
                 document.getElementById('editTglSelesai').value = data.tglSelesaiRaw ? data.tglSelesaiRaw.split('T')[0] : '';
+            } else if (js.includes("munaqosah")) {
+                document.getElementById('blokMunaqosah').style.display = 'grid';
+                document.getElementById('editMunaqosahNamaArab').value = data.munaqosahNamaArab || '';
+                document.getElementById('editMunaqosahTakhossus').value = data.munaqosahTakhossus || 'الأحوال الشخصية';
+                document.getElementById('editMunaqosahTanggal').value = data.tanggalMunaqosyahRaw ? data.tanggalMunaqosyahRaw.split('T')[0] : '';
+                document.getElementById('editMunaqosahJudul').value = data.munaqosahJudul || '';
+                document.getElementById('editMunaqosahNilai').value = data.munaqosahNilai || '';
+                document.getElementById('editMunaqosahM1').value = data.munaqosahM1 || '';
+                document.getElementById('editMunaqosahM2').value = data.munaqosahM2 || '';
+                document.getElementById('editMunaqosahM3').value = data.munaqosahM3 || '';
+                document.getElementById('editMunaqosahM4').value = data.munaqosahM4 || '';
             }
 
             document.getElementById('modalTinjau').style.display = 'flex';
@@ -1695,7 +1980,17 @@
                 strTglMunaqosyah: formatTgl(document.getElementById('editTglMunaqosyah').value),
                 namaKegiatan: document.getElementById('editNamaKegiatan').value,
                 lokasiKegiatan: document.getElementById('editLokasiKegiatan').value,
-                strTglKegiatanFinal: tglKegiatanFinal
+                strTglKegiatanFinal: tglKegiatanFinal,
+
+                munaqosahNamaArab: document.getElementById('editMunaqosahNamaArab').value.trim(),
+                munaqosahTakhossus: document.getElementById('editMunaqosahTakhossus').value,
+                munaqosahTanggalRaw: document.getElementById('editMunaqosahTanggal').value,
+                munaqosahJudul: document.getElementById('editMunaqosahJudul').value.trim(),
+                munaqosahNilai: document.getElementById('editMunaqosahNilai').value.trim(),
+                munaqosahM1: document.getElementById('editMunaqosahM1').value,
+                munaqosahM2: document.getElementById('editMunaqosahM2').value,
+                munaqosahM3: document.getElementById('editMunaqosahM3').value,
+                munaqosahM4: document.getElementById('editMunaqosahM4').value
             };
 
             try {
