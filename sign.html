@@ -10,6 +10,7 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 
   <script>
     tailwind.config = {
@@ -47,6 +48,12 @@
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
+
+    /* Merapikan tampilan video dari html5-qrcode */
+    #reader { border: none !important; }
+    #reader video { width: 100% !important; border-radius: 1rem; object-fit: cover; }
+    #reader__dashboard_section_csr span,
+    #reader__dashboard_section_swaplink { display: none !important; }
 
     /* ===== Menu garis tiga (drawer kanan) ===== */
     .menu-toggle {
@@ -291,39 +298,47 @@
       <p class="text-sm text-slate-500 mt-2">Validasi Tanda Tangan Digital Dosen &amp; Tenaga Kependidikan STAIIS</p>
     </div>
 
-    <!-- Tampilan Pencarian -->
+    <!-- 1. Scanner QR / Barcode Tanda Tangan -->
     <section id="landingSection">
       <div class="glass-card rounded-[2rem] shadow-[0_10px_40px_-10px_rgba(0,0,0,0.08)] border border-slate-200/60 overflow-hidden">
         <div class="p-6 md:p-8 space-y-5">
           <div class="text-center space-y-1">
             <div class="w-12 h-12 rounded-2xl bg-brand-50 border border-brand-100 text-brand-600 flex items-center justify-center mx-auto mb-2">
-              <i class="fas fa-file-signature text-xl"></i>
+              <i class="fas fa-qrcode text-xl"></i>
             </div>
-            <h3 class="text-lg font-extrabold text-slate-800">Cari &amp; Verifikasi Nama</h3>
-            <p class="text-xs md:text-sm text-slate-500">Masukkan nama lengkap dosen atau tenaga kependidikan untuk memeriksa keabsahan tanda tangan digitalnya.</p>
+            <h3 class="text-lg font-extrabold text-slate-800">Scan QR / Barcode Tanda Tangan</h3>
+            <p class="text-xs md:text-sm text-slate-500">Arahkan kamera ke kode QR pada dokumen atau unggah gambar QR untuk memverifikasi keabsahan tanda tangan digital.</p>
           </div>
 
-          <form id="searchFormLanding" autocomplete="off" class="space-y-2">
-            <label for="namaInputLanding" class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider">Nama Lengkap</label>
-            <div class="flex flex-col sm:flex-row gap-3">
-              <div class="relative flex-1">
-                <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm pointer-events-none"></i>
-                <input type="text" id="namaInputLanding" name="nama" placeholder="Contoh: Moh. Ahsin" required maxlength="120"
-                  class="w-full pl-11 pr-4 py-3.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-700 placeholder:text-slate-400 placeholder:font-medium focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500" />
-              </div>
-              <button type="submit" class="w-full sm:w-auto bg-gradient-to-r from-emerald-500 to-brand-600 hover:opacity-95 text-white font-bold text-sm py-3.5 px-6 rounded-xl shadow-sm flex items-center justify-center gap-2 transition-all">
-                <i class="fas fa-shield-halved"></i>
-                <span>Verifikasi Nama</span>
-              </button>
+          <div class="relative bg-slate-900 rounded-2xl overflow-hidden min-h-[250px] flex flex-col items-center justify-center">
+            <div id="reader" class="w-full"></div>
+            <div id="camera-placeholder" class="p-6 text-center text-slate-300 space-y-2.5">
+              <i class="fas fa-camera text-3xl text-slate-400"></i>
+              <p class="text-xs md:text-sm text-slate-300">Kamera belum aktif. Tekan tombol di bawah untuk mulai memindai.</p>
             </div>
-            <p class="text-xs text-slate-500 pt-0.5">Masukkan nama lengkap tanpa gelar sesuai data resmi kampus.</p>
-          </form>
+          </div>
 
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="text-xs text-slate-500 font-medium">Contoh:</span>
-            <button type="button" class="example-chip text-xs font-bold text-brand-700 bg-brand-50 border border-brand-100 rounded-full px-3 py-1 hover:bg-brand-100 transition-colors" data-nama="Moh. Ahsin">Moh. Ahsin</button>
-            <button type="button" class="example-chip text-xs font-bold text-brand-700 bg-brand-50 border border-brand-100 rounded-full px-3 py-1 hover:bg-brand-100 transition-colors" data-nama="Alaul Akrom">Alaul Akrom</button>
-            <button type="button" class="example-chip text-xs font-bold text-brand-700 bg-brand-50 border border-brand-100 rounded-full px-3 py-1 hover:bg-brand-100 transition-colors" data-nama="Abdul Wahid">Abdul Wahid</button>
+          <div id="camera-select-wrapper" class="hidden">
+            <label for="camera-select" class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">Pilih Kamera</label>
+            <select id="camera-select" onchange="switchCamera()" class="w-full text-sm border border-slate-200 rounded-xl px-3.5 py-2.5 bg-white text-slate-700 font-medium focus:outline-none focus:ring-2 focus:ring-brand-500"></select>
+          </div>
+
+          <div id="scanner-alert" class="hidden bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium rounded-xl p-3.5 flex items-start gap-2.5">
+            <i class="fas fa-exclamation-circle mt-0.5 shrink-0"></i>
+            <span id="scanner-alert-text"></span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button id="btn-toggle-camera" type="button" onclick="toggleCamera()" class="w-full bg-gradient-to-r from-emerald-500 to-brand-600 hover:opacity-95 text-white font-bold text-sm py-3 px-4 rounded-xl shadow-sm flex items-center justify-center gap-2 transition-all">
+              <i id="btn-camera-icon" class="fas fa-camera"></i>
+              <span id="btn-camera-label">Mulai Kamera</span>
+            </button>
+
+            <label for="qr-file-input" class="w-full bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 font-bold text-sm py-3 px-4 rounded-xl flex items-center justify-center gap-2 cursor-pointer transition-all">
+              <i class="fas fa-image"></i>
+              <span>Upload Foto QR</span>
+              <input type="file" id="qr-file-input" accept="image/*" class="hidden" onchange="handleFileScan(event)" />
+            </label>
           </div>
         </div>
       </div>
@@ -351,10 +366,186 @@
     const landingSection = document.getElementById('landingSection');
     const resultSection = document.getElementById('resultSection');
     const resultContainer = document.getElementById('resultContainer');
-    const inputLanding = document.getElementById('namaInputLanding');
     let lastQuery = '';
     let lastValidationUrl = '';
     let copyResetTimer = null;
+
+    let html5QrCode = null;
+    let isScanning = false;
+    let availableCameras = [];
+
+    function playBeep() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        gain.gain.setValueAtTime(0.1, ctx.currentTime);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.12);
+      } catch (e) {}
+    }
+
+    function extractNama(rawText) {
+      const text = String(rawText || '').trim();
+      if (!text) return '';
+      try {
+        const parsedUrl = new URL(text);
+        const namaFromUrl = parsedUrl.searchParams.get('nama');
+        if (namaFromUrl) return namaFromUrl.trim();
+        return '';
+      } catch (e) {
+        const match = text.match(/[?&]nama=([^&]+)/i);
+        if (match && match[1]) return decodeURIComponent(match[1]).trim();
+      }
+      return text;
+    }
+
+    function showScannerAlert(message) {
+      const alertBox = document.getElementById('scanner-alert');
+      const alertText = document.getElementById('scanner-alert-text');
+      if (!alertBox || !alertText) return;
+      alertText.innerText = message;
+      alertBox.classList.remove('hidden');
+    }
+
+    function hideScannerAlert() {
+      const alertBox = document.getElementById('scanner-alert');
+      if (alertBox) alertBox.classList.add('hidden');
+    }
+
+    function updateCameraButtonState(active) {
+      const btn = document.getElementById('btn-toggle-camera');
+      const label = document.getElementById('btn-camera-label');
+      const placeholder = document.getElementById('camera-placeholder');
+      if (!btn || !label || !placeholder) return;
+
+      if (active) {
+        btn.classList.remove('bg-gradient-to-r', 'from-emerald-500', 'to-brand-600');
+        btn.classList.add('bg-red-600', 'hover:bg-red-700');
+        label.innerText = 'Hentikan Kamera';
+        placeholder.classList.add('hidden');
+      } else {
+        btn.classList.add('bg-gradient-to-r', 'from-emerald-500', 'to-brand-600');
+        btn.classList.remove('bg-red-600', 'hover:bg-red-700');
+        label.innerText = 'Mulai Kamera';
+        placeholder.classList.remove('hidden');
+      }
+    }
+
+    async function startScanner(cameraIdOrConfig = { facingMode: "environment" }) {
+      hideScannerAlert();
+      if (!html5QrCode) html5QrCode = new Html5Qrcode("reader");
+
+      try {
+        if (isScanning) await stopScanner();
+
+        await html5QrCode.start(
+          cameraIdOrConfig,
+          { fps: 10, qrbox: { width: 230, height: 230 } },
+          onScanSuccess,
+          () => {}
+        );
+
+        isScanning = true;
+        updateCameraButtonState(true);
+
+        if (availableCameras.length === 0) {
+          const devices = await Html5Qrcode.getCameras();
+          if (devices && devices.length > 1) {
+            availableCameras = devices;
+            const select = document.getElementById('camera-select');
+            select.innerHTML = devices.map((cam, idx) =>
+              `<option value="${cam.id}">${cam.label || 'Kamera ' + (idx + 1)}</option>`
+            ).join('');
+            const backCam = devices.find(d => /back|rear|belakang|environment/i.test(d.label));
+            if (backCam) select.value = backCam.id;
+            document.getElementById('camera-select-wrapper').classList.remove('hidden');
+          }
+        }
+      } catch (err) {
+        console.error(err);
+        isScanning = false;
+        updateCameraButtonState(false);
+        showScannerAlert("Tidak dapat mengakses kamera. Pastikan izin kamera diizinkan pada browser atau gunakan fitur Upload Foto QR.");
+      }
+    }
+
+    async function stopScanner() {
+      if (html5QrCode && isScanning) {
+        try {
+          await html5QrCode.stop();
+          html5QrCode.clear();
+        } catch (e) {
+          console.warn("Gagal menghentikan kamera:", e);
+        }
+      }
+      isScanning = false;
+      updateCameraButtonState(false);
+    }
+
+    async function toggleCamera() {
+      if (isScanning) {
+        await stopScanner();
+      } else {
+        const selectedCamId = document.getElementById('camera-select').value;
+        await startScanner(selectedCamId || { facingMode: "environment" });
+      }
+    }
+
+    async function switchCamera() {
+      const selectedCamId = document.getElementById('camera-select').value;
+      if (selectedCamId && isScanning) await startScanner(selectedCamId);
+    }
+
+    async function onScanSuccess(decodedText) {
+      playBeep();
+      await stopScanner();
+
+      const nama = extractNama(decodedText);
+      if (!nama) {
+        showScannerAlert("QR Code terbaca, tetapi parameter nama tidak ditemukan.");
+        return;
+      }
+
+      try {
+        history.pushState({ nama: nama }, '', 'sign.html?nama=' + encodeURIComponent(nama));
+      } catch (e) {}
+      verify(nama);
+    }
+
+    async function handleFileScan(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      hideScannerAlert();
+      await stopScanner();
+
+      if (!html5QrCode) html5QrCode = new Html5Qrcode("reader");
+
+      try {
+        const decodedText = await html5QrCode.scanFile(file, true);
+        html5QrCode.clear();
+        await onScanSuccess(decodedText);
+      } catch (err) {
+        console.error(err);
+        showScannerAlert("QR Code atau Barcode tidak terbaca pada gambar tersebut. Pastikan gambar jelas dan tidak buram.");
+      } finally {
+        event.target.value = '';
+      }
+    }
+
+    async function resetToScanner() {
+      await stopScanner();
+      hideScannerAlert();
+      resultSection.classList.add('hidden');
+      landingSection.classList.remove('hidden');
+      try { history.replaceState({}, '', window.location.pathname); } catch (e) {}
+      document.title = "Verifikasi Tanda Tangan Digital — Portal Verifikasi STAIIS";
+    }
 
     function escapeHtml(value) {
       return String(value == null ? '' : value)
@@ -416,7 +607,7 @@
         message || 'Terjadi kendala saat menghubungi server verifikasi. Silakan coba lagi.',
         query,
         `<button type="button" class="bg-gradient-to-r from-emerald-500 to-brand-600 hover:opacity-95 text-white font-bold text-sm py-3 px-5 rounded-xl shadow-sm inline-flex items-center gap-2 transition-all" id="btnRetry"><i class="fas fa-rotate-right"></i> Coba Lagi</button>
-         <a href="sign.html" class="bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 font-bold text-sm py-3 px-5 rounded-xl inline-flex items-center gap-2 transition-all"><i class="fas fa-arrow-left"></i> Kembali ke Pencarian</a>`
+         <button type="button" onclick="resetToScanner()" class="bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 font-bold text-sm py-3 px-5 rounded-xl inline-flex items-center gap-2 transition-all"><i class="fas fa-qrcode"></i> Scan QR Lain</button>`
       );
       const btn = document.getElementById('btnRetry');
       if (btn) btn.addEventListener('click', () => verify(query));
@@ -520,6 +711,9 @@
               <button type="button" id="btnPrintCard" class="bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 font-bold text-sm py-3 px-5 rounded-xl inline-flex items-center justify-center gap-2 transition-all">
                 <i class="fas fa-print"></i> Cetak
               </button>
+              <button type="button" onclick="resetToScanner()" class="bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 font-bold text-sm py-3 px-5 rounded-xl inline-flex items-center justify-center gap-2 transition-all">
+                <i class="fas fa-qrcode"></i> Scan QR Lain
+              </button>
               <span class="text-xs font-bold text-brand-700" id="copyNote" aria-live="polite"></span>
             </div>
           </div>
@@ -591,7 +785,7 @@
             'Data Tidak Ditemukan',
             payload.message || "Data atas nama tersebut tidak terdaftar dalam database resmi STAI Imam Syafi'i Cianjur.",
             q,
-            `<a href="sign.html" class="bg-gradient-to-r from-emerald-500 to-brand-600 hover:opacity-95 text-white font-bold text-sm py-3 px-5 rounded-xl shadow-sm inline-flex items-center gap-2 transition-all"><i class="fas fa-search"></i> Cari Nama Lain</a>`
+            `<button type="button" onclick="resetToScanner()" class="bg-gradient-to-r from-emerald-500 to-brand-600 hover:opacity-95 text-white font-bold text-sm py-3 px-5 rounded-xl shadow-sm inline-flex items-center gap-2 transition-all"><i class="fas fa-qrcode"></i> Scan QR Lain</button>`
           );
         } else {
           document.title = 'Verifikasi Gagal — STAIIS';
@@ -603,43 +797,24 @@
       }
     }
 
-    function goToQuery(value) {
-      const q = String(value || '').trim();
-      if (!q) return;
-      const nextUrl = 'sign.html?nama=' + encodeURIComponent(q);
-      try {
-        history.pushState({ nama: q }, '', nextUrl);
-        verify(q);
-      } catch (e) {
-        location.href = nextUrl;
-      }
-    }
-
-    document.getElementById('searchFormLanding').addEventListener('submit', function (e) {
-      e.preventDefault();
-      goToQuery(inputLanding.value);
-    });
-
-    document.querySelectorAll('.example-chip').forEach(function (chip) {
-      chip.addEventListener('click', function () {
-        inputLanding.value = chip.dataset.nama || '';
-        inputLanding.focus();
-      });
-    });
-
     window.addEventListener('popstate', function () {
       const nama = new URLSearchParams(location.search).get('nama');
-      if (nama && nama.trim()) verify(nama.trim());
-      else {
-        landingSection.classList.remove('hidden');
-        resultSection.classList.add('hidden');
-        document.title = "Verifikasi Tanda Tangan Digital — Portal Verifikasi STAIIS";
+      if (nama && nama.trim()) {
+        stopScanner();
+        verify(nama.trim());
+      } else {
+        resetToScanner();
       }
     });
 
     (function init() {
       const nama = (new URLSearchParams(location.search).get('nama') || '').trim();
-      if (nama) verify(nama);
+      if (nama) {
+        verify(nama);
+      } else {
+        landingSection.classList.remove('hidden');
+        resultSection.classList.add('hidden');
+      }
     })();
 
     (function initMenu() {
