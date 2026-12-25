@@ -152,7 +152,7 @@
       background: rgba(255,255,255,.96) !important;
       box-shadow: 0 12px 34px rgba(40,10,10,.22) !important;
       padding-top: 0 !important;
-      transition: width .25s ease, border-radius .25s ease, background .25s ease, box-shadow .25s ease;
+      transition: top .25s ease, width .25s ease, border-radius .25s ease, background .25s ease, box-shadow .25s ease;
     }
     #staiisBrandBar .sbb-inner {
       width: 100% !important;
@@ -188,22 +188,8 @@
     #staiisBrandBar .sbb-toggle:hover { background: rgba(127,29,29,.08) !important; }
     #staiisBrandBar .sbb-actions { order: 2; margin-left: 0 !important; }
 
-    #staiisBrandBar::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: -17px;
-      height: 17px;
-      background: rgba(255,255,255,.96);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity .25s ease;
-    }
-    #staiisBrandBar.scrolled::before { opacity: 1; }
-
     #staiisBrandBar.scrolled {
-      top: 16px !important;
+      top: 0 !important;
       width: 100% !important;
       border-radius: 0 !important;
       border-top: 1px solid transparent !important;
