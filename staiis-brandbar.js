@@ -26,4 +26,9 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   document.addEventListener('scroll', onScroll, true);
   onScroll();
+  requestAnimationFrame(function () {
+    requestAnimationFrame(function () {
+      document.documentElement.classList.add('sbb-ready');
+    });
+  });
 })();

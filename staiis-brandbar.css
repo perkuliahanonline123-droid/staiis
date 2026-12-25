@@ -1,3 +1,20 @@
+html {
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
+}
+html body .animate-slide-up,
+html body .animate-fade-in-up,
+html body .animate-fade-in {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+html:not(.sbb-ready) #staiisBrandBar,
+html:not(.sbb-ready) #staiisBrandBar * {
+  transition: none !important;
+  animation: none !important;
+}
+
 /* ===== Header pill mengambang + pita tema + transisi scroll (seragam dengan proker.html) ===== */
 body[data-sbb-theme="green"] {
   --sbb-hero-1: #0b4630;
