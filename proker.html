@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="theme-color" content="#7f1d1d">
   <link rel="icon" href="https://i.ibb.co.com/fGv3qQ11/logo-staiis.webp" type="image/webp" />
-    <title>Dashboard Alur Kerja Rutin Divisi</title>
+    <title>Monitoring Pekerjaan — STAI Imam Syafi'i Cianjur</title>
     
     <script src="https://cdn.tailwindcss.com/3.4.17"></script>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -367,6 +367,29 @@
     }
     .proker-filter-title h3 { font-size: .95rem; font-weight: 800; color: #1e293b; line-height: 1.2; }
     .proker-filter-title p { font-size: .72rem; color: #64748b; margin-top: 2px; }
+    .proker-filter-actions { display: flex; align-items: center; gap: 8px; width: 100%; }
+    @media (min-width: 640px) { .proker-filter-actions { width: auto; } }
+    .proker-filter-actions .relative { flex: 1 1 auto; }
+    .proker-refresh-btn {
+      width: 42px;
+      height: 42px;
+      flex: 0 0 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #991b1b;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      cursor: pointer;
+      transition: background .2s ease, border-color .2s ease, color .2s ease;
+    }
+    .proker-refresh-btn:hover { background: #fef2f2; border-color: #fecaca; color: #7f1d1d; }
+    .proker-refresh-btn:active { transform: scale(0.97); }
+    .proker-refresh-btn.spinning { pointer-events: none; }
+    .proker-refresh-btn.spinning i { animation: prokerSpin .8s linear infinite; }
+    @keyframes prokerSpin { to { transform: rotate(360deg); } }
 
     @media (max-width: 640px) {
       .hero-proker { padding: 96px 0 92px; }
@@ -411,7 +434,7 @@
     <a class="sbb-brand" href="index.html">
       <span class="sbb-logo"><img src="https://i.ibb.co.com/fGv3qQ11/logo-staiis.webp" alt="Logo STAI Imam Syafi'i Cianjur"></span>
       <span class="sbb-text">
-        <span class="sbb-title">PROGRAM KERJA (PROKER)</span>
+        <span class="sbb-title">PROGRAM KERJA</span>
         <span class="sbb-sub">STAI IMAM SYAFI'I CIANJUR</span>
       </span>
     </a>
@@ -420,7 +443,7 @@
         <a class="sbb-mbrand" href="index.html">
           <span class="sbb-logo"><img src="https://i.ibb.co.com/fGv3qQ11/logo-staiis.webp" alt="Logo STAI Imam Syafi'i Cianjur"></span>
           <span class="sbb-text">
-            <span class="sbb-title">PROGRAM KERJA (PROKER)</span>
+            <span class="sbb-title">PROGRAM KERJA</span>
             <span class="sbb-sub">STAI IMAM SYAFI'I CIANJUR</span>
           </span>
         </a>
@@ -472,7 +495,7 @@
         <summary class="sbb-chip">LPPM &amp; Kelembagaan <span class="sbb-caret">&#9662;</span></summary>
         <div class="sbb-dropdown">
           <a href="lppm.html">Penelitian &amp; PkM (LPPM)</a>
-          <a href="proker.html">Program Kerja (Proker)</a>
+          <a href="proker.html">Program Kerja</a>
         </div>
       </details>
     </div>
@@ -657,21 +680,7 @@
     <section class="hero-proker">
       <div class="hero-inner">
         <div class="hero-date" id="heroDate">Memuat tanggal...</div>
-        <h1 class="hero-title">Monitoring Pekerjaan Rutin</h1>
-        <div class="hero-sub">
-          <i class="fas fa-location-dot"></i>
-          <span>STAI Imam Syafi'i Cianjur</span>
-        </div>
-
-        <div class="hero-pills">
-          <button type="button" class="hero-pill" onclick="loadData()">
-            <i class="fas fa-rotate-right"></i> Segarkan Data
-          </button>
-          <button type="button" class="hero-pill" onclick="toggleStatusFilter('all')">
-            <i class="fas fa-list-check"></i> Semua Pekerjaan
-          </button>
-        </div>
-
+        <h1 class="hero-title">Monitoring Pekerjaan</h1>
         <div class="hero-summary">
           <button type="button" id="card-kritis" onclick="toggleStatusFilter('kritis')" class="stat-item">
             <div class="stat-label">Alarm Kritis</div>
@@ -695,7 +704,7 @@
     <main class="proker-main">
         <div class="proker-card animate-slide-up">
             <div class="proker-card-top">
-                <h2>Daftar Kegiatan Rutin</h2>
+                <h2>Daftar Kegiatan</h2>
                 <p>Pekerjaan diurutkan berdasarkan batas waktu terdekat</p>
             </div>
             <div class="proker-card-body">
@@ -710,12 +719,17 @@
                     </div>
                 </div>
                 
-                <div class="relative w-full sm:w-auto">
-                    <select id="filterDivisi" onchange="applyFilters()" class="appearance-none bg-slate-50 border border-slate-200 text-slate-700 text-sm font-semibold rounded-lg focus:ring-brand-500 focus:border-brand-500 block w-full sm:w-56 p-2.5 pr-8 cursor-pointer shadow-sm outline-none transition-all">
-                        <option value="all">Semua Divisi</option>
-                    </select>
-                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-400">
-                        <i class="fas fa-chevron-down text-xs"></i>
+                <div class="proker-filter-actions">
+                    <button type="button" id="btnRefreshProker" onclick="refreshProkerData(this)" class="proker-refresh-btn" title="Segarkan data" aria-label="Segarkan data">
+                        <i class="fas fa-rotate-right"></i>
+                    </button>
+                    <div class="relative w-full sm:w-auto">
+                        <select id="filterDivisi" onchange="applyFilters()" class="appearance-none bg-slate-50 border border-slate-200 text-slate-700 text-sm font-semibold rounded-lg focus:ring-brand-500 focus:border-brand-500 block w-full sm:w-56 p-2.5 pr-8 cursor-pointer shadow-sm outline-none transition-all">
+                            <option value="all">Semua Divisi</option>
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-400">
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -785,6 +799,16 @@
             initProkerHeader();
             initHeroDate();
         });
+
+        function refreshProkerData(btn) {
+            if (btn && btn.classList.contains('spinning')) return;
+            if (btn) btn.classList.add('spinning');
+            Promise.resolve(loadData()).finally(function () {
+                setTimeout(function () {
+                    if (btn) btn.classList.remove('spinning');
+                }, 350);
+            });
+        }
 
         function initProkerHeader() {
             var bar = document.getElementById('staiisBrandBar');
