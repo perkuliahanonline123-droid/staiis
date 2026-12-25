@@ -195,3 +195,11 @@ body[data-sbb-clock="1"]::before { height: 192px; }
     flex: 0 0 8px;
   }
 }
+
+/* Posisikan baris jam & refresh di kiri, sejajar logo/kartu */
+body[data-sbb-clock="1"] main.main-content > div:first-child,
+body[data-sbb-clock="1"] main[class] > div:first-child,
+body[data-sbb-clock="1"] .container > div:first-child,
+body[data-sbb-clock="1"] .proker-filter-actions {
+  justify-content: flex-start !important;
+}
