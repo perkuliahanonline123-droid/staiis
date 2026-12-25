@@ -268,6 +268,7 @@
       } catch(e){}
     }
     setInterval(updateJam, 1000);
+    updateJam();
 
     function handleDataSuccess(data) {
         globalDataJurnal = data.jurnal || [];
