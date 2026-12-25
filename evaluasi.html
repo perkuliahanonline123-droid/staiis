@@ -50,6 +50,7 @@
       transform: none !important;
     }
   </style>
+  <script src="staiis-hijri.js"></script>
 </head>
 <body class="flex h-screen overflow-hidden text-slate-800 font-sans">
 
@@ -209,7 +210,7 @@
         const bulan = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
         const el = document.getElementById("realtimeClock");
         if(el) {
-          const hijri = (function(){try{return new Intl.DateTimeFormat('id-ID-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(now).replace(/\s*AH$/i,' H');}catch(e){return '';}})();
+          const hijri = (window.staiisHijri ? window.staiisHijri(now) : '');
           el.innerText = hari[now.getDay()] + ", " + now.getDate() + " " + bulan[now.getMonth()] + " " + now.getFullYear() + (hijri ? " • " + hijri : "") + " • " + now.getHours().toString().padStart(2, '0') + ":" + now.getMinutes().toString().padStart(2, '0') + " WIB";
         }
       } catch(e){}

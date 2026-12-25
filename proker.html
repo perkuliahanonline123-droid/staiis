@@ -432,6 +432,7 @@
       }
     }
 </style>
+  <script src="staiis-hijri.js"></script>
 </head>
 <body class="flex flex-col min-h-screen text-slate-800 font-sans antialiased">
 <nav id="staiisBrandBar" role="banner" aria-label="Identitas halaman">
@@ -846,8 +847,8 @@
                 teks = now.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
             } catch (e) {}
             try {
-                var hijri = now.toLocaleDateString('id-ID-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric' });
-                if (hijri) teks += (teks ? ' · ' : '') + hijri.replace(/\s*AH$/i, ' H');
+                var hijri = window.staiisHijri ? window.staiisHijri(now) : '';
+                if (hijri) teks += (teks ? ' · ' : '') + hijri;
             } catch (e) {}
             el.textContent = teks || 'Hari ini';
         }
