@@ -84,6 +84,7 @@
       transform: none !important;
     }
   </style>
+  <script src="staiis-hijri.js"></script>
 </head>
 <body class="flex h-screen overflow-hidden text-slate-800 font-sans">
 
@@ -522,7 +523,8 @@
                 tanggalAkhir = "Cianjur, " + tglFallback;
             }
             
-            document.getElementById('previewTanggalTtd').innerText = tanggalAkhir;
+            const hijriTtd = window.staiisHijriDariTanggal ? window.staiisHijriDariTanggal(tanggalAkhir) : '';
+            document.getElementById('previewTanggalTtd').innerText = tanggalAkhir + (hijriTtd ? ' • ' + hijriTtd : '');
 
             const qrElement = document.getElementById('previewQRCode');
             if (qrElement) { 

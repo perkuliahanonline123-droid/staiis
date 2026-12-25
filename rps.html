@@ -132,6 +132,7 @@
 @media print{#staiisBrandBar .sbb-toggle,#staiisBrandBar .sbb-backdrop{display:none!important;}}
 </style>
   <link rel="stylesheet" href="staiis-brandbar.css">
+  <script src="staiis-hijri.js"></script>
 </head>
 <body class="flex flex-col min-h-screen text-slate-800 font-sans antialiased bg-slate-50" data-sbb-theme="green">
 <nav id="staiisBrandBar" role="banner" aria-label="Identitas halaman">
@@ -837,7 +838,7 @@
                             <td style="border: 1px solid black; padding: 5px;">Rumpun Ilmu Sosial</td>
                             <td style="border: 1px solid black; padding: 2px;">Teori: ${sksValue} sks<br>Praktik: 0 sks<br>Jumlah: ${sksValue} sks</td>
                             <td style="border: 1px solid black; padding: 5px;">${semesterValue}</td>
-                            <td style="border: 1px solid black; padding: 5px;">${new Date().toLocaleDateString('id-ID', {day: 'numeric', month: 'long', year: 'numeric'})}</td>
+                            <td style="border: 1px solid black; padding: 5px;">${new Date().toLocaleDateString('id-ID', {day: 'numeric', month: 'long', year: 'numeric'})}${window.staiisHijri ? ' • ' + window.staiisHijri(new Date()) : ''}</td>
                         </tr>
     
                         <!-- OTORISASI -->

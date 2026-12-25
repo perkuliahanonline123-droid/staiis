@@ -74,6 +74,7 @@
       transform: none !important;
     }
   </style>
+  <script src="staiis-hijri.js"></script>
 </head>
 <body>
 
@@ -735,7 +736,7 @@
                     showAlert('Berhasil! Menyiapkan dokumen pendaftaran...', 'success');
 
                     const todayDate = new Date();
-                    const tglCetak = formatDateIndo(todayDate.toISOString().split('T')[0]);
+                    const tglCetak = formatDateIndo(todayDate.toISOString().split('T')[0]) + ((window.staiisHijri && window.staiisHijri(todayDate)) ? ' • ' + window.staiisHijri(todayDate) : '');
                     
                     const cetakHTML = `
                         <!-- KOP SURAT -->

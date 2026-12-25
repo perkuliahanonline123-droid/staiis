@@ -33,5 +33,21 @@
     }
   }
 
+  var BULAN_INDO = {
+    januari: 1, februari: 2, maret: 3, april: 4, mei: 5, juni: 6,
+    juli: 7, agustus: 8, september: 9, oktober: 10, november: 11, desember: 12
+  };
+
+  window.staiisHijriDariTanggal = function (teks) {
+    if (!teks) return '';
+    var m = String(teks).match(/(\d{1,2})\s+(Januari|Februari|Maret|April|Mei|Juni|Juli|Agustus|September|Oktober|November|Desember)\s+(\d{4})/i);
+    if (!m) return '';
+    var bln = BULAN_INDO[m[2].toLowerCase()];
+    if (!bln) return '';
+    // jam 12:00 WIB = 05:00 UTC, agar tanggal tidak bergeser
+    var d = new Date(Date.UTC(parseInt(m[3], 10), bln - 1, parseInt(m[1], 10), 5, 0, 0));
+    return keHijriah(d);
+  };
+
   window.staiisHijri = keHijriah;
 })();

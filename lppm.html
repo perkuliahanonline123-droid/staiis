@@ -1101,6 +1101,7 @@
 @media print{#staiisBrandBar .sbb-toggle,#staiisBrandBar .sbb-backdrop{display:none!important;}}
 </style>
   <link rel="stylesheet" href="staiis-brandbar.css">
+  <script src="staiis-hijri.js"></script>
 </head>
 <body data-sbb-theme="green">
 <nav id="staiisBrandBar" role="banner" aria-label="Identitas halaman">
@@ -3184,7 +3185,7 @@
       return `
         <div class="ttd-container">
           <div class="ttd-box">
-            Cianjur, ${escapeHtml(tanggalStr)}<br/>
+            Cianjur, ${escapeHtml(tanggalStr)}${(window.staiisHijriDariTanggal && window.staiisHijriDariTanggal(tanggalStr)) ? ' &bull; ' + window.staiisHijriDariTanggal(tanggalStr) : ''}<br/>
             Ketua LPPM,
             <div class="ttd-qr-wrap">
               <img src="${KETUA_LPPM_QR_URL}" alt="QR Verifikasi Tanda Tangan" class="ttd-qr" />

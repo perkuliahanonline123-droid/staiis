@@ -138,6 +138,7 @@
 @media print{#staiisBrandBar .sbb-toggle,#staiisBrandBar .sbb-backdrop{display:none!important;}}
 </style>
   <link rel="stylesheet" href="staiis-brandbar.css">
+  <script src="staiis-hijri.js"></script>
 </head>
 <body class="flex flex-col min-h-screen text-zinc-100 font-sans antialiased bg-zinc-950" data-sbb-theme="dark">
 <nav id="staiisBrandBar" role="banner" aria-label="Identitas halaman">
@@ -625,7 +626,8 @@
             if (isNaN(date)) return dateString; 
             const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
             const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
-            return `${days[date.getDay()]}, ${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
+            const hijri = window.staiisHijri ? window.staiisHijri(date) : '';
+            return `${days[date.getDay()]}, ${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}${hijri ? ' • ' + hijri : ''}`;
         }
 
         function formatShortDate(dateString) {
