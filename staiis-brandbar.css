@@ -157,3 +157,24 @@ html body::before {
     max-width: 84vw !important;
   }
 }
+
+/* ===== Badge hari/tanggal/jam di pita tema ===== */
+body[data-sbb-clock="1"]::before { height: 192px; }
+.header-badge, .time-pill { max-width: 100%; }
+.header-badge { line-height: 1.35; }
+
+@media (max-width: 640px) {
+  body[data-sbb-clock="1"]::before { height: 164px; }
+  .header-badge, .time-pill {
+    font-size: 11px !important;
+    padding: 7px 11px !important;
+    white-space: normal !important;
+    border-radius: 14px !important;
+    line-height: 1.4 !important;
+    align-items: flex-start !important;
+  }
+  .header-badge .status-dot, .time-pill .status-dot {
+    margin-top: 4px;
+    flex: 0 0 8px;
+  }
+}

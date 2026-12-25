@@ -274,7 +274,7 @@
 </style>
   <link rel="stylesheet" href="staiis-brandbar.css">
 </head>
-<body data-sbb-theme="green">
+<body data-sbb-theme="green" data-sbb-clock="1">
 <nav id="staiisBrandBar" role="banner" aria-label="Identitas halaman">
   <div class="sbb-inner">
     <a class="sbb-brand" href="index.html">
@@ -714,7 +714,8 @@
                 const bulan = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
                 const el = document.getElementById("realtimeClock");
                 if(el) {
-                    el.innerHTML = `<span class="status-dot"></span> ${hari[now.getDay()]}, ${now.getDate()} ${bulan[now.getMonth()]} ${now.getFullYear()} - ${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')} WIB`;
+                    const hijri = (function(){try{return new Intl.DateTimeFormat('id-ID-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(now).replace(/\s*AH$/i,' H');}catch(e){return '';}})();
+                    el.innerHTML = `<span class="status-dot"></span> ${hari[now.getDay()]}, ${now.getDate()} ${bulan[now.getMonth()]} ${now.getFullYear()}${hijri ? ' &bull; ' + hijri : ''} - ${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')} WIB`;
                 }
             } catch(e){}
         }
