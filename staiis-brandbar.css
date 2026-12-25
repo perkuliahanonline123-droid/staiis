@@ -1,0 +1,142 @@
+/* ===== Header pill mengambang + pita tema + transisi scroll (seragam dengan proker.html) ===== */
+body[data-sbb-theme="green"] {
+  --sbb-hero-1: #0b4630;
+  --sbb-hero-2: #14724e;
+  --sbb-hero-3: #1c7a55;
+  --sbb-title: #0b4630;
+  --sbb-sub: #14724e;
+  --sbb-icon: #14724e;
+}
+body[data-sbb-theme="dark"] {
+  --sbb-hero-1: #09090b;
+  --sbb-hero-2: #18181b;
+  --sbb-hero-3: #3f3f46;
+  --sbb-title: #0b0b0d;
+  --sbb-sub: #a16207;
+  --sbb-icon: #0b0b0d;
+}
+body[data-sbb-theme="red"] {
+  --sbb-hero-1: #3b0808;
+  --sbb-hero-2: #5f1010;
+  --sbb-hero-3: #841818;
+  --sbb-title: #3b0a0a;
+  --sbb-sub: #991b1b;
+  --sbb-icon: #7f1d1d;
+}
+
+html body {
+  padding-top: 86px !important;
+  position: relative;
+  isolation: isolate;
+}
+html body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 150px;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--sbb-hero-1, #0b4630);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.10' stroke-width='1'%3E%3Cpath d='M60 6l16 16-16 16-16-16z'/%3E%3Cpath d='M60 26l16 16-16 16-16-16z'/%3E%3Cpath d='M32 34l12 12-12 12-12-12z'/%3E%3Cpath d='M88 34l12 12-12 12-12-12z'/%3E%3Ccircle cx='60' cy='60' r='34'/%3E%3Cpath d='M4 4h18v18H4zM98 98h18v18H98z'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(135deg, var(--sbb-hero-1, #0b4630) 0%, var(--sbb-hero-2, #14724e) 55%, var(--sbb-hero-3, #1c7a55) 100%);
+  background-size: 170px 170px, 100% 100%;
+  background-repeat: repeat, no-repeat;
+  background-position: top left, top center;
+}
+
+#staiisBrandBar {
+  position: fixed !important;
+  top: 16px !important;
+  left: 0 !important;
+  right: 0 !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  transform: none !important;
+  width: min(1020px, calc(100% - 28px)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.7) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.7) !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+  box-shadow: 0 12px 34px rgba(40, 10, 10, 0.22) !important;
+  padding-top: 0 !important;
+  transition: top 0.25s ease, width 0.25s ease, border-radius 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+#staiisBrandBar .sbb-inner {
+  width: 100% !important;
+  max-width: min(1020px, calc(100vw - 28px)) !important;
+  margin: 0 auto !important;
+  padding: 9px 12px 9px 14px !important;
+  gap: 10px !important;
+  flex-wrap: nowrap !important;
+}
+#staiisBrandBar .sbb-brand { flex: 1 1 auto; gap: 12px; }
+#staiisBrandBar .sbb-logo {
+  width: 44px !important;
+  height: 44px !important;
+  flex: 0 0 44px !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18) !important;
+}
+#staiisBrandBar .sbb-title {
+  color: var(--sbb-title, #0b4630) !important;
+  font-size: 1.02rem !important;
+  letter-spacing: 0.25px !important;
+}
+#staiisBrandBar .sbb-sub {
+  color: var(--sbb-sub, #14724e) !important;
+  font-size: 0.67rem !important;
+  letter-spacing: 1.1px !important;
+}
+#staiisBrandBar .sbb-toggle {
+  display: inline-flex !important;
+  margin-left: 0 !important;
+  margin-right: 2px;
+  width: 38px !important;
+  height: 38px !important;
+  flex: 0 0 38px !important;
+  border-radius: 50% !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--sbb-icon, #14724e) !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+#staiisBrandBar .sbb-toggle:hover { background: rgba(15, 23, 42, 0.06) !important; }
+#staiisBrandBar .sbb-actions { order: 2; margin-left: 0 !important; }
+
+#staiisBrandBar.scrolled {
+  top: 0 !important;
+  width: 100% !important;
+  border-radius: 0 !important;
+  border-top: 1px solid transparent !important;
+  border-left: 1px solid transparent !important;
+  border-right: 1px solid transparent !important;
+  border-bottom: 1px solid rgba(127, 29, 29, 0.10) !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+  box-shadow: 0 4px 22px rgba(15, 23, 42, 0.10) !important;
+}
+#staiisBrandBar.scrolled .sbb-inner {
+  max-width: min(1020px, calc(100vw - 28px)) !important;
+  margin: 0 auto !important;
+  padding: 9px 12px 9px 14px !important;
+}
+
+@media (max-width: 640px) {
+  #staiisBrandBar.scrolled .sbb-inner {
+    max-width: min(1020px, calc(100vw - 28px)) !important;
+    padding: 9px 12px 9px 14px !important;
+  }
+  #staiisBrandBar .sbb-logo { width: 38px !important; height: 38px !important; flex: 0 0 38px !important; }
+  #staiisBrandBar .sbb-title { font-size: 0.9rem !important; }
+  #staiisBrandBar .sbb-sub { font-size: 0.6rem !important; letter-spacing: 0.7px !important; }
+  html body { padding-top: 78px !important; }
+  html body::before { height: 136px; }
+}
+
+@media print {
+  #staiisBrandBar { display: none !important; }
+  html body { padding-top: 0 !important; }
+  html body::before { display: none !important; }
+}

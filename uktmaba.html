@@ -104,8 +104,9 @@
 }
 @media print{#staiisBrandBar .sbb-toggle,#staiisBrandBar .sbb-backdrop{display:none!important;}}
 </style>
+  <link rel="stylesheet" href="staiis-brandbar.css">
 </head>
-<body class="bg-gray-50 flex flex-col h-screen relative">
+<body class="bg-gray-50 flex flex-col h-screen relative" data-sbb-theme="green">
 <nav id="staiisBrandBar" role="banner" aria-label="Identitas halaman">
   <div class="sbb-inner">
     <a class="sbb-brand" href="index.html">
@@ -410,5 +411,6 @@
       });
   })();
   </script>
+  <script src="staiis-brandbar.js"></script>
 </body>
 </html>
