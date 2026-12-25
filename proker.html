@@ -410,18 +410,18 @@
       .proker-main { margin: 0 auto !important; max-width: 100% !important; }
     }
 
-    /* Drawer menu keluar dari kiri */
+    /* Drawer menu keluar dari kanan */
     #staiisBrandBar.sbb-mobile-open .sbb-menubar {
-      left: 0 !important;
-      right: auto !important;
-      border-left: 0 !important;
-      border-right: 1px solid #e2e8f0 !important;
-      box-shadow: 8px 0 30px rgba(15, 23, 42, 0.28) !important;
+      left: auto !important;
+      right: 0 !important;
+      border-left: 1px solid #e2e8f0 !important;
+      border-right: 0 !important;
+      box-shadow: -8px 0 30px rgba(15, 23, 42, 0.28) !important;
     }
     @media (max-width: 820px) {
       #staiisBrandBar.sbb-mobile-open .sbb-menubar {
-        left: 0 !important;
-        right: auto !important;
+        left: auto !important;
+        right: 0 !important;
         width: 84vw !important;
         max-width: 84vw !important;
       }
@@ -816,8 +816,8 @@
             var inner = bar.querySelector('.sbb-inner');
             var toggle = bar.querySelector('.sbb-toggle');
             var brand = bar.querySelector('.sbb-brand');
-            if (inner && toggle && brand && toggle.nextElementSibling !== brand) {
-                inner.insertBefore(toggle, brand);
+            if (inner && toggle && inner.lastElementChild !== toggle) {
+                inner.appendChild(toggle);
             }
             function onScroll() {
                 if (window.scrollY > 32) bar.classList.add('scrolled');

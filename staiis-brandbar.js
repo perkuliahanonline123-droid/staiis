@@ -5,8 +5,8 @@
   var inner = bar.querySelector('.sbb-inner');
   var toggle = bar.querySelector('.sbb-toggle');
   var brand = bar.querySelector('.sbb-brand');
-  if (inner && toggle && brand && toggle.nextElementSibling !== brand) {
-    inner.insertBefore(toggle, brand);
+  if (inner && toggle && inner.lastElementChild !== toggle) {
+    inner.appendChild(toggle);
   }
 
   function getScrollTop(target) {
