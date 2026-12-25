@@ -959,12 +959,10 @@
             document.getElementById('p-nama').innerText = mhs.nama;
             document.getElementById('p-nim').innerText = mhs.nim;
             document.getElementById('p-prodi').innerText = mhs.prodi;
-            const hijriTgl = window.staiisHijriDariTanggal ? window.staiisHijriDariTanggal(tglIndo) : '';
-            document.getElementById('p-tgl').innerText = tglIndo + (hijriTgl ? ' • ' + hijriTgl : '');
+            document.getElementById('p-tgl').innerText = tglIndo;
             
             const today = formatDateIndo(new Date().toISOString().split('T')[0]);
-            const hijriToday = window.staiisHijri ? window.staiisHijri(new Date()) : '';
-            document.getElementById('p-today').innerText = today + (hijriToday ? ' • ' + hijriToday : '');
+            document.getElementById('p-today').innerText = today;
             document.getElementById('p-nama-ttd').innerText = mhs.nama;
             document.getElementById('p-nim-ttd').innerText = mhs.nim;
 

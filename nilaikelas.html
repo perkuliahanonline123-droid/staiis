@@ -409,8 +409,7 @@
       
       const d = new Date();
       const bulanArr = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
-      const hijriNow = window.staiisHijri ? window.staiisHijri(d) : '';
-      document.getElementById('lblTanggal').innerText = `Cianjur, ${d.getDate()} ${bulanArr[d.getMonth()]} ${d.getFullYear()}${hijriNow ? ' • ' + hijriNow : ''}`;
+      document.getElementById('lblTanggal').innerText = `Cianjur, ${d.getDate()} ${bulanArr[d.getMonth()]} ${d.getFullYear()}`;
     };
     
     document.addEventListener('click', function(event) {
@@ -643,8 +642,7 @@
             }
         }
         
-        const hijriTtd = window.staiisHijriDariTanggal ? window.staiisHijriDariTanggal(tanggalTtd) : '';
-        document.getElementById('lblTanggal').innerText = `Cianjur, ${tanggalTtd}${hijriTtd ? ' • ' + hijriTtd : ''}`;
+        document.getElementById('lblTanggal').innerText = `Cianjur, ${tanggalTtd}`;
         
         let kolomMhsTarget = "";
         if (isASH) {

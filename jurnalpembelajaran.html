@@ -488,8 +488,7 @@
       let tahunAkhir = tahunAwal + 1;
       
       let tanggalTTD = isGanjil ? `31 Desember ${tahunAwal}` : `30 Juni ${tahunAkhir}`;
-      const hijriJurnal = window.staiisHijriDariTanggal ? window.staiisHijriDariTanggal(tanggalTTD) : '';
-      const tglFormatted = `Cianjur, ${tanggalTTD}${hijriJurnal ? ' • ' + hijriJurnal : ''}`;
+      const tglFormatted = `Cianjur, ${tanggalTTD}`;
 
       const kodeMK = info.kode || '';
       let qrImgSrc = '';

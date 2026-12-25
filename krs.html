@@ -1400,12 +1400,9 @@ body{padding:0 0 48px;}
     setInterval(updateClock, 15000);
 
     function getTodayIndonesianDate() {
-      const now = new Date();
-      const tgl = new Intl.DateTimeFormat('id-ID', {
+      return new Intl.DateTimeFormat('id-ID', {
         day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta'
-      }).format(now);
-      const hijri = window.staiisHijri ? window.staiisHijri(now) : '';
-      return tgl + (hijri ? ' • ' + hijri : '');
+      }).format(new Date());
     }
 
     // ==========================================
