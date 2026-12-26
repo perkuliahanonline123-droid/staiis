@@ -1111,15 +1111,15 @@
       if (!isFinite(n)) return String(value);
       if (n >= 1000000) {
         var jt = n / 1000000;
-        return jt.toFixed(jt % 1 === 0 ? 0 : 1).replace('.', ',') + 'M';
+        return jt.toFixed(1).replace(/\.0$/, '').replace('.', ',') + 'M';
       }
       if (n >= 1000) {
         var rb = n / 1000;
         if (rb >= 999.95) {
           var jt2 = n / 1000000;
-          return jt2.toFixed(jt2 % 1 === 0 ? 0 : 1).replace('.', ',') + 'M';
+          return jt2.toFixed(1).replace(/\.0$/, '').replace('.', ',') + 'M';
         }
-        return rb.toFixed(rb % 1 === 0 ? 0 : 1).replace('.', ',') + 'K';
+        return rb.toFixed(1).replace(/\.0$/, '').replace('.', ',') + 'K';
       }
       return n.toLocaleString('id-ID');
     }
