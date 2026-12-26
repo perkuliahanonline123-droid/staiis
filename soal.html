@@ -294,8 +294,8 @@
         .opt input:focus-visible + .opt-body { box-shadow: 0 0 0 3px rgba(212,175,55,.26); }
         .opt input:checked + .opt-body {
             border-color: var(--primary-deep);
-            background: #eef8f2;
-            box-shadow: 0 0 0 1px rgba(20,114,78,.12);
+            background: var(--primary-deep);
+            box-shadow: 0 4px 14px -4px rgba(11,70,48,.45);
         }
         .opt-letter {
             flex: 0 0 auto;
@@ -306,7 +306,10 @@
             border: 1px solid var(--border-light);
         }
         .opt input:checked + .opt-body .opt-letter {
-            background: var(--primary-deep); color: #ffffff; border-color: var(--primary-deep);
+            background: rgba(255,255,255,.18); color: #ffffff; border-color: rgba(255,255,255,.38);
+        }
+        .opt input:checked + .opt-body .opt-text {
+            color: #ffffff;
         }
         .opt-text {
             font-family: 'Amiri', serif;
