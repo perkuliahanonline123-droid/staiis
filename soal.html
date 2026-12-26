@@ -912,7 +912,7 @@
                         <option value="BUKA">BUKA</option>
                         <option value="TUTUP">TUTUP</option>
                     </select>
-                    <div class="adm-help">TUTUP manual selalu menang atas jadwal Mulai/Selesai.</div>
+                    <div class="adm-help">Jika jadwal Mulai/Selesai diisi, ujian terbuka otomatis saat tanggal Mulai tiba dan tertutup setelah Selesai.</div>
                 </div>
 
                 <div class="adm-grid">
@@ -2282,7 +2282,8 @@
 
     function isiFormAdmin(res) {
         const d = res.data || {};
-        gr('admStatus').value = d.statusManual === 'TUTUP' ? 'TUTUP' : 'BUKA';
+        const statusTampil = (res.efektif && res.efektif.statusUjian) ? res.efektif.statusUjian : d.statusManual;
+        gr('admStatus').value = statusTampil === 'TUTUP' ? 'TUTUP' : 'BUKA';
         gr('admMulai').value = keInputDatetime(d.mulai);
         gr('admSelesai').value = keInputDatetime(d.selesai);
         gr('admNamaUjian').value = d.namaUjian || '';
