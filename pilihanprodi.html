@@ -901,17 +901,29 @@
     function formatVisitorShort(value) {
       var n = Number(value);
       if (!isFinite(n)) return String(value);
-      if (n >= 1000000) {
-        var jt = n / 1000000;
-        return jt.toFixed(1).replace(/\.0$/, '').replace('.', ',') + 'M';
+      var abs = Math.abs(n);
+      if (abs < 1000) return n.toLocaleString('id-ID');
+      var satuan = [
+        { nilai: 1e12, akhiran: 'T' },
+        { nilai: 1e9, akhiran: 'B' },
+        { nilai: 1e6, akhiran: 'M' },
+        { nilai: 1e3, akhiran: 'K' }
+      ];
+      function angkaRingkas(v) {
+        var bulat = Math.round(v * 10) / 10;
+        try {
+          return bulat.toLocaleString('id-ID', { maximumFractionDigits: 1 });
+        } catch (e) { return String(bulat).replace('.', ','); }
       }
-      if (n >= 1000) {
-        var rb = n / 1000;
-        if (rb >= 999.95) {
-          var jt2 = n / 1000000;
-          return jt2.toFixed(1).replace(/\.0$/, '').replace('.', ',') + 'M';
+      for (var i = 0; i < satuan.length; i++) {
+        if (abs >= satuan[i].nilai) {
+          var nilai = n / satuan[i].nilai;
+          var dibulatkan = Math.round(nilai * 10) / 10;
+          if (Math.abs(dibulatkan) >= 1000 && i > 0) {
+            return angkaRingkas(n / satuan[i - 1].nilai) + satuan[i - 1].akhiran;
+          }
+          return angkaRingkas(nilai) + satuan[i].akhiran;
         }
-        return rb.toFixed(1).replace(/\.0$/, '').replace('.', ',') + 'K';
       }
       return n.toLocaleString('id-ID');
     }
