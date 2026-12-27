@@ -1366,7 +1366,7 @@ body{padding:0 0 48px;}
     }
 
     // ==========================================
-    // 1. JADWAL PENGAMBILAN KRS (JULI-AGU = GANJIL, JAN-FEB = GENAP)
+    // 1. JADWAL PENGAMBILAN KRS (JUNI-AGU = GANJIL, JAN-FEB = GENAP)
     // ==========================================
     function getKrsPeriodStatus() {
       const uas = getUasPeriode();
@@ -1386,7 +1386,7 @@ body{padding:0 0 48px;}
       // Untuk uji coba di luar jadwal, ganti sementara ke: const month = 7; (Ganjil) atau 1; (Genap)
       const month = parseInt(monthStr, 10);
 
-      if (month === 7 || month === 8) {
+      if (month === 6 || month === 7 || month === 8) {
         return { isOpen: true, type: 'Ganjil', isGanjil: true };
       }
       if (month === 1 || month === 2) {
@@ -1420,7 +1420,7 @@ body{padding:0 0 48px;}
       if (!period.isOpen) {
         elStatusPills.innerHTML = `
           <span class="pill-badge pill-info-red">
-            Pengambilan KRS Ditutup (Jadwal: Juli–Agustus & Januari–Februari)
+            Pengambilan KRS Ditutup (Jadwal: Juni–Agustus & Januari–Februari)
           </span>
           <span class="pill-badge pill-info-green" id="dataCountPill">
             ${countText}
@@ -1429,7 +1429,7 @@ body{padding:0 0 48px;}
         elKrsContainer.innerHTML = `
           <div class="empty-state">
             <strong>Masa pengambilan Kartu Rencana Studi (KRS) saat ini sedang ditutup.</strong><br/>
-            Pengambilan KRS Semester Ganjil dibuka pada <strong>Juli – Agustus</strong>, dan Semester Genap pada <strong>Januari – Februari</strong>.
+            Pengambilan KRS Semester Ganjil dibuka pada <strong>Juni – Agustus</strong>, dan Semester Genap pada <strong>Januari – Februari</strong>.
           </div>
         `;
         return;
@@ -1769,13 +1769,13 @@ body{padding:0 0 48px;}
       if (!period.isOpen) {
         elStatusPills.innerHTML = `
           <span class="pill-badge pill-info-red">
-            Pengambilan KRS Ditutup (Jadwal: Juli–Agustus & Januari–Februari)
+            Pengambilan KRS Ditutup (Jadwal: Juni–Agustus & Januari–Februari)
           </span>
         `;
         elKrsContainer.innerHTML = `
           <div class="empty-state">
             Halo <strong>${escapeHtml(s.nama)}</strong>, masa pengambilan KRS saat ini sedang <strong>ditutup</strong>.<br/>
-            Pengambilan KRS Semester Ganjil hanya dapat dilakukan pada <strong>Juli – Agustus</strong>, dan Semester Genap pada <strong>Januari – Februari</strong>.
+            Pengambilan KRS Semester Ganjil hanya dapat dilakukan pada <strong>Juni – Agustus</strong>, dan Semester Genap pada <strong>Januari – Februari</strong>.
           </div>
         `;
         elActionsBar.style.display = 'none';
