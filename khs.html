@@ -265,6 +265,16 @@
                   </thead>
                   <tbody id="khsBody"></tbody>
               </table>
+
+              <div id="khsQrFooter" style="display:none; align-items:flex-end; justify-content:space-between; gap:16px; margin-top:18px;">
+                  <div style="text-align:left;">
+                      <img id="khsQrImg" src="" alt="QR Verifikasi Data Mahasiswa" style="width:86px; height:86px; display:block; padding:3px; border:1px solid #e5e7eb; background:#fff;" />
+                      <div style="font-size:9px; margin-top:4px; line-height:1.35; color:#111;">Scan untuk verifikasi<br/>data mahasiswa</div>
+                  </div>
+                  <div style="font-size:10px; text-align:right; color:#555; line-height:1.4;">
+                      Dokumen dicetak dari Sistem Akademik<br/>STAI Imam Syafi'i Cianjur
+                  </div>
+              </div>
           </div>
 
           <button class="w-full bg-brand-600 hover:bg-brand-500 text-white py-4 rounded-xl font-bold text-lg transition-all shadow-md flex items-center justify-center gap-3 disabled:opacity-70 disabled:cursor-wait" id="printBtn" onclick="handlePrintKHS()" style="display: none;">
@@ -801,6 +811,20 @@
             totalSKS: totalSKS,
             indeks: formatKomaKHS(ips)
         };
+
+        // QR verifikasi di pojok kiri bawah dokumen (menuju verifikasiktm.html?nim=...)
+        const qrFooter = document.getElementById('khsQrFooter');
+        const qrImg = document.getElementById('khsQrImg');
+        if (qrFooter && qrImg) {
+            if (nimMhs) {
+                const verUrl = 'https://staiis.vercel.app/verifikasiktm.html?nim=' + encodeURIComponent(nimMhs);
+                qrImg.src = 'https://api.qrserver.com/v1/create-qr-code/?size=160x160&margin=1&data=' + encodeURIComponent(verUrl);
+                qrFooter.style.display = 'flex';
+            } else {
+                qrImg.removeAttribute('src');
+                qrFooter.style.display = 'none';
+            }
+        }
     }
 
     // ==========================================
