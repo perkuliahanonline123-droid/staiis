@@ -1393,12 +1393,15 @@ body{padding:0 0 48px;}
       if (month === 1 || month === 2) {
         return { isOpen: true, type: 'Genap', isGanjil: false };
       }
-      // Di luar jadwal KRS reguler:
-      // Saat UAS Ganjil (Des–Jan), semester Ganjil sudah selesai → KRS yang dibuka Semester Genap.
-      if (uas && uas.tipe === 'ganjil') {
-        return { isOpen: true, type: 'Genap', isGanjil: false, modeUas: true, uas: uas };
+      // Di luar jadwal KRS reguler: saat periode UAS, buka KRS semester berikutnya.
+      // UAS Ganjil (Des–Jan) → KRS Genap; UAS Genap (Mei–Agu) → KRS Ganjil.
+      if (uas) {
+        const krsBerikut = uas.tipe === 'ganjil' ? 'Genap' : 'Ganjil';
+        return {
+          isOpen: true, type: krsBerikut,
+          isGanjil: krsBerikut === 'Ganjil', modeUas: true, uas: uas
+        };
       }
-      // Saat UAS Genap (Mei–Agu), KRS Ganjil sudah dibuka mulai Juni lewat jadwal reguler di atas.
       return { isOpen: false, type: 'Tutup', isGanjil: null };
     }
 
