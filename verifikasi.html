@@ -392,18 +392,21 @@
         const API_AKADEMIK = 'https://script.google.com/macros/s/AKfycbxMLp-QW7jpO1XFe-JHPGJIjlzLTUTmtheMWt8wz7bwtWheB-LiaaVvDCNngq1rsuAd/exec';
         const API_KTM = 'https://script.google.com/macros/s/AKfycbw7pgDjQaj0hpuOXYCc1JJ5KWjd8er1_rfm9yK0_WOSv51Jvdqo54mGz0WSqGT5NCh3MA/exec';
         const API_DOSEN = 'https://script.google.com/macros/s/AKfycbw06VkjLzb5-Rcyf00K5AFN7l-bMHTF3iolFoElY6s2t6RsrPQGilvrwSr-D2YGFmES/exec';
+        const API_KHS = 'https://script.google.com/macros/s/AKfycbxlS2O6Z0hEzUCYVnIyuZHg-v_bV12pRKF2mG-ujQE1TDEJeSmph5mnCqIX6bAS7rls0Q/exec';
 
         let html5QrCode = null;
         let isScanning = false;
         let availableCameras = [];
         let cacheAkademik = null;
         let cacheKtm = null;
+        let cacheKhs = null;
 
         const JENIS_LABEL = {
             kode: 'Dokumen Kurikulum Terverifikasi',
             nim: 'Biodata Mahasiswa Terverifikasi',
             nama: 'Tanda Tangan Terverifikasi',
-            nomor: 'Nomor Surat Terverifikasi'
+            nomor: 'Nomor Surat Terverifikasi',
+            khs: 'Data Nilai Mahasiswa Terverifikasi'
         };
 
         function esc(v) {
@@ -433,13 +436,13 @@
             let params = null;
             try { params = new URL(text).searchParams; } catch (e) {}
             if (params) {
-                const keyMap = [['kode', 'kode'], ['kode_mk', 'kode'], ['code', 'kode'], ['nim', 'nim'], ['nama', 'nama'], ['nomor', 'nomor']];
+                const keyMap = [['khs', 'khs'], ['kode', 'kode'], ['kode_mk', 'kode'], ['code', 'kode'], ['nim', 'nim'], ['nama', 'nama'], ['nomor', 'nomor']];
                 for (let i = 0; i < keyMap.length; i++) {
                     const val = params.get(keyMap[i][0]);
                     if (val && val.trim()) return { jenis: keyMap[i][1], value: val.trim() };
                 }
             }
-            const regexMap = [['kode', /[?&](?:kode|kode_mk|code)=([^&]+)/i], ['nim', /[?&]nim=([^&]+)/i], ['nama', /[?&]nama=([^&]+)/i], ['nomor', /[?&]nomor=([^&]+)/i]];
+            const regexMap = [['khs', /[?&]khs=([^&]+)/i], ['kode', /[?&](?:kode|kode_mk|code)=([^&]+)/i], ['nim', /[?&]nim=([^&]+)/i], ['nama', /[?&]nama=([^&]+)/i], ['nomor', /[?&]nomor=([^&]+)/i]];
             for (let i = 0; i < regexMap.length; i++) {
                 const m = text.match(regexMap[i][1]);
                 if (m && m[1]) return { jenis: regexMap[i][0], value: decodeURIComponent(m[1]).trim() };
@@ -525,7 +528,7 @@
             if (selectedCamId && isScanning) await startScanner(selectedCamId);
         }
 
-        const URL_PARAM = { kode: 'kode', nim: 'nim', nama: 'nama', nomor: 'nomor' };
+        const URL_PARAM = { kode: 'kode', nim: 'nim', nama: 'nama', nomor: 'nomor', khs: 'khs' };
 
         async function onScanSuccess(decodedText) {
             playBeep();
@@ -616,6 +619,7 @@
             let title = JENIS_LABEL[jenis] || 'Data Terverifikasi';
             let subtitle = 'Terverifikasi pada ' + (payload.verifiedAt || '-');
             let fields = [];
+            let extraHtml = '';
             let note = `Data di atas bersumber dari <b>pangkalan data resmi ${esc(payload.institution || "STAI Imam Syafi'i Cianjur")}</b>. Status verifikasi: <b>Valid</b>.`;
 
             if (jenis === 'kode') {
@@ -674,6 +678,41 @@
                 if (d.jabatanAkademik) fields.push(fieldHtml('Jabatan Akademik', d.jabatanAkademik));
                 if (d.golongan) fields.push(fieldHtml('Golongan', d.golongan));
                 if (d.tanggalMulaiMasuk) fields.push(fieldHtml('Tanggal Mulai Masuk', d.tanggalMulaiMasuk));
+            } else if (jenis === 'khs') {
+                title = d.nama || 'Data Nilai Mahasiswa';
+                subtitle = 'NIM ' + (d.nim || '-') + ' • ' + (d.prodi || '-');
+                fields = [
+                    fieldHtml('Nama Mahasiswa', d.nama || '-'),
+                    fieldHtml('NIM', d.nim || '-', true),
+                    fieldHtml('Program Studi', d.prodi || '-'),
+                    fieldHtml('Perguruan Tinggi', "STAI Imam Syafi'i Cianjur")
+                ];
+                const rows = Array.isArray(d.rows) ? d.rows : [];
+                if (!rows.length) {
+                    extraHtml = `<div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-xs font-semibold text-amber-700">Data nilai mahasiswa belum tersedia di pangkalan data.</div>`;
+                } else {
+                    extraHtml = rows.map(function (row) {
+                        const nilai = Array.isArray(row.nilai) ? row.nilai : [];
+                        const body = nilai.map(function (n) {
+                            return `<tr class="border-t border-slate-100">
+                                <td class="py-2 pr-3 text-slate-700 font-semibold">${esc(n.mk)}</td>
+                                <td class="py-2 text-right font-black text-brand-700 whitespace-nowrap">${esc(n.nilai)}</td>
+                            </tr>`;
+                        }).join('');
+                        return `<div class="border border-slate-100 rounded-2xl overflow-hidden">
+                            <div class="bg-slate-50 px-4 py-2.5 text-[11px] font-black uppercase tracking-wider text-brand-700">
+                                Tahun Akademik ${esc(row.ta || '-')} &bull; Semester ${esc(row.semester || '-')}
+                            </div>
+                            <div class="overflow-x-auto px-4 py-1">
+                                <table class="w-full text-xs md:text-sm">
+                                    <thead><tr class="text-[10px] uppercase tracking-wider text-slate-400"><th class="text-left py-2">Mata Kuliah</th><th class="text-right py-2">Nilai</th></tr></thead>
+                                    <tbody>${body || '<tr><td colspan="2" class="py-3 text-slate-400 font-medium">Belum ada nilai.</td></tr>'}</tbody>
+                                </table>
+                            </div>
+                        </div>`;
+                    }).join('');
+                }
+                note = `Data nilai di atas bersumber dari <b>pangkalan data resmi ${esc(payload.institution || "STAI Imam Syafi'i Cianjur")}</b>. Cocokkan daftar mata kuliah dan nilai dengan dokumen KHS/Transkrip fisik atau PDF.`;
             } else if (jenis === 'nomor') {
                 title = d.nomor || 'Nomor Surat Terverifikasi';
                 subtitle = 'Diterbitkan oleh Program Studi • ' + (payload.institution || "STAI Imam Syafi'i Cianjur");
@@ -707,6 +746,7 @@
                     </div>
                     <div class="p-6 md:p-8 space-y-5">
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-y-5 gap-x-8">${fields.join('')}</div>
+                        ${extraHtml ? `<div class="space-y-3">${extraHtml}</div>` : ''}
                         <div class="bg-brand-50 border border-brand-100 rounded-2xl p-4 flex items-start gap-3">
                             <i class="fas fa-circle-info text-brand-600 mt-0.5"></i>
                             <p class="text-xs md:text-sm text-brand-900 leading-relaxed">${note}</p>
@@ -719,6 +759,46 @@
                         </div>
                     </div>
                 </div>`;
+        }
+
+        async function verifyKhsLangsung(nimMentah) {
+            const target = String(nimMentah || '').trim();
+            if (!cacheKhs) {
+                const res = await fetch(API_KHS + '?t=' + Date.now(), { cache: 'no-store' });
+                const json = await res.json();
+                cacheKhs = (json && json.data) ? json.data : {};
+            }
+            const data = cacheKhs || {};
+            const listNim = Array.isArray(data['NIM dan Data Mahasiswa']) ? data['NIM dan Data Mahasiswa'] : [];
+            const mhs = listNim.find(function (r) { return String(r['NIM'] || '').trim() === target; });
+            if (!mhs) {
+                return { status: 'not_found', verified: false, jenis: 'khs', message: 'Data mahasiswa dengan NIM "' + target + '" tidak ditemukan di database.' };
+            }
+            const nama = String(mhs['Nama Mahasiswa'] || '').trim();
+            const prodi = String(mhs['Program Studi'] || '').trim();
+            const sheetName = /bahasa arab/i.test(prodi) ? 'KHS PBA' : 'KHS ASH';
+            const allRows = Array.isArray(data[sheetName]) ? data[sheetName] : [];
+            const norm = function (s) { return String(s || '').trim().toLowerCase(); };
+            const rows = allRows.filter(function (r) { return norm(r['Nama Mahasiswa']) === norm(nama); }).map(function (r) {
+                const nilai = [];
+                Object.keys(r).forEach(function (k) {
+                    if (k === 'TA' || k === 'Nama Mahasiswa' || k === 'Semester') return;
+                    const v = r[k];
+                    if (v !== null && v !== undefined && String(v).trim() !== '') {
+                        nilai.push({ mk: String(k).trim(), nilai: v });
+                    }
+                });
+                return { ta: String(r['TA'] || '-'), semester: String(r['Semester'] || '-'), nilai: nilai };
+            });
+            if (!rows.length) {
+                return { status: 'not_found', verified: false, jenis: 'khs', message: 'Data nilai untuk mahasiswa ini belum tersedia di pangkalan data.' };
+            }
+            return {
+                status: 'valid', verified: true, jenis: 'khs',
+                institution: "STAI Imam Syafi'i Cianjur",
+                verifiedAt: '',
+                data: { nim: String(mhs['NIM'] || target), nama: nama, prodi: prodi, rows: rows }
+            };
         }
 
         async function fallbackVerify(jenis, q) {
@@ -769,7 +849,17 @@
             renderLoading();
             try {
                 let payload = null;
-                if (API_URL) {
+                if (jenis === 'khs') {
+                    if (API_URL) {
+                        try {
+                            const url = API_URL + '?action=verifikasi&jenis=khs&q=' + encodeURIComponent(q) + '&t=' + Date.now();
+                            const res = await fetch(url, { cache: 'no-store', redirect: 'follow' });
+                            const coba = await res.json();
+                            if (coba && coba.status !== 'error') payload = coba;
+                        } catch (e) { payload = null; }
+                    }
+                    if (!payload) payload = await verifyKhsLangsung(q);
+                } else if (API_URL) {
                     const url = API_URL + '?action=verifikasi&jenis=' + encodeURIComponent(jenis) + '&q=' + encodeURIComponent(q) + '&t=' + Date.now();
                     const res = await fetch(url, { cache: 'no-store', redirect: 'follow' });
                     payload = await res.json();
@@ -793,7 +883,8 @@
 
         document.addEventListener('DOMContentLoaded', function () {
             const p = new URLSearchParams(window.location.search);
-            if (p.get('kode')) verify('kode', p.get('kode'));
+            if (p.get('khs')) verify('khs', p.get('khs'));
+            else if (p.get('kode')) verify('kode', p.get('kode'));
             else if (p.get('nim')) verify('nim', p.get('nim'));
             else if (p.get('nama')) verify('nama', p.get('nama'));
             else if (p.get('nomor')) verify('nomor', p.get('nomor'));

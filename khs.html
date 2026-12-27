@@ -103,7 +103,6 @@
     }
   </style>
   <script src="staiis-hijri.js"></script>
-  <script src="verifikasi-config.js"></script>
   <script src="verifikasi-domain.js"></script>
 </head>
 <body class="flex h-screen overflow-hidden text-slate-800 font-sans">
@@ -268,15 +267,8 @@
                   <tbody id="khsBody"></tbody>
               </table>
 
-              <div id="khsQrFooter" style="display:none; align-items:flex-end; justify-content:space-between; gap:16px; margin-top:18px;">
-                  <div style="text-align:left;">
-                      <img id="khsQrImg" src="" alt="QR Verifikasi Nomor Surat" style="width:86px; height:86px; display:block; padding:3px; border:1px solid #e5e7eb; background:#fff;" />
-                  </div>
-                  <div style="text-align:right;">
-                      <div style="font-size:9px; font-weight:bold; letter-spacing:.04em; text-transform:uppercase; color:#555;">Nomor Surat</div>
-                      <div id="khsNomorSurat" style="font-size:12.5px; font-weight:bold; color:#111; margin-top:2px;">-</div>
-                      <div id="khsProdiSurat" style="font-size:10px; color:#333; margin-top:2px;"></div>
-                  </div>
+              <div id="khsQrFooter" style="display:none; align-items:flex-end; justify-content:flex-start; gap:16px; margin-top:16px;">
+                  <img id="khsQrImg" src="" alt="QR Code Verifikasi Data Nilai" style="width:86px; height:86px; display:block; padding:3px; border:1px solid #e5e7eb; background:#fff;" />
               </div>
           </div>
 
@@ -520,73 +512,6 @@
         }
     }
 
-    // ====== NOMOR SURAT KHS OTOMATIS ======
-    function kodeProdiSuratKHS(prodiFinal) {
-        return /PBA|Bahasa Arab/i.test(String(prodiFinal || '')) ? 'PBA' : 'HKI';
-    }
-    function tahunAkademikKHS(d) {
-        const bln = d.getMonth() + 1;
-        const thn = d.getFullYear();
-        const mulai = bln >= 9 ? thn : thn - 1;
-        return mulai + '/' + (mulai + 1);
-    }
-    function buatNomorLokalKHS(prodi, nama, nim, jenis) {
-        const now = new Date();
-        const ta = tahunAkademikKHS(now);
-        const romawi = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'][now.getMonth()];
-        const yy = String(now.getFullYear()).slice(-2);
-        const key = 'staiis_nomor_surat_khs_' + prodi + '_' + ta;
-        let urut = 1;
-        try {
-            urut = parseInt(localStorage.getItem(key) || '0', 10) + 1;
-            localStorage.setItem(key, String(urut));
-        } catch (e) {}
-        const nomor = String(urut).padStart(3, '0') + '/' + prodi + '-KHS/STAIIS/' + romawi + '/' + yy;
-        const bulan = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
-        const tanggal = now.getDate() + ' ' + bulan[now.getMonth()] + ' ' + now.getFullYear();
-        return {
-            status: 'success', nomor: nomor, prodi: prodi,
-            namaProdi: prodi === 'PBA' ? 'Pendidikan Bahasa Arab (PBA)' : 'Hukum Keluarga Islam (HKI)',
-            tahunAkademik: ta, nama: nama, nim: nim, jenis: jenis, tanggal: tanggal
-        };
-    }
-    async function buatNomorSuratKHS(prodi, nama, nim, jenis) {
-        const api = String(window.VERIFIKASI_API_URL || '').trim();
-        if (api) {
-            try {
-                const url = api + '?action=buatNomor'
-                    + '&prodi=' + encodeURIComponent(prodi)
-                    + '&nama=' + encodeURIComponent(nama)
-                    + '&nim=' + encodeURIComponent(nim)
-                    + '&jenis=' + encodeURIComponent(jenis)
-                    + '&t=' + Date.now();
-                const res = await fetch(url, { cache: 'no-store', redirect: 'follow' });
-                const data = await res.json();
-                if (data && data.status === 'success' && data.nomor) return data;
-            } catch (e) {
-                console.warn('Gagal membuat nomor surat dari server, memakai cadangan lokal:', e);
-            }
-        }
-        return buatNomorLokalKHS(prodi, nama, nim, jenis);
-    }
-    function pasangNomorDanQrKHS(data) {
-        const footer = document.getElementById('khsQrFooter');
-        const img = document.getElementById('khsQrImg');
-        const noEl = document.getElementById('khsNomorSurat');
-        const prodiEl = document.getElementById('khsProdiSurat');
-        if (!footer || !img || !noEl) return;
-        if (!data || !data.nomor) {
-            footer.style.display = 'none';
-            return;
-        }
-        noEl.innerText = data.nomor;
-        if (prodiEl) prodiEl.innerText = 'Program Studi ' + (data.namaProdi || data.prodi || '');
-        const base = window.staiisVerifUrl ? window.staiisVerifUrl('verifikasi.html') : 'https://staiis.web.id/verifikasi.html';
-        const verUrl = base + '?nomor=' + encodeURIComponent(data.nomor);
-        img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=160x160&margin=1&data=' + encodeURIComponent(verUrl);
-        footer.style.display = 'flex';
-    }
-
     async function cariKHS() {
         document.getElementById('customDropdownKHS').classList.add('hidden');
         currentKhsRecord = null;
@@ -598,8 +523,6 @@
 
         const qrFooterReset = document.getElementById('khsQrFooter');
         if (qrFooterReset) qrFooterReset.style.display = 'none';
-        const nomorReset = document.getElementById('khsNomorSurat');
-        if (nomorReset) nomorReset.innerText = '-';
         const qrReset = document.getElementById('khsQrImg');
         if (qrReset) qrReset.removeAttribute('src');
 
@@ -808,11 +731,6 @@
         const prodiFinal = isASH ? 'Ahwal Al-Syakhshiyyah (ASH)' : 'Pendidikan Bahasa Arab (PBA)';
         document.getElementById('lblProdi').innerText = prodiFinal;
 
-        // Buat nomor surat otomatis sesuai prodi (HKI / PBA), urut direset tiap tahun akademik
-        const kodeProdi = kodeProdiSuratKHS(prodiFinal);
-        const jenisDokumen = jenisCetak === 'all' ? 'Transkrip Nilai' : ('KHS Semester ' + jenisCetak);
-        const nomorSuratData = await buatNomorSuratKHS(kodeProdi, namaMahasiswaFinal, nimMhs || '-', jenisDokumen);
-
         const tbody = document.getElementById('khsBody');
         tbody.innerHTML = '';
         document.getElementById('printBtn').style.display = 'flex';
@@ -894,8 +812,20 @@
             indeks: formatKomaKHS(ips)
         };
 
-        currentKhsRecord.nomorSurat = nomorSuratData.nomor;
-        pasangNomorDanQrKHS(nomorSuratData);
+        // QR verifikasi pojok kiri bawah → verifikasi.html?khs=NIM (menampilkan data nilai asli mahasiswa)
+        const qrFooter = document.getElementById('khsQrFooter');
+        const qrImg = document.getElementById('khsQrImg');
+        if (qrFooter && qrImg) {
+            if (nimMhs) {
+                const base = window.staiisVerifUrl ? window.staiisVerifUrl('verifikasi.html') : 'https://staiis.web.id/verifikasi.html';
+                const verUrl = base + '?khs=' + encodeURIComponent(nimMhs);
+                qrImg.src = 'https://api.qrserver.com/v1/create-qr-code/?size=160x160&margin=1&data=' + encodeURIComponent(verUrl);
+                qrFooter.style.display = 'flex';
+            } else {
+                qrImg.removeAttribute('src');
+                qrFooter.style.display = 'none';
+            }
+        }
     }
 
     // ==========================================
@@ -904,10 +834,9 @@
     async function logPengambilanKHS() {
         if (!currentKhsRecord) return false;
 
-        const nomorInfo = currentKhsRecord.nomorSurat ? ` • ${currentKhsRecord.nomorSurat}` : '';
         const keterangan = currentKhsRecord.jenisCetak === 'all'
-            ? `Mengambil Transkrip Nilai (Semua Semester) - ${currentKhsRecord.prodi} (${currentKhsRecord.totalSKS} SKS, IPK ${currentKhsRecord.indeks})${nomorInfo}`
-            : `Mengambil KHS Semester ${currentKhsRecord.jenisCetak} - ${currentKhsRecord.prodi} (${currentKhsRecord.totalSKS} SKS, IPS ${currentKhsRecord.indeks})${nomorInfo}`;
+            ? `Mengambil Transkrip Nilai (Semua Semester) - ${currentKhsRecord.prodi} (${currentKhsRecord.totalSKS} SKS, IPK ${currentKhsRecord.indeks})`
+            : `Mengambil KHS Semester ${currentKhsRecord.jenisCetak} - ${currentKhsRecord.prodi} (${currentKhsRecord.totalSKS} SKS, IPS ${currentKhsRecord.indeks})`;
 
         const params = new URLSearchParams({
             action: 'catat_khs',
