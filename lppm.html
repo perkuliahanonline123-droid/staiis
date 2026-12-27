@@ -1101,6 +1101,7 @@
 @media print{#staiisBrandBar .sbb-toggle,#staiisBrandBar .sbb-backdrop{display:none!important;}}
 </style>
   <link rel="stylesheet" href="staiis-brandbar.css">
+  <script src="verifikasi-domain.js"></script>
 </head>
 <body data-sbb-theme="green">
 <nav id="staiisBrandBar" role="banner" aria-label="Identitas halaman">
@@ -1163,6 +1164,7 @@
           <a href="verifikasi.html">Verifikasi Berkas &amp; Data</a>
           <a href="verifikasiktm.html">Verifikasi Keabsahan KTM</a>
           <a href="sign.html">Verifikasi Tanda Tangan</a>
+          <a href="verifikasisurat.html">Verifikasi Nomor Surat</a>
         </div>
       </details>
       <details class="sbb-drop">
@@ -1841,7 +1843,7 @@
     const ADMIN_TOKEN_EXP = 'staiis_lppm_admin_token_exp';
     const CACHE_TTL_MS = 365 * 24 * 60 * 60 * 1000;
     const MAX_FILE_SIZE_BYTES = 15 * 1024 * 1024;
-    const KETUA_LPPM_QR_TARGET = 'https://staiis.vercel.app/sign.html?nama=' + encodeURIComponent('moh. ahsin');
+    const KETUA_LPPM_QR_TARGET = 'https://staiis.web.id/sign.html?nama=' + encodeURIComponent('moh. ahsin');
     const KETUA_LPPM_QR_URL = 'https://api.qrserver.com/v1/create-qr-code/?size=140x140&margin=1&data=' + encodeURIComponent(KETUA_LPPM_QR_TARGET);
 
     const STAGES_5 = [

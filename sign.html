@@ -233,6 +233,7 @@
       .glass-card { box-shadow: none !important; }
     }
   </style>
+  <script src="verifikasi-domain.js"></script>
 </head>
 <body class="font-sans text-slate-800 min-h-screen flex flex-col items-center justify-center p-4 relative overflow-x-hidden">
 
@@ -292,6 +293,7 @@
         <a href="verifikasi.html">Verifikasi Berkas &amp; Data</a>
         <a href="verifikasiktm.html">Verifikasi Keabsahan KTM</a>
         <a href="sign.html">Verifikasi Tanda Tangan</a>
+        <a href="verifikasisurat.html">Verifikasi Nomor Surat</a>
       </div>
     </details>
     <details class="menu-group">
@@ -643,7 +645,7 @@
     function renderValid(query, payload) {
       const d = payload.data || {};
       const namaLengkap = d.namaLengkapGelar || [d.nama, d.gelar].filter(Boolean).join(', ') || query;
-      const validationUrl = d.validationUrl || (location.origin + '/sign.html?nama=' + encodeURIComponent(query));
+      const validationUrl = d.validationUrl || (window.staiisVerifUrl ? window.staiisVerifUrl('sign.html?nama=' + encodeURIComponent(query)) : (location.origin + '/sign.html?nama=' + encodeURIComponent(query)));
       lastValidationUrl = validationUrl;
 
       const initial = getInitials(d.nama || query);

@@ -549,6 +549,7 @@
 </style>
   <link rel="stylesheet" href="staiis-brandbar.css">
   <script src="staiis-hijri.js"></script>
+  <script src="verifikasi-domain.js"></script>
 </head>
 <body data-sbb-theme="green" data-sbb-clock="1">
 <nav id="staiisBrandBar" role="banner" aria-label="Identitas halaman">
@@ -611,6 +612,7 @@
           <a href="verifikasi.html">Verifikasi Berkas &amp; Data</a>
           <a href="verifikasiktm.html">Verifikasi Keabsahan KTM</a>
           <a href="sign.html">Verifikasi Tanda Tangan</a>
+          <a href="verifikasisurat.html">Verifikasi Nomor Surat</a>
         </div>
       </details>
       <details class="sbb-drop">
@@ -881,7 +883,7 @@
     // Domain yang dicetak ke dalam QR KTM.
     // Sengaja memakai domain Vercel: gratis dan tidak bergantung pada perpanjangan
     // staiis.web.id. Bila suatu saat perlu diganti, cukup ubah baris ini.
-    const PUBLIC_BASE = 'https://staiis.vercel.app';
+    const PUBLIC_BASE = 'https://staiis.web.id';
     
     let studentsData = [];
     let cropper;
