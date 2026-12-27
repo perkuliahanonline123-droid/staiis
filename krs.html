@@ -1411,10 +1411,17 @@ body{padding:0 0 48px;}
       if (!semesters || !semesters.length) return period.isGanjil ? 2 : 3;
       const nums = semesters.map(Number).filter(function (n) { return !isNaN(n); }).sort(function (a, b) { return a - b; });
       if (!nums.length) return period.isGanjil ? 2 : 3;
-      // Logika: UAS semester Ganjil (1/3/5/7) → KRS semester berikutnya (2/4/6/8)
-      //         UAS semester Genap (2/4/6/8) → KRS semester berikutnya (3/5/7/9)
-      const semesterSekarang = period.isGanjil ? nums[0] : nums[nums.length - 1];
-      return semesterSekarang + 1;
+      // Logika: UAS semester Ganjil (1/3/5/7) → KRS Semester Genap berikutnya (2/4/6/8)
+      //         UAS semester Genap (2/4/6/8) → KRS Semester Ganjil berikutnya (3/5/7/9)
+      if (period.isGanjil) {
+        // KRS Ganjil: lanjut ke semester ganjil berikutnya setelah semester genap selesai
+        return nums[nums.length - 1] + 1;
+      }
+      // KRS Genap: ambil semester genap pada kelompok saat ini (1&2 → 2, 3&4 → 4, dst.)
+      for (let i = nums.length - 1; i >= 0; i--) {
+        if (nums[i] % 2 === 0) return nums[i];
+      }
+      return nums[0] + 1;
     }
 
     function renderIdleState() {
