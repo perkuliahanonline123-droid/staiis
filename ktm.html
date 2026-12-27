@@ -609,10 +609,7 @@
           <a href="soal.html">Ujian Seleksi SPMB</a>
           <a href="pilihanprodi.html">Pemilihan Program Studi</a>
           <a href="uktmaba.html">Administrasi UKT Maba</a>
-          <a href="verifikasi.html">Verifikasi Berkas &amp; Data</a>
-          <a href="verifikasiktm.html">Verifikasi Keabsahan KTM</a>
-          <a href="sign.html">Verifikasi Tanda Tangan</a>
-          <a href="verifikasisurat.html">Verifikasi Nomor Surat</a>
+        <a href="verifikasi.html">Verifikasi Dokumen</a>
         </div>
       </details>
       <details class="sbb-drop">
@@ -1016,7 +1013,7 @@
       document.getElementById("live-nama-arab").innerText = student.namaArab || "";
       
       // === TAMBAHAN UNTUK MUNCULKAN QR DI PRATINJAU ===
-      const verifikasiUrl = `${PUBLIC_BASE}/verifikasiktm.html?nim=${student.nim}`;
+      const verifikasiUrl = `${PUBLIC_BASE}/verifikasi.html?nim=${student.nim}`;
       const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=0&data=${encodeURIComponent(verifikasiUrl)}`;
       
       let liveQr = document.getElementById("live-qr");
@@ -1322,7 +1319,7 @@
           cetakNamaLatin(ctx, student.nama.toUpperCase(), 360, 610, 45); 
 
           // === GENERATE QR CODE OTOMATIS ===
-          const verifikasiUrl = `${PUBLIC_BASE}/verifikasiktm.html?nim=${student.nim}`;
+          const verifikasiUrl = `${PUBLIC_BASE}/verifikasi.html?nim=${student.nim}`;
           const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=0&data=${encodeURIComponent(verifikasiUrl)}`;
 
           const qrImg = new Image();

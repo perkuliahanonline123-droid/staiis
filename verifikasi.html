@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="https://i.ibb.co.com/fGv3qQ11/logo-staiis.webp" type="image/webp" />
-    <title>Portal Verifikasi STAIIS</title>
+    <title>Verifikasi Dokumen — Portal Verifikasi STAIIS</title>
     <meta name="theme-color" content="#064e3b">
     <script src="https://cdn.tailwindcss.com/3.4.17"></script>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -227,6 +227,7 @@
       .menu-toggle { top: 10px; right: 10px; }
     }
   </style>
+  <script src="verifikasi-config.js"></script>
   <script src="verifikasi-domain.js"></script>
 </head>
 <body class="font-sans text-slate-800 min-h-screen flex flex-col items-center justify-center p-4 relative overflow-x-hidden">
@@ -284,10 +285,7 @@
         <a href="soal.html">Ujian Seleksi SPMB</a>
         <a href="pilihanprodi.html">Pemilihan Program Studi</a>
         <a href="uktmaba.html">Administrasi UKT Maba</a>
-        <a href="verifikasi.html">Verifikasi Berkas &amp; Data</a>
-        <a href="verifikasiktm.html">Verifikasi Keabsahan KTM</a>
-        <a href="sign.html">Verifikasi Tanda Tangan</a>
-        <a href="verifikasisurat.html">Verifikasi Nomor Surat</a>
+        <a href="verifikasi.html" class="active" aria-current="page">Verifikasi Dokumen</a>
       </div>
     </details>
     <details class="menu-group">
@@ -318,7 +316,7 @@
                 <i class="fas fa-shield-halved"></i> Sistem Validasi Akademik
             </div>
             <h2 class="text-2xl md:text-3xl font-black text-slate-800 tracking-tight">Verifikasi Dokumen</h2>
-            <p class="text-sm text-slate-500 mt-2">Pangkalan Data Kurikulum & Presensi STAIIS</p>
+            <p class="text-sm text-slate-500 mt-2">Validasi dokumen akademik, KTM, tanda tangan &amp; nomor surat STAIIS</p>
         </div>
 
         <!-- 1. Card Scanner QR / Barcode Dokumen (Muncul jika tidak ada parameter ?kode=) -->
@@ -379,83 +377,8 @@
         </div>
 
         <!-- 2. Card Hasil Verifikasi -->
-        <div class="hidden glass-card rounded-[2rem] shadow-[0_10px_40px_-10px_rgba(0,0,0,0.08)] border border-slate-200/60 overflow-hidden" id="cardContainer">
-            
-            <!-- Banner Status Valid (Akan berubah merah jika gagal) -->
-            <div id="bannerStatus" class="bg-gradient-to-r from-emerald-500 to-brand-600 p-6 md:p-8 text-center text-white relative overflow-hidden transition-colors duration-500">
-                <div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-2xl transform translate-x-10 -translate-y-10"></div>
-                
-                <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4 backdrop-blur-md shadow-inner">
-                    <i id="iconStatus" class="fas fa-spinner fa-spin text-3xl text-white"></i>
-                </div>
-                <h3 id="titleStatus" class="text-xl md:text-2xl font-black tracking-tight">MEMUAT DATA...</h3>
-                <p id="descStatus" class="text-brand-50 text-xs md:text-sm mt-1 opacity-90">Menyinkronkan dengan pangkalan data STAIIS.</p>
-            </div>
+        <div id="cardContainer" class="hidden"></div>
 
-            <!-- Detail Data -->
-            <div class="p-6 md:p-8">
-                
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-y-6 gap-x-8">
-                    
-                    <!-- Baris 1 -->
-                    <div>
-                        <p class="text-[10px] font-black text-slate-400 uppercase tracking-wider mb-1">Mata Kuliah</p>
-                        <p class="text-base font-bold text-slate-800 leading-snug" id="valMatkul">...</p>
-                    </div>
-                    <div>
-                        <p class="text-[10px] font-black text-slate-400 uppercase tracking-wider mb-1">Kode MK / SKS</p>
-                        <div class="flex items-center gap-2">
-                            <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-sm font-bold" id="valKode">...</span>
-                            <span class="text-sm font-bold text-slate-700" id="valSks"></span>
-                        </div>
-                    </div>
-
-                    <!-- Baris 2 -->
-                    <div>
-                        <p class="text-[10px] font-black text-slate-400 uppercase tracking-wider mb-1">Dosen Pengampu</p>
-                        <p class="text-sm font-bold text-brand-700" id="valDosen">...</p>
-                    </div>
-                    <div>
-                        <p class="text-[10px] font-black text-slate-400 uppercase tracking-wider mb-1">Program Studi / Kelas</p>
-                        <p class="text-sm font-bold text-slate-700" id="valProdiKelas">...</p>
-                    </div>
-
-                    <!-- Baris 3 -->
-                    <div class="md:col-span-2">
-                        <p class="text-[10px] font-black text-slate-400 uppercase tracking-wider mb-1">Tahun Akademik & Semester</p>
-                        <p class="text-sm font-bold text-slate-700" id="valTahun">...</p>
-                    </div>
-
-                </div>
-
-                <hr class="my-6 border-slate-100">
-
-                <!-- Nomor Dokumen -->
-                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100 flex items-start gap-4">
-                    <div class="w-10 h-10 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center shrink-0">
-                        <i class="fas fa-file-signature"></i>
-                    </div>
-                    <div>
-                        <p class="text-[10px] font-black text-slate-400 uppercase tracking-wider mb-0.5">Nomor Registrasi Dokumen (SPMI)</p>
-                        <p class="text-sm md:text-base font-bold text-slate-800 font-mono tracking-tight" id="valNoDokumen">...</p>
-                        <p class="text-xs text-slate-500 mt-1 font-medium"><i class="far fa-calendar-alt mr-1"></i> Disahkan: <span id="valTglDokumen">...</span></p>
-                    </div>
-                </div>
-
-            </div>
-            
-            <!-- Footer Card -->
-            <div class="bg-slate-50/50 px-6 py-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
-                <a href="pintasanmhs.html" class="text-xs font-bold text-slate-500 hover:text-brand-700 transition-colors">
-                    <i class="fas fa-arrow-left mr-1"></i> Kembali ke Beranda Portal
-                </a>
-                <button type="button" onclick="resetToScanner()" class="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-brand-600 hover:bg-brand-700 px-4 py-2 rounded-xl shadow-sm transition-colors">
-                    <i class="fas fa-qrcode"></i> Scan Dokumen Lain
-                </button>
-            </div>
-
-        </div>
-        
         <!-- Copyright -->
         <p class="text-center text-[10px] text-slate-400 mt-8 font-medium">
             &copy; 2026 STAI Imam Syafi'i Cianjur.<br>Sistem Penjaminan Mutu Internal (SPMI).
@@ -463,17 +386,32 @@
 
     </div>
 
-    <!-- Script Javascript Dinamis -->
+    <!-- Script Verifikasi Terpadu -->
     <script>
-        // URL Google Apps Script yang Anda miliki
-        const scriptUrl = "https://script.google.com/macros/s/AKfycbxMLp-QW7jpO1XFe-JHPGJIjlzLTUTmtheMWt8wz7bwtWheB-LiaaVvDCNngq1rsuAd/exec";
+        const API_URL = String(window.VERIFIKASI_API_URL || '').trim();
+        const API_AKADEMIK = 'https://script.google.com/macros/s/AKfycbxMLp-QW7jpO1XFe-JHPGJIjlzLTUTmtheMWt8wz7bwtWheB-LiaaVvDCNngq1rsuAd/exec';
+        const API_KTM = 'https://script.google.com/macros/s/AKfycbw7pgDjQaj0hpuOXYCc1JJ5KWjd8er1_rfm9yK0_WOSv51Jvdqo54mGz0WSqGT5NCh3MA/exec';
+        const API_DOSEN = 'https://script.google.com/macros/s/AKfycbw06VkjLzb5-Rcyf00K5AFN7l-bMHTF3iolFoElY6s2t6RsrPQGilvrwSr-D2YGFmES/exec';
 
-        let cachedResult = null;
         let html5QrCode = null;
         let isScanning = false;
         let availableCameras = [];
+        let cacheAkademik = null;
+        let cacheKtm = null;
 
-        // Bunyi bip singkat saat QR berhasil terbaca
+        const JENIS_LABEL = {
+            kode: 'Dokumen Kurikulum Terverifikasi',
+            nim: 'Biodata Mahasiswa Terverifikasi',
+            nama: 'Tanda Tangan Terverifikasi',
+            nomor: 'Nomor Surat Terverifikasi'
+        };
+
+        function esc(v) {
+            return String(v === undefined || v === null ? '' : v)
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+
         function playBeep() {
             try {
                 const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -489,26 +427,32 @@
             } catch (e) {}
         }
 
-        // Ekstrak parameter kode dari URL QR Code maupun teks kode langsung
-        function extractKode(rawText) {
+        function parseScan(rawText) {
             const text = String(rawText || '').trim();
-            try {
-                const parsedUrl = new URL(text);
-                const kodeFromUrl = parsedUrl.searchParams.get('kode') || parsedUrl.searchParams.get('kode_mk') || parsedUrl.searchParams.get('code');
-                if (kodeFromUrl) return kodeFromUrl.trim();
-            } catch (e) {
-                const match = text.match(/[?&](?:kode|kode_mk|code)=([^&]+)/i);
-                if (match && match[1]) return decodeURIComponent(match[1]).trim();
+            if (!text) return null;
+            let params = null;
+            try { params = new URL(text).searchParams; } catch (e) {}
+            if (params) {
+                const keyMap = [['kode', 'kode'], ['kode_mk', 'kode'], ['code', 'kode'], ['nim', 'nim'], ['nama', 'nama'], ['nomor', 'nomor']];
+                for (let i = 0; i < keyMap.length; i++) {
+                    const val = params.get(keyMap[i][0]);
+                    if (val && val.trim()) return { jenis: keyMap[i][1], value: val.trim() };
+                }
             }
-            return text;
+            const regexMap = [['kode', /[?&](?:kode|kode_mk|code)=([^&]+)/i], ['nim', /[?&]nim=([^&]+)/i], ['nama', /[?&]nama=([^&]+)/i], ['nomor', /[?&]nomor=([^&]+)/i]];
+            for (let i = 0; i < regexMap.length; i++) {
+                const m = text.match(regexMap[i][1]);
+                if (m && m[1]) return { jenis: regexMap[i][0], value: decodeURIComponent(m[1]).trim() };
+            }
+            if (/^\d{3}\/[A-Z]{2,5}-KHS\/STAIIS\/[IVX]+\/\d{2}$/i.test(text)) return { jenis: 'nomor', value: text };
+            if (/^\d{6,12}$/.test(text)) return { jenis: 'nim', value: text };
+            return { jenis: 'kode', value: text };
         }
 
         function showScannerAlert(message) {
-            const alertBox = document.getElementById('scannerAlert');
             document.getElementById('scannerAlertText').innerText = message;
-            alertBox.classList.remove('hidden');
+            document.getElementById('scannerAlert').classList.remove('hidden');
         }
-
         function hideScannerAlert() {
             document.getElementById('scannerAlert').classList.add('hidden');
         }
@@ -518,7 +462,6 @@
             const icon = document.getElementById('btnCameraIcon');
             const label = document.getElementById('btnCameraLabel');
             const placeholder = document.getElementById('cameraPlaceholder');
-
             if (active) {
                 btn.classList.remove('bg-gradient-to-r', 'from-emerald-500', 'to-brand-600');
                 btn.classList.add('bg-rose-600', 'hover:bg-rose-700');
@@ -536,37 +479,18 @@
 
         async function startScanner(cameraIdOrConfig = { facingMode: "environment" }) {
             hideScannerAlert();
-            if (!html5QrCode) {
-                html5QrCode = new Html5Qrcode("reader");
-            }
-
+            if (!html5QrCode) html5QrCode = new Html5Qrcode("reader");
             try {
-                if (isScanning) {
-                    await stopScanner();
-                }
-
-                await html5QrCode.start(
-                    cameraIdOrConfig,
-                    {
-                        fps: 10,
-                        qrbox: { width: 230, height: 230 }
-                    },
-                    onScanSuccess,
-                    () => {}
-                );
-
+                if (isScanning) await stopScanner();
+                await html5QrCode.start(cameraIdOrConfig, { fps: 10, qrbox: { width: 230, height: 230 } }, onScanSuccess, () => {});
                 isScanning = true;
                 updateCameraButtonState(true);
-
-                // Muat daftar kamera jika belum dimuat
                 if (availableCameras.length === 0) {
                     const devices = await Html5Qrcode.getCameras();
                     if (devices && devices.length > 1) {
                         availableCameras = devices;
                         const select = document.getElementById('cameraSelect');
-                        select.innerHTML = devices.map((cam, idx) =>
-                            `<option value="${cam.id}">${cam.label || 'Kamera ' + (idx + 1)}</option>`
-                        ).join('');
+                        select.innerHTML = devices.map((cam, idx) => `<option value="${cam.id}">${cam.label || 'Kamera ' + (idx + 1)}</option>`).join('');
                         const backCam = devices.find(d => /back|rear|belakang|environment/i.test(d.label));
                         if (backCam) select.value = backCam.id;
                         document.getElementById('cameraSelectWrapper').classList.remove('hidden');
@@ -582,21 +506,15 @@
 
         async function stopScanner() {
             if (html5QrCode && isScanning) {
-                try {
-                    await html5QrCode.stop();
-                    html5QrCode.clear();
-                } catch (e) {
-                    console.warn("Gagal menghentikan kamera:", e);
-                }
+                try { await html5QrCode.stop(); html5QrCode.clear(); } catch (e) { console.warn("Gagal menghentikan kamera:", e); }
             }
             isScanning = false;
             updateCameraButtonState(false);
         }
 
         async function toggleCamera() {
-            if (isScanning) {
-                await stopScanner();
-            } else {
+            if (isScanning) await stopScanner();
+            else {
                 const selectedCamId = document.getElementById('cameraSelect').value;
                 await startScanner(selectedCamId || { facingMode: "environment" });
             }
@@ -604,38 +522,30 @@
 
         async function switchCamera() {
             const selectedCamId = document.getElementById('cameraSelect').value;
-            if (selectedCamId && isScanning) {
-                await startScanner(selectedCamId);
-            }
+            if (selectedCamId && isScanning) await startScanner(selectedCamId);
         }
+
+        const URL_PARAM = { kode: 'kode', nim: 'nim', nama: 'nama', nomor: 'nomor' };
 
         async function onScanSuccess(decodedText) {
             playBeep();
             await stopScanner();
-
-            const kode = extractKode(decodedText);
-            if (!kode) {
-                showScannerAlert("QR Code terbaca, tetapi kode verifikasi tidak ditemukan.");
+            const hasil = parseScan(decodedText);
+            if (!hasil) {
+                showScannerAlert("QR Code terbaca, tetapi data verifikasi tidak ditemukan.");
                 return;
             }
-
-            const newUrl = `${window.location.pathname}?kode=${encodeURIComponent(kode)}`;
+            const newUrl = `${window.location.pathname}?${URL_PARAM[hasil.jenis]}=${encodeURIComponent(hasil.value)}`;
             window.history.replaceState({}, '', newUrl);
-
-            verifyKode(kode);
+            verify(hasil.jenis, hasil.value);
         }
 
         async function handleFileScan(event) {
             const file = event.target.files[0];
             if (!file) return;
-
             hideScannerAlert();
             await stopScanner();
-
-            if (!html5QrCode) {
-                html5QrCode = new Html5Qrcode("reader");
-            }
-
+            if (!html5QrCode) html5QrCode = new Html5Qrcode("reader");
             try {
                 const decodedText = await html5QrCode.scanFile(file, true);
                 html5QrCode.clear();
@@ -656,163 +566,238 @@
             window.history.replaceState({}, '', window.location.pathname);
         }
 
-        function setTampilanMemuat() {
+        function renderLoading() {
             document.getElementById('scannerContainer').classList.add('hidden');
-            document.getElementById('cardContainer').classList.remove('hidden');
-
-            const banner = document.getElementById('bannerStatus');
-            banner.className = "bg-gradient-to-r from-emerald-500 to-brand-600 p-6 md:p-8 text-center text-white relative overflow-hidden transition-colors duration-500";
-            document.getElementById('iconStatus').className = "fas fa-spinner fa-spin text-3xl text-white";
-            document.getElementById('titleStatus').innerText = "MEMUAT DATA...";
-            document.getElementById('descStatus').innerText = "Menyinkronkan dengan pangkalan data STAIIS.";
-
-            document.getElementById('valMatkul').innerText = "...";
-            document.getElementById('valKode').innerText = "...";
-            document.getElementById('valSks').innerText = "";
-            document.getElementById('valDosen').innerText = "...";
-            document.getElementById('valProdiKelas').innerText = "...";
-            document.getElementById('valTahun').innerText = "...";
-
-            const elNoDokumen = document.getElementById('valNoDokumen');
-            elNoDokumen.innerText = "...";
-            elNoDokumen.className = "text-sm md:text-base font-bold text-slate-800 font-mono tracking-tight";
-            document.getElementById('valTglDokumen').innerText = "...";
+            const box = document.getElementById('cardContainer');
+            box.classList.remove('hidden');
+            box.innerHTML = `
+                <div class="glass-card rounded-[2rem] shadow-[0_10px_40px_-10px_rgba(0,0,0,0.08)] border border-slate-200/60 overflow-hidden animate-fade-in">
+                    <div class="p-8 md:p-10 text-center">
+                        <div class="w-16 h-16 rounded-full bg-brand-50 border border-brand-100 text-brand-600 flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-spinner fa-spin text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-slate-800">MEMUAT DATA...</h3>
+                        <p class="text-sm text-slate-500 mt-1">Menyinkronkan dengan pangkalan data resmi STAIIS.</p>
+                    </div>
+                </div>`;
         }
 
-        async function verifyKode(kodeMk) {
-            setTampilanMemuat();
+        function renderError(title, message) {
+            document.getElementById('scannerContainer').classList.add('hidden');
+            const box = document.getElementById('cardContainer');
+            box.classList.remove('hidden');
+            box.innerHTML = `
+                <div class="glass-card rounded-[2rem] shadow-[0_10px_40px_-10px_rgba(0,0,0,0.08)] border border-slate-200/60 overflow-hidden animate-fade-in">
+                    <div class="bg-gradient-to-r from-rose-500 to-red-600 p-6 md:p-8 text-center text-white relative overflow-hidden">
+                        <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4 backdrop-blur-md shadow-inner">
+                            <i class="fas fa-circle-xmark text-3xl text-white"></i>
+                        </div>
+                        <h3 class="text-xl md:text-2xl font-black tracking-tight">${esc(title)}</h3>
+                        <p class="text-white/90 text-xs md:text-sm mt-1">${esc(message)}</p>
+                    </div>
+                    <div class="p-6 md:p-8 flex flex-wrap items-center justify-center gap-3">
+                        <button type="button" onclick="resetToScanner()" class="bg-gradient-to-r from-emerald-500 to-brand-600 hover:opacity-95 text-white font-bold text-sm py-3 px-5 rounded-xl shadow-sm inline-flex items-center gap-2 transition-all">
+                            <i class="fas fa-qrcode"></i> Scan Dokumen Lain
+                        </button>
+                    </div>
+                </div>`;
+        }
 
-            try {
-                if (!cachedResult) {
-                    const response = await fetch(scriptUrl);
-                    cachedResult = await response.json();
+        function fieldHtml(label, value, mono) {
+            const v = (value === undefined || value === null || String(value).trim() === '') ? '-' : value;
+            return `<div>
+                <p class="text-[10px] font-black text-slate-400 uppercase tracking-wider mb-1">${esc(label)}</p>
+                <p class="text-sm font-bold text-slate-800 leading-snug break-words${mono ? ' font-mono tracking-tight' : ''}">${esc(v)}</p>
+            </div>`;
+        }
+
+        function renderCard(jenis, payload) {
+            const d = payload.data || {};
+            let title = JENIS_LABEL[jenis] || 'Data Terverifikasi';
+            let subtitle = 'Terverifikasi pada ' + (payload.verifiedAt || '-');
+            let fields = [];
+            let note = `Data di atas bersumber dari <b>pangkalan data resmi ${esc(payload.institution || "STAI Imam Syafi'i Cianjur")}</b>. Status verifikasi: <b>Valid</b>.`;
+
+            if (jenis === 'kode') {
+                const m = {};
+                Object.keys(d).forEach(k => { m[k.toLowerCase().replace(/[^a-z0-9]/g, '')] = d[k]; });
+                const judul = m.matakuliah || m.matkul || m.matakuliahmk || '-';
+                const kode = m.kodemk || m.kode || '';
+                const sks = m.sks ? m.sks + ' SKS' : '-';
+                const dosen = m.namadosenpengampu || m.dosenpengampu || m.namadosen || m.dosen || '-';
+                const prodi = m.programstudi || m.prodi || '-';
+                const kelas = m.kelas || '-';
+                const tahun = m.ta || m.tahunakademik || m.tahun || '-';
+                const smt = m.semester || '-';
+                const noSop = m.nomorsop || m.nosop || m.nodokumen || m.nomorsurat || m.nomordokumen || '';
+                const tgl = m.tgglpembuatan || m.tanggalpembuatan || m.tanggaldokumen || m.tglpembuatan || m.tanggalttd || '-';
+                title = 'Dokumen Kurikulum Terverifikasi';
+                subtitle = 'Dokumen ini sah dan tercatat secara resmi di dalam sistem.';
+                fields = [
+                    fieldHtml('Mata Kuliah', judul),
+                    fieldHtml('Kode MK', kode || '-', true),
+                    fieldHtml('Bobot SKS', sks),
+                    fieldHtml('Dosen Pengampu', dosen),
+                    fieldHtml('Program Studi / Kelas', `${prodi} • Kelas ${kelas}`),
+                    fieldHtml('Tahun Akademik & Semester', `${tahun} (Semester ${smt})`),
+                    fieldHtml('Nomor Registrasi Dokumen (SPMI)', noSop || 'Belum Diregistrasi', true),
+                    fieldHtml('Tanggal Pengesahan', tgl)
+                ];
+            } else if (jenis === 'nim') {
+                title = 'Biodata Mahasiswa Terverifikasi';
+                subtitle = 'Data mahasiswa tercatat aktif di pangkalan data STAIIS.';
+                fields = [
+                    fieldHtml('Nama Lengkap', d.nama || '-'),
+                    fieldHtml('Jenis Kelamin', d.jenisKelamin || '-'),
+                    fieldHtml('NIM', d.nim || '-', true),
+                    fieldHtml('Perguruan Tinggi', "STAI Imam Syafi'i Cianjur"),
+                    fieldHtml('Jenjang', 'Sarjana (S1)'),
+                    fieldHtml('Program Studi', d.programStudi || d.jenjangProgramStudi || '-'),
+                    fieldHtml('Tanggal Masuk', d.tanggalMasuk || '-'),
+                    fieldHtml('Status Awal Mahasiswa', 'Peserta didik baru')
+                ];
+            } else if (jenis === 'nama') {
+                const namaLengkap = d.namaLengkapGelar || [d.nama, d.gelar].filter(Boolean).join(', ') || '-';
+                title = namaLengkap;
+                subtitle = 'Tanda tangan digital terverifikasi pada ' + (payload.verifiedAt || '-');
+                const hasNuptk = String(d.nuptk || '').trim() !== '' && String(d.nuptk || '').trim() !== '-';
+                fields = [
+                    fieldHtml('Nama Lengkap', d.nama || '-'),
+                    fieldHtml('Gelar', d.gelar || '-'),
+                    fieldHtml('Kategori', d.kategori || '-'),
+                    fieldHtml('Jabatan', d.jabatan || '-'),
+                    fieldHtml('Program Studi', d.prodi || '-')
+                ];
+                if (!hasNuptk && d.nidn) fields.push(fieldHtml('NIDN', d.nidn, true));
+                if (d.nuptk) fields.push(fieldHtml('NUPTK', d.nuptk, true));
+                if (d.pendidikanTerakhir) fields.push(fieldHtml('Pendidikan Terakhir', d.pendidikanTerakhir));
+                if (d.jabatanAkademik) fields.push(fieldHtml('Jabatan Akademik', d.jabatanAkademik));
+                if (d.golongan) fields.push(fieldHtml('Golongan', d.golongan));
+                if (d.tanggalMulaiMasuk) fields.push(fieldHtml('Tanggal Mulai Masuk', d.tanggalMulaiMasuk));
+            } else if (jenis === 'nomor') {
+                title = d.nomor || 'Nomor Surat Terverifikasi';
+                subtitle = 'Diterbitkan oleh Program Studi • ' + (payload.institution || "STAI Imam Syafi'i Cianjur");
+                fields = [
+                    fieldHtml('Nomor Surat', d.nomor || '-', true),
+                    fieldHtml('Program Studi', d.namaProdi || d.prodi || '-'),
+                    fieldHtml('Nama Mahasiswa', d.nama || '-'),
+                    fieldHtml('NIM', d.nim || '-', true),
+                    fieldHtml('Jenis Dokumen', d.jenisDokumen || d.jenis || '-'),
+                    fieldHtml('Tahun Akademik', d.tahunAkademik || '-'),
+                    fieldHtml('Tanggal Terbit', d.tanggal || '-'),
+                    fieldHtml('Perguruan Tinggi', "STAI Imam Syafi'i Cianjur")
+                ];
+            }
+
+            document.getElementById('scannerContainer').classList.add('hidden');
+            const box = document.getElementById('cardContainer');
+            box.classList.remove('hidden');
+            box.innerHTML = `
+                <div class="glass-card rounded-[2rem] shadow-[0_10px_40px_-10px_rgba(0,0,0,0.08)] border border-slate-200/60 overflow-hidden animate-fade-in">
+                    <div class="bg-gradient-to-r from-emerald-500 to-brand-600 p-6 md:p-8 text-center text-white relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-2xl transform translate-x-10 -translate-y-10"></div>
+                        <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4 backdrop-blur-md shadow-inner">
+                            <i class="fas fa-check text-3xl text-white"></i>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-white text-[11px] font-bold tracking-wide mb-2">
+                            <i class="fas fa-shield-halved"></i> ${esc((JENIS_LABEL[jenis] || 'TERVERIFIKASI').toUpperCase())}
+                        </span>
+                        <h3 class="text-xl md:text-2xl font-black tracking-tight break-words">${esc(title)}</h3>
+                        <p class="text-brand-50 text-xs md:text-sm mt-1 opacity-90">${esc(subtitle)}</p>
+                    </div>
+                    <div class="p-6 md:p-8 space-y-5">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-y-5 gap-x-8">${fields.join('')}</div>
+                        <div class="bg-brand-50 border border-brand-100 rounded-2xl p-4 flex items-start gap-3">
+                            <i class="fas fa-circle-info text-brand-600 mt-0.5"></i>
+                            <p class="text-xs md:text-sm text-brand-900 leading-relaxed">${note}</p>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                            <a href="index.html" class="text-xs font-bold text-slate-500 hover:text-brand-700 transition-colors"><i class="fas fa-arrow-left mr-1"></i> Kembali ke Beranda Portal</a>
+                            <button type="button" onclick="resetToScanner()" class="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-brand-600 hover:bg-brand-700 px-4 py-2 rounded-xl shadow-sm transition-colors">
+                                <i class="fas fa-qrcode"></i> Scan Dokumen Lain
+                            </button>
+                        </div>
+                    </div>
+                </div>`;
+        }
+
+        async function fallbackVerify(jenis, q) {
+            if (jenis === 'kode') {
+                if (!cacheAkademik) {
+                    const res = await fetch(API_AKADEMIK, { cache: 'no-store' });
+                    cacheAkademik = await res.json();
                 }
-
-                const result = cachedResult;
-                let mkDataRaw = null;
-                let mkData = {}; // Objek untuk menampung data yang sudah di-normalisasi
-
-                // 1. CARI ARRAY DATA
-                if (Array.isArray(result)) {
-                    mkDataRaw = result.find(item => {
-                        let k = item['Kode MK'] || item.kode_mk || item.kodemk || item.kode || item.KODE || item.Kode || "";
-                        return String(k).trim().toLowerCase() === String(kodeMk).trim().toLowerCase();
-                    });
-                } else {
-                    for (let key in result) {
-                        if (Array.isArray(result[key])) {
-                            let found = result[key].find(item => {
-                                // Mencari di berbagai kemungkinan nama kolom kode MK
-                                let k = item['Kode MK'] || item.kode_mk || item.kodemk || item.kode || item.KODE || item.Kode || "";
-                                return String(k).trim().toLowerCase() === String(kodeMk).trim().toLowerCase();
-                            });
-                            
-                            if (found) {
-                                mkDataRaw = found;
-                                break;
-                            }
+                const target = String(q || '').trim().toLowerCase();
+                function kodeDari(item) {
+                    if (!item || typeof item !== 'object') return '';
+                    return String(item['Kode MK'] || item.kode_mk || item.kodemk || item.kode || item.KODE || item.Kode || '').trim().toLowerCase();
+                }
+                let found = null;
+                if (Array.isArray(cacheAkademik)) found = cacheAkademik.find(it => kodeDari(it) === target);
+                else if (cacheAkademik && typeof cacheAkademik === 'object') {
+                    for (const key in cacheAkademik) {
+                        if (Array.isArray(cacheAkademik[key])) {
+                            const f = cacheAkademik[key].find(it => kodeDari(it) === target);
+                            if (f) { found = f; break; }
                         }
                     }
                 }
-
-                if (mkDataRaw) {
-                    // 2. NORMALISASI NAMA KOLOM (Hapus spasi, ubah jadi huruf kecil semua)
-                    for (let prop in mkDataRaw) {
-                        let cleanProp = prop.toLowerCase().replace(/[^a-z0-9]/g, '');
-                        mkData[cleanProp] = mkDataRaw[prop];
-                    }
-
-                    // 3. TAMPILKAN DATA
-                    document.getElementById('iconStatus').className = "fas fa-check text-3xl text-white";
-                    document.getElementById('titleStatus').innerText = "DOKUMEN VALID";
-                    document.getElementById('descStatus').innerText = "Dokumen ini sah dan tercatat secara resmi di dalam sistem.";
-
-                    // Masukkan data mata kuliah
-                    document.getElementById('valMatkul').innerText = mkData.matakuliah || mkData.matkul || mkData.matakuliahmk || "-";
-                    document.getElementById('valKode').innerText = mkData.kodemk || mkData.kode || kodeMk;
-                    
-                    // Ekstrak SKS jika ada
-                    let sks = mkData.sks;
-                    document.getElementById('valSks').innerText = sks ? `${sks} SKS` : "";
-                    
-                    // Deteksi kolom Dosen 
-                    let namaDosen = mkData.namadosenpengampu || mkData.dosenpengampu || mkData.namadosen || mkData.dosen || "-";
-                    document.getElementById('valDosen').innerText = (typeof namaDosen === 'string' && namaDosen.trim() === "") ? "-" : namaDosen;
-                    
-                    // Prodi dan Kelas
-                    let prodi = mkData.programstudi || mkData.prodi || "-";
-                    let kelas = mkData.kelas || "-";
-                    document.getElementById('valProdiKelas').innerText = `${prodi} • Kelas ${kelas}`;
-                    
-                    // Tahun dan Semester
-                    let tahun = mkData.ta || mkData.tahunakademik || mkData.tahun || "-";
-                    let semester = mkData.semester || "-";
-                    document.getElementById('valTahun').innerText = `${tahun} (Semester ${semester})`;
-                    
-                    // Nomor dan Tanggal Dokumen (SOP)
-                    let noSopValue = mkData.nomorsop || mkData.nosop || mkData.nodokumen || mkData.nomorsurat || mkData.nomordokumen;
-                    let elNoDokumen = document.getElementById('valNoDokumen');
-
-                    if (!noSopValue || (typeof noSopValue === 'string' && noSopValue.trim() === "")) {
-                        elNoDokumen.innerHTML = `<span class="bg-rose-100 text-rose-700 px-2.5 py-0.5 rounded text-xs font-bold border border-rose-200 inline-flex items-center gap-1.5"><i class="fas fa-exclamation-circle"></i> Tidak/Belum Diregistrasi</span>`;
-                        elNoDokumen.className = "mt-1";
-                    } else {
-                        elNoDokumen.innerText = noSopValue;
-                        elNoDokumen.className = "text-sm md:text-base font-bold text-slate-800 font-mono tracking-tight";
-                    }
-                    
-                    // Tanggal Pengesahan / Dokumen
-                    let tglDokumen = mkData.tgglpembuatan || mkData.tanggalpembuatan || mkData.tanggaldokumen || mkData.tglpembuatan || mkData.tanggalttd;
-                    if (!tglDokumen || (typeof tglDokumen === 'string' && tglDokumen.trim() === "")) {
-                        tglDokumen = "-";
-                    }
-                    document.getElementById('valTglDokumen').innerText = tglDokumen;
-                    
-                } else {
-                    // JIKA TIDAK DITEMUKAN (KODE SALAH/PALSU)
-                    setTampilanGagal("DOKUMEN TIDAK VALID", `Mata kuliah dengan kode ${kodeMk} tidak ditemukan di sistem.`);
+                if (found) return { status: 'valid', verified: true, jenis: 'kode', institution: "STAI Imam Syafi'i Cianjur", verifiedAt: '', data: found };
+                return { status: 'not_found', verified: false, jenis: 'kode', message: `Mata kuliah dengan kode ${q} tidak ditemukan di sistem.` };
+            }
+            if (jenis === 'nim') {
+                if (!cacheKtm) {
+                    const res = await fetch(API_KTM + '?t=' + Date.now(), { cache: 'no-store' });
+                    cacheKtm = await res.json();
                 }
-            } catch (error) {
-                console.error("Error fetching data:", error);
-                setTampilanGagal("GAGAL TERHUBUNG", "Tidak dapat menyinkronkan dengan server. Silakan coba beberapa saat lagi.");
+                let list = Array.isArray(cacheKtm) ? cacheKtm : (Array.isArray(cacheKtm.data) ? cacheKtm.data : []);
+                const student = list.find(s => String(s.nim || '').trim() === String(q || '').trim());
+                if (student) return { status: 'valid', verified: true, jenis: 'nim', institution: "STAI Imam Syafi'i Cianjur", verifiedAt: '', data: student };
+                return { status: 'not_found', verified: false, jenis: 'nim', message: `Data mahasiswa dengan NIM "${q}" tidak ditemukan di database.` };
+            }
+            if (jenis === 'nama') {
+                const res = await fetch(API_DOSEN + '?nama=' + encodeURIComponent(q), { cache: 'no-store' });
+                return await res.json();
+            }
+            if (jenis === 'nomor') {
+                throw new Error('Server verifikasi terpadu belum dikonfigurasi. Deploy Verifikasi-Code.gs lalu isi URL di verifikasi-config.js.');
+            }
+            throw new Error('Jenis verifikasi tidak dikenali.');
+        }
+
+        async function verify(jenis, q) {
+            renderLoading();
+            try {
+                let payload = null;
+                if (API_URL) {
+                    const url = API_URL + '?action=verifikasi&jenis=' + encodeURIComponent(jenis) + '&q=' + encodeURIComponent(q) + '&t=' + Date.now();
+                    const res = await fetch(url, { cache: 'no-store', redirect: 'follow' });
+                    payload = await res.json();
+                } else {
+                    payload = await fallbackVerify(jenis, q);
+                }
+                if (payload && payload.status === 'valid' && (payload.verified === undefined || payload.verified) && payload.data) {
+                    renderCard(jenis, payload);
+                } else if (payload && payload.status === 'not_found') {
+                    renderError('DATA TIDAK DITEMUKAN', payload.message || 'Data tidak terdaftar dalam pangkalan data resmi STAIIS.');
+                } else if (payload && payload.status === 'error') {
+                    renderError('VERIFIKASI GAGAL', payload.message || 'Terjadi kesalahan saat memverifikasi data.');
+                } else {
+                    renderError('DATA TIDAK DITEMUKAN', (payload && payload.message) || 'Data tidak ditemukan.');
+                }
+            } catch (err) {
+                console.error(err);
+                renderError('GAGAL TERHUBUNG', err && err.message ? err.message : 'Tidak dapat menyinkronkan dengan server. Silakan coba beberapa saat lagi.');
             }
         }
 
-        // Fungsi bantuan untuk mengubah tampilan ke error/merah
-        function setTampilanGagal(judul, pesan) {
-            document.getElementById('scannerContainer').classList.add('hidden');
-            document.getElementById('cardContainer').classList.remove('hidden');
-
-            let banner = document.getElementById('bannerStatus');
-            banner.className = "bg-gradient-to-r from-rose-500 to-red-600 p-6 md:p-8 text-center text-white relative overflow-hidden transition-colors duration-500";
-            document.getElementById('iconStatus').className = "fas fa-times text-3xl text-white";
-            document.getElementById('titleStatus').innerText = judul;
-            document.getElementById('descStatus').innerText = pesan;
-            
-            // Kosongkan sisa field
-            document.getElementById('valMatkul').innerText = "-";
-            document.getElementById('valKode').innerText = "-";
-            document.getElementById('valSks').innerText = "";
-            document.getElementById('valDosen').innerText = "-";
-            document.getElementById('valProdiKelas').innerText = "-";
-            document.getElementById('valTahun').innerText = "-";
-            
-            let elNoDokumen = document.getElementById('valNoDokumen');
-            elNoDokumen.innerText = "-";
-            elNoDokumen.className = "text-sm md:text-base font-bold text-slate-800 font-mono tracking-tight";
-            
-            document.getElementById('valTglDokumen').innerText = "-";
-        }
-
-        document.addEventListener("DOMContentLoaded", () => {
-            const urlParams = new URLSearchParams(window.location.search);
-            const kodeMk = urlParams.get('kode');
-
-            if (kodeMk) {
-                verifyKode(kodeMk);
-            } else {
-                document.getElementById('scannerContainer').classList.remove('hidden');
-            }
+        document.addEventListener('DOMContentLoaded', function () {
+            const p = new URLSearchParams(window.location.search);
+            if (p.get('kode')) verify('kode', p.get('kode'));
+            else if (p.get('nim')) verify('nim', p.get('nim'));
+            else if (p.get('nama')) verify('nama', p.get('nama'));
+            else if (p.get('nomor')) verify('nomor', p.get('nomor'));
+            else document.getElementById('scannerContainer').classList.remove('hidden');
         });
     </script>
 
