@@ -1208,6 +1208,9 @@ body{padding:0 0 48px;}
 
     <!-- MAIN CARD -->
     <main class="main-card">
+      <div id="uasKrsNotice" style="display:none; margin-bottom:16px; padding:12px 14px; border-radius:12px; background:#ecfdf5; border:1px solid #a7f3d0; color:#065f46; font-size:0.86rem; line-height:1.55;">
+        <strong>Akses Soal UAS:</strong> Lengkapi Kartu Rencana Studi (KRS) Anda terlebih dahulu, lalu klik tombol <strong>Lanjut ke UTS/UAS</strong> di bagian bawah halaman.
+      </div>
       <!-- STEP 1: PILIH NAMA -->
       <section class="step-1-area">
         <div class="step-label">
@@ -1262,14 +1265,23 @@ body{padding:0 0 48px;}
           <button type="button" class="btn-secondary" id="btnReset">
             Ganti Mahasiswa
           </button>
-          <button type="button" class="btn-primary" id="btnPrint">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="6 9 6 2 18 2 18 9"></polyline>
-              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
-              <rect x="6" y="14" width="12" height="8"></rect>
-            </svg>
-            <span id="btnPrintLabel">Cetak / Simpan PDF KRS</span>
-          </button>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:flex-end;">
+            <button type="button" class="btn-secondary" id="btnPrint">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                <rect x="6" y="14" width="12" height="8"></rect>
+              </svg>
+              <span id="btnPrintLabel">Cetak / Simpan PDF KRS</span>
+            </button>
+            <button type="button" class="btn-primary" id="btnLanjutUas">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+              <span id="btnLanjutUasLabel">Lanjut ke UTS/UAS</span>
+            </button>
+          </div>
         </div>
 
         <div class="tips-row">
@@ -1311,12 +1323,61 @@ body{padding:0 0 48px;}
     const elActionsBar = document.getElementById('actionsBar');
     const elBtnPrint = document.getElementById('btnPrint');
     const elBtnPrintLabel = document.getElementById('btnPrintLabel');
+    const elBtnLanjutUas = document.getElementById('btnLanjutUas');
+    const elBtnLanjutUasLabel = document.getElementById('btnLanjutUasLabel');
+    const elUasKrsNotice = document.getElementById('uasKrsNotice');
     const elToast = document.getElementById('toast');
+
+    // ==========================================
+    // INTEGRASI UAS: parameter dari gerbang Soal UAS Dataku
+    // ==========================================
+    const KRS_QUERY = new URLSearchParams(window.location.search);
+    const UAS_PARAM = String(KRS_QUERY.get('uas') || '').toLowerCase();
+    const DARI_UAS = KRS_QUERY.get('dari') === 'uts-uas' || KRS_QUERY.get('next') === 'uts-uas' ||
+      UAS_PARAM === 'ganjil' || UAS_PARAM === 'genap';
+    const UAS_RETURN_URL = 'https://dataku.vercel.app/uts-uas.html';
+    if (DARI_UAS && elUasKrsNotice) elUasKrsNotice.style.display = 'block';
+
+    function getTanggalWIB() {
+      try {
+        const parts = {};
+        new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Asia/Jakarta', year: 'numeric', month: '2-digit', day: '2-digit'
+        }).formatToParts(new Date()).forEach(function (p) { parts[p.type] = p.value; });
+        return { y: parseInt(parts.year, 10), m: parseInt(parts.month, 10), d: parseInt(parts.day, 10) };
+      } catch (e) {
+        const now = new Date();
+        return { y: now.getFullYear(), m: now.getMonth() + 1, d: now.getDate() };
+      }
+    }
+
+    // Periode UAS Ganjil: umumnya Desember–Januari (toleransi 14 hari: 17 Nov – 14 Feb)
+    // Periode UAS Genap : umumnya Juni–Juli      (toleransi 14 hari: 18 Mei – 14 Agu)
+    function getUasPeriode() {
+      const t = getTanggalWIB();
+      if ((t.m === 11 && t.d >= 17) || t.m === 12 || t.m === 1 || (t.m === 2 && t.d <= 14)) {
+        const th = (t.m >= 11) ? t.y : (t.y - 1);
+        return { tipe: 'ganjil', label: 'Ganjil', tahunAjaran: th + '/' + (th + 1), kunci: th + '-ganjil' };
+      }
+      if ((t.m === 5 && t.d >= 18) || t.m === 6 || t.m === 7 || (t.m === 8 && t.d <= 14)) {
+        return { tipe: 'genap', label: 'Genap', tahunAjaran: (t.y - 1) + '/' + t.y, kunci: (t.y - 1) + '-genap' };
+      }
+      return null;
+    }
 
     // ==========================================
     // 1. JADWAL PENGAMBILAN KRS (JULI-AGU = GANJIL, JAN-FEB = GENAP)
     // ==========================================
     function getKrsPeriodStatus() {
+      const uas = getUasPeriode();
+      // Datang dari gerbang Soal UAS: buka semester UAS yang sedang berlangsung
+      if ((UAS_PARAM === 'ganjil' || UAS_PARAM === 'genap') && uas && uas.tipe === UAS_PARAM) {
+        return {
+          isOpen: true, type: uas.tipe === 'ganjil' ? 'Ganjil' : 'Genap',
+          isGanjil: uas.tipe === 'ganjil', modeUas: true, uas: uas
+        };
+      }
+
       const monthStr = new Intl.DateTimeFormat('en-US', {
         month: 'numeric',
         timeZone: 'Asia/Jakarta'
@@ -1330,6 +1391,13 @@ body{padding:0 0 48px;}
       }
       if (month === 1 || month === 2) {
         return { isOpen: true, type: 'Genap', isGanjil: false };
+      }
+      // Di luar jadwal KRS reguler: saat periode UAS, buka KRS untuk semester UAS tersebut
+      if (uas) {
+        return {
+          isOpen: true, type: uas.tipe === 'ganjil' ? 'Ganjil' : 'Genap',
+          isGanjil: uas.tipe === 'ganjil', modeUas: true, uas: uas
+        };
       }
       return { isOpen: false, type: 'Tutup', isGanjil: null };
     }
@@ -1951,6 +2019,17 @@ body{padding:0 0 48px;}
     elBtnClear.addEventListener('click', resetSelection);
     document.getElementById('btnReset').addEventListener('click', resetSelection);
 
+    function redirectKeUasSetelahKrs() {
+      const uas = getUasPeriode();
+      const period = getKrsPeriodStatus();
+      // Utamakan semester yang benar-benar diisi di KRS ini
+      const tipe = period.isOpen ? (period.isGanjil ? 'ganjil' : 'genap') : (uas ? uas.tipe : '');
+      let url = UAS_RETURN_URL + '?krs=selesai';
+      if (tipe) url += '&uas=' + encodeURIComponent(tipe);
+      url += '&t=' + Date.now();
+      window.location.href = url;
+    }
+
     elBtnPrint.addEventListener('click', async () => {
       if (state.isLogging) return;
 
@@ -1976,6 +2055,42 @@ body{padding:0 0 48px;}
         window.print();
         setTimeout(() => { document.title = origTitle; }, 500);
       }, 150);
+    });
+
+    // Tombol khusus dari gerbang Soal UAS: simpan KRS lalu kembali ke halaman UTS/UAS Dataku
+    elBtnLanjutUas.addEventListener('click', async () => {
+      if (state.isLogging) return;
+      if (!state.selectedStudent || !state.selectedSemester) {
+        showToast('Pilih nama mahasiswa terlebih dahulu.', 'error');
+        return;
+      }
+      const selectedCourses = getMatchingCourses().filter(c => state.checkedCodes.has(c.kode));
+      if (!selectedCourses.length) {
+        showToast('Pilih minimal satu mata kuliah terlebih dahulu.', 'error');
+        return;
+      }
+      state.isLogging = true;
+      elBtnLanjutUas.disabled = true;
+      elBtnPrint.disabled = true;
+      const labelAsli = elBtnLanjutUasLabel.textContent;
+      elBtnLanjutUasLabel.textContent = 'Menyimpan & Mengalihkan...';
+      try {
+        const ok = await logPengambilanKrs();
+        if (!ok) {
+          state.isLogging = false;
+          elBtnLanjutUas.disabled = false;
+          elBtnPrint.disabled = false;
+          elBtnLanjutUasLabel.textContent = labelAsli;
+          return;
+        }
+        setTimeout(redirectKeUasSetelahKrs, 350);
+      } catch (err) {
+        state.isLogging = false;
+        elBtnLanjutUas.disabled = false;
+        elBtnPrint.disabled = false;
+        elBtnLanjutUasLabel.textContent = labelAsli;
+        showToast('Gagal menyimpan KRS. Silakan coba lagi.', 'error');
+      }
     });
 
     elBtnRefresh.addEventListener('click', () => loadData(true));
