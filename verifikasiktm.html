@@ -3,17 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="refresh" content="0; url=verifikasi.html">
+  <meta http-equiv="refresh" content="0; url=/verifikasi/">
   <title>Mengalihkan ke Verifikasi Dokumen — STAIIS</title>
-  <script>
-    (function () {
-      var tujuan = 'verifikasi.html' + (window.location.search || '') + (window.location.hash || '');
-      window.location.replace(tujuan);
-    })();
-  </script>
+  <script>location.replace('/verifikasi/' + (location.search || '') + (location.hash || ''));</script>
 </head>
 <body style="font-family: system-ui, sans-serif; text-align:center; padding:40px;">
   <p>Mengalihkan ke halaman verifikasi...</p>
-  <p><a href="verifikasi.html">Buka Verifikasi Dokumen</a></p>
+  <p><a href="/verifikasi/">Buka Verifikasi Dokumen</a></p>
 </body>
 </html>

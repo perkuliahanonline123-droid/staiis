@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <base href="/">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="https://i.ibb.co.com/fGv3qQ11/logo-staiis.webp" type="image/webp" />
+    <title>Verifikasi Dokumen — Portal Verifikasi STAIIS</title>
+    <meta name="theme-color" content="#064e3b">
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Outfit', 'sans-serif'] },
+                    colors: { 
+                        brand: { 900: '#064e3b', 800: '#065f46', 700: '#047857', 600: '#059669', 500: '#10b981', 100: '#d1fae5', 50: '#ecfdf5' } 
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Background pattern titik-titik persis seperti Portal Dosen */
+        body { 
+            background-color: #f8fafc; 
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px); 
+            background-size: 24px 24px; 
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        html { overflow-y: scroll; scrollbar-gutter: stable; }
+    .animate-fade-in { animation: none !important; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Merapikan tampilan video dari html5-qrcode */
+        #reader {
+            border: none !important;
+        }
+        #reader video {
+            width: 100% !important;
+            border-radius: 1rem;
+            object-fit: cover;
+        }
+        #reader__dashboard_section_csr span,
+        #reader__dashboard_section_swaplink {
+            display: none !important;
+        }
+    
+    /* ===== Menu garis tiga (drawer kanan) — seragam /ktm/ ===== */
+    .menu-toggle {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 50;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: #14724e;
+      color: #ffffff;
+      cursor: pointer;
+      flex: 0 0 42px;
+      box-shadow: 0 4px 16px rgba(11, 70, 48, 0.22);
+      transition: background 0.2s ease;
+    }
+    .menu-toggle:hover { background: #0b4630; }
+    .menu-toggle svg { width: 20px; height: 20px; display: block; }
+
+    .menu-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 94;
+      background: rgba(8, 26, 18, 0.48);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+    }
+    .menu-backdrop.open { opacity: 1; visibility: visible; }
+
+    .menu-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      left: auto;
+      bottom: 0;
+      width: 300px;
+      max-width: 84vw;
+      z-index: 95;
+      background: #ffffff;
+      box-shadow: -8px 0 30px rgba(15, 23, 42, 0.28);
+      border-left: 1px solid #e2e8f0;
+      border-right: 0;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      overflow-x: hidden;
+      transform: translateX(105%);
+      transition: transform 0.25s ease;
+    }
+    .menu-drawer.open { transform: translateX(0); }
+
+    .menu-drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-bottom: 1px solid #e2e8f0;
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      flex: 0 0 auto;
+    }
+    .menu-mbrand { display: flex; align-items: center; gap: 12px; text-decoration: none; min-width: 0; }
+    .menu-mlogo {
+      width: 38px;
+      height: 38px;
+      flex: 0 0 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+      background: #fff;
+    }
+    .menu-mlogo img { width: 100%; height: 100%; object-fit: cover; display: block; border: 0; border-radius: 50%; margin: 0; max-width: none; }
+    .menu-mtext { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+    .menu-mtitle {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: 0.25px;
+      text-transform: uppercase;
+      margin: 0;
+      padding: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .menu-msub {
+      font-size: 0.67rem;
+      font-weight: 700;
+      color: #64748b;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+      margin-top: 2px;
+      padding: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .menu-close {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 0;
+      background: #f1f5f9;
+      color: #0f172a;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      flex: 0 0 40px;
+    }
+    .menu-close:hover { background: #e2e8f0; }
+
+    .menu-group { border-bottom: 1px solid #f1f5f9; flex: 0 0 auto; }
+    .menu-group summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      padding: 15px 18px;
+      background: transparent;
+      color: #0f172a;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border: 0;
+      text-align: left;
+    }
+    .menu-group summary::-webkit-details-marker { display: none; }
+    .menu-group summary:hover { background: #f8fafc; color: #0b6b4f; }
+    .menu-group summary::after { content: '\25BE'; font-size: 0.72rem; color: currentColor; transition: transform 0.2s; display: inline-block; }
+    .menu-group[open] summary::after { transform: rotate(180deg); }
+    .menu-links { background: #f8fafc; padding: 4px 0 6px; }
+    .menu-links a {
+      display: block;
+      padding: 11px 18px 11px 30px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #334155;
+      text-decoration: none;
+      line-height: 1.35;
+      white-space: normal;
+      word-break: break-word;
+      border-radius: 0;
+    }
+    .menu-links a:hover { background: #eef6f2; color: #0b6b4f; }
+    body.menu-open { overflow: hidden; }
+    @media print {
+      .menu-toggle, .menu-backdrop, .menu-drawer { display: none !important; }
+    }
+    @media (max-width: 820px) {
+      .menu-mtitle { font-size: 0.9rem; }
+      .menu-msub { font-size: 0.58rem; letter-spacing: 0.8px; }
+    }
+    @media (max-width: 480px) {
+      .menu-toggle { top: 10px; right: 10px; }
+    }
+  </style>
+  <script src="verifikasi-config.js"></script>
+  <script src="verifikasi-domain.js"></script>
+</head>
+<body class="font-sans text-slate-800 min-h-screen flex flex-col items-center justify-center p-4 relative overflow-x-hidden">
+
+  <button type="button" class="menu-toggle" id="menuToggle" aria-label="Buka menu" aria-expanded="false" aria-controls="menuDrawer">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+
+  <div class="menu-backdrop" id="menuBackdrop"></div>
+  <aside class="menu-drawer" id="menuDrawer" aria-label="Menu navigasi">
+    <div class="menu-drawer-head">
+      <a class="menu-mbrand" href="/">
+        <span class="menu-mlogo"><img src="https://i.ibb.co.com/fGv3qQ11/logo-staiis.webp" alt="Logo STAI Imam Syafi'i Cianjur"></span>
+        <span class="menu-mtext">
+          <span class="menu-mtitle">Portal Verifikasi</span>
+          <span class="menu-msub">STAI IMAM SYAFI'I CIANJUR</span>
+        </span>
+      </a>
+      <button type="button" class="menu-close" id="menuClose" aria-label="Tutup menu">&#10005;</button>
+    </div>
+    <details class="menu-group">
+      <summary>Mahasiswa</summary>
+      <div class="menu-links">
+        <a href="/ktm/">Cetak KTM</a>
+        <a href="/krs/">Kartu Rencana Studi (KRS)</a>
+        <a href="/khs/">Hasil Studi (KHS)</a>
+        <a href="/tugas/">Tugas Kuliah</a>
+        <a href="/remidi/">Tugas Remedial</a>
+        <a href="/perbaikannilai/">Perbaikan Nilai</a>
+        <a href="/layanan/">Layanan Akademik</a>
+        <a href="/laporanpplkkn/">Laporan PPL &amp; KKN</a>
+        <a href="/buku/">Sumbangan Buku</a>
+      </div>
+    </details>
+    <details class="menu-group">
+      <summary>Dosen &amp; Perkuliahan</summary>
+      <div class="menu-links">
+        <a href="/presensi/">Daftar Hadir Perkuliahan</a>
+        <a href="/rekappresensi/">Rekap Kehadiran Mahasiswa</a>
+        <a href="/jurnalpembelajaran/">Jurnal Perkuliahan</a>
+        <a href="/inputnilai/">Input Nilai Mahasiswa</a>
+        <a href="/nilaikelas/">Daftar Nilai Akhir</a>
+        <a href="/evaluasi/">Evaluasi Perkuliahan</a>
+        <a href="/rps/">Rencana Pembelajaran (RPS)</a>
+        <a href="/lbkd/">Laporan Beban Kerja (LBKD)</a>
+        <a href="/publikasi/">Publikasi Ilmiah</a>
+        <a href="https://drive.google.com/drive/folders/1t8qr9wLFla1MVWhz7xeNZvEQcM01N14T?usp=sharing" target="_blank" rel="noopener noreferrer">Surat Tugas Mengajar</a>
+        <a href="https://drive.google.com/drive/folders/199vPMILIVewt9Opy_Fu3y6HPpXkg10Xh" target="_blank" rel="noopener noreferrer">Surat Tugas Penelitian &amp; PkM</a>
+      </div>
+    </details>
+    <details class="menu-group">
+      <summary>SPMB &amp; Verifikasi</summary>
+      <div class="menu-links">
+        <a href="/spmb/">Pendaftaran Mahasiswa Baru</a>
+        <a href="/soal/">Ujian Seleksi SPMB</a>
+        <a href="/pilihanprodi/">Pemilihan Program Studi</a>
+        <a href="/uktmaba/">Administrasi UKT Maba</a>
+        <a href="/verifikasi/" class="active" aria-current="page">Verifikasi Dokumen</a>
+      </div>
+    </details>
+    <details class="menu-group">
+      <summary>LPPM &amp; Kelembagaan</summary>
+      <div class="menu-links">
+        <a href="/lppm/">Penelitian &amp; PkM (LPPM)</a>
+        <a href="/proker/">Program Kerja</a>
+      </div>
+    </details>
+  </aside>
+
+
+    <!-- Wrapper Utama -->
+    <div class="w-full max-w-2xl animate-fade-in relative z-10 my-4">
+        
+        <!-- Header Logo -->
+        <div onclick="resetToScanner()" class="flex items-center justify-center gap-3 mb-8 cursor-pointer group" title="Kembali ke Halaman Scan Dokumen">
+            <a href="/" onclick="event.stopPropagation();" title="Ke Portal Akademik" aria-label="Ke Portal Akademik" class="inline-flex items-center shrink-0"><img src="https://i.ibb.co.com/fGv3qQ11/logo-staiis.webp" alt="Logo STAIIS" class="w-12 h-12 object-contain drop-shadow-md transition-transform duration-300 group-hover:scale-105"></a>
+            <div class="text-left">
+                <h1 class="font-black text-xl tracking-tight text-brand-900 leading-none">PORTAL VERIFIKASI</h1>
+                <p class="text-[10px] text-brand-600 font-bold tracking-[0.15em] uppercase mt-0.5">STAI IMAM SYAFI'I CIANJUR</p>
+            </div>
+        </div>
+
+        <!-- Badge Title -->
+        <div class="text-center mb-6">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-50 border border-brand-100 text-brand-600 font-bold text-xs shadow-sm mb-3">
+                <i class="fas fa-shield-halved"></i> Sistem Validasi Akademik
+            </div>
+            <h2 class="text-2xl md:text-3xl font-black text-slate-800 tracking-tight">Verifikasi Dokumen</h2>
+            <p class="text-sm text-slate-500 mt-2">Validasi dokumen akademik, KTM, tanda tangan &amp; nomor surat STAIIS</p>
+        </div>
+
+        <!-- 1. Card Scanner QR / Barcode Dokumen (Muncul jika tidak ada parameter ?kode=) -->
+        <div id="scannerContainer" class="hidden glass-card rounded-[2rem] shadow-[0_10px_40px_-10px_rgba(0,0,0,0.08)] border border-slate-200/60 overflow-hidden">
+            <div class="p-6 md:p-8 space-y-5">
+                <div class="text-center space-y-1">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-50 border border-brand-100 text-brand-600 flex items-center justify-center mx-auto mb-2">
+                        <i class="fas fa-qrcode text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-800">Scan QR / Barcode Dokumen</h3>
+                    <p class="text-xs md:text-sm text-slate-500">Arahkan kamera ke kode QR pada dokumen akademik atau unggah gambar QR untuk memverifikasi keabsahan.</p>
+                </div>
+
+                <!-- Area Kamera -->
+                <div class="relative bg-slate-900 rounded-2xl overflow-hidden min-h-[250px] flex flex-col items-center justify-center">
+                    <div id="reader" class="w-full"></div>
+
+                    <!-- Placeholder sebelum kamera aktif -->
+                    <div id="cameraPlaceholder" class="p-6 text-center text-slate-300 space-y-2.5">
+                        <i class="fas fa-camera text-3xl text-slate-400"></i>
+                        <p class="text-xs md:text-sm text-slate-300">Kamera belum aktif. Tekan tombol di bawah untuk mulai memindai.</p>
+                    </div>
+                </div>
+
+                <!-- Pilihan Kamera (muncul otomatis jika perangkat punya >1 kamera) -->
+                <div id="cameraSelectWrapper" class="hidden">
+                    <label for="cameraSelect" class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">Pilih Kamera</label>
+                    <select id="cameraSelect" onchange="switchCamera()" class="w-full text-sm border border-slate-200 rounded-xl px-3.5 py-2.5 bg-white text-slate-700 font-medium focus:outline-none focus:ring-2 focus:ring-brand-500"></select>
+                </div>
+
+                <!-- Pesan Peringatan Scanner -->
+                <div id="scannerAlert" class="hidden bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium rounded-xl p-3.5 flex items-start gap-2.5">
+                    <i class="fas fa-exclamation-circle mt-0.5 shrink-0"></i>
+                    <span id="scannerAlertText"></span>
+                </div>
+
+                <!-- Tombol Kontrol Kamera & Upload Gambar -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <button id="btnToggleCamera" type="button" onclick="toggleCamera()" class="w-full bg-gradient-to-r from-emerald-500 to-brand-600 hover:opacity-95 text-white font-bold text-sm py-3 px-4 rounded-xl shadow-sm flex items-center justify-center gap-2 transition-all">
+                        <i id="btnCameraIcon" class="fas fa-camera"></i>
+                        <span id="btnCameraLabel">Mulai Kamera</span>
+                    </button>
+
+                    <label for="qrFileInput" class="w-full bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 font-bold text-sm py-3 px-4 rounded-xl flex items-center justify-center gap-2 cursor-pointer transition-all">
+                        <i class="fas fa-image"></i>
+                        <span>Upload Foto QR</span>
+                        <input type="file" id="qrFileInput" accept="image/*" class="hidden" onchange="handleFileScan(event)">
+                    </label>
+                </div>
+            </div>
+
+            <!-- Footer Scanner -->
+            <div class="bg-slate-50/50 px-6 py-4 border-t border-slate-100 text-center">
+                <a href="/pintasanmhs/" class="text-xs font-bold text-brand-600 hover:text-brand-800 transition-colors">
+                    <i class="fas fa-arrow-left mr-1"></i> Kembali ke Beranda Portal
+                </a>
+            </div>
+        </div>
+
+        <!-- 2. Card Hasil Verifikasi -->
+        <div id="cardContainer" class="hidden"></div>
+
+        <!-- Copyright -->
+        <p class="text-center text-[10px] text-slate-400 mt-8 font-medium">
+            &copy; 2026 STAI Imam Syafi'i Cianjur.<br>Sistem Penjaminan Mutu Internal (SPMI).
+        </p>
+
+    </div>
+
+    <!-- Script Verifikasi Terpadu -->
+    <script>
+        const API_URL = String(window.VERIFIKASI_API_URL || '').trim();
+        const API_AKADEMIK = 'https://script.google.com/macros/s/AKfycbxMLp-QW7jpO1XFe-JHPGJIjlzLTUTmtheMWt8wz7bwtWheB-LiaaVvDCNngq1rsuAd/exec';
+        const API_KTM = 'https://script.google.com/macros/s/AKfycbw7pgDjQaj0hpuOXYCc1JJ5KWjd8er1_rfm9yK0_WOSv51Jvdqo54mGz0WSqGT5NCh3MA/exec';
+        const API_DOSEN = 'https://script.google.com/macros/s/AKfycbw06VkjLzb5-Rcyf00K5AFN7l-bMHTF3iolFoElY6s2t6RsrPQGilvrwSr-D2YGFmES/exec';
+        const API_KHS = 'https://script.google.com/macros/s/AKfycbxlS2O6Z0hEzUCYVnIyuZHg-v_bV12pRKF2mG-ujQE1TDEJeSmph5mnCqIX6bAS7rls0Q/exec';
+
+        let html5QrCode = null;
+        let isScanning = false;
+        let availableCameras = [];
+        let cacheAkademik = null;
+        let cacheKtm = null;
+        let cacheKhs = null;
+
+        const JENIS_LABEL = {
+            kode: 'Dokumen Kurikulum Terverifikasi',
+            nim: 'Biodata Mahasiswa Terverifikasi',
+            nama: 'Tanda Tangan Terverifikasi',
+            nomor: 'Nomor Surat Terverifikasi',
+            khs: 'Data Nilai Mahasiswa Terverifikasi'
+        };
+
+        function esc(v) {
+            return String(v === undefined || v === null ? '' : v)
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+
+        function playBeep() {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(880, ctx.currentTime);
+                gain.gain.setValueAtTime(0.1, ctx.currentTime);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.12);
+            } catch (e) {}
+        }
+
+        function parseScan(rawText) {
+            const text = String(rawText || '').trim();
+            if (!text) return null;
+            let params = null;
+            try { params = new URL(text).searchParams; } catch (e) {}
+            if (params) {
+                const keyMap = [['khs', 'khs'], ['kode', 'kode'], ['kode_mk', 'kode'], ['code', 'kode'], ['nim', 'nim'], ['nama', 'nama'], ['nomor', 'nomor']];
+                for (let i = 0; i < keyMap.length; i++) {
+                    const val = params.get(keyMap[i][0]);
+                    if (val && val.trim()) return { jenis: keyMap[i][1], value: val.trim() };
+                }
+            }
+            const regexMap = [['khs', /[?&]khs=([^&]+)/i], ['kode', /[?&](?:kode|kode_mk|code)=([^&]+)/i], ['nim', /[?&]nim=([^&]+)/i], ['nama', /[?&]nama=([^&]+)/i], ['nomor', /[?&]nomor=([^&]+)/i]];
+            for (let i = 0; i < regexMap.length; i++) {
+                const m = text.match(regexMap[i][1]);
+                if (m && m[1]) return { jenis: regexMap[i][0], value: decodeURIComponent(m[1]).trim() };
+            }
+            if (/^\d{3}\/[A-Z]{2,5}-KHS\/STAIIS\/[IVX]+\/\d{2}$/i.test(text)) return { jenis: 'nomor', value: text };
+            if (/^\d{6,12}$/.test(text)) return { jenis: 'nim', value: text };
+            return { jenis: 'kode', value: text };
+        }
+
+        function showScannerAlert(message) {
+            document.getElementById('scannerAlertText').innerText = message;
+            document.getElementById('scannerAlert').classList.remove('hidden');
+        }
+        function hideScannerAlert() {
+            document.getElementById('scannerAlert').classList.add('hidden');
+        }
+
+        function updateCameraButtonState(active) {
+            const btn = document.getElementById('btnToggleCamera');
+            const icon = document.getElementById('btnCameraIcon');
+            const label = document.getElementById('btnCameraLabel');
+            const placeholder = document.getElementById('cameraPlaceholder');
+            if (active) {
+                btn.classList.remove('bg-gradient-to-r', 'from-emerald-500', 'to-brand-600');
+                btn.classList.add('bg-rose-600', 'hover:bg-rose-700');
+                icon.className = 'fas fa-stop';
+                label.innerText = 'Hentikan Kamera';
+                placeholder.classList.add('hidden');
+            } else {
+                btn.classList.add('bg-gradient-to-r', 'from-emerald-500', 'to-brand-600');
+                btn.classList.remove('bg-rose-600', 'hover:bg-rose-700');
+                icon.className = 'fas fa-camera';
+                label.innerText = 'Mulai Kamera';
+                placeholder.classList.remove('hidden');
+            }
+        }
+
+        async function startScanner(cameraIdOrConfig = { facingMode: "environment" }) {
+            hideScannerAlert();
+            if (!html5QrCode) html5QrCode = new Html5Qrcode("reader");
+            try {
+                if (isScanning) await stopScanner();
+                await html5QrCode.start(cameraIdOrConfig, { fps: 10, qrbox: { width: 230, height: 230 } }, onScanSuccess, () => {});
+                isScanning = true;
+                updateCameraButtonState(true);
+                if (availableCameras.length === 0) {
+                    const devices = await Html5Qrcode.getCameras();
+                    if (devices && devices.length > 1) {
+                        availableCameras = devices;
+                        const select = document.getElementById('cameraSelect');
+                        select.innerHTML = devices.map((cam, idx) => `<option value="${cam.id}">${cam.label || 'Kamera ' + (idx + 1)}</option>`).join('');
+                        const backCam = devices.find(d => /back|rear|belakang|environment/i.test(d.label));
+                        if (backCam) select.value = backCam.id;
+                        document.getElementById('cameraSelectWrapper').classList.remove('hidden');
+                    }
+                }
+            } catch (err) {
+                console.error(err);
+                isScanning = false;
+                updateCameraButtonState(false);
+                showScannerAlert("Tidak dapat mengakses kamera. Pastikan izin kamera diizinkan pada browser atau gunakan fitur Upload Foto QR.");
+            }
+        }
+
+        async function stopScanner() {
+            if (html5QrCode && isScanning) {
+                try { await html5QrCode.stop(); html5QrCode.clear(); } catch (e) { console.warn("Gagal menghentikan kamera:", e); }
+            }
+            isScanning = false;
+            updateCameraButtonState(false);
+        }
+
+        async function toggleCamera() {
+            if (isScanning) await stopScanner();
+            else {
+                const selectedCamId = document.getElementById('cameraSelect').value;
+                await startScanner(selectedCamId || { facingMode: "environment" });
+            }
+        }
+
+        async function switchCamera() {
+            const selectedCamId = document.getElementById('cameraSelect').value;
+            if (selectedCamId && isScanning) await startScanner(selectedCamId);
+        }
+
+        const URL_PARAM = { kode: 'kode', nim: 'nim', nama: 'nama', nomor: 'nomor', khs: 'khs' };
+
+        async function onScanSuccess(decodedText) {
+            playBeep();
+            await stopScanner();
+            const hasil = parseScan(decodedText);
+            if (!hasil) {
+                showScannerAlert("QR Code terbaca, tetapi data verifikasi tidak ditemukan.");
+                return;
+            }
+            const newUrl = `${window.location.pathname}?${URL_PARAM[hasil.jenis]}=${encodeURIComponent(hasil.value)}`;
+            window.history.replaceState({}, '', newUrl);
+            verify(hasil.jenis, hasil.value);
+        }
+
+        async function handleFileScan(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            hideScannerAlert();
+            await stopScanner();
+            if (!html5QrCode) html5QrCode = new Html5Qrcode("reader");
+            try {
+                const decodedText = await html5QrCode.scanFile(file, true);
+                html5QrCode.clear();
+                await onScanSuccess(decodedText);
+            } catch (err) {
+                console.error(err);
+                showScannerAlert("QR Code atau Barcode tidak terbaca pada gambar tersebut. Pastikan gambar jelas dan tidak buram.");
+            } finally {
+                event.target.value = '';
+            }
+        }
+
+        async function resetToScanner() {
+            await stopScanner();
+            hideScannerAlert();
+            document.getElementById('cardContainer').classList.add('hidden');
+            document.getElementById('scannerContainer').classList.remove('hidden');
+            window.history.replaceState({}, '', window.location.pathname);
+        }
+
+        function renderLoading() {
+            document.getElementById('scannerContainer').classList.add('hidden');
+            const box = document.getElementById('cardContainer');
+            box.classList.remove('hidden');
+            box.innerHTML = `
+                <div class="glass-card rounded-[2rem] shadow-[0_10px_40px_-10px_rgba(0,0,0,0.08)] border border-slate-200/60 overflow-hidden animate-fade-in">
+                    <div class="p-8 md:p-10 text-center">
+                        <div class="w-16 h-16 rounded-full bg-brand-50 border border-brand-100 text-brand-600 flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-spinner fa-spin text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-slate-800">MEMUAT DATA...</h3>
+                        <p class="text-sm text-slate-500 mt-1">Menyinkronkan dengan pangkalan data resmi STAIIS.</p>
+                    </div>
+                </div>`;
+        }
+
+        function renderError(title, message) {
+            document.getElementById('scannerContainer').classList.add('hidden');
+            const box = document.getElementById('cardContainer');
+            box.classList.remove('hidden');
+            box.innerHTML = `
+                <div class="glass-card rounded-[2rem] shadow-[0_10px_40px_-10px_rgba(0,0,0,0.08)] border border-slate-200/60 overflow-hidden animate-fade-in">
+                    <div class="bg-gradient-to-r from-rose-500 to-red-600 p-6 md:p-8 text-center text-white relative overflow-hidden">
+                        <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4 backdrop-blur-md shadow-inner">
+                            <i class="fas fa-circle-xmark text-3xl text-white"></i>
+                        </div>
+                        <h3 class="text-xl md:text-2xl font-black tracking-tight">${esc(title)}</h3>
+                        <p class="text-white/90 text-xs md:text-sm mt-1">${esc(message)}</p>
+                    </div>
+                    <div class="p-6 md:p-8 flex flex-wrap items-center justify-center gap-3">
+                        <button type="button" onclick="resetToScanner()" class="bg-gradient-to-r from-emerald-500 to-brand-600 hover:opacity-95 text-white font-bold text-sm py-3 px-5 rounded-xl shadow-sm inline-flex items-center gap-2 transition-all">
+                            <i class="fas fa-qrcode"></i> Scan Dokumen Lain
+                        </button>
+                    </div>
+                </div>`;
+        }
+
+        function fieldHtml(label, value, mono) {
+            const v = (value === undefined || value === null || String(value).trim() === '') ? '-' : value;
+            return `<div>
+                <p class="text-[10px] font-black text-slate-400 uppercase tracking-wider mb-1">${esc(label)}</p>
+                <p class="text-sm font-bold text-slate-800 leading-snug break-words${mono ? ' font-mono tracking-tight' : ''}">${esc(v)}</p>
+            </div>`;
+        }
+
+        function renderCard(jenis, payload) {
+            const d = payload.data || {};
+            let title = JENIS_LABEL[jenis] || 'Data Terverifikasi';
+            let subtitle = 'Terverifikasi pada ' + (payload.verifiedAt || '-');
+            let fields = [];
+            let extraHtml = '';
+            let note = `Data di atas bersumber dari <b>pangkalan data resmi ${esc(payload.institution || "STAI Imam Syafi'i Cianjur")}</b>. Status verifikasi: <b>Valid</b>.`;
+
+            if (jenis === 'kode') {
+                const m = {};
+                Object.keys(d).forEach(k => { m[k.toLowerCase().replace(/[^a-z0-9]/g, '')] = d[k]; });
+                const judul = m.matakuliah || m.matkul || m.matakuliahmk || '-';
+                const kode = m.kodemk || m.kode || '';
+                const sks = m.sks ? m.sks + ' SKS' : '-';
+                const dosen = m.namadosenpengampu || m.dosenpengampu || m.namadosen || m.dosen || '-';
+                const prodi = m.programstudi || m.prodi || '-';
+                const kelas = m.kelas || '-';
+                const tahun = m.ta || m.tahunakademik || m.tahun || '-';
+                const smt = m.semester || '-';
+                const noSop = m.nomorsop || m.nosop || m.nodokumen || m.nomorsurat || m.nomordokumen || '';
+                const tgl = m.tgglpembuatan || m.tanggalpembuatan || m.tanggaldokumen || m.tglpembuatan || m.tanggalttd || '-';
+                title = 'Dokumen Kurikulum Terverifikasi';
+                subtitle = 'Dokumen ini sah dan tercatat secara resmi di dalam sistem.';
+                fields = [
+                    fieldHtml('Mata Kuliah', judul),
+                    fieldHtml('Kode MK', kode || '-', true),
+                    fieldHtml('Bobot SKS', sks),
+                    fieldHtml('Dosen Pengampu', dosen),
+                    fieldHtml('Program Studi / Kelas', `${prodi} • Kelas ${kelas}`),
+                    fieldHtml('Tahun Akademik & Semester', `${tahun} (Semester ${smt})`),
+                    fieldHtml('Nomor Registrasi Dokumen (SPMI)', noSop || 'Belum Diregistrasi', true),
+                    fieldHtml('Tanggal Pengesahan', tgl)
+                ];
+            } else if (jenis === 'nim') {
+                title = 'Biodata Mahasiswa Terverifikasi';
+                subtitle = 'Data mahasiswa tercatat aktif di pangkalan data STAIIS.';
+                fields = [
+                    fieldHtml('Nama Lengkap', d.nama || '-'),
+                    fieldHtml('Jenis Kelamin', d.jenisKelamin || '-'),
+                    fieldHtml('NIM', d.nim || '-', true),
+                    fieldHtml('Perguruan Tinggi', "STAI Imam Syafi'i Cianjur"),
+                    fieldHtml('Jenjang', 'Sarjana (S1)'),
+                    fieldHtml('Program Studi', d.programStudi || d.jenjangProgramStudi || '-'),
+                    fieldHtml('Tanggal Masuk', d.tanggalMasuk || '-'),
+                    fieldHtml('Status Awal Mahasiswa', 'Peserta didik baru')
+                ];
+            } else if (jenis === 'nama') {
+                const namaLengkap = d.namaLengkapGelar || [d.nama, d.gelar].filter(Boolean).join(', ') || '-';
+                title = namaLengkap;
+                subtitle = 'Tanda tangan digital terverifikasi pada ' + (payload.verifiedAt || '-');
+                const hasNuptk = String(d.nuptk || '').trim() !== '' && String(d.nuptk || '').trim() !== '-';
+                fields = [
+                    fieldHtml('Nama Lengkap', d.nama || '-'),
+                    fieldHtml('Gelar', d.gelar || '-'),
+                    fieldHtml('Kategori', d.kategori || '-'),
+                    fieldHtml('Jabatan', d.jabatan || '-'),
+                    fieldHtml('Program Studi', d.prodi || '-')
+                ];
+                if (!hasNuptk && d.nidn) fields.push(fieldHtml('NIDN', d.nidn, true));
+                if (d.nuptk) fields.push(fieldHtml('NUPTK', d.nuptk, true));
+                if (d.pendidikanTerakhir) fields.push(fieldHtml('Pendidikan Terakhir', d.pendidikanTerakhir));
+                if (d.jabatanAkademik) fields.push(fieldHtml('Jabatan Akademik', d.jabatanAkademik));
+                if (d.golongan) fields.push(fieldHtml('Golongan', d.golongan));
+                if (d.tanggalMulaiMasuk) fields.push(fieldHtml('Tanggal Mulai Masuk', d.tanggalMulaiMasuk));
+            } else if (jenis === 'khs') {
+                title = d.nama || 'Data Nilai Mahasiswa';
+                subtitle = 'NIM ' + (d.nim || '-') + ' • ' + (d.prodi || '-');
+                fields = [
+                    fieldHtml('Nama Mahasiswa', d.nama || '-'),
+                    fieldHtml('NIM', d.nim || '-', true),
+                    fieldHtml('Program Studi', d.prodi || '-'),
+                    fieldHtml('Perguruan Tinggi', "STAI Imam Syafi'i Cianjur")
+                ];
+                const rows = Array.isArray(d.rows) ? d.rows : [];
+                if (!rows.length) {
+                    extraHtml = `<div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-xs font-semibold text-amber-700">Data nilai mahasiswa belum tersedia di pangkalan data.</div>`;
+                } else {
+                    extraHtml = rows.map(function (row) {
+                        const nilai = Array.isArray(row.nilai) ? row.nilai : [];
+                        const body = nilai.map(function (n) {
+                            return `<tr class="border-t border-slate-100">
+                                <td class="py-2 pr-3 text-slate-700 font-semibold">${esc(n.mk)}</td>
+                                <td class="py-2 text-right font-black text-brand-700 whitespace-nowrap">${esc(n.nilai)}</td>
+                            </tr>`;
+                        }).join('');
+                        return `<div class="border border-slate-100 rounded-2xl overflow-hidden">
+                            <div class="bg-slate-50 px-4 py-2.5 text-[11px] font-black uppercase tracking-wider text-brand-700">
+                                Tahun Akademik ${esc(row.ta || '-')} &bull; Semester ${esc(row.semester || '-')}
+                            </div>
+                            <div class="overflow-x-auto px-4 py-1">
+                                <table class="w-full text-xs md:text-sm">
+                                    <thead><tr class="text-[10px] uppercase tracking-wider text-slate-400"><th class="text-left py-2">Mata Kuliah</th><th class="text-right py-2">Nilai</th></tr></thead>
+                                    <tbody>${body || '<tr><td colspan="2" class="py-3 text-slate-400 font-medium">Belum ada nilai.</td></tr>'}</tbody>
+                                </table>
+                            </div>
+                        </div>`;
+                    }).join('');
+                }
+                note = `Data nilai di atas bersumber dari <b>pangkalan data resmi ${esc(payload.institution || "STAI Imam Syafi'i Cianjur")}</b>. Cocokkan daftar mata kuliah dan nilai dengan dokumen KHS/Transkrip fisik atau PDF.`;
+            } else if (jenis === 'nomor') {
+                title = d.nomor || 'Nomor Surat Terverifikasi';
+                subtitle = 'Diterbitkan oleh Program Studi • ' + (payload.institution || "STAI Imam Syafi'i Cianjur");
+                fields = [
+                    fieldHtml('Nomor Surat', d.nomor || '-', true),
+                    fieldHtml('Program Studi', d.namaProdi || d.prodi || '-'),
+                    fieldHtml('Nama Mahasiswa', d.nama || '-'),
+                    fieldHtml('NIM', d.nim || '-', true),
+                    fieldHtml('Jenis Dokumen', d.jenisDokumen || d.jenis || '-'),
+                    fieldHtml('Tahun Akademik', d.tahunAkademik || '-'),
+                    fieldHtml('Tanggal Terbit', d.tanggal || '-'),
+                    fieldHtml('Perguruan Tinggi', "STAI Imam Syafi'i Cianjur")
+                ];
+            }
+
+            document.getElementById('scannerContainer').classList.add('hidden');
+            const box = document.getElementById('cardContainer');
+            box.classList.remove('hidden');
+            box.innerHTML = `
+                <div class="glass-card rounded-[2rem] shadow-[0_10px_40px_-10px_rgba(0,0,0,0.08)] border border-slate-200/60 overflow-hidden animate-fade-in">
+                    <div class="bg-gradient-to-r from-emerald-500 to-brand-600 p-6 md:p-8 text-center text-white relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-2xl transform translate-x-10 -translate-y-10"></div>
+                        <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4 backdrop-blur-md shadow-inner">
+                            <i class="fas fa-check text-3xl text-white"></i>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-white text-[11px] font-bold tracking-wide mb-2">
+                            <i class="fas fa-shield-halved"></i> ${esc((JENIS_LABEL[jenis] || 'TERVERIFIKASI').toUpperCase())}
+                        </span>
+                        <h3 class="text-xl md:text-2xl font-black tracking-tight break-words">${esc(title)}</h3>
+                        <p class="text-brand-50 text-xs md:text-sm mt-1 opacity-90">${esc(subtitle)}</p>
+                    </div>
+                    <div class="p-6 md:p-8 space-y-5">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-y-5 gap-x-8">${fields.join('')}</div>
+                        ${extraHtml ? `<div class="space-y-3">${extraHtml}</div>` : ''}
+                        <div class="bg-brand-50 border border-brand-100 rounded-2xl p-4 flex items-start gap-3">
+                            <i class="fas fa-circle-info text-brand-600 mt-0.5"></i>
+                            <p class="text-xs md:text-sm text-brand-900 leading-relaxed">${note}</p>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                            <a href="/" class="text-xs font-bold text-slate-500 hover:text-brand-700 transition-colors"><i class="fas fa-arrow-left mr-1"></i> Kembali ke Beranda Portal</a>
+                            <button type="button" onclick="resetToScanner()" class="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-brand-600 hover:bg-brand-700 px-4 py-2 rounded-xl shadow-sm transition-colors">
+                                <i class="fas fa-qrcode"></i> Scan Dokumen Lain
+                            </button>
+                        </div>
+                    </div>
+                </div>`;
+        }
+
+        async function verifyKhsLangsung(nimMentah) {
+            const target = String(nimMentah || '').trim();
+            if (!cacheKhs) {
+                const res = await fetch(API_KHS + '?t=' + Date.now(), { cache: 'no-store' });
+                const json = await res.json();
+                cacheKhs = (json && json.data) ? json.data : {};
+            }
+            const data = cacheKhs || {};
+            const listNim = Array.isArray(data['NIM dan Data Mahasiswa']) ? data['NIM dan Data Mahasiswa'] : [];
+            const mhs = listNim.find(function (r) { return String(r['NIM'] || '').trim() === target; });
+            if (!mhs) {
+                return { status: 'not_found', verified: false, jenis: 'khs', message: 'Data mahasiswa dengan NIM "' + target + '" tidak ditemukan di database.' };
+            }
+            const nama = String(mhs['Nama Mahasiswa'] || '').trim();
+            const prodi = String(mhs['Program Studi'] || '').trim();
+            const sheetName = /bahasa arab/i.test(prodi) ? 'KHS PBA' : 'KHS ASH';
+            const allRows = Array.isArray(data[sheetName]) ? data[sheetName] : [];
+            const norm = function (s) { return String(s || '').trim().toLowerCase(); };
+            const rows = allRows.filter(function (r) { return norm(r['Nama Mahasiswa']) === norm(nama); }).map(function (r) {
+                const nilai = [];
+                Object.keys(r).forEach(function (k) {
+                    if (k === 'TA' || k === 'Nama Mahasiswa' || k === 'Semester') return;
+                    const v = r[k];
+                    if (v !== null && v !== undefined && String(v).trim() !== '') {
+                        nilai.push({ mk: String(k).trim(), nilai: v });
+                    }
+                });
+                return { ta: String(r['TA'] || '-'), semester: String(r['Semester'] || '-'), nilai: nilai };
+            });
+            if (!rows.length) {
+                return { status: 'not_found', verified: false, jenis: 'khs', message: 'Data nilai untuk mahasiswa ini belum tersedia di pangkalan data.' };
+            }
+            return {
+                status: 'valid', verified: true, jenis: 'khs',
+                institution: "STAI Imam Syafi'i Cianjur",
+                verifiedAt: '',
+                data: { nim: String(mhs['NIM'] || target), nama: nama, prodi: prodi, rows: rows }
+            };
+        }
+
+        async function fallbackVerify(jenis, q) {
+            if (jenis === 'kode') {
+                if (!cacheAkademik) {
+                    const res = await fetch(API_AKADEMIK, { cache: 'no-store' });
+                    cacheAkademik = await res.json();
+                }
+                const target = String(q || '').trim().toLowerCase();
+                function kodeDari(item) {
+                    if (!item || typeof item !== 'object') return '';
+                    return String(item['Kode MK'] || item.kode_mk || item.kodemk || item.kode || item.KODE || item.Kode || '').trim().toLowerCase();
+                }
+                let found = null;
+                if (Array.isArray(cacheAkademik)) found = cacheAkademik.find(it => kodeDari(it) === target);
+                else if (cacheAkademik && typeof cacheAkademik === 'object') {
+                    for (const key in cacheAkademik) {
+                        if (Array.isArray(cacheAkademik[key])) {
+                            const f = cacheAkademik[key].find(it => kodeDari(it) === target);
+                            if (f) { found = f; break; }
+                        }
+                    }
+                }
+                if (found) return { status: 'valid', verified: true, jenis: 'kode', institution: "STAI Imam Syafi'i Cianjur", verifiedAt: '', data: found };
+                return { status: 'not_found', verified: false, jenis: 'kode', message: `Mata kuliah dengan kode ${q} tidak ditemukan di sistem.` };
+            }
+            if (jenis === 'nim') {
+                if (!cacheKtm) {
+                    const res = await fetch(API_KTM + '?t=' + Date.now(), { cache: 'no-store' });
+                    cacheKtm = await res.json();
+                }
+                let list = Array.isArray(cacheKtm) ? cacheKtm : (Array.isArray(cacheKtm.data) ? cacheKtm.data : []);
+                const student = list.find(s => String(s.nim || '').trim() === String(q || '').trim());
+                if (student) return { status: 'valid', verified: true, jenis: 'nim', institution: "STAI Imam Syafi'i Cianjur", verifiedAt: '', data: student };
+                return { status: 'not_found', verified: false, jenis: 'nim', message: `Data mahasiswa dengan NIM "${q}" tidak ditemukan di database.` };
+            }
+            if (jenis === 'nama') {
+                const res = await fetch(API_DOSEN + '?nama=' + encodeURIComponent(q), { cache: 'no-store' });
+                return await res.json();
+            }
+            if (jenis === 'nomor') {
+                throw new Error('Server verifikasi terpadu belum dikonfigurasi. Deploy Verifikasi-Code.gs lalu isi URL di verifikasi-config.js.');
+            }
+            throw new Error('Jenis verifikasi tidak dikenali.');
+        }
+
+        async function verify(jenis, q) {
+            renderLoading();
+            try {
+                let payload = null;
+                if (jenis === 'khs') {
+                    if (API_URL) {
+                        try {
+                            const url = API_URL + '?action=verifikasi&jenis=khs&q=' + encodeURIComponent(q) + '&t=' + Date.now();
+                            const res = await fetch(url, { cache: 'no-store', redirect: 'follow' });
+                            const coba = await res.json();
+                            if (coba && coba.status !== 'error') payload = coba;
+                        } catch (e) { payload = null; }
+                    }
+                    if (!payload) payload = await verifyKhsLangsung(q);
+                } else if (API_URL) {
+                    const url = API_URL + '?action=verifikasi&jenis=' + encodeURIComponent(jenis) + '&q=' + encodeURIComponent(q) + '&t=' + Date.now();
+                    const res = await fetch(url, { cache: 'no-store', redirect: 'follow' });
+                    payload = await res.json();
+                } else {
+                    payload = await fallbackVerify(jenis, q);
+                }
+                if (payload && payload.status === 'valid' && (payload.verified === undefined || payload.verified) && payload.data) {
+                    renderCard(jenis, payload);
+                } else if (payload && payload.status === 'not_found') {
+                    renderError('DATA TIDAK DITEMUKAN', payload.message || 'Data tidak terdaftar dalam pangkalan data resmi STAIIS.');
+                } else if (payload && payload.status === 'error') {
+                    renderError('VERIFIKASI GAGAL', payload.message || 'Terjadi kesalahan saat memverifikasi data.');
+                } else {
+                    renderError('DATA TIDAK DITEMUKAN', (payload && payload.message) || 'Data tidak ditemukan.');
+                }
+            } catch (err) {
+                console.error(err);
+                renderError('GAGAL TERHUBUNG', err && err.message ? err.message : 'Tidak dapat menyinkronkan dengan server. Silakan coba beberapa saat lagi.');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const p = new URLSearchParams(window.location.search);
+            if (p.get('khs')) verify('khs', p.get('khs'));
+            else if (p.get('kode')) verify('kode', p.get('kode'));
+            else if (p.get('nim')) verify('nim', p.get('nim'));
+            else if (p.get('nama')) verify('nama', p.get('nama'));
+            else if (p.get('nomor')) verify('nomor', p.get('nomor'));
+            else document.getElementById('scannerContainer').classList.remove('hidden');
+        });
+    </script>
+
+  <div id="staiisVisitor" aria-label="Jumlah pengunjung" style="width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:6px;padding:16px 12px 24px;font-size:11px;font-weight:600;letter-spacing:.02em;opacity:.8;">
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+    <span id="staiisVisitorCount">…</span> pengunjung
+  </div>
+
+  <script>
+  (function () {
+    var el = document.getElementById('staiisVisitorCount');
+    if (!el) return;
+    function formatVisitorShort(value) {
+      var n = Number(value);
+      if (!isFinite(n)) return String(value);
+      try {
+        return new Intl.NumberFormat('id-ID', { notation: 'compact', maximumFractionDigits: 1 }).format(n);
+      } catch (e) {
+        if (Math.abs(n) >= 1e9) return (n / 1e9).toFixed(1).replace(/\.0$/, '').replace('.', ',') + ' M';
+        if (Math.abs(n) >= 1e6) return (n / 1e6).toFixed(1).replace(/\.0$/, '').replace('.', ',') + ' jt';
+        if (Math.abs(n) >= 1e3) return (n / 1e3).toFixed(1).replace(/\.0$/, '').replace('.', ',') + ' rb';
+        return n.toLocaleString('id-ID');
+      }
+    }
+    var CACHE_KEY = 'staiis_visitor_count_v1';
+    try {
+      var cached = localStorage.getItem(CACHE_KEY);
+      if (cached) el.textContent = formatVisitorShort(cached);
+    } catch (e) {}
+    fetch('https://abacus.jasoncameron.dev/hit/staiis/pengunjung', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+      .then(function (d) {
+        if (d && typeof d.value === 'number') {
+          el.textContent = formatVisitorShort(d.value);
+          try { localStorage.setItem(CACHE_KEY, String(d.value)); } catch (e) {}
+        }
+      })
+      .catch(function () {
+        if (!el.textContent || el.textContent === '…') el.textContent = '—';
+      });
+  })();
+  </script>
+
+  <script>
+  (function () {
+    var drawer = document.getElementById('menuDrawer');
+    var backdrop = document.getElementById('menuBackdrop');
+    var toggle = document.getElementById('menuToggle');
+    var mclose = document.getElementById('menuClose');
+    if (!drawer || !toggle) return;
+    var drops = drawer.querySelectorAll('details.menu-group');
+    if (!backdrop) {
+      backdrop = document.createElement('div');
+      backdrop.className = 'menu-backdrop';
+      backdrop.id = 'menuBackdrop';
+      document.body.appendChild(backdrop);
+    }
+
+    function bukaMenu() {
+      drawer.classList.add('open');
+      backdrop.classList.add('open');
+      document.body.classList.add('menu-open');
+      toggle.setAttribute('aria-expanded', 'true');
+    }
+    function tutupMenu() {
+      drawer.classList.remove('open');
+      backdrop.classList.remove('open');
+      document.body.classList.remove('menu-open');
+      toggle.setAttribute('aria-expanded', 'false');
+      drops.forEach(function (d) { d.open = false; });
+    }
+
+    toggle.addEventListener('click', function () {
+      if (drawer.classList.contains('open')) tutupMenu(); else bukaMenu();
+    });
+    if (mclose) mclose.addEventListener('click', tutupMenu);
+    backdrop.addEventListener('click', tutupMenu);
+
+    drops.forEach(function (d) {
+      d.addEventListener('toggle', function () {
+        if (d.open) drops.forEach(function (o) { if (o !== d) o.open = false; });
+      });
+    });
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest || !e.target.closest('details.menu-group')) {
+        drops.forEach(function (d) { d.open = false; });
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        drops.forEach(function (d) { d.open = false; });
+        if (drawer.classList.contains('open')) tutupMenu();
+      }
+    });
+
+    // ===== Kunci menu selain Mahasiswa dengan sandi dosen26 (hanya lewat menu) =====
+    var AUTH_PASS = 'dosen26';
+    var AUTH_KEY = 'staiis_dosen_device_auth_v1';
+    var authOverlay = null, authInput = null, authErr = null, authTarget = null;
+    var pendingAction = null, pendingHref = '';
+
+    function sudahUnlock() {
+      try { return localStorage.getItem(AUTH_KEY) === AUTH_PASS; } catch (e) { return false; }
+    }
+    function tandaiUnlock() {
+      try { localStorage.setItem(AUTH_KEY, AUTH_PASS); } catch (e) {}
+    }
+    function buatAuthModal() {
+      if (authOverlay) return;
+      if (!document.getElementById('sbbAuthStyle')) {
+        var st = document.createElement('style');
+        st.id = 'sbbAuthStyle';
+        st.textContent =
+          '#sbbAuthModal{position:fixed;inset:0;z-index:300;background:rgba(6,28,18,.55);display:none;align-items:center;justify-content:center;padding:18px;direction:ltr;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);}' +
+          '#sbbAuthModal.open{display:flex;}' +
+          '#sbbAuthModal .sbb-auth-card{position:relative;width:100%;max-width:380px;background:#fff;border-radius:22px;padding:26px 22px 22px;text-align:center;box-shadow:0 24px 60px -18px rgba(0,0,0,.45);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#111f18;}' +
+          '#sbbAuthModal .sbb-auth-close{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;border:0;background:#eef6f2;color:#0b4630;font-size:20px;line-height:1;cursor:pointer;}' +
+          '#sbbAuthModal .sbb-auth-icon{width:54px;height:54px;margin:0 auto 10px;border-radius:50%;background:#e6f4ed;border:1px solid #c2e3d3;color:#0b4630;display:flex;align-items:center;justify-content:center;}' +
+          '#sbbAuthModal h3{margin:0 0 8px;font-size:17px;font-weight:800;color:#111f18;}' +
+          '#sbbAuthModal .sbb-auth-target{display:inline-flex;align-items:center;max-width:100%;background:#eef6f2;border:1px solid #c2e3d3;color:#0b4630;font-size:11.5px;font-weight:800;border-radius:999px;padding:5px 12px;margin-bottom:10px;}' +
+          '#sbbAuthModal p{margin:0 0 14px;font-size:12.5px;line-height:1.55;color:#5a6d63;}' +
+          '#sbbAuthModal input{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:12px;border:1px solid #d7e6de;background:#f8fbf9;font:inherit;font-size:14px;font-weight:600;color:#111f18;outline:none;text-align:center;letter-spacing:.08em;}' +
+          '#sbbAuthModal input:focus{border-color:#14724e;background:#fff;box-shadow:0 0 0 4px rgba(20,114,78,.12);}' +
+          '#sbbAuthModal .sbb-auth-error{display:none;margin:8px 0 0;font-size:12px;font-weight:700;color:#b91c1c;}' +
+          '#sbbAuthModal .sbb-auth-submit{width:100%;margin-top:14px;border:0;border-radius:12px;padding:12px 16px;background:#14724e;color:#fff;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;}' +
+          '#sbbAuthModal .sbb-auth-submit:hover{background:#0b4630;}';
+        document.head.appendChild(st);
+      }
+      authOverlay = document.createElement('div');
+      authOverlay.id = 'sbbAuthModal';
+      authOverlay.setAttribute('role', 'dialog');
+      authOverlay.setAttribute('aria-modal', 'true');
+      authOverlay.innerHTML =
+        '<div class="sbb-auth-card">' +
+          '<button type="button" class="sbb-auth-close" aria-label="Tutup">&times;</button>' +
+          '<div class="sbb-auth-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2.5"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></div>' +
+          '<h3>Akses Khusus Dosen</h3>' +
+          '<div class="sbb-auth-target"></div>' +
+          '<p>Masukkan sandi akses untuk membuka menu ini.</p>' +
+          '<input type="password" id="sbbAuthInput" placeholder="Masukkan sandi..." autocomplete="off">' +
+          '<div class="sbb-auth-error">Sandi salah! Silakan periksa kembali.</div>' +
+          '<button type="button" class="sbb-auth-submit">Masuk</button>' +
+        '</div>';
+      document.body.appendChild(authOverlay);
+      authInput = authOverlay.querySelector('#sbbAuthInput');
+      authErr = authOverlay.querySelector('.sbb-auth-error');
+      authTarget = authOverlay.querySelector('.sbb-auth-target');
+      authOverlay.querySelector('.sbb-auth-close').addEventListener('click', tutupAuth);
+      authOverlay.querySelector('.sbb-auth-submit').addEventListener('click', cobaMasuk);
+      authOverlay.addEventListener('click', function (ev) { if (ev.target === authOverlay) tutupAuth(); });
+      authInput.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter') { ev.preventDefault(); cobaMasuk(); }
+      });
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape' && authOverlay && authOverlay.classList.contains('open')) tutupAuth();
+      });
+    }
+    function bukaAuth(judul, aksi, href) {
+      buatAuthModal();
+      pendingAction = aksi || null;
+      pendingHref = href || '';
+      authTarget.textContent = judul || 'Menu';
+      authErr.style.display = 'none';
+      authInput.value = '';
+      authOverlay.classList.add('open');
+      setTimeout(function () { authInput.focus(); }, 60);
+    }
+    function tutupAuth() {
+      if (authOverlay) authOverlay.classList.remove('open');
+      pendingAction = null; pendingHref = '';
+    }
+    function cobaMasuk() {
+      var val = authInput.value.trim();
+      if (val !== AUTH_PASS) {
+        authErr.style.display = 'block';
+        authInput.focus(); authInput.select();
+        return;
+      }
+      tandaiUnlock();
+      var aksi = pendingAction, href = pendingHref;
+      pendingAction = null; pendingHref = '';
+      if (authOverlay) authOverlay.classList.remove('open');
+      if (aksi) aksi();
+      if (href) window.location.href = href;
+    }
+
+    drops.forEach(function (d) {
+      var summary = d.querySelector('summary');
+      var label = summary ? summary.textContent.replace(/[\u25be\s]+$/g, '').trim() : 'Menu';
+      var isMahasiswa = /^mahasiswa\b/i.test(label);
+      if (isMahasiswa) return;
+      if (summary) {
+        summary.addEventListener('click', function (ev) {
+          if (sudahUnlock()) return;
+          ev.preventDefault();
+          bukaAuth('Akses ' + label, function () {
+            drops.forEach(function (o) { if (o !== d) o.open = false; });
+            d.open = true;
+          }, '');
+        });
+      }
+      d.querySelectorAll('.menu-links a').forEach(function (a) {
+        a.addEventListener('click', function (ev) {
+          if (sudahUnlock()) return;
+          ev.preventDefault();
+          bukaAuth(a.textContent.trim(), null, a.getAttribute('href'));
+        });
+      });
+    });
+  })();
+  </script>
+
+</body>
+</html>

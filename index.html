@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+  <base href="/">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#14724e" />
@@ -927,7 +928,7 @@
   <!-- Sticky Topbar Hijau Zamrud #14724e -->
   <nav class="topbar">
     <div class="topbar-inner">
-      <a href="index.html" class="brand">
+      <a href="/" class="brand">
         <div class="brand-logo-wrap">
           <img
             src="https://i.ibb.co.com/fGv3qQ11/logo-staiis.webp"
@@ -941,11 +942,11 @@
         </div>
       </a>
       <div class="topbar-actions">
-        <a href="pintasanmhs.html" class="nav-pill nav-pill-soft">Mahasiswa</a>
+        <a href="/pintasanmhs/" class="nav-pill nav-pill-soft">Mahasiswa</a>
         <a
-          href="pintasandosen.html"
+          href="/pintasandosen/"
           class="nav-pill nav-pill-solid"
-          onclick="return handleServiceClick(event, 'pintasandosen.html', true, 'Portal Dosen')"
+          onclick="return handleServiceClick(event, '/pintasandosen/', true, 'Portal Dosen')"
         >Dosen</a>
       </div>
     </div>
@@ -1154,7 +1155,7 @@
         title: 'Portal Utama',
         items: [
           {
-            href: 'pintasanmhs.html',
+            href: '/pintasanmhs/',
             title: 'Portal Mahasiswa',
             desc: 'Akses terpadu seluruh layanan akademik, studi, dan administrasi mahasiswa.',
             icon: 'grid',
@@ -1162,7 +1163,7 @@
             dosenOnly: false
           },
           {
-            href: 'pintasandosen.html',
+            href: '/pintasandosen/',
             title: 'Portal Dosen',
             desc: 'Akses terpadu pengajaran, pengisian nilai kelas, LBKD, dan layanan dosen.',
             icon: 'briefcase',
@@ -1176,7 +1177,7 @@
         title: 'Layanan Mahasiswa',
         items: [
           {
-            href: 'ktm.html',
+            href: '/ktm/',
             title: 'Cetak KTM',
             desc: 'Sistem pencetakan Kartu Tanda Mahasiswa (KTM) elektronik resmi STAIIS.',
             icon: 'idcard',
@@ -1184,7 +1185,7 @@
             dosenOnly: false
           },
           {
-            href: 'krs.html',
+            href: '/krs/',
             title: 'Kartu Rencana Studi (KRS)',
             desc: 'Pengambilan dan pencetakan Kartu Rencana Studi (KRS) mata kuliah per semester.',
             icon: 'list',
@@ -1192,7 +1193,7 @@
             dosenOnly: false
           },
           {
-            href: 'khs.html',
+            href: '/khs/',
             title: 'Hasil Studi (KHS)',
             desc: 'Akses cepat untuk melihat, mencetak KHS, dan Transkrip Nilai Akademik.',
             icon: 'grad',
@@ -1200,7 +1201,7 @@
             dosenOnly: false
           },
           {
-            href: 'tugas.html',
+            href: '/tugas/',
             title: 'Tugas Kuliah',
             desc: 'Unggah berkas tugas presentasi dan makalah akademik mata kuliah Anda di sini.',
             icon: 'upload',
@@ -1208,7 +1209,7 @@
             dosenOnly: false
           },
           {
-            href: 'remidi.html',
+            href: '/remidi/',
             title: 'Tugas Remedial',
             desc: 'Kumpulkan berkas tugas perbaikan (resume) khusus bagi yang belum lulus.',
             icon: 'refresh',
@@ -1216,7 +1217,7 @@
             dosenOnly: false
           },
           {
-            href: 'perbaikannilai.html',
+            href: '/perbaikannilai/',
             title: 'Perbaikan Nilai',
             desc: 'Layanan untuk membuat dan mencetak Surat Pernyataan Resmi perbaikan nilai.',
             icon: 'edit',
@@ -1224,7 +1225,7 @@
             dosenOnly: false
           },
           {
-            href: 'layanan.html',
+            href: '/layanan/',
             title: 'Layanan Akademik',
             desc: 'Pengajuan Keterangan Aktif Kuliah, Mutasi, Keterangan Lulus (SKL), dan Rekomendasi.',
             icon: 'mail',
@@ -1232,7 +1233,7 @@
             dosenOnly: false
           },
           {
-            href: 'laporanpplkkn.html',
+            href: '/laporanpplkkn/',
             title: 'Laporan PPL & KKN',
             desc: 'Pengunggahan laporan akhir dan dokumentasi kegiatan PPL serta KKN.',
             icon: 'folder',
@@ -1240,7 +1241,7 @@
             dosenOnly: false
           },
           {
-            href: 'buku.html',
+            href: '/buku/',
             title: 'Sumbangan Buku',
             desc: 'Daftar buku yang telah disumbangkan, saran buku, dan pengajuan sumbangan buku perpustakaan.',
             icon: 'bookOpen',
@@ -1254,7 +1255,7 @@
         title: 'Layanan Dosen & Perkuliahan',
         items: [
           {
-            href: 'presensi.html',
+            href: '/presensi/',
             title: 'Daftar Hadir Perkuliahan',
             desc: 'Akses pengisian daftar hadir perkuliahan mahasiswa untuk setiap mata kuliah.',
             icon: 'check',
@@ -1262,7 +1263,7 @@
             dosenOnly: true
           },
           {
-            href: 'rekappresensi.html',
+            href: '/rekappresensi/',
             title: 'Rekap Kehadiran Mahasiswa',
             desc: 'Kelola dan rekapitulasi kehadiran mahasiswa (presensi) untuk setiap pertemuan.',
             icon: 'chart',
@@ -1270,7 +1271,7 @@
             dosenOnly: true
           },
           {
-            href: 'jurnalpembelajaran.html',
+            href: '/jurnalpembelajaran/',
             title: 'Jurnal Perkuliahan',
             desc: 'Catat agenda, materi, dan evaluasi setiap sesi tatap muka perkuliahan Anda.',
             icon: 'notebook',
@@ -1278,7 +1279,7 @@
             dosenOnly: true
           },
           {
-            href: 'inputnilai.html',
+            href: '/inputnilai/',
             title: 'Input Nilai Mahasiswa',
             desc: 'Fasilitas untuk memasukkan dan mengelola perolehan nilai mahasiswa ke dalam sistem secara langsung.',
             icon: 'edit',
@@ -1286,7 +1287,7 @@
             dosenOnly: true
           },
           {
-            href: 'nilaikelas.html',
+            href: '/nilaikelas/',
             title: 'Daftar Nilai Akhir',
             desc: 'Rekapitulasi nilai akhir mahasiswa untuk mata kuliah yang Anda ampu.',
             icon: 'award',
@@ -1294,7 +1295,7 @@
             dosenOnly: true
           },
           {
-            href: 'evaluasi.html',
+            href: '/evaluasi/',
             title: 'Evaluasi Perkuliahan',
             desc: 'Instrumen evaluasi pembelajaran dan umpan balik mutu akademik.',
             icon: 'star',
@@ -1302,7 +1303,7 @@
             dosenOnly: true
           },
           {
-            href: 'rps.html',
+            href: '/rps/',
             title: 'Rencana Pembelajaran (RPS)',
             desc: 'Susun dan kelola dokumen Rencana Pembelajaran Semester (RPS) perkuliahan.',
             icon: 'calendar',
@@ -1310,7 +1311,7 @@
             dosenOnly: true
           },
           {
-            href: 'lbkd.html',
+            href: '/lbkd/',
             title: 'Laporan Beban Kerja (LBKD)',
             desc: 'Sistem pelaporan dan evaluasi Beban Kerja Dosen (BKD) setiap semester.',
             icon: 'doc',
@@ -1318,7 +1319,7 @@
             dosenOnly: true
           },
           {
-            href: 'publikasi.html',
+            href: '/publikasi/',
             title: 'Publikasi Ilmiah',
             desc: 'Kelola daftar publikasi jurnal, buku, dan karya ilmiah sebagai rekam jejak akademik.',
             icon: 'bookOpen',
@@ -1348,7 +1349,7 @@
         title: 'SPMB, UKT & Verifikasi Berkas',
         items: [
           {
-            href: 'spmb.html',
+            href: '/spmb/',
             title: 'Pendaftaran Mahasiswa Baru',
             desc: 'Formulir pendaftaran calon mahasiswa baru STAI Imam Syafi\'i Cianjur.',
             icon: 'userCheck',
@@ -1356,7 +1357,7 @@
             dosenOnly: false
           },
           {
-            href: 'soal.html',
+            href: '/soal/',
             title: 'Ujian Seleksi SPMB',
             desc: 'Tes pilihan ganda dan insya\' bahasa Arab untuk calon mahasiswa baru.',
             icon: 'edit',
@@ -1364,7 +1365,7 @@
             dosenOnly: false
           },
           {
-            href: 'pilihanprodi.html',
+            href: '/pilihanprodi/',
             title: 'Pemilihan Program Studi',
             desc: 'Penetapan pilihan program studi Hukum Keluarga Islam atau PBA.',
             icon: 'layers',
@@ -1372,7 +1373,7 @@
             dosenOnly: false
           },
           {
-            href: 'uktmaba.html',
+            href: '/uktmaba/',
             title: 'Administrasi UKT Maba',
             desc: 'Konfirmasi dan pengelolaan Uang Kuliah Tunggal mahasiswa baru.',
             icon: 'wallet',
@@ -1380,7 +1381,7 @@
             dosenOnly: false
           },
           {
-            href: 'verifikasi.html',
+            href: '/verifikasi/',
             title: 'Verifikasi Dokumen',
             desc: 'Satu halaman untuk verifikasi dokumen kurikulum, KTM, tanda tangan, dan nomor surat KHS STAIIS.',
             icon: 'shieldCheck',
@@ -1394,7 +1395,7 @@
         title: 'LPPM & Kelembagaan',
         items: [
           {
-            href: 'lppm.html',
+            href: '/lppm/',
             title: 'Penelitian & PkM (LPPM)',
             desc: 'Pengajuan proposal, review, Surat Tugas, Monev, dan laporan akhir LPPM.',
             icon: 'globe',
@@ -1402,7 +1403,7 @@
             dosenOnly: true
           },
           {
-            href: 'proker.html',
+            href: '/proker/',
             title: 'Program Kerja',
             desc: 'Perencanaan, pelaporan, dan monitoring program kerja unit lembaga.',
             icon: 'target',
