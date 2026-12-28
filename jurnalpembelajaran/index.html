@@ -496,7 +496,7 @@
       let showQr = false;
       
       if (kodeMK && kodeMK !== '-') {
-          const urlValidasi = `${PUBLIC_BASE}//verifikasi/?kode=${encodeURIComponent(kodeMK)}`;
+          const urlValidasi = `${PUBLIC_BASE}/verifikasi/?kode=${encodeURIComponent(kodeMK)}`;
           qrImgSrc = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(urlValidasi)}`;
           showQr = true;
       }

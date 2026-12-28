@@ -528,7 +528,7 @@
             const qrElement = document.getElementById('previewQRCode');
             if (qrElement) { 
                 let kodeValidasi = firstMhsData.kode || "UNKNOWN";
-                let urlVerifikasi = `${PUBLIC_BASE}//verifikasi/?kode=${encodeURIComponent(kodeValidasi)}`;
+                let urlVerifikasi = `${PUBLIC_BASE}/verifikasi/?kode=${encodeURIComponent(kodeValidasi)}`;
                 qrElement.src = `https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=${encodeURIComponent(urlVerifikasi)}`;
             }
         }

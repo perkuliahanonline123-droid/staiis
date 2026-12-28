@@ -755,7 +755,7 @@
         // Memastikan kode MK ada sebelum membuat QR
         if (kodeMK && kodeMK !== '-') {
             // Membuat URL dengan parameter kode MK
-            const urlValidasi = `${PUBLIC_BASE}//verifikasi/?kode=${encodeURIComponent(kodeMK)}`;
+            const urlValidasi = `${PUBLIC_BASE}/verifikasi/?kode=${encodeURIComponent(kodeMK)}`;
             
             // Menyematkan URL tersebut ke dalam QR Code
             barcodeTtd.src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(urlValidasi)}`;

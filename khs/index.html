@@ -818,7 +818,7 @@
         const qrImg = document.getElementById('khsQrImg');
         if (qrFooter && qrImg) {
             if (nimMhs) {
-                const base = window.staiisVerifUrl ? window.staiisVerifUrl('/verifikasi/') : 'https://staiis.web.id//verifikasi/';
+                const base = window.staiisVerifUrl ? window.staiisVerifUrl('/verifikasi/') : 'https://staiis.web.id/verifikasi/';
                 const verUrl = base + '?khs=' + encodeURIComponent(nimMhs);
                 qrImg.src = 'https://api.qrserver.com/v1/create-qr-code/?size=160x160&margin=1&data=' + encodeURIComponent(verUrl);
                 qrFooter.style.display = 'flex';
