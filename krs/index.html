@@ -1335,7 +1335,7 @@ body{padding:0 0 48px;}
     const UAS_PARAM = String(KRS_QUERY.get('uas') || '').toLowerCase();
     const DARI_UAS = KRS_QUERY.get('dari') === 'uts-uas' || KRS_QUERY.get('next') === 'uts-uas' ||
       UAS_PARAM === 'ganjil' || UAS_PARAM === 'genap';
-    const UAS_RETURN_URL = 'https://dataku.vercel.app/uts-uas.html';
+    const UAS_RETURN_URL = 'https://dataku.vercel.app/uts-uas/';
     if (DARI_UAS && elUasKrsNotice) elUasKrsNotice.style.display = 'block';
 
     function getTanggalWIB() {
