@@ -723,25 +723,17 @@
 
       const catatanId = 'cat_' + item.source + '_' + item.rowIndex + '_' + jenis;
       let formHtml = '';
-      if (canVerify && jenis === 'ktp') {
-        const ktpDitolak = meta.status === 'DITOLAK';
-        formHtml = `
-        <div class="doc-form">
-          <textarea id="${catatanId}" class="doc-note" placeholder="Catatan penolakan KTP (opsional)">${esc(meta.catatan)}</textarea>
-          <div class="doc-actions">
-            ${ktpDitolak
-              ? `<button type="button" class="btn-valid" onclick="simpanVerifikasi('${esc(item.source)}', ${Number(item.rowIndex)}, 'ktp', 'VALID', '${catatanId}', this)">✓ Validkan Kembali</button>`
-              : `<button type="button" class="btn-reject" onclick="simpanVerifikasi('${esc(item.source)}', ${Number(item.rowIndex)}, 'ktp', 'DITOLAK', '${catatanId}', this)">✗ Tolak KTP</button>`}
-          </div>
-        </div>`;
-      } else if (canVerify) {
+      if (canVerify) {
+        const tombolReset = (jenis !== 'ktp' && meta.status && meta.status !== 'MENUNGGU VERIFIKASI' && meta.status !== 'BELUM UPLOAD' && meta.status !== 'BELUM VERIFIKASI')
+          ? `<button type="button" class="btn-reset" title="Kembalikan ke status menunggu" onclick="simpanVerifikasi('${esc(item.source)}', ${Number(item.rowIndex)}, '${jenis}', 'MENUNGGU VERIFIKASI', '${catatanId}', this)">↺</button>`
+          : '';
         formHtml = `
         <div class="doc-form">
           <textarea id="${catatanId}" class="doc-note" placeholder="Catatan verifikasi (opsional, disarankan)">${esc(meta.catatan)}</textarea>
           <div class="doc-actions">
             <button type="button" class="btn-valid" onclick="simpanVerifikasi('${esc(item.source)}', ${Number(item.rowIndex)}, '${jenis}', 'VALID', '${catatanId}', this)">✓ Valid</button>
             <button type="button" class="btn-reject" onclick="simpanVerifikasi('${esc(item.source)}', ${Number(item.rowIndex)}, '${jenis}', 'DITOLAK', '${catatanId}', this)">✗ Tolak</button>
-            ${meta.status && meta.status !== 'MENUNGGU VERIFIKASI' && meta.status !== 'BELUM UPLOAD' && meta.status !== 'BELUM VERIFIKASI' ? `<button type="button" class="btn-reset" title="Kembalikan ke status menunggu" onclick="simpanVerifikasi('${esc(item.source)}', ${Number(item.rowIndex)}, '${jenis}', 'MENUNGGU VERIFIKASI', '${catatanId}', this)">↺</button>` : ''}
+            ${tombolReset}
           </div>
         </div>`;
       }
