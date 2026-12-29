@@ -67,13 +67,15 @@
     .brand-sub { font-size: 0.67rem; font-weight: 700; color: var(--gold-soft); letter-spacing: 1.1px; text-transform: uppercase; margin-top: 2px; }
     .top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .nav-btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 9px 14px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
-      color: #fff; text-decoration: none; border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(255, 255, 255, 0.12); cursor: pointer; font-family: inherit;
-      transition: background 0.2s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      height: 40px; padding: 0 16px; border-radius: 999px; font-size: 0.76rem; font-weight: 700;
+      color: #fff; text-decoration: none; border: 1px solid rgba(247, 223, 139, 0.55);
+      background: rgba(255, 255, 255, 0.1); cursor: pointer; font-family: inherit;
+      letter-spacing: 0.02em; transition: background 0.2s ease, border-color 0.2s ease;
     }
-    .nav-btn:hover { background: rgba(255, 255, 255, 0.22); }
+    .nav-btn:hover { background: rgba(255, 255, 255, 0.2); border-color: var(--gold-soft); }
+    .nav-btn svg { width: 15px; height: 15px; flex: 0 0 15px; display: block; }
+    .nav-btn.spinning svg { animation: spin 0.8s linear infinite; }
 
     main { max-width: 1180px; margin: 0 auto; padding: 28px 16px 48px; }
 
@@ -316,8 +318,7 @@
     @media (max-width: 560px) {
       .brand-title { font-size: 0.84rem; }
       .brand-sub { font-size: 0.58rem; letter-spacing: 0.7px; }
-      .nav-btn { padding: 8px 10px; font-size: 0.7rem; }
-      .nav-btn span { display: none; }
+      .nav-btn { height: 36px; padding: 0 12px; font-size: 0.7rem; }
       .applicant-head, .applicant-body { padding: 14px; }
       .row-summary { align-items: flex-start; padding: 11px 12px; }
       .row-badges { justify-content: flex-start; }
@@ -336,9 +337,10 @@
         </span>
       </a>
       <div class="top-actions">
-        <a class="nav-btn" href="/spmb/"><span>SPMB</span> ↗</a>
-        <button type="button" class="nav-btn hidden" id="btnRefresh" onclick="muatData(true)"><span>Refresh</span> ↻</button>
-        <button type="button" class="nav-btn hidden" id="btnLogout" onclick="logoutAdmin()"><span>Keluar</span> ⎋</button>
+        <button type="button" class="nav-btn" id="btnRefresh" onclick="muatData(true)" title="Muat ulang data pendaftar" aria-label="Muat ulang data pendaftar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+          <span>Refresh</span>
+        </button>
       </div>
     </div>
   </header>
@@ -451,7 +453,6 @@
       document.getElementById('adminSection').classList.add('hidden');
       document.getElementById('loginSection').classList.remove('hidden');
       document.getElementById('btnRefresh').classList.add('hidden');
-      document.getElementById('btnLogout').classList.add('hidden');
       document.getElementById('loginError').textContent = pesan || '';
       const inp = document.getElementById('adminPassword');
       inp.value = '';
@@ -462,7 +463,6 @@
       document.getElementById('loginSection').classList.add('hidden');
       document.getElementById('adminSection').classList.remove('hidden');
       document.getElementById('btnRefresh').classList.remove('hidden');
-      document.getElementById('btnLogout').classList.remove('hidden');
     }
 
     function logoutAdmin() {
@@ -504,6 +504,8 @@
 
     async function muatData(paksa) {
       if (!adminPass) return;
+      const btnRef = document.getElementById('btnRefresh');
+      if (btnRef) btnRef.classList.add('spinning');
       const container = document.getElementById('listContainer');
       if (paksa) {
         container.innerHTML = '<div class="loading-box"><div class="spinner"></div>Memuat data pendaftar...</div>';
@@ -524,6 +526,8 @@
         renderSemua();
       } catch (e) {
         container.innerHTML = '<div class="empty-state">Gagal memuat data: ' + esc(e.message || 'kesalahan tidak diketahui') + '</div>';
+      } finally {
+        if (btnRef) btnRef.classList.remove('spinning');
       }
     }
 
