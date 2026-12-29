@@ -446,7 +446,6 @@
           <option value="perlu">Perlu Verifikasi</option>
           <option value="valid">Terverifikasi</option>
           <option value="ditolak">Ditolak</option>
-          <option value="ktp">Belum Verifikasi KTP</option>
           <option value="melebihi">Melebihi Ketentuan</option>
         </select>
       </div>
@@ -693,8 +692,9 @@
     function docBoxHtml(item, jenis) {
       const isSesuai = item.source === 'SESUAI_KETENTUAN';
       const isMelebihi = item.source === 'MELEBIHI_KETENTUAN';
+      const ktpValidOtomatis = jenis === 'ktp' && ktpAutoValid(item);
       const meta = {
-        ktp: { title: 'File KTP', link: item.linkKtp, status: item.statusKtp || 'BELUM VERIFIKASI', catatan: item.catatanKtp || '', available: isSesuai || isMelebihi },
+        ktp: { title: 'File KTP', link: item.linkKtp, status: ktpValidOtomatis ? 'VALID' : 'BELUM VERIFIKASI', catatan: '', available: isSesuai || isMelebihi },
         ijazah: { title: 'File Ijazah', link: item.linkIjazah, status: item.statusIjazah || 'MENUNGGU VERIFIKASI', catatan: item.catatanIjazah || '', available: isSesuai },
         bayar: { title: 'Bukti Bayar', link: item.linkBuktiBayar, status: item.statusBayar || 'BELUM UPLOAD', catatan: item.catatanBayar || '', available: isSesuai }
       }[jenis];
@@ -704,8 +704,11 @@
       }
 
       const preview = meta.link ? drivePreviewUrl(meta.link) : '';
-      const canVerify = !!meta.link;
-      const catatanAda = meta.catatan ? '<div class="doc-existing-note"><strong>Catatan:</strong> ' + esc(meta.catatan) + '</div>' : '';
+      const canVerify = !!meta.link && jenis !== 'ktp';
+      const autoKtpNote = jenis === 'ktp' && ktpValidOtomatis
+        ? '<div class="doc-existing-note" style="padding-top:8px;"><strong>Status:</strong> Terverifikasi otomatis dari data hasil scan KTP.</div>'
+        : '';
+      const catatanAda = meta.catatan ? '<div class="doc-existing-note"><strong>Catatan:</strong> ' + esc(meta.catatan) + '</div>' : autoKtpNote;
       const buka = meta.link ? '<a class="doc-open-link" href="' + esc(meta.link) + '" target="_blank" rel="noopener noreferrer">↗ Buka file asli</a>' : '';
 
       let previewHtml;
@@ -740,6 +743,10 @@
       </div>`;
     }
 
+    function ktpAutoValid(item) {
+      return !!(item && item.linkKtp && item.nik && item.nama);
+    }
+
     function statusMark(status) {
       const st = String(status || '').trim().toUpperCase();
       if (st === 'VALID') return { cls: 'ok', sign: '✓', title: 'Valid' };
@@ -758,12 +765,13 @@
 
     function badgeRingkas(item) {
       let out = '';
+      const statusKtpAuto = ktpAutoValid(item) ? 'VALID' : (item.linkKtp ? 'BELUM VERIFIKASI' : 'BELUM VERIFIKASI');
       if (item.source === 'SESUAI_KETENTUAN') {
         out += docStatusPill('Ijazah', item.statusIjazah || 'MENUNGGU VERIFIKASI');
-        out += docStatusPill('KTP', item.statusKtp || 'BELUM VERIFIKASI');
+        out += docStatusPill('KTP', statusKtpAuto);
         out += docStatusPill('Pembayaran', item.statusBayar || 'BELUM UPLOAD');
       } else if (item.source === 'MELEBIHI_KETENTUAN') {
-        out += docStatusPill('KTP', item.statusKtp || 'BELUM VERIFIKASI');
+        out += docStatusPill('KTP', statusKtpAuto);
       } else {
         out += '<span class="doc-st none"><span class="sign">○</span>Belum Scan KTP</span>';
       }
@@ -826,24 +834,21 @@
     function itemPerluVerifikasi(item) {
       const pending = function (s) {
         const v = String(s || '').trim().toUpperCase();
-        return v === '' || v === 'MENUNGGU VERIFIKASI' || v === 'BELUM UPLOAD';
+        return v === '' || v === 'MENUNGGU VERIFIKASI';
       };
-      if (item.source === 'AKUN') return true;
-      if (pending(item.statusKtp) && item.linkKtp) return true;
-      if (item.source === 'SESUAI_KETENTUAN') {
-        if (pending(item.statusIjazah) && item.linkIjazah) return true;
-        if (pending(item.statusBayar) && item.linkBuktiBayar) return true;
-      }
+      if (item.source !== 'SESUAI_KETENTUAN') return false;
+      if (pending(item.statusIjazah) && item.linkIjazah) return true;
+      if (pending(item.statusBayar) && item.linkBuktiBayar) return true;
       return false;
     }
     function itemValid(item) {
       const v = function (s) { return String(s || '').trim().toUpperCase() === 'VALID'; };
-      if (item.source !== 'SESUAI_KETENTUAN') return item.linkKtp ? v(item.statusKtp) : false;
-      return v(item.statusKtp) && v(item.statusIjazah) && v(item.statusBayar);
+      if (item.source !== 'SESUAI_KETENTUAN') return false;
+      return ktpAutoValid(item) && v(item.statusIjazah) && v(item.statusBayar);
     }
     function itemDitolak(item) {
       const d = function (s) { return String(s || '').trim().toUpperCase() === 'DITOLAK'; };
-      return d(item.statusKtp) || d(item.statusIjazah) || d(item.statusBayar);
+      return d(item.statusIjazah) || d(item.statusBayar);
     }
 
     function renderSemua() {
@@ -891,8 +896,6 @@
         if (st === 'perlu' && !itemPerluVerifikasi(item)) return false;
         if (st === 'valid' && !itemValid(item)) return false;
         if (st === 'ditolak' && !itemDitolak(item)) return false;
-        if (st === 'ktp' && String(item.statusKtp || '').toUpperCase() === 'VALID') return false;
-        if (st === 'ktp' && !item.linkKtp) return false;
         if (st === 'melebihi' && item.source !== 'MELEBIHI_KETENTUAN') return false;
         if (!q) return true;
         return [item.nama, item.akunNama, item.nik, item.email, item.idPendaftar, item.asalSekolah, item.noWa]
