@@ -1565,6 +1565,14 @@
     footer strong {
       color: var(--primary-deep);
     }
+    .ftr-admin {
+      color: inherit;
+      text-decoration: none;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .ftr-admin:hover, .ftr-admin:active { text-decoration: underline; }
+    .ftr-admin strong { color: var(--primary-deep); }
 
     .ftr-copy {
       text-align: center;
@@ -2129,7 +2137,7 @@
   </a>
 
   <footer style="display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:nowrap;">
-    <span class="ftr-copy"><a href="/admin-spmb/" title="Admin SPMB" aria-label="Halaman Admin SPMB" style="color:inherit;text-decoration:none;"><strong>STAI Imam Syafi'i Cianjur</strong></a><span class="ftr-sep"> &bull; </span><span class="ftr-sub">Hukum Keluarga Islam (HKI) &amp; Pendidikan Bahasa Arab (PBA)</span></span>
+    <span class="ftr-copy"><a href="/admin-spmb/" class="ftr-admin" aria-label="Halaman Admin SPMB"><strong>STAI Imam Syafi'i Cianjur</strong></a><span class="ftr-sep"> &bull; </span><span class="ftr-sub">Hukum Keluarga Islam (HKI) &amp; Pendidikan Bahasa Arab (PBA)</span></span>
     <span id="staiisVisitor" aria-label="Jumlah pengunjung" style="display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;white-space:nowrap;vertical-align:middle;font-size:inherit;opacity:.8;"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><span id="staiisVisitorCount">…</span> pengunjung</span>
   </footer>
 
