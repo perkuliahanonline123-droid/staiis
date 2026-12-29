@@ -604,7 +604,7 @@
       const catatanId = 'cat_' + item.source + '_' + item.rowIndex + '_' + jenis;
       const formHtml = canVerify ? `
         <div class="doc-form">
-          <textarea id="${catatanId}" class="doc-note" placeholder="Catatan verifikasi (opsional untuk Valid, disarankan untuk Ditolak)">${esc(meta.catatan)}</textarea>
+          <textarea id="${catatanId}" class="doc-note" placeholder="Catatan verifikasi (opsional, disarankan)">${esc(meta.catatan)}</textarea>
           <div class="doc-actions">
             <button type="button" class="btn-valid" onclick="simpanVerifikasi('${esc(item.source)}', ${Number(item.rowIndex)}, '${jenis}', 'VALID', '${catatanId}', this)">✓ Valid</button>
             <button type="button" class="btn-reject" onclick="simpanVerifikasi('${esc(item.source)}', ${Number(item.rowIndex)}, '${jenis}', 'DITOLAK', '${catatanId}', this)">✗ Tolak</button>
@@ -793,11 +793,6 @@
     async function simpanVerifikasi(source, rowIndex, jenis, status, catatanId, btn) {
       const catatanInput = document.getElementById(catatanId);
       const catatan = catatanInput ? catatanInput.value.trim() : '';
-      if (status === 'DITOLAK' && !catatan) {
-        toast('Tuliskan catatan alasan penolakan terlebih dahulu.', true);
-        if (catatanInput) catatanInput.focus();
-        return;
-      }
       const card = btn ? btn.closest('.doc-box') : null;
       const buttons = card ? card.querySelectorAll('button') : [];
       buttons.forEach(function (b) { b.disabled = true; });
