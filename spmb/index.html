@@ -1036,12 +1036,42 @@
     .doc-links-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 6px;
+      gap: 12px;
+      margin-top: 10px;
     }
 
+    .doc-preview-item {
+      flex: 1 1 180px;
+      min-width: 150px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .doc-preview-thumb {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 170px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #f8fafc;
+      border: 1px solid var(--primary-border);
+    }
+
+    .doc-preview-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      background: #fff;
+    }
+
+    .doc-preview-thumb.no-preview { display: none; }
+
     .doc-chip-link {
-      flex: 1 1 140px;
+      width: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -2509,16 +2539,26 @@
         </div>
       `;
 
+      function drivePreviewUrl(link) {
+        const m = String(link || '').match(/\/d\/([^/?#]+)/) || String(link || '').match(/[?&]id=([^&]+)/);
+        if (!m) return '';
+        return 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(m[1]) + '&sz=w600';
+      }
+      function docItemHtml(link, label) {
+        if (!link) return '';
+        const href = escapeHtml(link);
+        const thumb = drivePreviewUrl(link);
+        return `<div class="doc-preview-item">
+            ${thumb ? `<a href="${href}" target="_blank" rel="noopener noreferrer" class="doc-preview-thumb" title="Lihat ${escapeHtml(label)}">
+              <img src="${escapeHtml(thumb)}" alt="${escapeHtml(label)}" loading="lazy" onerror="this.parentElement.classList.add('no-preview');">
+            </a>` : ''}
+            <a href="${href}" target="_blank" rel="noopener noreferrer" class="doc-chip-link">${label}</a>
+          </div>`;
+      }
       const docs = [];
-      if (bio.link_ktp) {
-        docs.push(`<a href="${escapeHtml(bio.link_ktp)}" target="_blank" rel="noopener noreferrer" class="doc-chip-link">🪪 File KTP</a>`);
-      }
-      if (bio.link_ijazah) {
-        docs.push(`<a href="${escapeHtml(bio.link_ijazah)}" target="_blank" rel="noopener noreferrer" class="doc-chip-link">📄 File Ijazah</a>`);
-      }
-      if (bio.link_bukti_bayar) {
-        docs.push(`<a href="${escapeHtml(bio.link_bukti_bayar)}" target="_blank" rel="noopener noreferrer" class="doc-chip-link">🧾 Bukti Bayar</a>`);
-      }
+      if (bio.link_ktp) docs.push(docItemHtml(bio.link_ktp, '🪪 File KTP'));
+      if (bio.link_ijazah) docs.push(docItemHtml(bio.link_ijazah, '📄 File Ijazah'));
+      if (bio.link_bukti_bayar) docs.push(docItemHtml(bio.link_bukti_bayar, '🧾 Bukti Bayar'));
       submittedDocsRow.innerHTML = docs.join('');
     }
 
