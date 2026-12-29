@@ -740,7 +740,19 @@
     function catatBuka(el) {
       const key = el.getAttribute('data-key');
       if (!key) return;
-      if (el.open) openSet.add(key); else openSet.delete(key);
+      if (el.open) {
+        document.querySelectorAll('details.applicant-row').forEach(function (other) {
+          if (other !== el && other.open) {
+            other.open = false;
+            const k = other.getAttribute('data-key');
+            if (k) openSet.delete(k);
+          }
+        });
+        openSet.clear();
+        openSet.add(key);
+      } else {
+        openSet.delete(key);
+      }
     }
 
     function kartuPendaftar(item) {
