@@ -147,41 +147,62 @@
 
     .list-info { font-size: 0.78rem; color: var(--muted); margin: 0 2px 10px; font-weight: 600; }
 
-    .section-block { margin-bottom: 22px; }
+    .section-block { margin-bottom: 24px; }
     .section-head {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      margin: 0 2px 10px;
+      margin: 0 2px 10px; padding-bottom: 8px; border-bottom: 1px solid rgba(20, 114, 78, 0.1);
     }
     .section-title {
-      font-size: 0.9rem; font-weight: 800; color: var(--primary-deep);
-      display: flex; align-items: center; gap: 7px;
+      font-size: 0.72rem; font-weight: 800; color: var(--primary-deep);
+      display: flex; align-items: center; gap: 8px;
+      text-transform: uppercase; letter-spacing: 0.1em;
     }
+    .section-title::before {
+      content: ''; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--gold); box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18);
+      flex: 0 0 6px;
+    }
+    .section-title.bad::before { background: #c0392b; box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.12); }
     .section-count {
-      font-size: 0.7rem; font-weight: 800; color: var(--muted);
-      background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 4px 10px;
+      font-size: 0.68rem; font-weight: 700; color: var(--muted);
+      background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 3px 10px;
       white-space: nowrap;
     }
-    .section-list { display: flex; flex-direction: column; gap: 8px; }
+    .section-list { display: flex; flex-direction: column; gap: 6px; }
     .applicant-row {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-      overflow: hidden; box-shadow: 0 2px 8px rgba(15, 42, 30, 0.04);
+      background: #fff; border: 1px solid rgba(20, 114, 78, 0.12); border-radius: 12px;
+      overflow: hidden; box-shadow: 0 2px 10px rgba(15, 42, 30, 0.035);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
     }
-    .applicant-row[open] { border-color: var(--primary-border); box-shadow: var(--shadow-card); }
+    .applicant-row:hover { border-color: rgba(212, 175, 55, 0.55); box-shadow: 0 8px 22px -8px rgba(15, 42, 30, 0.14); }
+    .applicant-row[open] { border-color: rgba(20, 114, 78, 0.28); box-shadow: var(--shadow-card); }
     .row-summary {
       list-style: none; cursor: pointer; display: flex; align-items: center;
-      justify-content: space-between; gap: 10px; padding: 12px 14px; flex-wrap: wrap;
+      justify-content: space-between; gap: 12px; padding: 12px 16px; flex-wrap: wrap;
     }
     .row-summary::-webkit-details-marker { display: none; }
-    .row-summary:hover { background: #f8fcf9; }
+    .row-summary:hover { background: linear-gradient(90deg, #fbfdfc, #f7fbf9); }
     .row-name {
-      font-size: 0.88rem; font-weight: 800; color: var(--primary-deep);
-      line-height: 1.3; min-width: 0; word-break: break-word; flex: 1 1 160px;
+      font-size: 0.86rem; font-weight: 700; color: var(--primary-deep);
+      line-height: 1.35; min-width: 0; word-break: break-word; flex: 1 1 180px;
+      letter-spacing: 0.01em;
     }
-    .row-badges { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; justify-content: flex-end; }
-    .row-badges .badge { font-size: 0.6rem; padding: 3px 8px; }
-    .row-chevron { font-size: 0.62rem; color: #8ca095; transition: transform 0.2s ease; margin-left: 2px; }
+    .row-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: flex-end; }
+    .doc-st {
+      display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px 3px 7px;
+      border-radius: 999px; border: 1px solid transparent;
+      font-size: 0.64rem; font-weight: 800; letter-spacing: 0.03em; white-space: nowrap;
+    }
+    .doc-st .sign { font-size: 0.7rem; line-height: 1; font-weight: 900; }
+    .doc-st.ok { background: #edf8f2; color: #146c43; border-color: #c9e7d6; }
+    .doc-st.bad { background: #fdf1f0; color: #b42318; border-color: #f6cfca; }
+    .doc-st.wait { background: #fff8e8; color: #946200; border-color: #f0ddb0; }
+    .doc-st.none { background: #f6f8f7; color: #82958a; border-color: #e3ebe6; }
+    .row-chevron {
+      font-size: 0.58rem; color: #b7a15c; transition: transform 0.22s ease; margin-left: 3px;
+    }
     .applicant-row[open] .row-chevron { transform: rotate(180deg); }
-    .row-body { padding: 16px 16px 18px; border-top: 1px solid #eef4f1; }
+    .row-body { padding: 16px 18px 20px; border-top: 1px solid #eef4f1; }
 
     .applicant-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
@@ -536,9 +557,9 @@
       const isSesuai = item.source === 'SESUAI_KETENTUAN';
       const isMelebihi = item.source === 'MELEBIHI_KETENTUAN';
       const meta = {
-        ktp: { title: '🪪 File KTP', link: item.linkKtp, status: item.statusKtp || 'BELUM VERIFIKASI', catatan: item.catatanKtp || '', available: isSesuai || isMelebihi },
-        ijazah: { title: '📄 File Ijazah', link: item.linkIjazah, status: item.statusIjazah || 'MENUNGGU VERIFIKASI', catatan: item.catatanIjazah || '', available: isSesuai },
-        bayar: { title: '🧾 Bukti Bayar', link: item.linkBuktiBayar, status: item.statusBayar || 'BELUM UPLOAD', catatan: item.catatanBayar || '', available: isSesuai }
+        ktp: { title: 'File KTP', link: item.linkKtp, status: item.statusKtp || 'BELUM VERIFIKASI', catatan: item.catatanKtp || '', available: isSesuai || isMelebihi },
+        ijazah: { title: 'File Ijazah', link: item.linkIjazah, status: item.statusIjazah || 'MENUNGGU VERIFIKASI', catatan: item.catatanIjazah || '', available: isSesuai },
+        bayar: { title: 'Bukti Bayar', link: item.linkBuktiBayar, status: item.statusBayar || 'BELUM UPLOAD', catatan: item.catatanBayar || '', available: isSesuai }
       }[jenis];
 
       if (!meta.available) {
@@ -573,7 +594,7 @@
       return `<div class="doc-box">
         <div class="doc-box-head">
           <span class="doc-title">${meta.title}</span>
-          <span class="badge ${statusKelas(meta.status)}">${esc(labelStatus(meta.status))}</span>
+          <span class="doc-st ${statusMark(meta.status).cls}" title="${esc(statusMark(meta.status).title)}"><span class="sign">${statusMark(meta.status).sign}</span></span>
         </div>
         ${previewHtml}
         ${buka}
@@ -582,24 +603,32 @@
       </div>`;
     }
 
-    function badgeDokumen(nama, status) {
+    function statusMark(status) {
       const st = String(status || '').trim().toUpperCase();
-      const cls = statusKelas(st);
-      return `<span class="badge ${cls}">${esc(nama)} (${esc(labelStatus(st))})</span>`;
+      if (st === 'VALID') return { cls: 'ok', sign: '✓', title: 'Valid' };
+      if (st === 'DITOLAK') return { cls: 'bad', sign: '✕', title: 'Ditolak' };
+      if (st === 'MENUNGGU VERIFIKASI') return { cls: 'wait', sign: '…', title: 'Menunggu Verifikasi' };
+      if (st === 'BELUM UPLOAD') return { cls: 'none', sign: '–', title: 'Belum Upload' };
+      if (st === 'BELUM VERIFIKASI' || st === '') return { cls: 'none', sign: '○', title: 'Belum Diverifikasi' };
+      if (st === 'TIDAK BERLAKU') return { cls: 'none', sign: '–', title: 'Tidak Berlaku' };
+      return { cls: 'none', sign: '•', title: labelStatus(st) };
+    }
+
+    function docStatusPill(nama, status) {
+      const m = statusMark(status);
+      return `<span class="doc-st ${m.cls}" title="${esc(nama)}: ${esc(m.title)}"><span class="sign">${m.sign}</span>${esc(nama)}</span>`;
     }
 
     function badgeRingkas(item) {
       let out = '';
       if (item.source === 'SESUAI_KETENTUAN') {
-        out += '<span class="badge ok">Sesuai Ketentuan</span>';
-        out += badgeDokumen('Ijazah', item.statusIjazah || 'MENUNGGU VERIFIKASI');
-        out += badgeDokumen('KTP', item.statusKtp || 'BELUM VERIFIKASI');
-        out += badgeDokumen('Pembayaran', item.statusBayar || 'BELUM UPLOAD');
+        out += docStatusPill('Ijazah', item.statusIjazah || 'MENUNGGU VERIFIKASI');
+        out += docStatusPill('KTP', item.statusKtp || 'BELUM VERIFIKASI');
+        out += docStatusPill('Pembayaran', item.statusBayar || 'BELUM UPLOAD');
       } else if (item.source === 'MELEBIHI_KETENTUAN') {
-        out += '<span class="badge bad">Tidak Sesuai Ketentuan</span>';
-        out += badgeDokumen('KTP', item.statusKtp || 'BELUM VERIFIKASI');
+        out += docStatusPill('KTP', item.statusKtp || 'BELUM VERIFIKASI');
       } else {
-        out += '<span class="badge muted">Belum Scan KTP</span>';
+        out += '<span class="doc-st none"><span class="sign">○</span>Belum Scan KTP</span>';
       }
       return out;
     }
@@ -685,14 +714,15 @@
     }
 
     function renderSection(judul, ikon, items) {
+      const cls = ikon === 'bad' ? ' bad' : '';
       if (!items.length) {
         return `<div class="section-block">
-          <div class="section-head"><div class="section-title">${ikon} ${esc(judul)}</div><span class="section-count">0 pendaftar</span></div>
+          <div class="section-head"><div class="section-title${cls}">${esc(judul)}</div><span class="section-count">0 pendaftar</span></div>
           <div class="empty-state">Tidak ada pendaftar pada kelompok ini.</div>
         </div>`;
       }
       return `<div class="section-block">
-        <div class="section-head"><div class="section-title">${ikon} ${esc(judul)}</div><span class="section-count">${items.length} pendaftar</span></div>
+        <div class="section-head"><div class="section-title${cls}">${esc(judul)}</div><span class="section-count">${items.length} pendaftar</span></div>
         <div class="section-list">${items.map(kartuPendaftar).join('')}</div>
       </div>`;
     }
@@ -718,7 +748,7 @@
       if (!dataFiltered.length) {
         container.innerHTML = '<div class="empty-state">Tidak ada pendaftar yang sesuai filter.</div>';
       } else {
-        container.innerHTML = renderSection('Sesuai Ketentuan', '✅', sesuai) + renderSection('Tidak Sesuai Ketentuan', '⚠️', tidakSesuai);
+        container.innerHTML = renderSection('Sesuai Ketentuan', 'ok', sesuai) + renderSection('Tidak Sesuai Ketentuan', 'bad', tidakSesuai);
       }
       document.getElementById('listInfo').textContent = dataFiltered.length
         ? 'Menampilkan ' + dataFiltered.length + ' pendaftar (' + sesuai.length + ' sesuai ketentuan, ' + tidakSesuai.length + ' tidak sesuai)'
