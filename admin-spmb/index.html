@@ -230,15 +230,27 @@
     .applicant-row[open].row-tidak .row-name { color: #b42318; }
     .row-badges { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; justify-content: flex-end; }
     .doc-st {
-      display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px 2px 6px;
+      display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 5px;
       border-radius: 999px; border: 1px solid transparent;
-      font-size: 0.62rem; font-weight: 800; letter-spacing: 0.03em; white-space: nowrap;
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.025em; white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(15, 42, 30, 0.05);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
-    .doc-st .sign { font-size: 0.68rem; line-height: 1; font-weight: 900; }
-    .doc-st.ok { background: #edf8f2; color: #146c43; border-color: #c9e7d6; }
-    .doc-st.bad { background: #fdf1f0; color: #b42318; border-color: #f6cfca; }
-    .doc-st.wait { background: #fff8e8; color: #946200; border-color: #f0ddb0; }
-    .doc-st.none { background: #f6f8f7; color: #82958a; border-color: #e3ebe6; }
+    .doc-st:hover { transform: translateY(-1px); box-shadow: 0 4px 10px -4px rgba(15, 42, 30, 0.18); }
+    .doc-st .sign {
+      width: 15px; height: 15px; flex: 0 0 15px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.58rem; line-height: 1; font-weight: 900; color: #fff;
+      background: #9fb0a6;
+    }
+    .doc-st.ok { background: #f1faf6; color: #126b44; border-color: #cde8d9; }
+    .doc-st.ok .sign { background: #15803d; }
+    .doc-st.bad { background: #fef4f3; color: #b42318; border-color: #f4d2ce; }
+    .doc-st.bad .sign { background: #b42318; }
+    .doc-st.wait { background: #fffaf0; color: #946200; border-color: #f0ddb0; }
+    .doc-st.wait .sign { background: #c98a00; }
+    .doc-st.none { background: #f7f9f8; color: #7d9186; border-color: #e4ebe7; }
+    .doc-st.none .sign { background: #a9b8ae; }
     .row-chevron {
       font-size: 0.58rem; color: #b7a15c; transition: transform 0.22s ease; margin-left: 3px;
     }
@@ -779,8 +791,8 @@
       let out = '';
       const statusKtpAuto = statusKtpTampil(item);
       if (item.source === 'SESUAI_KETENTUAN') {
-        out += docStatusPill('Ijazah', item.statusIjazah || 'MENUNGGU VERIFIKASI');
         out += docStatusPill('KTP', statusKtpAuto);
+        out += docStatusPill('Ijazah', item.statusIjazah || 'MENUNGGU VERIFIKASI');
         out += docStatusPill('Pembayaran', item.statusBayar || 'BELUM UPLOAD');
       } else if (item.source === 'MELEBIHI_KETENTUAN') {
         out += docStatusPill('KTP', statusKtpAuto);
