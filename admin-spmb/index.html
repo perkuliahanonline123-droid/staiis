@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#14724e" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Admin SPMB — Verifikasi Pendaftar | STAI Imam Syafi'i Cianjur</title>
+  <link rel="icon" href="https://i.ibb.co.com/fGv3qQ11/logo-staiis.webp" type="image/webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #14724e;
+      --primary-deep: #0b4630;
+      --primary-light: #e6f4ed;
+      --primary-border: #c2e3d3;
+      --gold: #d4af37;
+      --gold-soft: #f7df8b;
+      --bg: #f4f8f6;
+      --surface: #ffffff;
+      --text: #111f18;
+      --muted: #5a6d63;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --amber: #92400e;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --border: rgba(20, 114, 78, 0.12);
+      --shadow-card: 0 12px 32px -6px rgba(15, 42, 30, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { min-height: 100%; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 90% 45% at 50% -5%, rgba(20, 114, 78, 0.11) 0%, transparent 75%),
+        radial-gradient(rgba(20, 114, 78, 0.09) 1px, transparent 1px);
+      background-size: 100% 100%, 24px 24px;
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .hidden { display: none !important; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: linear-gradient(135deg, #0b4630 0%, #14724e 60%, #1c7a55 100%);
+      border-bottom: 3px solid var(--gold);
+      box-shadow: 0 4px 16px rgba(11, 70, 48, 0.18);
+    }
+    .topbar-inner {
+      max-width: 1180px; margin: 0 auto; padding: 12px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; min-width: 0; }
+    .brand-logo {
+      width: 44px; height: 44px; flex: 0 0 44px; border-radius: 50%;
+      background: #fff; object-fit: cover; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+    }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+    .brand-title { font-size: 1.02rem; font-weight: 800; color: #fff; letter-spacing: 0.25px; text-transform: uppercase; }
+    .brand-sub { font-size: 0.67rem; font-weight: 700; color: var(--gold-soft); letter-spacing: 1.1px; text-transform: uppercase; margin-top: 2px; }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .nav-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 14px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+      color: #fff; text-decoration: none; border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.12); cursor: pointer; font-family: inherit;
+      transition: background 0.2s ease;
+    }
+    .nav-btn:hover { background: rgba(255, 255, 255, 0.22); }
+
+    main { max-width: 1180px; margin: 0 auto; padding: 28px 16px 48px; }
+
+    /* Login */
+    .login-wrap { display: flex; justify-content: center; padding: 28px 0; }
+    .login-card {
+      width: 100%; max-width: 420px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 24px; box-shadow: var(--shadow-card); padding: 28px 22px; text-align: center;
+    }
+    .login-icon {
+      width: 60px; height: 60px; border-radius: 50%; margin: 0 auto 12px;
+      background: var(--primary-light); color: var(--primary); border: 1px solid var(--primary-border);
+      display: flex; align-items: center; justify-content: center; font-size: 26px;
+    }
+    .login-card h1 { font-size: 1.25rem; font-weight: 800; color: var(--primary-deep); }
+    .login-card p { font-size: 0.84rem; color: var(--muted); margin-top: 4px; }
+    .login-card form { margin-top: 20px; display: flex; flex-direction: column; gap: 10px; text-align: left; }
+    .login-card label { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .login-input {
+      width: 100%; height: 46px; border-radius: 12px; border: 1.5px solid #d7e5dc;
+      background: #fbfdfc; padding: 0 14px; font: inherit; font-size: 0.95rem; outline: none;
+    }
+    .login-input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(20, 114, 78, 0.12); background: #fff; }
+    .btn-primary {
+      height: 46px; padding: 0 18px; border: none; border-radius: 12px;
+      background: linear-gradient(135deg, #18845b 0%, var(--primary) 55%, #0f5e40 100%);
+      color: #fff; font: inherit; font-size: 0.88rem; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      box-shadow: 0 8px 18px -6px rgba(20, 114, 78, 0.45);
+    }
+    .btn-primary:hover { opacity: 0.94; }
+    .btn-primary:disabled { opacity: 0.65; cursor: not-allowed; }
+    .login-error { color: var(--danger); font-size: 0.78rem; font-weight: 700; min-height: 18px; }
+
+    /* Dashboard */
+    .page-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+    .page-head h1 { font-size: clamp(1.3rem, 3vw, 1.7rem); font-weight: 800; color: var(--primary-deep); letter-spacing: -0.02em; }
+    .page-head p { font-size: 0.84rem; color: var(--muted); margin-top: 2px; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .stat-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 14px 16px; box-shadow: 0 4px 14px rgba(15, 42, 30, 0.04);
+    }
+    .stat-label { font-size: 0.66rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .stat-num { font-size: 1.65rem; font-weight: 800; color: var(--primary-deep); line-height: 1.1; margin-top: 2px; }
+    .stat-card.warn .stat-num { color: var(--amber); }
+    .stat-card.ok .stat-num { color: #15803d; }
+    .stat-card.bad .stat-num { color: var(--danger); }
+
+    .toolbar {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 12px; margin-bottom: 16px; box-shadow: 0 4px 14px rgba(15, 42, 30, 0.04);
+    }
+    .search-input {
+      flex: 1 1 240px; height: 42px; border-radius: 11px; border: 1.5px solid #d7e5dc;
+      background: #fbfdfc; padding: 0 13px; font: inherit; font-size: 0.87rem; outline: none; min-width: 0;
+    }
+    .search-input:focus { border-color: var(--primary); background: #fff; }
+    .filter-select {
+      height: 42px; border-radius: 11px; border: 1.5px solid #d7e5dc; background: #fbfdfc;
+      padding: 0 32px 0 12px; font: inherit; font-size: 0.84rem; font-weight: 700; color: var(--text); outline: none;
+    }
+    .btn-soft {
+      height: 42px; padding: 0 15px; border-radius: 11px; border: 1px solid var(--primary-border);
+      background: var(--primary-light); color: var(--primary-deep); font: inherit; font-size: 0.82rem;
+      font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-soft:hover { background: #d5ebdf; }
+
+    .list-info { font-size: 0.78rem; color: var(--muted); margin: 0 2px 10px; font-weight: 600; }
+
+    .applicant-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      box-shadow: 0 6px 20px rgba(15, 42, 30, 0.05); margin-bottom: 14px; overflow: hidden;
+    }
+    .applicant-head {
+      padding: 15px 18px; border-bottom: 1px solid #eef4f1;
+      display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px;
+    }
+    .applicant-name { font-size: 1rem; font-weight: 800; color: var(--primary-deep); line-height: 1.3; }
+    .applicant-meta { font-size: 0.76rem; color: var(--muted); margin-top: 3px; line-height: 1.5; word-break: break-word; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px; border-radius: 999px;
+      font-size: 0.64rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;
+      border: 1px solid transparent; white-space: nowrap;
+    }
+    .badge.ok { color: #166534; background: #e7f7ee; border-color: #bfe3cf; }
+    .badge.bad { color: var(--danger); background: var(--danger-bg); border-color: var(--danger-border); }
+    .badge.wait { color: var(--amber); background: var(--amber-bg); border-color: var(--amber-border); }
+    .badge.muted { color: #64748b; background: #f1f5f9; border-color: #e2e8f0; }
+    .badge.info { color: var(--primary); background: var(--primary-light); border-color: var(--primary-border); }
+
+    .applicant-body { padding: 16px 18px 18px; }
+    .detail-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px 18px; margin-bottom: 16px;
+    }
+    .detail-item .k { font-size: 0.62rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #7c9286; }
+    .detail-item .v { font-size: 0.8rem; font-weight: 700; color: var(--text); margin-top: 1px; word-break: break-word; }
+    .detail-item.full { grid-column: 1 / -1; }
+
+    .docs-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .doc-box {
+      border: 1px solid #e2ece7; border-radius: 15px; background: #fbfdfc;
+      display: flex; flex-direction: column; overflow: hidden; min-width: 0;
+    }
+    .doc-box-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 12px; border-bottom: 1px solid #e8f1ec; background: #fff;
+    }
+    .doc-title { font-size: 0.78rem; font-weight: 800; color: var(--primary-deep); display: flex; align-items: center; gap: 6px; }
+    .doc-preview {
+      position: relative; height: 175px; background: #f1f5f4;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .doc-preview img { width: 100%; height: 100%; object-fit: contain; background: #fff; display: block; cursor: zoom-in; }
+    .doc-preview-empty {
+      font-size: 0.74rem; font-weight: 700; color: #8ca095; text-align: center; padding: 14px;
+    }
+    .doc-open-link {
+      display: flex; align-items: center; justify-content: center; gap: 5px;
+      padding: 7px 10px; font-size: 0.72rem; font-weight: 800; color: var(--primary);
+      text-decoration: none; background: var(--primary-light); border-bottom: 1px solid #e2ece7;
+    }
+    .doc-open-link:hover { background: #d5ebdf; }
+    .doc-form { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 8px; }
+    .doc-note {
+      width: 100%; min-height: 58px; resize: vertical; border-radius: 10px; border: 1.5px solid #d7e5dc;
+      background: #fff; padding: 8px 10px; font: inherit; font-size: 0.78rem; outline: none;
+    }
+    .doc-note:focus { border-color: var(--primary); }
+    .doc-actions { display: flex; gap: 7px; flex-wrap: wrap; }
+    .btn-valid, .btn-reject, .btn-reset {
+      flex: 1 1 auto; height: 36px; border-radius: 10px; font: inherit; font-size: 0.74rem;
+      font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      border: 1px solid transparent; white-space: nowrap;
+    }
+    .btn-valid { background: #15803d; color: #fff; }
+    .btn-valid:hover { background: #166534; }
+    .btn-reject { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
+    .btn-reject:hover { background: #fee2e2; }
+    .btn-reset { background: #f8fafc; color: #64748b; border-color: #e2e8f0; flex: 0 0 auto; padding: 0 11px; }
+    .btn-valid:disabled, .btn-reject:disabled, .btn-reset:disabled { opacity: 0.55; cursor: not-allowed; }
+    .doc-unavailable { padding: 16px 12px; font-size: 0.76rem; font-weight: 700; color: #8ca095; text-align: center; }
+    .doc-existing-note { font-size: 0.72rem; color: var(--muted); line-height: 1.45; padding: 0 12px 8px; }
+    .doc-existing-note strong { color: var(--text); }
+
+    .pagination { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 16px; }
+    .pagination button {
+      height: 38px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--primary-border);
+      background: #fff; color: var(--primary-deep); font: inherit; font-size: 0.8rem; font-weight: 800; cursor: pointer;
+    }
+    .pagination button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .pagination span { font-size: 0.78rem; font-weight: 700; color: var(--muted); }
+
+    .empty-state {
+      background: #fff; border: 1px dashed #cbd5e1; border-radius: 18px; padding: 36px 20px;
+      text-align: center; color: var(--muted); font-size: 0.86rem; font-weight: 600;
+    }
+    .loading-box { text-align: center; padding: 40px 20px; color: var(--muted); font-weight: 700; font-size: 0.85rem; }
+    .spinner {
+      width: 34px; height: 34px; border-radius: 50%; border: 4px solid var(--primary-light);
+      border-top-color: var(--primary); margin: 0 auto 12px; animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(16px);
+      background: var(--primary-deep); color: #fff; padding: 11px 18px; border-radius: 12px;
+      font-size: 0.8rem; font-weight: 700; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      opacity: 0; visibility: hidden; transition: 0.2s; z-index: 100; max-width: calc(100vw - 32px); text-align: center;
+    }
+    .toast.show { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+    .toast.error { background: var(--danger); }
+
+    @media (max-width: 900px) {
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .docs-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .brand-title { font-size: 0.84rem; }
+      .brand-sub { font-size: 0.58rem; letter-spacing: 0.7px; }
+      .nav-btn { padding: 8px 10px; font-size: 0.7rem; }
+      .nav-btn span { display: none; }
+      .applicant-head, .applicant-body { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">
+        <img class="brand-logo" src="https://i.ibb.co.com/fGv3qQ11/logo-staiis.webp" alt="Logo STAI Imam Syafi'i Cianjur" />
+        <span class="brand-text">
+          <span class="brand-title">Admin SPMB</span>
+          <span class="brand-sub">STAI Imam Syafi'i Cianjur</span>
+        </span>
+      </a>
+      <div class="top-actions">
+        <a class="nav-btn" href="/spmb/"><span>SPMB</span> ↗</a>
+        <button type="button" class="nav-btn hidden" id="btnRefresh" onclick="muatData(true)"><span>Refresh</span> ↻</button>
+        <button type="button" class="nav-btn hidden" id="btnLogout" onclick="logoutAdmin()"><span>Keluar</span> ⎋</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- LOGIN -->
+    <section id="loginSection" class="login-wrap">
+      <div class="login-card">
+        <div class="login-icon">🔐</div>
+        <h1>Admin SPMB</h1>
+        <p>Verifikasi Ijazah, KTP, dan Bukti Bayar seluruh pendaftar.</p>
+        <form id="loginForm" autocomplete="off">
+          <label for="adminPassword">Sandi Admin</label>
+          <input id="adminPassword" class="login-input" type="password" placeholder="Masukkan sandi admin" required autofocus />
+          <div class="login-error" id="loginError"></div>
+          <button type="submit" class="btn-primary" id="btnLogin">Masuk</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="adminSection" class="hidden">
+      <div class="page-head">
+        <div>
+          <h1>Verifikasi Pendaftar SPMB</h1>
+          <p id="listInfo">Memuat data pendaftar...</p>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total Pendaftar</div>
+          <div class="stat-num" id="statTotal">0</div>
+        </div>
+        <div class="stat-card warn">
+          <div class="stat-label">Perlu Verifikasi</div>
+          <div class="stat-num" id="statPending">0</div>
+        </div>
+        <div class="stat-card ok">
+          <div class="stat-label">Terverifikasi</div>
+          <div class="stat-num" id="statValid">0</div>
+        </div>
+        <div class="stat-card bad">
+          <div class="stat-label">Ditolak</div>
+          <div class="stat-num" id="statRejected">0</div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <input type="search" id="filterCari" class="search-input" placeholder="Cari nama, NIK, email, ID pendaftar..." oninput="ubahFilter()" />
+        <select id="filterStatus" class="filter-select" onchange="ubahFilter()">
+          <option value="semua">Semua Pendaftar</option>
+          <option value="perlu">Perlu Verifikasi</option>
+          <option value="valid">Terverifikasi</option>
+          <option value="ditolak">Ditolak</option>
+          <option value="ktp">Belum Verifikasi KTP</option>
+          <option value="melebihi">Melebihi Ketentuan</option>
+        </select>
+        <button type="button" class="btn-soft" onclick="muatData(true)">↻ Muat Ulang</button>
+      </div>
+
+      <div id="listContainer"></div>
+      <div class="pagination hidden" id="pagination">
+        <button type="button" id="btnPrev" onclick="ubahHalaman(-1)">‹ Sebelumnya</button>
+        <span id="pageInfo">1 / 1</span>
+        <button type="button" id="btnNext" onclick="ubahHalaman(1)">Berikutnya ›</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbxJUSKkzN6Fxmcop515yaIY5kBTUK_NukMFNbWldDigGG_LAPZifOntHEunKaaGV2jwfQ/exec';
+    const PASS_KEY = 'staiis_spmb_admin_pass_v1';
+    const PER_PAGE = 6;
+
+    let adminPass = '';
+    let semuaData = [];
+    let dataFiltered = [];
+    let halaman = 1;
+    let toastTimer = null;
+
+    function esc(v) {
+      return String(v === undefined || v === null ? '' : v)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function toast(msg, error) {
+      const el = document.getElementById('toast');
+      el.textContent = msg || '';
+      el.className = 'toast show' + (error ? ' error' : '');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { el.className = 'toast'; }, 3200);
+    }
+
+    async function api(action, extra) {
+      const payload = Object.assign({ action: action, password: adminPass }, extra || {});
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      return await res.json();
+    }
+
+    function tampilLogin(pesan) {
+      document.getElementById('adminSection').classList.add('hidden');
+      document.getElementById('loginSection').classList.remove('hidden');
+      document.getElementById('btnRefresh').classList.add('hidden');
+      document.getElementById('btnLogout').classList.add('hidden');
+      document.getElementById('loginError').textContent = pesan || '';
+      const inp = document.getElementById('adminPassword');
+      inp.value = '';
+      setTimeout(function () { inp.focus(); }, 80);
+    }
+
+    function tampilAdmin() {
+      document.getElementById('loginSection').classList.add('hidden');
+      document.getElementById('adminSection').classList.remove('hidden');
+      document.getElementById('btnRefresh').classList.remove('hidden');
+      document.getElementById('btnLogout').classList.remove('hidden');
+    }
+
+    function logoutAdmin() {
+      try { localStorage.removeItem(PASS_KEY); } catch (e) {}
+      adminPass = '';
+      semuaData = [];
+      tampilLogin('Anda telah keluar.');
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async function (ev) {
+      ev.preventDefault();
+      const btn = document.getElementById('btnLogin');
+      const err = document.getElementById('loginError');
+      const pass = document.getElementById('adminPassword').value.trim();
+      if (!pass) { err.textContent = 'Sandi wajib diisi.'; return; }
+      btn.disabled = true; btn.textContent = 'Memeriksa...'; err.textContent = '';
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'admin_login', password: pass })
+        });
+        const data = await res.json();
+        if (data && data.status === 'success') {
+          adminPass = pass;
+          try { localStorage.setItem(PASS_KEY, pass); } catch (e) {}
+          semuaData = Array.isArray(data.data) ? data.data : [];
+          tampilAdmin();
+          renderSemua();
+        } else {
+          err.textContent = (data && data.message) || 'Sandi admin salah.';
+        }
+      } catch (e) {
+        err.textContent = 'Gagal terhubung ke server. Periksa koneksi internet.';
+      } finally {
+        btn.disabled = false; btn.textContent = 'Masuk';
+      }
+    });
+
+    async function muatData(paksa) {
+      if (!adminPass) return;
+      const container = document.getElementById('listContainer');
+      if (paksa) {
+        container.innerHTML = '<div class="loading-box"><div class="spinner"></div>Memuat data pendaftar...</div>';
+      }
+      try {
+        const res = await api('admin_list');
+        if (res && res.code === 'UNAUTH') {
+          try { localStorage.removeItem(PASS_KEY); } catch (e) {}
+          adminPass = '';
+          tampilLogin('Sesi berakhir. Masukkan sandi admin kembali.');
+          return;
+        }
+        if (!res || res.status !== 'success') {
+          throw new Error((res && res.message) || 'Gagal memuat data.');
+        }
+        semuaData = Array.isArray(res.data) ? res.data : [];
+        if (paksa) toast('Data pendaftar diperbarui.');
+        renderSemua();
+      } catch (e) {
+        container.innerHTML = '<div class="empty-state">Gagal memuat data: ' + esc(e.message || 'kesalahan tidak diketahui') + '</div>';
+      }
+    }
+
+    function statusKelas(status) {
+      const s = String(status || '').toUpperCase();
+      if (s === 'VALID') return 'ok';
+      if (s === 'DITOLAK') return 'bad';
+      if (s === 'MENUNGGU VERIFIKASI') return 'wait';
+      if (s === 'TIDAK BERLAKU') return 'muted';
+      return 'muted';
+    }
+    function labelStatus(status) {
+      const s = String(status || '').trim().toUpperCase();
+      if (!s) return 'Belum Diverifikasi';
+      if (s === 'VALID') return 'Valid';
+      if (s === 'DITOLAK') return 'Ditolak';
+      if (s === 'MENUNGGU VERIFIKASI') return 'Menunggu Verifikasi';
+      if (s === 'BELUM UPLOAD') return 'Belum Upload';
+      if (s === 'BELUM VERIFIKASI') return 'Belum Diverifikasi';
+      if (s === 'TIDAK BERLAKU') return 'Tidak Berlaku';
+      return status;
+    }
+
+    function drivePreviewUrl(link) {
+      const m = String(link || '').match(/\/d\/([^/?#]+)/) || String(link || '').match(/[?&]id=([^&]+)/);
+      if (!m) return '';
+      return 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(m[1]) + '&sz=w800';
+    }
+
+    function docBoxHtml(item, jenis) {
+      const isSesuai = item.source === 'SESUAI_KETENTUAN';
+      const isMelebihi = item.source === 'MELEBIHI_KETENTUAN';
+      const meta = {
+        ktp: { title: '🪪 File KTP', link: item.linkKtp, status: item.statusKtp || 'BELUM VERIFIKASI', catatan: item.catatanKtp || '', available: isSesuai || isMelebihi },
+        ijazah: { title: '📄 File Ijazah', link: item.linkIjazah, status: item.statusIjazah || 'MENUNGGU VERIFIKASI', catatan: item.catatanIjazah || '', available: isSesuai },
+        bayar: { title: '🧾 Bukti Bayar', link: item.linkBuktiBayar, status: item.statusBayar || 'BELUM UPLOAD', catatan: item.catatanBayar || '', available: isSesuai }
+      }[jenis];
+
+      if (!meta.available) {
+        return '<div class="doc-box"><div class="doc-box-head"><span class="doc-title">' + meta.title + '</span><span class="badge muted">Tidak Berlaku</span></div><div class="doc-unavailable">Tidak tersedia untuk pendaftar ini.</div></div>';
+      }
+
+      const preview = meta.link ? drivePreviewUrl(meta.link) : '';
+      const canVerify = !!meta.link;
+      const catatanAda = meta.catatan ? '<div class="doc-existing-note"><strong>Catatan:</strong> ' + esc(meta.catatan) + '</div>' : '';
+      const buka = meta.link ? '<a class="doc-open-link" href="' + esc(meta.link) + '" target="_blank" rel="noopener noreferrer">↗ Buka file asli</a>' : '';
+
+      let previewHtml;
+      if (preview) {
+        previewHtml = '<div class="doc-preview"><a href="' + esc(meta.link) + '" target="_blank" rel="noopener noreferrer" title="Buka file asli"><img src="' + esc(preview) + '" alt="' + esc(meta.title) + '" loading="lazy" onerror="this.parentElement.innerHTML=\'<div class=&quot;doc-preview-empty&quot;>Pratinjau tidak tersedia — klik tombol di bawah untuk membuka file.</div>\'"></a></div>';
+      } else if (meta.link) {
+        previewHtml = '<div class="doc-preview"><div class="doc-preview-empty">Pratinjau tidak tersedia — klik tombol di bawah untuk membuka file.</div></div>';
+      } else {
+        previewHtml = '<div class="doc-preview"><div class="doc-preview-empty">Belum ada file yang diunggah.</div></div>';
+      }
+
+      const catatanId = 'cat_' + item.source + '_' + item.rowIndex + '_' + jenis;
+      const formHtml = canVerify ? `
+        <div class="doc-form">
+          <textarea id="${catatanId}" class="doc-note" placeholder="Catatan verifikasi (opsional untuk Valid, disarankan untuk Ditolak)">${esc(meta.catatan)}</textarea>
+          <div class="doc-actions">
+            <button type="button" class="btn-valid" onclick="simpanVerifikasi('${esc(item.source)}', ${Number(item.rowIndex)}, '${jenis}', 'VALID', '${catatanId}', this)">✓ Valid</button>
+            <button type="button" class="btn-reject" onclick="simpanVerifikasi('${esc(item.source)}', ${Number(item.rowIndex)}, '${jenis}', 'DITOLAK', '${catatanId}', this)">✗ Tolak</button>
+            ${meta.status && meta.status !== 'MENUNGGU VERIFIKASI' && meta.status !== 'BELUM UPLOAD' && meta.status !== 'BELUM VERIFIKASI' ? `<button type="button" class="btn-reset" title="Kembalikan ke status menunggu" onclick="simpanVerifikasi('${esc(item.source)}', ${Number(item.rowIndex)}, '${jenis}', '${jenis === 'ktp' ? 'BELUM VERIFIKASI' : 'MENUNGGU VERIFIKASI'}', '${catatanId}', this)">↺</button>` : ''}
+          </div>
+        </div>` : '';
+
+      return `<div class="doc-box">
+        <div class="doc-box-head">
+          <span class="doc-title">${meta.title}</span>
+          <span class="badge ${statusKelas(meta.status)}">${esc(labelStatus(meta.status))}</span>
+        </div>
+        ${previewHtml}
+        ${buka}
+        ${catatanAda}
+        ${formHtml}
+      </div>`;
+    }
+
+    function kartuPendaftar(item) {
+      const nama = item.nama || item.akunNama || '-';
+      const badgeSource = item.source === 'MELEBIHI_KETENTUAN' ? '<span class="badge bad">Melebihi Ketentuan</span>'
+        : item.source === 'AKUN' ? '<span class="badge muted">Belum Scan KTP</span>'
+        : '<span class="badge info">Sesuai Ketentuan</span>';
+      const badgeKtp = item.statusKtp ? `<span class="badge ${statusKelas(item.statusKtp)}">KTP: ${esc(labelStatus(item.statusKtp))}</span>` : '';
+      const badgeIjazah = item.source === 'SESUAI_KETENTUAN' ? `<span class="badge ${statusKelas(item.statusIjazah)}">Ijazah: ${esc(labelStatus(item.statusIjazah))}</span>` : '';
+      const badgeBayar = item.source === 'SESUAI_KETENTUAN' ? `<span class="badge ${statusKelas(item.statusBayar)}">Bayar: ${esc(labelStatus(item.statusBayar))}</span>` : '';
+
+      const ttl = [item.tempatLahir, item.tanggalLahir].filter(Boolean).join(', ');
+      const alamat = [item.alamat, item.rtRw ? 'RT/RW ' + item.rtRw : '', item.kelDesa ? 'Kel/Desa ' + item.kelDesa : '', item.kecamatan ? 'Kec. ' + item.kecamatan : ''].filter(Boolean).join(', ');
+
+      return `<article class="applicant-card">
+        <div class="applicant-head">
+          <div>
+            <div class="applicant-name">${esc(nama)}</div>
+            <div class="applicant-meta">
+              ${item.idPendaftar ? 'ID: <b>' + esc(item.idPendaftar) + '</b> • ' : ''}
+              ${item.email ? esc(item.email) : ''}${item.noWa ? ' • WA: ' + esc(item.noWa) : ''}
+              ${item.waktuDaftar ? '<br>Daftar: ' + esc(item.waktuDaftar) : ''}
+              ${item.usiaPatokan ? '<br>Usia: ' + esc(item.usiaPatokan) + ' • ' + esc(item.statusUsia || '-') : ''}
+            </div>
+          </div>
+          <div class="badge-row">${badgeSource}${badgeKtp}${badgeIjazah}${badgeBayar}</div>
+        </div>
+        <div class="applicant-body">
+          <div class="detail-grid">
+            <div class="detail-item"><div class="k">NIK</div><div class="v">${esc(item.nik || '-')}</div></div>
+            <div class="detail-item"><div class="k">Tempat, Tanggal Lahir</div><div class="v">${esc(ttl || '-')}</div></div>
+            <div class="detail-item"><div class="k">Jenis Kelamin</div><div class="v">${esc(item.jenisKelamin || '-')}</div></div>
+            <div class="detail-item"><div class="k">Asal Sekolah</div><div class="v">${esc(item.asalSekolah || '-')}</div></div>
+            <div class="detail-item"><div class="k">Nama Arab</div><div class="v" style="direction:rtl;text-align:left;">${esc(item.namaArab || '-')}</div></div>
+            <div class="detail-item"><div class="k">Kewarganegaraan / Provinsi</div><div class="v">${esc(item.kewarganegaraan || '-')}${item.provinsi ? ' — ' + esc(item.provinsi) : ''}${item.negara && item.negara !== 'INDONESIA' ? ' (' + esc(item.negara) + ')' : ''}</div></div>
+            <div class="detail-item full"><div class="k">Alamat Lengkap</div><div class="v">${esc(alamat || '-')}</div></div>
+          </div>
+          <div class="docs-grid">
+            ${docBoxHtml(item, 'ktp')}
+            ${docBoxHtml(item, 'ijazah')}
+            ${docBoxHtml(item, 'bayar')}
+          </div>
+        </div>
+      </article>`;
+    }
+
+    function itemPerluVerifikasi(item) {
+      const pending = function (s) {
+        const v = String(s || '').trim().toUpperCase();
+        return v === '' || v === 'MENUNGGU VERIFIKASI' || v === 'BELUM UPLOAD';
+      };
+      if (item.source === 'AKUN') return true;
+      if (pending(item.statusKtp) && item.linkKtp) return true;
+      if (item.source === 'SESUAI_KETENTUAN') {
+        if (pending(item.statusIjazah) && item.linkIjazah) return true;
+        if (pending(item.statusBayar) && item.linkBuktiBayar) return true;
+      }
+      return false;
+    }
+    function itemValid(item) {
+      const v = function (s) { return String(s || '').trim().toUpperCase() === 'VALID'; };
+      if (item.source !== 'SESUAI_KETENTUAN') return item.linkKtp ? v(item.statusKtp) : false;
+      return v(item.statusKtp) && v(item.statusIjazah) && v(item.statusBayar);
+    }
+    function itemDitolak(item) {
+      const d = function (s) { return String(s || '').trim().toUpperCase() === 'DITOLAK'; };
+      return d(item.statusKtp) || d(item.statusIjazah) || d(item.statusBayar);
+    }
+
+    function renderSemua() {
+      const total = semuaData.length;
+      const pending = semuaData.filter(itemPerluVerifikasi).length;
+      const valid = semuaData.filter(itemValid).length;
+      const rejected = semuaData.filter(itemDitolak).length;
+      document.getElementById('statTotal').textContent = total;
+      document.getElementById('statPending').textContent = pending;
+      document.getElementById('statValid').textContent = valid;
+      document.getElementById('statRejected').textContent = rejected;
+      terapkanFilter();
+    }
+
+    function ubahFilter() {
+      halaman = 1;
+      terapkanFilter();
+    }
+
+    function terapkanFilter() {
+      const q = String(document.getElementById('filterCari').value || '').toLowerCase().trim();
+      const st = document.getElementById('filterStatus').value;
+      dataFiltered = semuaData.filter(function (item) {
+        if (st === 'perlu' && !itemPerluVerifikasi(item)) return false;
+        if (st === 'valid' && !itemValid(item)) return false;
+        if (st === 'ditolak' && !itemDitolak(item)) return false;
+        if (st === 'ktp' && String(item.statusKtp || '').toUpperCase() === 'VALID') return false;
+        if (st === 'ktp' && !item.linkKtp) return false;
+        if (st === 'melebihi' && item.source !== 'MELEBIHI_KETENTUAN') return false;
+        if (!q) return true;
+        return [item.nama, item.akunNama, item.nik, item.email, item.idPendaftar, item.asalSekolah, item.noWa]
+          .some(function (v) { return String(v || '').toLowerCase().includes(q); });
+      });
+      const totalHalaman = Math.max(1, Math.ceil(dataFiltered.length / PER_PAGE));
+      if (halaman > totalHalaman) halaman = totalHalaman;
+      const mulai = (halaman - 1) * PER_PAGE;
+      const potong = dataFiltered.slice(mulai, mulai + PER_PAGE);
+      const container = document.getElementById('listContainer');
+      if (!dataFiltered.length) {
+        container.innerHTML = '<div class="empty-state">Tidak ada pendaftar yang sesuai filter.</div>';
+      } else {
+        container.innerHTML = potong.map(kartuPendaftar).join('');
+      }
+      document.getElementById('listInfo').textContent = dataFiltered.length
+        ? 'Menampilkan ' + (mulai + 1) + '–' + Math.min(mulai + PER_PAGE, dataFiltered.length) + ' dari ' + dataFiltered.length + ' pendaftar'
+        : 'Tidak ada data pendaftar.';
+      const pag = document.getElementById('pagination');
+      if (dataFiltered.length > PER_PAGE) {
+        pag.classList.remove('hidden');
+        document.getElementById('pageInfo').textContent = halaman + ' / ' + totalHalaman;
+        document.getElementById('btnPrev').disabled = halaman <= 1;
+        document.getElementById('btnNext').disabled = halaman >= totalHalaman;
+      } else {
+        pag.classList.add('hidden');
+      }
+    }
+
+    function ubahHalaman(delta) {
+      halaman += delta;
+      terapkanFilter();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function simpanVerifikasi(source, rowIndex, jenis, status, catatanId, btn) {
+      const catatanInput = document.getElementById(catatanId);
+      const catatan = catatanInput ? catatanInput.value.trim() : '';
+      if (status === 'DITOLAK' && !catatan) {
+        toast('Tuliskan catatan alasan penolakan terlebih dahulu.', true);
+        if (catatanInput) catatanInput.focus();
+        return;
+      }
+      const card = btn ? btn.closest('.doc-box') : null;
+      const buttons = card ? card.querySelectorAll('button') : [];
+      buttons.forEach(function (b) { b.disabled = true; });
+      try {
+        const res = await api('admin_update', {
+          source: source, rowIndex: rowIndex, jenis: jenis, status: status, catatan: catatan
+        });
+        if (res && res.code === 'UNAUTH') {
+          try { localStorage.removeItem(PASS_KEY); } catch (e) {}
+          adminPass = '';
+          tampilLogin('Sesi berakhir. Masukkan sandi admin kembali.');
+          return;
+        }
+        if (!res || res.status !== 'success') {
+          throw new Error((res && res.message) || 'Gagal menyimpan verifikasi.');
+        }
+        const item = semuaData.find(function (it) { return it.source === source && Number(it.rowIndex) === Number(rowIndex); });
+        if (item) {
+          if (jenis === 'ktp') { item.statusKtp = status; item.catatanKtp = catatan; }
+          else if (jenis === 'ijazah') { item.statusIjazah = status; item.catatanIjazah = catatan; }
+          else if (jenis === 'bayar') { item.statusBayar = status; item.catatanBayar = catatan; }
+        }
+        toast('Verifikasi ' + jenis.toUpperCase() + ' disimpan: ' + labelStatus(status));
+        renderSemua();
+      } catch (e) {
+        toast(e.message || 'Gagal menyimpan verifikasi.', true);
+        buttons.forEach(function (b) { b.disabled = false; });
+      }
+    }
+
+    (async function init() {
+      let tersimpan = '';
+      try { tersimpan = localStorage.getItem(PASS_KEY) || ''; } catch (e) {}
+      if (tersimpan) {
+        adminPass = tersimpan;
+        tampilAdmin();
+        await muatData(true);
+      } else {
+        tampilLogin('');
+      }
+    })();
+  </script>
+</body>
+</html>
