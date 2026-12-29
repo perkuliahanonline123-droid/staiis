@@ -1906,10 +1906,10 @@
                     <span id="labelFileBuktiBayar" class="file-upload-name">Belum ada file dipilih</span>
                   </div>
                   <span class="file-upload-cta">Pilih File</span>
-                  <input type="file" id="inputBuktiBayar" accept="image/*,.pdf">
+                  <input type="file" id="inputBuktiBayar" accept="image/*">
                 </label>
                 <a id="existingBuktiBayarLink" class="existing-file-link" target="_blank" rel="noopener noreferrer" style="display:none;">Lihat file Bukti Bayar sebelumnya</a>
-                <span class="field-hint">Format gambar (JPG/PNG) atau PDF — otomatis dikompres, maks. 20 MB.</span>
+                <span class="field-hint">Hanya gambar (JPG/PNG/WebP) — otomatis dikompres, maks. 20 MB.</span>
               </div>
 
               <div id="bayarStatusBox" class="status-box"></div>
@@ -2088,10 +2088,10 @@
                     <span id="labelFileIjazah" class="file-upload-name">Belum ada file dipilih</span>
                   </div>
                   <span class="file-upload-cta">Pilih File</span>
-                  <input type="file" id="inputIjazah" accept="image/*,.pdf">
+                  <input type="file" id="inputIjazah" accept="image/*">
                 </label>
                 <a id="existingIjazahLink" class="existing-file-link" target="_blank" rel="noopener noreferrer" style="display:none;">Lihat file Ijazah yang sudah diunggah</a>
-                <span class="field-hint">Format gambar (JPG/PNG) atau PDF — otomatis dikompres, maks. 20 MB.</span>
+                <span class="field-hint">Hanya gambar (JPG/PNG/WebP) — otomatis dikompres, maks. 20 MB.</span>
               </div>
 
               <div id="biodataStatusBox" class="status-box"></div>
@@ -3390,22 +3390,17 @@
       const namaFile = file.name || 'berkas';
       const tipeFile = String(file.type || '').toLowerCase();
       const isImage = tipeFile.startsWith('image/') || /\.(jpe?g|png|webp|bmp|gif)$/i.test(namaFile);
-      const isPdf = tipeFile.includes('pdf') || /\.pdf$/i.test(namaFile);
 
-      if (isImage) {
-        const compressedUrl = await compressFast(file, 1800, 0.86, 450 * 1024);
-        return {
-          base64: compressedUrl.split(',')[1],
-          mimeType: 'image/jpeg',
-          fileName: namaFile.replace(/\.[^.]+$/, '') + '.jpg'
-        };
+      if (!isImage) {
+        throw new Error('Hanya file gambar (JPG/PNG/WebP) yang dapat diunggah. PDF dan format lain tidak diterima.');
       }
 
-      if (isPdf) {
-        return await compressPdfFile(file);
-      }
-
-      return await bacaFileBase64(file, tipeFile || 'application/octet-stream', namaFile);
+      const compressedUrl = await compressFast(file, 1800, 0.86, 450 * 1024);
+      return {
+        base64: compressedUrl.split(',')[1],
+        mimeType: 'image/jpeg',
+        fileName: namaFile.replace(/\.[^.]+$/, '') + '.jpg'
+      };
     }
 
     function bacaFileBase64(file, mimeType, fileName) {
