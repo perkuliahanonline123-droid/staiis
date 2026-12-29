@@ -153,10 +153,10 @@
 
     .list-info { font-size: 0.78rem; color: var(--muted); margin: 0 2px 10px; font-weight: 600; }
 
-    .section-block { margin-bottom: 24px; }
+    .section-block { margin-bottom: 30px; max-width: 900px; margin-left: auto; margin-right: auto; }
     .section-head {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      margin: 0 2px 10px; padding-bottom: 8px; border-bottom: 1px solid rgba(20, 114, 78, 0.1);
+      margin: 0 2px 12px; padding-bottom: 9px; border-bottom: 1px solid rgba(20, 114, 78, 0.1);
     }
     .section-title {
       font-size: 0.72rem; font-weight: 800; color: var(--primary-deep);
@@ -174,20 +174,32 @@
       background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 3px 10px;
       white-space: nowrap;
     }
-    .section-list { display: flex; flex-direction: column; gap: 6px; }
+    .section-list { display: flex; flex-direction: column; gap: 14px; }
     .applicant-row {
       background: #fff; border: 1px solid rgba(20, 114, 78, 0.12); border-radius: 12px;
       overflow: hidden; box-shadow: 0 2px 10px rgba(15, 42, 30, 0.035);
       transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+      border-left-width: 4px;
     }
-    .applicant-row:hover { border-color: rgba(212, 175, 55, 0.55); box-shadow: 0 8px 22px -8px rgba(15, 42, 30, 0.14); }
-    .applicant-row[open] { border-color: rgba(20, 114, 78, 0.28); box-shadow: var(--shadow-card); }
+    .applicant-row.row-sesuai {
+      background: linear-gradient(90deg, #f2faf6 0%, #ffffff 60%);
+      border-color: #cfe7da; border-left-color: #14724e;
+    }
+    .applicant-row.row-tidak {
+      background: linear-gradient(90deg, #fff5f4 0%, #ffffff 60%);
+      border-color: #f2d3ce; border-left-color: #b42318;
+    }
+    .applicant-row.row-tidak .row-name { color: #7f1d1d; }
+    .applicant-row:hover { border-color: rgba(212, 175, 55, 0.6); box-shadow: 0 8px 22px -8px rgba(15, 42, 30, 0.14); }
+    .applicant-row.row-tidak:hover { border-color: rgba(180, 35, 24, 0.38); box-shadow: 0 8px 22px -8px rgba(120, 20, 12, 0.14); }
+    .applicant-row[open] { border-color: rgba(20, 114, 78, 0.28); box-shadow: var(--shadow-card); background: #fff; }
+    .applicant-row.row-tidak[open] { border-color: rgba(180, 35, 24, 0.28); }
     .row-summary {
       list-style: none; cursor: pointer; display: flex; align-items: center;
       justify-content: space-between; gap: 12px; padding: 12px 16px; flex-wrap: wrap;
     }
     .row-summary::-webkit-details-marker { display: none; }
-    .row-summary:hover { background: linear-gradient(90deg, #fbfdfc, #f7fbf9); }
+    .row-summary:hover { background: rgba(255, 255, 255, 0.55); }
     .row-name {
       font-size: 0.86rem; font-weight: 700; color: var(--primary-deep);
       line-height: 1.35; min-width: 0; word-break: break-word; flex: 1 1 180px;
@@ -324,7 +336,9 @@
       .brand-sub { font-size: 0.58rem; letter-spacing: 0.7px; }
       .nav-btn { height: 36px; padding: 0 12px; font-size: 0.7rem; }
       .applicant-head, .applicant-body { padding: 14px; }
-      .row-summary { align-items: flex-start; padding: 11px 12px; }
+      .section-block { margin-bottom: 24px; }
+      .section-list { gap: 12px; }
+      .row-summary { align-items: flex-start; padding: 12px 13px; }
       .row-badges { justify-content: flex-start; }
       .row-body { padding: 12px; }
     }
@@ -656,7 +670,8 @@
         ? '<div class="empty-state">Pendaftar belum scan KTP / belum melengkapi berkas.</div>'
         : `<div class="docs-grid">${docBoxHtml(item, 'ktp')}${docBoxHtml(item, 'ijazah')}${docBoxHtml(item, 'bayar')}</div>`;
 
-      return `<details class="applicant-row" data-key="${esc(key)}"${openSet.has(key) ? ' open' : ''} ontoggle="catatBuka(this)">
+      const kelasRow = item.source === 'SESUAI_KETENTUAN' ? ' row-sesuai' : ' row-tidak';
+      return `<details class="applicant-row${kelasRow}" data-key="${esc(key)}"${openSet.has(key) ? ' open' : ''} ontoggle="catatBuka(this)">
         <summary class="row-summary">
           <span class="row-name">${esc(nama)}</span>
           <span class="row-badges">${badgeRingkas(item)}<span class="row-chevron">▼</span></span>
