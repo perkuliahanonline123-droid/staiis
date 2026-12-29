@@ -465,6 +465,7 @@
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbxJUSKkzN6Fxmcop515yaIY5kBTUK_NukMFNbWldDigGG_LAPZifOntHEunKaaGV2jwfQ/exec';
     const PASS_KEY = 'staiis_spmb_admin_pass_v1';
+    const CACHE_KEY = 'staiis_spmb_admin_cache_v1';
     const PER_PAGE = 6;
 
     let adminPass = '';
@@ -487,6 +488,30 @@
       el.className = 'toast show' + (error ? ' error' : '');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(function () { el.className = 'toast'; }, 3200);
+    }
+
+    function simpanCache() {
+      try {
+        localStorage.setItem(CACHE_KEY, JSON.stringify({
+          data: semuaData,
+          pendaftaran: statusPendaftaran,
+          ts: Date.now()
+        }));
+      } catch (e) {}
+    }
+
+    function bacaCache() {
+      try {
+        const raw = localStorage.getItem(CACHE_KEY);
+        if (!raw) return null;
+        const obj = JSON.parse(raw);
+        if (obj && Array.isArray(obj.data)) return obj;
+      } catch (e) {}
+      return null;
+    }
+
+    function hapusCache() {
+      try { localStorage.removeItem(CACHE_KEY); } catch (e) {}
     }
 
     async function api(action, extra) {
@@ -551,6 +576,7 @@
           throw new Error((res && res.message) || 'Gagal mengubah status pendaftaran.');
         }
         statusPendaftaran = res.pendaftaran || statusPendaftaran;
+        simpanCache();
         renderStatusPendaftaran();
         toast(res.message || 'Status pendaftaran diperbarui.');
       } catch (e) {
@@ -587,6 +613,7 @@
           try { localStorage.setItem(PASS_KEY, pass); } catch (e) {}
           semuaData = Array.isArray(data.data) ? data.data : [];
           statusPendaftaran = data.pendaftaran || null;
+          simpanCache();
           tampilAdmin();
           renderStatusPendaftaran();
           renderSemua();
@@ -605,7 +632,8 @@
       const btnRef = document.getElementById('btnRefresh');
       if (btnRef) btnRef.classList.add('spinning');
       const container = document.getElementById('listContainer');
-      if (paksa) {
+      const sudahAdaData = semuaData.length > 0;
+      if (!sudahAdaData) {
         container.innerHTML = '<div class="loading-box"><div class="spinner"></div>Memuat data pendaftar...</div>';
       }
       try {
@@ -621,11 +649,16 @@
         }
         semuaData = Array.isArray(res.data) ? res.data : [];
         if (res.pendaftaran) statusPendaftaran = res.pendaftaran;
+        simpanCache();
         renderStatusPendaftaran();
-        if (paksa) toast('Data pendaftar diperbarui.');
         renderSemua();
+        if (paksa) toast('Data pendaftar diperbarui.');
       } catch (e) {
-        container.innerHTML = '<div class="empty-state">Gagal memuat data: ' + esc(e.message || 'kesalahan tidak diketahui') + '</div>';
+        if (sudahAdaData) {
+          toast('Gagal memperbarui data: ' + (e.message || 'kesalahan tidak diketahui'), true);
+        } else {
+          container.innerHTML = '<div class="empty-state">Gagal memuat data: ' + esc(e.message || 'kesalahan tidak diketahui') + '</div>';
+        }
       } finally {
         if (btnRef) btnRef.classList.remove('spinning');
       }
@@ -910,6 +943,7 @@
           else if (jenis === 'ijazah') { item.statusIjazah = status; item.catatanIjazah = catatan; }
           else if (jenis === 'bayar') { item.statusBayar = status; item.catatanBayar = catatan; }
         }
+        simpanCache();
         toast('Verifikasi ' + jenis.toUpperCase() + ' disimpan: ' + labelStatus(status));
         renderSemua();
       } catch (e) {
@@ -924,7 +958,15 @@
       if (tersimpan) {
         adminPass = tersimpan;
         tampilAdmin();
-        await muatData(true);
+        const cache = bacaCache();
+        if (cache) {
+          semuaData = cache.data;
+          statusPendaftaran = cache.pendaftaran || null;
+          renderStatusPendaftaran();
+          renderSemua();
+        }
+        // Data cache tampil instan; pembaruan dari server berjalan di latar belakang.
+        muatData(false);
       } else {
         tampilLogin('');
       }
