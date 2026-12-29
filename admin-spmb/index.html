@@ -692,9 +692,10 @@
     function docBoxHtml(item, jenis) {
       const isSesuai = item.source === 'SESUAI_KETENTUAN';
       const isMelebihi = item.source === 'MELEBIHI_KETENTUAN';
-      const ktpValidOtomatis = jenis === 'ktp' && ktpAutoValid(item);
+      const statusKtp = jenis === 'ktp' ? statusKtpTampil(item) : '';
+      const ktpValidOtomatis = jenis === 'ktp' && statusKtp === 'VALID';
       const meta = {
-        ktp: { title: 'File KTP', link: item.linkKtp, status: ktpValidOtomatis ? 'VALID' : 'BELUM VERIFIKASI', catatan: '', available: isSesuai || isMelebihi },
+        ktp: { title: 'File KTP', link: item.linkKtp, status: statusKtp, catatan: (statusKtp === 'DITOLAK' ? (item.catatanKtp || '') : ''), available: isSesuai || isMelebihi },
         ijazah: { title: 'File Ijazah', link: item.linkIjazah, status: item.statusIjazah || 'MENUNGGU VERIFIKASI', catatan: item.catatanIjazah || '', available: isSesuai },
         bayar: { title: 'Bukti Bayar', link: item.linkBuktiBayar, status: item.statusBayar || 'BELUM UPLOAD', catatan: item.catatanBayar || '', available: isSesuai }
       }[jenis];
@@ -704,7 +705,7 @@
       }
 
       const preview = meta.link ? drivePreviewUrl(meta.link) : '';
-      const canVerify = !!meta.link && jenis !== 'ktp';
+      const canVerify = !!meta.link;
       const autoKtpNote = jenis === 'ktp' && ktpValidOtomatis
         ? '<div class="doc-existing-note" style="padding-top:8px;"><strong>Status:</strong> Terverifikasi otomatis dari data hasil scan KTP.</div>'
         : '';
@@ -721,15 +722,29 @@
       }
 
       const catatanId = 'cat_' + item.source + '_' + item.rowIndex + '_' + jenis;
-      const formHtml = canVerify ? `
+      let formHtml = '';
+      if (canVerify && jenis === 'ktp') {
+        const ktpDitolak = meta.status === 'DITOLAK';
+        formHtml = `
+        <div class="doc-form">
+          <textarea id="${catatanId}" class="doc-note" placeholder="Catatan penolakan KTP (opsional)">${esc(meta.catatan)}</textarea>
+          <div class="doc-actions">
+            ${ktpDitolak
+              ? `<button type="button" class="btn-valid" onclick="simpanVerifikasi('${esc(item.source)}', ${Number(item.rowIndex)}, 'ktp', 'VALID', '${catatanId}', this)">✓ Validkan Kembali</button>`
+              : `<button type="button" class="btn-reject" onclick="simpanVerifikasi('${esc(item.source)}', ${Number(item.rowIndex)}, 'ktp', 'DITOLAK', '${catatanId}', this)">✗ Tolak KTP</button>`}
+          </div>
+        </div>`;
+      } else if (canVerify) {
+        formHtml = `
         <div class="doc-form">
           <textarea id="${catatanId}" class="doc-note" placeholder="Catatan verifikasi (opsional, disarankan)">${esc(meta.catatan)}</textarea>
           <div class="doc-actions">
             <button type="button" class="btn-valid" onclick="simpanVerifikasi('${esc(item.source)}', ${Number(item.rowIndex)}, '${jenis}', 'VALID', '${catatanId}', this)">✓ Valid</button>
             <button type="button" class="btn-reject" onclick="simpanVerifikasi('${esc(item.source)}', ${Number(item.rowIndex)}, '${jenis}', 'DITOLAK', '${catatanId}', this)">✗ Tolak</button>
-            ${meta.status && meta.status !== 'MENUNGGU VERIFIKASI' && meta.status !== 'BELUM UPLOAD' && meta.status !== 'BELUM VERIFIKASI' ? `<button type="button" class="btn-reset" title="Kembalikan ke status menunggu" onclick="simpanVerifikasi('${esc(item.source)}', ${Number(item.rowIndex)}, '${jenis}', '${jenis === 'ktp' ? 'BELUM VERIFIKASI' : 'MENUNGGU VERIFIKASI'}', '${catatanId}', this)">↺</button>` : ''}
+            ${meta.status && meta.status !== 'MENUNGGU VERIFIKASI' && meta.status !== 'BELUM UPLOAD' && meta.status !== 'BELUM VERIFIKASI' ? `<button type="button" class="btn-reset" title="Kembalikan ke status menunggu" onclick="simpanVerifikasi('${esc(item.source)}', ${Number(item.rowIndex)}, '${jenis}', 'MENUNGGU VERIFIKASI', '${catatanId}', this)">↺</button>` : ''}
           </div>
-        </div>` : '';
+        </div>`;
+      }
 
       return `<div class="doc-box">
         <div class="doc-box-head">
@@ -745,6 +760,11 @@
 
     function ktpAutoValid(item) {
       return !!(item && item.linkKtp && item.nik && item.nama);
+    }
+
+    function statusKtpTampil(item) {
+      if (String(item && item.statusKtp || '').trim().toUpperCase() === 'DITOLAK') return 'DITOLAK';
+      return ktpAutoValid(item) ? 'VALID' : 'BELUM VERIFIKASI';
     }
 
     function statusMark(status) {
@@ -765,7 +785,7 @@
 
     function badgeRingkas(item) {
       let out = '';
-      const statusKtpAuto = ktpAutoValid(item) ? 'VALID' : (item.linkKtp ? 'BELUM VERIFIKASI' : 'BELUM VERIFIKASI');
+      const statusKtpAuto = statusKtpTampil(item);
       if (item.source === 'SESUAI_KETENTUAN') {
         out += docStatusPill('Ijazah', item.statusIjazah || 'MENUNGGU VERIFIKASI');
         out += docStatusPill('KTP', statusKtpAuto);
@@ -844,11 +864,11 @@
     function itemValid(item) {
       const v = function (s) { return String(s || '').trim().toUpperCase() === 'VALID'; };
       if (item.source !== 'SESUAI_KETENTUAN') return false;
-      return ktpAutoValid(item) && v(item.statusIjazah) && v(item.statusBayar);
+      return statusKtpTampil(item) === 'VALID' && v(item.statusIjazah) && v(item.statusBayar);
     }
     function itemDitolak(item) {
       const d = function (s) { return String(s || '').trim().toUpperCase() === 'DITOLAK'; };
-      return d(item.statusIjazah) || d(item.statusBayar);
+      return statusKtpTampil(item) === 'DITOLAK' || d(item.statusIjazah) || d(item.statusBayar);
     }
 
     function renderSemua() {
@@ -942,7 +962,7 @@
         }
         const item = semuaData.find(function (it) { return it.source === source && Number(it.rowIndex) === Number(rowIndex); });
         if (item) {
-          if (jenis === 'ktp') { item.statusKtp = status; item.catatanKtp = catatan; }
+          if (jenis === 'ktp') { item.statusKtp = status === 'DITOLAK' ? 'DITOLAK' : ''; item.catatanKtp = status === 'DITOLAK' ? catatan : ''; }
           else if (jenis === 'ijazah') { item.statusIjazah = status; item.catatanIjazah = catatan; }
           else if (jenis === 'bayar') { item.statusBayar = status; item.catatanBayar = catatan; }
         }
