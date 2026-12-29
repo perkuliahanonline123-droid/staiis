@@ -147,6 +147,42 @@
 
     .list-info { font-size: 0.78rem; color: var(--muted); margin: 0 2px 10px; font-weight: 600; }
 
+    .section-block { margin-bottom: 22px; }
+    .section-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin: 0 2px 10px;
+    }
+    .section-title {
+      font-size: 0.9rem; font-weight: 800; color: var(--primary-deep);
+      display: flex; align-items: center; gap: 7px;
+    }
+    .section-count {
+      font-size: 0.7rem; font-weight: 800; color: var(--muted);
+      background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 4px 10px;
+      white-space: nowrap;
+    }
+    .section-list { display: flex; flex-direction: column; gap: 8px; }
+    .applicant-row {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden; box-shadow: 0 2px 8px rgba(15, 42, 30, 0.04);
+    }
+    .applicant-row[open] { border-color: var(--primary-border); box-shadow: var(--shadow-card); }
+    .row-summary {
+      list-style: none; cursor: pointer; display: flex; align-items: center;
+      justify-content: space-between; gap: 10px; padding: 12px 14px; flex-wrap: wrap;
+    }
+    .row-summary::-webkit-details-marker { display: none; }
+    .row-summary:hover { background: #f8fcf9; }
+    .row-name {
+      font-size: 0.88rem; font-weight: 800; color: var(--primary-deep);
+      line-height: 1.3; min-width: 0; word-break: break-word; flex: 1 1 160px;
+    }
+    .row-badges { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; justify-content: flex-end; }
+    .row-badges .badge { font-size: 0.6rem; padding: 3px 8px; }
+    .row-chevron { font-size: 0.62rem; color: #8ca095; transition: transform 0.2s ease; margin-left: 2px; }
+    .applicant-row[open] .row-chevron { transform: rotate(180deg); }
+    .row-body { padding: 16px 16px 18px; border-top: 1px solid #eef4f1; }
+
     .applicant-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
       box-shadow: 0 6px 20px rgba(15, 42, 30, 0.05); margin-bottom: 14px; overflow: hidden;
@@ -262,6 +298,9 @@
       .nav-btn { padding: 8px 10px; font-size: 0.7rem; }
       .nav-btn span { display: none; }
       .applicant-head, .applicant-body { padding: 14px; }
+      .row-summary { align-items: flex-start; padding: 11px 12px; }
+      .row-badges { justify-content: flex-start; }
+      .row-body { padding: 12px; }
     }
   </style>
 </head>
@@ -361,6 +400,7 @@
     let dataFiltered = [];
     let halaman = 1;
     let toastTimer = null;
+    const openSet = new Set();
 
     function esc(v) {
       return String(v === undefined || v === null ? '' : v)
@@ -542,48 +582,66 @@
       </div>`;
     }
 
+    function badgeDokumen(nama, status) {
+      const st = String(status || '').trim().toUpperCase();
+      const cls = statusKelas(st);
+      return `<span class="badge ${cls}">${esc(nama)} (${esc(labelStatus(st))})</span>`;
+    }
+
+    function badgeRingkas(item) {
+      let out = '';
+      if (item.source === 'SESUAI_KETENTUAN') {
+        out += '<span class="badge ok">Sesuai Ketentuan</span>';
+        out += badgeDokumen('Ijazah', item.statusIjazah || 'MENUNGGU VERIFIKASI');
+        out += badgeDokumen('KTP', item.statusKtp || 'BELUM VERIFIKASI');
+        out += badgeDokumen('Pembayaran', item.statusBayar || 'BELUM UPLOAD');
+      } else if (item.source === 'MELEBIHI_KETENTUAN') {
+        out += '<span class="badge bad">Tidak Sesuai Ketentuan</span>';
+        out += badgeDokumen('KTP', item.statusKtp || 'BELUM VERIFIKASI');
+      } else {
+        out += '<span class="badge muted">Belum Scan KTP</span>';
+      }
+      return out;
+    }
+
+    function catatBuka(el) {
+      const key = el.getAttribute('data-key');
+      if (!key) return;
+      if (el.open) openSet.add(key); else openSet.delete(key);
+    }
+
     function kartuPendaftar(item) {
       const nama = item.nama || item.akunNama || '-';
-      const badgeSource = item.source === 'MELEBIHI_KETENTUAN' ? '<span class="badge bad">Melebihi Ketentuan</span>'
-        : item.source === 'AKUN' ? '<span class="badge muted">Belum Scan KTP</span>'
-        : '<span class="badge info">Sesuai Ketentuan</span>';
-      const badgeKtp = item.statusKtp ? `<span class="badge ${statusKelas(item.statusKtp)}">KTP: ${esc(labelStatus(item.statusKtp))}</span>` : '';
-      const badgeIjazah = item.source === 'SESUAI_KETENTUAN' ? `<span class="badge ${statusKelas(item.statusIjazah)}">Ijazah: ${esc(labelStatus(item.statusIjazah))}</span>` : '';
-      const badgeBayar = item.source === 'SESUAI_KETENTUAN' ? `<span class="badge ${statusKelas(item.statusBayar)}">Bayar: ${esc(labelStatus(item.statusBayar))}</span>` : '';
-
+      const key = item.source + '-' + item.rowIndex;
       const ttl = [item.tempatLahir, item.tanggalLahir].filter(Boolean).join(', ');
       const alamat = [item.alamat, item.rtRw ? 'RT/RW ' + item.rtRw : '', item.kelDesa ? 'Kel/Desa ' + item.kelDesa : '', item.kecamatan ? 'Kec. ' + item.kecamatan : ''].filter(Boolean).join(', ');
+      const isAkun = item.source === 'AKUN';
+      const docsHtml = isAkun
+        ? '<div class="empty-state">Pendaftar belum scan KTP / belum melengkapi berkas.</div>'
+        : `<div class="docs-grid">${docBoxHtml(item, 'ktp')}${docBoxHtml(item, 'ijazah')}${docBoxHtml(item, 'bayar')}</div>`;
 
-      return `<article class="applicant-card">
-        <div class="applicant-head">
-          <div>
-            <div class="applicant-name">${esc(nama)}</div>
-            <div class="applicant-meta">
-              ${item.idPendaftar ? 'ID: <b>' + esc(item.idPendaftar) + '</b> • ' : ''}
-              ${item.email ? esc(item.email) : ''}${item.noWa ? ' • WA: ' + esc(item.noWa) : ''}
-              ${item.waktuDaftar ? '<br>Daftar: ' + esc(item.waktuDaftar) : ''}
-              ${item.usiaPatokan ? '<br>Usia: ' + esc(item.usiaPatokan) + ' • ' + esc(item.statusUsia || '-') : ''}
-            </div>
-          </div>
-          <div class="badge-row">${badgeSource}${badgeKtp}${badgeIjazah}${badgeBayar}</div>
-        </div>
-        <div class="applicant-body">
+      return `<details class="applicant-row" data-key="${esc(key)}"${openSet.has(key) ? ' open' : ''} ontoggle="catatBuka(this)">
+        <summary class="row-summary">
+          <span class="row-name">${esc(nama)}</span>
+          <span class="row-badges">${badgeRingkas(item)}<span class="row-chevron">▼</span></span>
+        </summary>
+        <div class="row-body">
           <div class="detail-grid">
+            <div class="detail-item"><div class="k">ID Pendaftar</div><div class="v">${esc(item.idPendaftar || '-')}</div></div>
+            <div class="detail-item"><div class="k">Email</div><div class="v">${esc(item.email || '-')}</div></div>
+            <div class="detail-item"><div class="k">No. WhatsApp</div><div class="v">${esc(item.noWa || '-')}</div></div>
             <div class="detail-item"><div class="k">NIK</div><div class="v">${esc(item.nik || '-')}</div></div>
             <div class="detail-item"><div class="k">Tempat, Tanggal Lahir</div><div class="v">${esc(ttl || '-')}</div></div>
             <div class="detail-item"><div class="k">Jenis Kelamin</div><div class="v">${esc(item.jenisKelamin || '-')}</div></div>
             <div class="detail-item"><div class="k">Asal Sekolah</div><div class="v">${esc(item.asalSekolah || '-')}</div></div>
             <div class="detail-item"><div class="k">Nama Arab</div><div class="v" style="direction:rtl;text-align:left;">${esc(item.namaArab || '-')}</div></div>
             <div class="detail-item"><div class="k">Kewarganegaraan / Provinsi</div><div class="v">${esc(item.kewarganegaraan || '-')}${item.provinsi ? ' — ' + esc(item.provinsi) : ''}${item.negara && item.negara !== 'INDONESIA' ? ' (' + esc(item.negara) + ')' : ''}</div></div>
+            <div class="detail-item"><div class="k">Usia / Status</div><div class="v">${esc(item.usiaPatokan || '-')}${item.statusUsia ? ' • ' + esc(item.statusUsia) : ''}</div></div>
             <div class="detail-item full"><div class="k">Alamat Lengkap</div><div class="v">${esc(alamat || '-')}</div></div>
           </div>
-          <div class="docs-grid">
-            ${docBoxHtml(item, 'ktp')}
-            ${docBoxHtml(item, 'ijazah')}
-            ${docBoxHtml(item, 'bayar')}
-          </div>
+          ${docsHtml}
         </div>
-      </article>`;
+      </details>`;
     }
 
     function itemPerluVerifikasi(item) {
@@ -626,6 +684,19 @@
       terapkanFilter();
     }
 
+    function renderSection(judul, ikon, items) {
+      if (!items.length) {
+        return `<div class="section-block">
+          <div class="section-head"><div class="section-title">${ikon} ${esc(judul)}</div><span class="section-count">0 pendaftar</span></div>
+          <div class="empty-state">Tidak ada pendaftar pada kelompok ini.</div>
+        </div>`;
+      }
+      return `<div class="section-block">
+        <div class="section-head"><div class="section-title">${ikon} ${esc(judul)}</div><span class="section-count">${items.length} pendaftar</span></div>
+        <div class="section-list">${items.map(kartuPendaftar).join('')}</div>
+      </div>`;
+    }
+
     function terapkanFilter() {
       const q = String(document.getElementById('filterCari').value || '').toLowerCase().trim();
       const st = document.getElementById('filterStatus').value;
@@ -640,35 +711,22 @@
         return [item.nama, item.akunNama, item.nik, item.email, item.idPendaftar, item.asalSekolah, item.noWa]
           .some(function (v) { return String(v || '').toLowerCase().includes(q); });
       });
-      const totalHalaman = Math.max(1, Math.ceil(dataFiltered.length / PER_PAGE));
-      if (halaman > totalHalaman) halaman = totalHalaman;
-      const mulai = (halaman - 1) * PER_PAGE;
-      const potong = dataFiltered.slice(mulai, mulai + PER_PAGE);
+
+      const sesuai = dataFiltered.filter(function (it) { return it.source === 'SESUAI_KETENTUAN'; });
+      const tidakSesuai = dataFiltered.filter(function (it) { return it.source !== 'SESUAI_KETENTUAN'; });
       const container = document.getElementById('listContainer');
       if (!dataFiltered.length) {
         container.innerHTML = '<div class="empty-state">Tidak ada pendaftar yang sesuai filter.</div>';
       } else {
-        container.innerHTML = potong.map(kartuPendaftar).join('');
+        container.innerHTML = renderSection('Sesuai Ketentuan', '✅', sesuai) + renderSection('Tidak Sesuai Ketentuan', '⚠️', tidakSesuai);
       }
       document.getElementById('listInfo').textContent = dataFiltered.length
-        ? 'Menampilkan ' + (mulai + 1) + '–' + Math.min(mulai + PER_PAGE, dataFiltered.length) + ' dari ' + dataFiltered.length + ' pendaftar'
+        ? 'Menampilkan ' + dataFiltered.length + ' pendaftar (' + sesuai.length + ' sesuai ketentuan, ' + tidakSesuai.length + ' tidak sesuai)'
         : 'Tidak ada data pendaftar.';
-      const pag = document.getElementById('pagination');
-      if (dataFiltered.length > PER_PAGE) {
-        pag.classList.remove('hidden');
-        document.getElementById('pageInfo').textContent = halaman + ' / ' + totalHalaman;
-        document.getElementById('btnPrev').disabled = halaman <= 1;
-        document.getElementById('btnNext').disabled = halaman >= totalHalaman;
-      } else {
-        pag.classList.add('hidden');
-      }
+      document.getElementById('pagination').classList.add('hidden');
     }
 
-    function ubahHalaman(delta) {
-      halaman += delta;
-      terapkanFilter();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    function ubahHalaman() {}
 
     async function simpanVerifikasi(source, rowIndex, jenis, status, catatanId, btn) {
       const catatanInput = document.getElementById(catatanId);
