@@ -695,7 +695,10 @@
     });
 
     mahasiswaSearch.addEventListener('focus', () => {
-      if (selectedNim) return;
+      if (selectedNim) {
+        mahasiswaSearch.select();
+        return;
+      }
       if (mahasiswaSearch.value.trim()) renderSuggestions(mahasiswaSearch.value);
     });
 
