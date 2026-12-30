@@ -278,10 +278,10 @@
 
             <div>
               <label for="proofFile" class="mb-1.5 block text-sm font-semibold text-slate-600">
-                إرفاق إثبات مرض أو إذن (اختياري — صورة أو مستند، بحد أقصى ٥ ميجابايت)
+                إرفاق إثبات مرض أو إذن (اختياري — صورة فقط)
               </label>
               <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
-                <input id="proofFile" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf" class="sr-only" />
+                <input id="proofFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp,image/*" class="sr-only" />
                 <label for="proofFile" class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-brand-100 bg-brand-50 px-4 py-2.5 text-xs font-bold text-brand-700 transition hover:bg-brand-100">
                   <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg>
                   اختيار ملف
@@ -405,8 +405,9 @@
 
   <script>
     const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwDfCxaKO9gDjU06BqxLGKWWv_KPmyUyUNKRjg1BmFYNt-r9uBH3---RRuMjLw2nPk/exec';
-    const MAX_FILE_BYTES = 5 * 1024 * 1024;
-    const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
+    const MAX_FILE_BYTES = 20 * 1024 * 1024;
+    const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/bmp'];
+    const MAX_COMPRESSED_BYTES = 650 * 1024;
 
     const LS_STUDENTS = 'staiis_dawam_students_v2';
     const LS_RINGKASAN = 'staiis_dawam_ringkasan_v2';
@@ -669,22 +670,70 @@
 
     /* ==================== المرفقات ==================== */
 
-    function fileToBase64Payload(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => {
-          const result = String(reader.result || '');
-          const commaIndex = result.indexOf(',');
-          const base64 = commaIndex >= 0 ? result.slice(commaIndex + 1) : result;
-          resolve({
-            namaFile: file.name,
-            mimeType: file.type || 'application/octet-stream',
-            base64
-          });
-        };
-        reader.onerror = () => reject(new Error('فشل قراءة الملف المرفق.'));
-        reader.readAsDataURL(file);
+    async function decodeGambarFile(file) {
+      if (window.createImageBitmap) {
+        try { return await createImageBitmap(file, { imageOrientation: 'from-image' }); } catch (e) {}
+      }
+      return await new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('تعذر قراءة الصورة.')); };
+        img.src = url;
       });
+    }
+
+    function dataUrlKeBytes(dataUrl) {
+      const idx = String(dataUrl || '').indexOf(',');
+      if (idx < 0) return 0;
+      return Math.round((dataUrl.length - idx - 1) * 3 / 4);
+    }
+
+    async function compressFast(file, maxWidth, quality, targetBytes) {
+      const source = await decodeGambarFile(file);
+      const sw = source.width || source.naturalWidth || 0;
+      const sh = source.height || source.naturalHeight || 0;
+      if (!sw || !sh) throw new Error('أبعاد الصورة غير صالحة.');
+
+      const maxDim = maxWidth || 1800;
+      const target = targetBytes || MAX_COMPRESSED_BYTES;
+      const daftarKualitas = [quality || 0.88, 0.82, 0.74, 0.66, 0.58];
+
+      let w = Math.max(1, Math.round(sw * Math.min(1, maxDim / Math.max(sw, sh))));
+      let h = Math.max(1, Math.round(sh * Math.min(1, maxDim / Math.max(sw, sh))));
+      let hasilTerbaik = '';
+
+      try {
+        for (let putaran = 0; putaran < 3; putaran++) {
+          for (let i = 0; i < daftarKualitas.length; i++) {
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(source, 0, 0, w, h);
+            const result = canvas.toDataURL('image/jpeg', daftarKualitas[i]);
+            hasilTerbaik = result;
+            if (dataUrlKeBytes(result) <= target) return result;
+          }
+          w = Math.max(1, Math.round(w * 0.85));
+          h = Math.max(1, Math.round(h * 0.85));
+        }
+        return hasilTerbaik;
+      } finally {
+        if (source && typeof source.close === 'function') {
+          try { source.close(); } catch (e) {}
+        }
+      }
+    }
+
+    function isImageFile(file) {
+      const tipe = String((file && file.type) || '').toLowerCase();
+      const nama = String((file && file.name) || '');
+      if (tipe === 'image/svg+xml') return false;
+      if (tipe.indexOf('image/') === 0) return true;
+      return /\.(jpe?g|png|webp|gif|bmp)$/i.test(nama);
     }
 
     function resetFileState() {
@@ -702,26 +751,35 @@
         return;
       }
 
-      if (!ALLOWED_TYPES.includes(file.type)) {
+      if (!isImageFile(file)) {
         resetFileState();
-        showAlert('error', 'نوع الملف غير مدعوم. يُسمح فقط بالصور أو ملفات المستندات.');
+        showAlert('error', 'نوع الملف غير مدعوم. يُسمح فقط بالصور.');
         return;
       }
 
       if (file.size > MAX_FILE_BYTES) {
         resetFileState();
-        showAlert('error', 'حجم الملف يتجاوز الحد المسموح (٥ ميجابايت).');
+        showAlert('error', 'حجم الصورة يتجاوز الحد المسموح (٢٠ ميجابايت).');
         return;
       }
 
       try {
-        selectedProof = await fileToBase64Payload(file);
-        const sizeKb = Math.max(1, Math.round(file.size / 1024));
-        fileMeta.textContent = `تم اختيار الملف (${sizeKb} كيلوبايت)`;
+        fileMeta.textContent = 'جارٍ ضغط الصورة...';
+        clearFileBtn.classList.add('hidden');
+        const compressed = await compressFast(file, 1800, 0.88, MAX_COMPRESSED_BYTES);
+        if (!compressed) throw new Error('تعذر ضغط الصورة.');
+        const base64 = compressed.slice(compressed.indexOf(',') + 1);
+        selectedProof = {
+          namaFile: 'proof.jpg',
+          mimeType: 'image/jpeg',
+          base64
+        };
+        const sizeKb = Math.max(1, Math.round(dataUrlKeBytes(compressed) / 1024));
+        fileMeta.textContent = `تم ضغط الصورة (${sizeKb} كيلوبايت)`;
         clearFileBtn.classList.remove('hidden');
       } catch (err) {
         resetFileState();
-        showAlert('error', 'تعذر تجهيز الملف.');
+        showAlert('error', 'تعذر معالجة الصورة. اختر صورة أخرى.');
       }
     });
 
