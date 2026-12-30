@@ -499,7 +499,6 @@
     const MAX_COMPRESSED_BYTES = 650 * 1024;
 
     const LS_STUDENTS = 'staiis_dawam_students_v2';
-    const LS_RINGKASAN = 'staiis_dawam_ringkasan_v3';
     const LS_HISTORY = 'staiis_dawam_history_v3';
     const LS_REKAP = 'staiis_dawam_rekap_v2';
 
@@ -553,10 +552,12 @@
     let selectedNim = '';
     let lastAutoRefresh = 0;
 
-    let ringkasanCache = readStorage(LS_RINGKASAN, {});
-    if (!ringkasanCache || typeof ringkasanCache !== 'object' || Array.isArray(ringkasanCache)) {
-      ringkasanCache = {};
-    }
+    try {
+      ['staiis_dawam_ringkasan_v1', 'staiis_dawam_ringkasan_v2', 'staiis_dawam_ringkasan_v3'].forEach(function (k) {
+        localStorage.removeItem(k);
+      });
+    } catch (e) {}
+
     let historyCache = readStorage(LS_HISTORY, {});
     if (!historyCache || typeof historyCache !== 'object' || Array.isArray(historyCache)) {
       historyCache = {};
@@ -1028,38 +1029,28 @@
       const reqId = ++ringkasanRequestId;
 
       if (open) {
-        const awal = ringkasanCache[nim];
-        if (awal) {
-          showStudentToast(mhs, awal);
-        } else {
-          showStudentToast(mhs, null, 'جارٍ تحميل السجل...');
-        }
+        showStudentToast(mhs, null, 'جارٍ تحميل السجل...');
       }
 
       try {
         const res = await callBackend('getRingkasanMahasiswa', { nim });
+        if (reqId !== ringkasanRequestId) return;
 
         if (!res || res.status !== 'success') {
-          const msg = (res && res.pesan) || 'تعذر تحميل السجل.';
-          if (reqId === ringkasanRequestId && currentToastNim === nim) {
-            const cur = ringkasanCache[nim] || null;
-            updateToastIfOpen(nim, mhs, cur, cur ? 'تعذر تحديث السجل.' : msg);
+          if (open && currentToastNim === nim) {
+            updateToastIfOpen(nim, mhs, null, (res && res.pesan) || 'تعذر تحميل السجل.');
           }
           return;
         }
 
         const jumlah = cleanJumlah(res.ringkasan && res.ringkasan.jumlah);
-        ringkasanCache[nim] = jumlah;
-        writeStorage(LS_RINGKASAN, ringkasanCache);
-
-        if (reqId === ringkasanRequestId && currentToastNim === nim) {
+        if (currentToastNim === nim) {
           updateToastIfOpen(nim, mhs, jumlah, null);
         }
       } catch (err) {
         if (reqId !== ringkasanRequestId) return;
-        if (currentToastNim === nim) {
-          const cur = ringkasanCache[nim] || null;
-          updateToastIfOpen(nim, mhs, cur, cur ? 'تعذر تحديث السجل.' : 'تعذر تحميل السجل.');
+        if (open && currentToastNim === nim) {
+          updateToastIfOpen(nim, mhs, null, 'تعذر تحميل السجل.');
         }
       }
     }
@@ -1242,27 +1233,6 @@
       }
     }
 
-    function syncRingkasanFromRekap() {
-      if (!rekapRincian) return;
-      const fresh = {};
-      daftarMahasiswa.forEach((m) => {
-        if (m && m.nim) fresh[String(m.nim)] = { izin: 0, sakit: 0, ghoib: 0 };
-      });
-      ['izin', 'sakit', 'ghoib'].forEach((type) => {
-        const list = Array.isArray(rekapRincian[type]) ? rekapRincian[type] : [];
-        list.forEach((item) => {
-          const nim = String((item && item.nim) || '');
-          if (!nim) return;
-          if (!fresh[nim]) fresh[nim] = { izin: 0, sakit: 0, ghoib: 0 };
-          fresh[nim][type] = Number(item.jumlah || 0);
-        });
-      });
-      if (Object.keys(fresh).length) {
-        ringkasanCache = fresh;
-        writeStorage(LS_RINGKASAN, ringkasanCache);
-      }
-    }
-
     async function loadRekap() {
       const reqId = ++rekapRequestId;
       if (rekapCache) renderRekap(rekapCache);
@@ -1270,7 +1240,6 @@
         const res = await callBackend('getRekapAbsensiMahasiswa');
         if (reqId !== rekapRequestId) return;
         if (!res || res.status !== 'success') return;
-        const adaRincian = !!(res.rincian && typeof res.rincian === 'object');
         const data = {
           total: Number(res.total || 0),
           izin: Number((res.jumlah && res.jumlah.izin) || 0),
@@ -1285,7 +1254,6 @@
         rekapCache = data;
         writeStorage(LS_REKAP, data);
         renderRekap(data);
-        if (adaRincian) syncRingkasanFromRekap();
       } catch (err) {}
     }
 
@@ -1332,8 +1300,6 @@
         showAlert(res.status, res.pesan || 'تمت العملية.', res.linkBukti || '');
         if (res.status === 'success') {
           const jumlah = cleanJumlah(res.ringkasan && res.ringkasan.jumlah);
-          ringkasanCache[nim] = jumlah;
-          writeStorage(LS_RINGKASAN, ringkasanCache);
           showStudentToast(mhs, jumlah);
           resetFileState();
           notesInput.value = '';
