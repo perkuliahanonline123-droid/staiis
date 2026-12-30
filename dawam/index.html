@@ -1043,7 +1043,7 @@
           return;
         }
 
-        const jumlah = cleanJumlah(res.ringkasan && res.ringkasan.jumlah);
+        const jumlah = cleanJumlah(res.jumlah || (res.ringkasan && res.ringkasan.jumlah));
         if (currentToastNim === nim) {
           updateToastIfOpen(nim, mhs, jumlah, null);
         }
@@ -1299,7 +1299,7 @@
 
         showAlert(res.status, res.pesan || 'تمت العملية.', res.linkBukti || '');
         if (res.status === 'success') {
-          const jumlah = cleanJumlah(res.ringkasan && res.ringkasan.jumlah);
+          const jumlah = cleanJumlah((res.ringkasan && res.ringkasan.jumlah) || res.jumlah);
           showStudentToast(mhs, jumlah);
           resetFileState();
           notesInput.value = '';
