@@ -120,6 +120,7 @@
   <script>
   (function () {
     var AUTH_KEY = 'staiis_dawam_auth_v1';
+    var INDEX_AUTH_KEY = 'staiis_dosen_device_auth_v1';
     var PASSWORD = 'dosen26';
     var body = document.body;
     var lockScreen = document.getElementById('lockScreen');
@@ -128,7 +129,10 @@
     var lockError = document.getElementById('lockError');
 
     function isAuthed() {
-      try { return localStorage.getItem(AUTH_KEY) === '1'; } catch (e) { return false; }
+      try {
+        return localStorage.getItem(AUTH_KEY) === '1' ||
+          localStorage.getItem(INDEX_AUTH_KEY) === PASSWORD;
+      } catch (e) { return false; }
     }
 
     function unlockPage() {
@@ -147,7 +151,10 @@
       ev.preventDefault();
       var value = String(lockPassword.value || '').trim();
       if (value === PASSWORD) {
-        try { localStorage.setItem(AUTH_KEY, '1'); } catch (e) {}
+        try {
+          localStorage.setItem(AUTH_KEY, '1');
+          localStorage.setItem(INDEX_AUTH_KEY, PASSWORD);
+        } catch (e) {}
         unlockPage();
       } else {
         lockError.classList.remove('hidden');
