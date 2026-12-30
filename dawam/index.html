@@ -350,7 +350,7 @@
           </button>
         </div>
 
-        <div class="mt-5 border-t border-slate-100 pt-4">
+        <div id="rekapDetailWrap" class="hidden mt-5 border-t border-slate-100 pt-4">
           <div class="mb-3 flex items-center justify-between gap-3">
             <h3 id="rekapDetailTitle" class="text-sm font-extrabold text-brand-950 sm:text-base">حالات المرض</h3>
             <span id="rekapDetailCount" class="text-xs font-semibold text-slate-400"></span>
@@ -439,6 +439,7 @@
     const rekapIzin = document.getElementById('rekapIzin');
     const rekapSakit = document.getElementById('rekapSakit');
     const rekapGhoib = document.getElementById('rekapGhoib');
+    const rekapDetailWrap = document.getElementById('rekapDetailWrap');
     const rekapDetailTitle = document.getElementById('rekapDetailTitle');
     const rekapDetailCount = document.getElementById('rekapDetailCount');
     const rekapDetailList = document.getElementById('rekapDetailList');
@@ -476,7 +477,7 @@
       rekapCache = null;
     }
     let rekapRincian = null;
-    let activeRekapType = 'sakit';
+    let activeRekapType = null;
     let liveHijriEl = document.getElementById('liveHijri');
 
     /* ==================== التخزين المؤقت ==================== */
@@ -1054,6 +1055,11 @@
 
     function renderRekapDetail() {
       updateRekapCards();
+      if (!activeRekapType) {
+        rekapDetailWrap.classList.add('hidden');
+        return;
+      }
+      rekapDetailWrap.classList.remove('hidden');
       rekapDetailTitle.textContent = REKAP_TITLES[activeRekapType] || 'التفاصيل';
       if (!rekapRincian) return;
 
@@ -1136,7 +1142,7 @@
 
     rekapCards.forEach((card) => {
       card.el.addEventListener('click', () => {
-        activeRekapType = card.type;
+        activeRekapType = activeRekapType === card.type ? null : card.type;
         renderRekapDetail();
       });
     });
