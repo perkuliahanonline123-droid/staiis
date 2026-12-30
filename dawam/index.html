@@ -82,6 +82,9 @@
     .rekap-card { outline: 2px solid transparent; outline-offset: 2px; transition: outline-color 0.15s ease, transform 0.15s ease; }
     .rekap-card:hover { transform: translateY(-1px); }
     .rekap-card.rekap-active { outline-color: #d4af37; transform: translateY(-1px); }
+    .menu-group summary { list-style: none; }
+    .menu-group summary::-webkit-details-marker { display: none; }
+    .menu-group[open] .menu-caret { transform: rotate(180deg); }
     body.locked > header, body.locked > main, body.locked > footer { display: none !important; }
     .lock-screen {
       background-color: #f4f8f6;
@@ -176,9 +179,102 @@
           <span class="mt-0.5 block font-display text-[0.67rem] font-bold tracking-[0.4px] text-[#f7df8b]">Sistem Manajemen Absensi</span>
         </span>
       </a>
-
+      <button type="button" id="menuToggle" aria-label="القائمة" aria-controls="sidebarMenu" aria-expanded="false" class="flex h-11 w-11 flex-none items-center justify-center rounded-2xl border border-[#f7df8b]/70 bg-white/10 text-white transition hover:bg-white/20">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
     </div>
   </header>
+
+  <div id="menuBackdrop" class="hidden fixed inset-0 z-[80] bg-[#081a12]/50"></div>
+  <aside id="sidebarMenu" aria-label="قائمة الخدمات" class="invisible pointer-events-none fixed bottom-0 right-0 top-0 z-[90] flex w-[84vw] max-w-sm translate-x-full flex-col overflow-y-auto bg-white shadow-[-8px_0_30px_rgba(15,23,42,0.28)] transition-transform duration-200">
+    <div class="sticky top-0 z-10 flex items-center justify-between gap-3 bg-gradient-to-l from-brand-700 to-brand-600 px-4 py-3.5 text-white shadow-md">
+      <div class="flex min-w-0 items-center gap-3">
+        <span class="flex h-10 w-10 flex-none items-center justify-center overflow-hidden rounded-full bg-white shadow">
+          <img src="https://i.ibb.co.com/fGv3qQ11/logo-staiis.webp" alt="شعار المعهد" class="h-full w-full object-cover" />
+        </span>
+        <div class="min-w-0">
+          <div class="truncate text-sm font-extrabold">نظام ضبط الدوام</div>
+          <div class="truncate text-[10px] font-bold text-[#f7df8b]">قائمة الخدمات</div>
+        </div>
+      </div>
+      <button type="button" id="menuClose" aria-label="إغلاق القائمة" class="flex h-9 w-9 flex-none items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition hover:bg-white/25">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <nav class="flex-1 px-3 py-3">
+      <a href="/" class="mb-2 flex items-center justify-between rounded-xl bg-brand-50 px-4 py-3 text-sm font-extrabold text-brand-800 transition hover:bg-brand-100">
+        <span>الرئيسية</span>
+        <span class="text-xs text-brand-500">↗</span>
+      </a>
+
+      <details class="menu-group border-b border-slate-100 py-1" open>
+        <summary class="flex cursor-pointer items-center justify-between rounded-xl px-4 py-3 text-sm font-extrabold text-brand-950 transition hover:bg-brand-50">
+          <span>الطلاب</span>
+          <span class="menu-caret text-xs text-brand-500 transition-transform">▾</span>
+        </summary>
+        <div class="space-y-0.5 pb-2 pr-2">
+          <a href="/pintasanmhs/" class="block rounded-lg px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-brand-50 hover:text-brand-800">بوابة الطلاب</a>
+          <a href="/ktm/" class="block rounded-lg px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-brand-50 hover:text-brand-800">بطاقة الطالب</a>
+          <a href="/krs/" class="block rounded-lg px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-brand-50 hover:text-brand-800">الخطة الدراسية</a>
+          <a href="/khs/" class="block rounded-lg px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-brand-50 hover:text-brand-800">كشف الدرجات</a>
+          <a href="/tugas/" class="block rounded-lg px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-brand-50 hover:text-brand-800">الواجبات الدراسية</a>
+          <a href="/remidi/" class="block rounded-lg px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-brand-50 hover:text-brand-800">واجبات الاستدراك</a>
+          <a href="/perbaikannilai/" class="block rounded-lg px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-brand-50 hover:text-brand-800">تحسين الدرجات</a>
+          <a href="/layanan/" class="block rounded-lg px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-brand-50 hover:text-brand-800">الخدمات الأكاديمية</a>
+          <a href="/laporanpplkkn/" class="block rounded-lg px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-brand-50 hover:text-brand-800">تقارير التدريب الميداني</a>
+          <a href="/buku/" class="block rounded-lg px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-brand-50 hover:text-brand-800">إهداء الكتب</a>
+        </div>
+      </details>
+
+      <details class="menu-group border-b border-slate-100 py-1">
+        <summary class="flex cursor-pointer items-center justify-between rounded-xl px-4 py-3 text-sm font-extrabold text-brand-950 transition hover:bg-brand-50">
+          <span>أعضاء هيئة التدريس والمحاضرات</span>
+          <span class="menu-caret text-xs text-brand-500 transition-transform">▾</span>
+        </summary>
+        <div class="space-y-0.5 pb-2 pr-2">
+          <a href="/pintasandosen/" class="block rounded-lg px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-brand-50 hover:text-brand-800">بوابة أعضاء هيئة التدريس</a>
+          <a href="/dawam/" class="block rounded-lg bg-brand-50 px-4 py-2.5 text-sm font-extrabold text-brand-800">نظام ضبط الدوام</a>
+          <a href="/presensi/" class="block rounded-lg px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-brand-50 hover:text-brand-800">كشف حضور المحاضرات</a>
+          <a href="/rekappresensi/" class="block rounded-lg px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-brand-50 hover:text-brand-800">ملخص الحضور</a>
+          <a href="/jurnalpembelajaran/" class="block rounded-lg px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-brand-50 hover:text-brand-800">سجل المحاضرات</a>
+          <a href="/inputnilai/" class="block rounded-lg px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-brand-50 hover:text-brand-800">إدخال الدرجات</a>
+          <a href="/nilaikelas/" class="block rounded-lg px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-brand-50 hover:text-brand-800">درجات الفصل</a>
+          <a href="/evaluasi/" class="block rounded-lg px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-brand-50 hover:text-brand-800">تقييم المحاضرات</a>
+          <a href="/rps/" class="block rounded-lg px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-brand-50 hover:text-brand-800">خطة التدريس</a>
+          <a href="/lbkd/" class="block rounded-lg px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-brand-50 hover:text-brand-800">تقرير عبء العمل</a>
+          <a href="/publikasi/" class="block rounded-lg px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-brand-50 hover:text-brand-800">النشر العلمي</a>
+          <a href="https://drive.google.com/drive/folders/1t8qr9wLFla1MVWhz7xeNZvEQcM01N14T?usp=sharing" target="_blank" rel="noopener noreferrer" class="block rounded-lg px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-brand-50 hover:text-brand-800">مهام التدريس</a>
+          <a href="https://drive.google.com/drive/folders/199vPMILIVewt9Opy_Fu3y6HPpXkg10Xh" target="_blank" rel="noopener noreferrer" class="block rounded-lg px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-brand-50 hover:text-brand-800">مهام البحث وخدمة المجتمع</a>
+        </div>
+      </details>
+
+      <details class="menu-group border-b border-slate-100 py-1">
+        <summary class="flex cursor-pointer items-center justify-between rounded-xl px-4 py-3 text-sm font-extrabold text-brand-950 transition hover:bg-brand-50">
+          <span>القبول والتسجيل والتحقق</span>
+          <span class="menu-caret text-xs text-brand-500 transition-transform">▾</span>
+        </summary>
+        <div class="space-y-0.5 pb-2 pr-2">
+          <a href="/spmb/" class="block rounded-lg px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-brand-50 hover:text-brand-800">التسجيل للطلاب الجدد</a>
+          <a href="/soal/" class="block rounded-lg px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-brand-50 hover:text-brand-800">اختبار القبول</a>
+          <a href="/pilihanprodi/" class="block rounded-lg px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-brand-50 hover:text-brand-800">اختيار التخصص</a>
+          <a href="/uktmaba/" class="block rounded-lg px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-brand-50 hover:text-brand-800">الرسوم الدراسية للطلاب الجدد</a>
+          <a href="/verifikasi/" class="block rounded-lg px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-brand-50 hover:text-brand-800">التحقق من الوثائق</a>
+        </div>
+      </details>
+
+      <details class="menu-group border-b border-slate-100 py-1">
+        <summary class="flex cursor-pointer items-center justify-between rounded-xl px-4 py-3 text-sm font-extrabold text-brand-950 transition hover:bg-brand-50">
+          <span>البحث العلمي والمؤسسة</span>
+          <span class="menu-caret text-xs text-brand-500 transition-transform">▾</span>
+        </summary>
+        <div class="space-y-0.5 pb-2 pr-2">
+          <a href="/lppm/" class="block rounded-lg px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-brand-50 hover:text-brand-800">البحث وخدمة المجتمع</a>
+          <a href="/proker/" class="block rounded-lg px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-brand-50 hover:text-brand-800">البرامج المؤسسية</a>
+        </div>
+      </details>
+    </nav>
+  </aside>
 
   <main class="flex-1 w-full px-4 py-6 sm:px-6 lg:px-8">
     <div class="mx-auto max-w-5xl space-y-6">
@@ -1278,6 +1374,45 @@
       if (!document.hidden) refreshSilently();
     });
     window.addEventListener('focus', refreshSilently);
+
+    /* ==================== القائمة الجانبية ==================== */
+
+    const menuToggle = document.getElementById('menuToggle');
+    const menuClose = document.getElementById('menuClose');
+    const sidebarMenu = document.getElementById('sidebarMenu');
+    const menuBackdrop = document.getElementById('menuBackdrop');
+    const menuGroups = Array.from(document.querySelectorAll('.menu-group'));
+
+    function openSidebarMenu() {
+      sidebarMenu.classList.remove('invisible', 'pointer-events-none', 'translate-x-full');
+      sidebarMenu.classList.add('translate-x-0');
+      menuBackdrop.classList.remove('hidden');
+      menuToggle.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeSidebarMenu() {
+      sidebarMenu.classList.add('invisible', 'pointer-events-none', 'translate-x-full');
+      sidebarMenu.classList.remove('translate-x-0');
+      menuBackdrop.classList.add('hidden');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    menuToggle.addEventListener('click', () => {
+      if (sidebarMenu.classList.contains('invisible')) openSidebarMenu();
+      else closeSidebarMenu();
+    });
+    menuClose.addEventListener('click', closeSidebarMenu);
+    menuBackdrop.addEventListener('click', closeSidebarMenu);
+    menuGroups.forEach((g) => {
+      g.addEventListener('toggle', () => {
+        if (g.open) menuGroups.forEach((o) => { if (o !== g) o.open = false; });
+      });
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeSidebarMenu();
+    });
 
     /* ==================== التاريخ ==================== */
 
