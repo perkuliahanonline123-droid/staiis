@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#14724e" />
-  <title>نظام ضبط الدوام — STAI Imam Syafi'i Cianjur</title>
+  <title>نظام ضبط الدوام</title>
   <link rel="icon" href="https://i.ibb.co.com/fGv3qQ11/logo-staiis.webp" type="image/webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -88,8 +88,8 @@
 <body class="min-h-screen antialiased flex flex-col">
 
   <header class="topbar sticky top-0 z-40">
-    <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-      <a href="/" class="flex items-center gap-3 text-white no-underline min-w-0">
+    <div class="mx-auto flex max-w-5xl flex-row-reverse flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <a href="/" class="flex flex-row-reverse items-center gap-3 text-white no-underline min-w-0">
         <span class="flex h-11 w-11 flex-none items-center justify-center overflow-hidden rounded-full bg-white shadow-md">
           <img src="https://i.ibb.co.com/fGv3qQ11/logo-staiis.webp" alt="Logo STAI Imam Syafi'i Cianjur" class="h-full w-full object-cover" />
         </span>
@@ -98,7 +98,7 @@
           <span class="mt-0.5 block text-[0.67rem] font-bold tracking-[0.4px] text-[#f7df8b]">Sistem Manajemen Absensi</span>
         </span>
       </a>
-      <div class="clock-pill rounded-xl px-3.5 py-2 text-left sm:text-right">
+      <div class="clock-pill rounded-xl px-3.5 py-2 text-center">
         <div id="liveDate" class="text-[11px] font-semibold text-emerald-50/90"></div>
         <div id="liveClock" class="font-mono text-lg font-bold leading-tight text-white" dir="ltr"></div>
       </div>
@@ -111,7 +111,7 @@
       <div class="text-center">
         <div class="inline-flex items-center gap-2 rounded-full border border-brand-100 bg-brand-50 px-4 py-1.5 text-xs font-bold text-brand-700 shadow-sm">
           <span class="h-1.5 w-1.5 rounded-full bg-gold-500"></span>
-          نظام الحضور والانصراف الرسمي
+          نظام تسجيل الإجازة والمرض والغياب
         </div>
         <h1 class="font-arabic-title mt-3 text-3xl font-bold text-brand-950 sm:text-4xl">نظام ضبط الدوام</h1>
         <p class="mt-1 text-sm font-medium text-slate-500">تسجيل الإجازة والمرض والغياب للطلاب</p>
@@ -144,23 +144,18 @@
 
               <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label for="mhsNim" class="mb-1.5 block text-sm font-semibold text-slate-600">NIM</label>
+                  <label for="mhsNim" class="mb-1.5 block text-sm font-semibold text-slate-600">الرقم الجامعي</label>
                   <input id="mhsNim" type="text" readonly placeholder="يُملأ تلقائياً" dir="ltr" class="w-full cursor-default rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2.5 text-sm font-bold text-brand-800 outline-none" />
                 </div>
                 <div>
-                  <label for="mhsNama" class="mb-1.5 block text-sm font-semibold text-slate-600">الاسم الكامل</label>
-                  <input id="mhsNama" type="text" readonly placeholder="يُملأ تلقائياً" class="w-full cursor-default rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2.5 text-sm font-bold text-brand-950 outline-none" />
+                  <label for="mhsKelas" class="mb-1.5 block text-sm font-semibold text-slate-600">السنة</label>
+                  <input id="mhsKelas" type="text" readonly placeholder="يُملأ تلقائياً من الشيت" class="w-full cursor-default rounded-xl border border-gold-500/50 bg-amber-50/70 px-3.5 py-2.5 text-base font-extrabold text-amber-800 outline-none" />
                 </div>
               </div>
 
               <div>
                 <label for="mhsNamaArab" class="mb-1.5 block text-sm font-semibold text-slate-600">الاسم الكامل بالعربية</label>
                 <input id="mhsNamaArab" type="text" readonly placeholder="يُملأ تلقائياً" class="w-full cursor-default rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2.5 text-base font-bold text-brand-900 outline-none" />
-              </div>
-
-              <div>
-                <label for="mhsKelas" class="mb-1.5 block text-sm font-semibold text-slate-600">الفصل / Kelas</label>
-                <input id="mhsKelas" type="text" readonly placeholder="يُملأ تلقائياً من عمود Kelas di شيت Mahasiswa" class="w-full cursor-default rounded-xl border border-gold-500/50 bg-amber-50/70 px-3.5 py-2.5 text-base font-extrabold text-amber-800 outline-none" />
               </div>
 
               <div>
@@ -200,15 +195,19 @@
 
             <div>
               <label for="proofFile" class="mb-1.5 block text-sm font-semibold text-slate-600">
-                إرفاق إثبات مرض أو إجازة (اختياري - JPG, PNG, WEBP, PDF - حد أقصى 5MB)
+                إرفاق إثبات مرض أو إجازة (اختياري — صورة أو مستند، بحد أقصى ٥ ميجابايت)
               </label>
               <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
-                <input id="proofFile" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf" class="block w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2 text-xs text-slate-600 outline-none transition focus:border-brand-500 file:font-bold" />
-                <button type="button" id="clearFileBtn" class="hidden shrink-0 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-bold text-rose-600 transition hover:bg-rose-100">
+                <input id="proofFile" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf" class="sr-only" />
+                <label for="proofFile" class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-brand-100 bg-brand-50 px-4 py-2.5 text-xs font-bold text-brand-700 transition hover:bg-brand-100">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg>
+                  اختيار ملف
+                </label>
+                <button type="button" id="clearFileBtn" class="hidden shrink-0 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2.5 text-xs font-bold text-rose-600 transition hover:bg-rose-100">
                   إزالة الملف
                 </button>
               </div>
-              <p id="fileMeta" class="mt-1.5 text-xs font-medium text-slate-500"></p>
+              <p id="fileMeta" class="mt-1.5 text-xs font-medium text-slate-500">لم يتم اختيار ملف</p>
             </div>
 
             <div class="flex items-center gap-3 pt-2">
@@ -256,18 +255,18 @@
       <div id="studentToastCounts" class="grid grid-cols-3 gap-3 sm:gap-5">
         <div class="rounded-2xl border border-amber-200 bg-amber-50 px-3 py-5 text-center sm:py-8">
           <div class="text-xs font-bold text-amber-700 sm:text-lg">إجازة</div>
-          <div id="studentToastIzin" class="mt-1 font-mono text-4xl font-extrabold text-amber-800 sm:text-6xl">0</div>
+          <div id="studentToastIzin" class="mt-1 font-mono text-4xl font-extrabold text-amber-800 sm:text-6xl">…</div>
         </div>
         <div class="rounded-2xl border border-rose-200 bg-rose-50 px-3 py-5 text-center sm:py-8">
           <div class="text-xs font-bold text-rose-700 sm:text-lg">مرض</div>
-          <div id="studentToastSakit" class="mt-1 font-mono text-4xl font-extrabold text-rose-800 sm:text-6xl">0</div>
+          <div id="studentToastSakit" class="mt-1 font-mono text-4xl font-extrabold text-rose-800 sm:text-6xl">…</div>
         </div>
         <div class="rounded-2xl border border-slate-200 bg-slate-50 px-3 py-5 text-center sm:py-8">
           <div class="text-xs font-bold text-slate-600 sm:text-lg">غياب</div>
-          <div id="studentToastGhoib" class="mt-1 font-mono text-4xl font-extrabold text-slate-800 sm:text-6xl">0</div>
+          <div id="studentToastGhoib" class="mt-1 font-mono text-4xl font-extrabold text-slate-800 sm:text-6xl">…</div>
         </div>
       </div>
-      <p id="studentToastNote" class="text-center text-xs font-medium text-slate-400 sm:text-sm">اضغط × في الزاوية اليمنى العليا لإغلاق الإشعار.</p>
+      <p id="studentToastNote" class="hidden text-center text-xs font-medium text-slate-400 sm:text-sm"></p>
     </div>
   </div>
 
@@ -289,6 +288,10 @@
     const MAX_FILE_BYTES = 5 * 1024 * 1024;
     const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
 
+    const LS_STUDENTS = 'staiis_dawam_students_v2';
+    const LS_RINGKASAN = 'staiis_dawam_ringkasan_v2';
+    const LS_HISTORY = 'staiis_dawam_history_v2';
+
     const form = document.getElementById('dawamForm');
     const submitBtn = document.getElementById('submitBtn');
     const resetBtn = document.getElementById('resetBtn');
@@ -300,7 +303,6 @@
     const mahasiswaSelect = document.getElementById('mahasiswaSelect');
     const studentListMeta = document.getElementById('studentListMeta');
     const mhsNimInput = document.getElementById('mhsNim');
-    const mhsNamaInput = document.getElementById('mhsNama');
     const mhsNamaArabInput = document.getElementById('mhsNamaArab');
     const mhsKelasInput = document.getElementById('mhsKelas');
 
@@ -322,6 +324,57 @@
     let daftarMahasiswa = [];
     let selectedProof = null;
     let ringkasanRequestId = 0;
+    let currentToastNim = null;
+    let lastAutoRefresh = 0;
+
+    let ringkasanCache = readStorage(LS_RINGKASAN, {});
+    if (!ringkasanCache || typeof ringkasanCache !== 'object' || Array.isArray(ringkasanCache)) {
+      ringkasanCache = {};
+    }
+    let historyCache = readStorage(LS_HISTORY, null);
+
+    /* ==================== التخزين المؤقت ==================== */
+
+    function readStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return fallback;
+        return JSON.parse(raw);
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function writeStorage(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {}
+    }
+
+    function todayKey() {
+      const now = new Date();
+      return [
+        now.getFullYear(),
+        String(now.getMonth() + 1).padStart(2, '0'),
+        String(now.getDate()).padStart(2, '0')
+      ].join('-');
+    }
+
+    function cleanJumlah(raw) {
+      const j = raw || {};
+      return {
+        izin: Number(j.izin || 0),
+        sakit: Number(j.sakit || 0),
+        ghoib: Number(j.ghoib || 0)
+      };
+    }
+
+    function displayNameOf(mhs) {
+      if (!mhs) return '';
+      const ar = String(mhs.namaArab || '').trim();
+      if (ar) return ar;
+      return 'طالب ' + String(mhs.nim || '');
+    }
 
     function updateClock() {
       const now = new Date();
@@ -372,26 +425,51 @@
     function hideStudentToast() {
       studentToast.classList.add('hidden');
       studentToast.classList.remove('toast-anim');
+      currentToastNim = null;
     }
 
-    function showStudentToast(mhs, jumlah) {
-      const j = jumlah || { izin: 0, sakit: 0, ghoib: 0 };
-      studentToastTitle.textContent = (mhs && mhs.nama) ? `سجل: ${mhs.nama}` : 'ملخص السجل';
+    function setToastContent(mhs, jumlah, note) {
+      studentToastTitle.textContent = mhs ? `سجل الطالب: ${displayNameOf(mhs)}` : 'ملخص السجل';
       if (mhs) {
-        const arabic = mhs.namaArab ? ` — ${mhs.namaArab}` : '';
         const kelas = mhs.kelas ? ` • ${mhs.kelas}` : '';
-        studentToastName.textContent = `NIM ${mhs.nim}${arabic}${kelas}`;
+        studentToastName.textContent = `الرقم الجامعي ${mhs.nim || '-'}${kelas}`;
       } else {
         studentToastName.textContent = '';
       }
-      studentToastIzin.textContent = Number(j.izin || 0);
-      studentToastSakit.textContent = Number(j.sakit || 0);
-      studentToastGhoib.textContent = Number(j.ghoib || 0);
-      studentToastNote.textContent = 'اضغط × في الزاوية اليمنى العليا لإغلاق الإشعار.';
+
+      if (jumlah) {
+        const j = cleanJumlah(jumlah);
+        studentToastIzin.textContent = String(j.izin);
+        studentToastSakit.textContent = String(j.sakit);
+        studentToastGhoib.textContent = String(j.ghoib);
+      } else {
+        studentToastIzin.textContent = '…';
+        studentToastSakit.textContent = '…';
+        studentToastGhoib.textContent = '…';
+      }
+
+      if (note) {
+        studentToastNote.textContent = note;
+        studentToastNote.classList.remove('hidden');
+      } else {
+        studentToastNote.textContent = '';
+        studentToastNote.classList.add('hidden');
+      }
+    }
+
+    function showStudentToast(mhs, jumlah, note) {
+      currentToastNim = mhs ? mhs.nim : null;
+      setToastContent(mhs, jumlah, note);
       studentToast.classList.remove('hidden');
       studentToast.classList.remove('toast-anim');
       void studentToast.offsetWidth;
       studentToast.classList.add('toast-anim');
+    }
+
+    function updateToastIfOpen(nim, mhs, jumlah, note) {
+      if (currentToastNim !== nim) return;
+      if (studentToast.classList.contains('hidden')) return;
+      setToastContent(mhs, jumlah, note);
     }
 
     studentToastClose.addEventListener('click', hideStudentToast);
@@ -429,7 +507,7 @@
         try {
           return JSON.parse(text);
         } catch (e) {
-          throw new Error('تعذر قراءة استجابة الخادم. تأكد من دعم doPost في Code.gs أو افتح الرابط المباشر.');
+          throw new Error('تعذر قراءة استجابة الخادم.');
         }
       });
     }
@@ -457,7 +535,7 @@
     function resetFileState() {
       selectedProof = null;
       proofFileInput.value = '';
-      fileMeta.textContent = '';
+      fileMeta.textContent = 'لم يتم اختيار ملف';
       clearFileBtn.classList.add('hidden');
     }
 
@@ -471,24 +549,24 @@
 
       if (!ALLOWED_TYPES.includes(file.type)) {
         resetFileState();
-        showAlert('error', 'نوع الملف غير مدعوم. يُسمح فقط بـ JPG, PNG, WEBP, أو PDF.');
+        showAlert('error', 'نوع الملف غير مدعوم. يُسمح فقط بالصور أو ملفات المستندات.');
         return;
       }
 
       if (file.size > MAX_FILE_BYTES) {
         resetFileState();
-        showAlert('error', 'حجم الملف يتجاوز الحد المسموح (5 ميجابايت).');
+        showAlert('error', 'حجم الملف يتجاوز الحد المسموح (٥ ميجابايت).');
         return;
       }
 
       try {
         selectedProof = await fileToBase64Payload(file);
-        const sizeKb = (file.size / 1024).toFixed(1);
-        fileMeta.textContent = `الملف المحدد: ${file.name} (${sizeKb} KB)`;
+        const sizeKb = Math.max(1, Math.round(file.size / 1024));
+        fileMeta.textContent = `تم اختيار الملف (${sizeKb} كيلوبايت)`;
         clearFileBtn.classList.remove('hidden');
       } catch (err) {
         resetFileState();
-        showAlert('error', err.message || 'تعذر تجهيز الملف.');
+        showAlert('error', 'تعذر تجهيز الملف.');
       }
     });
 
@@ -502,7 +580,6 @@
     function clearStudentSelection(hideToast) {
       mahasiswaSelect.value = '';
       mhsNimInput.value = '';
-      mhsNamaInput.value = '';
       mhsNamaArabInput.value = '';
       mhsKelasInput.value = '';
       if (hideToast !== false) hideStudentToast();
@@ -511,31 +588,96 @@
 
     function fillStudentFields(mhs) {
       mhsNimInput.value = mhs ? mhs.nim : '';
-      mhsNamaInput.value = mhs ? mhs.nama : '';
       mhsNamaArabInput.value = mhs ? (mhs.namaArab || '') : '';
       mhsKelasInput.value = mhs ? (mhs.kelas || '') : '';
     }
 
+    function renderStudentOptions() {
+      const selected = mahasiswaSelect.value;
+      mahasiswaSelect.innerHTML = '<option value="">-- اختر اسم الطالب --</option>';
+      daftarMahasiswa.forEach((item) => {
+        const opt = document.createElement('option');
+        opt.value = item.nim;
+        const label = `${displayNameOf(item)} (${item.nim})${item.kelas ? ' — ' + item.kelas : ''}`;
+        opt.textContent = label;
+        mahasiswaSelect.appendChild(opt);
+      });
+      if (selected && daftarMahasiswa.some((m) => m.nim === selected)) {
+        mahasiswaSelect.value = selected;
+        const mhs = daftarMahasiswa.find((m) => m.nim === selected);
+        if (mhs) fillStudentFields(mhs);
+      }
+      studentListMeta.textContent = daftarMahasiswa.length
+        ? `${daftarMahasiswa.length} طالباً مسجلاً`
+        : 'لا توجد بيانات طلاب في الشيت.';
+    }
+
     async function loadStudents() {
+      const cached = readStorage(LS_STUDENTS, null);
+      if (Array.isArray(cached) && cached.length && !daftarMahasiswa.length) {
+        daftarMahasiswa = cached;
+        renderStudentOptions();
+      } else if (!daftarMahasiswa.length) {
+        studentListMeta.textContent = 'جارٍ تحميل قائمة الطلاب...';
+      }
+
       try {
         const list = await callBackend('getDaftarMahasiswa');
-        daftarMahasiswa = Array.isArray(list) ? list : [];
-        mahasiswaSelect.innerHTML = '<option value="">-- اختر اسم الطالب --</option>';
-        daftarMahasiswa.forEach((item) => {
-          const opt = document.createElement('option');
-          opt.value = item.nim;
-          opt.textContent = `${item.nama} (${item.nim})${item.kelas ? ' — ' + item.kelas : ''}`;
-          mahasiswaSelect.appendChild(opt);
-        });
-        studentListMeta.textContent = daftarMahasiswa.length
-          ? `${daftarMahasiswa.length} طالباً مسجلاً في شيت Mahasiswa`
-          : 'لا توجد بيانات طلاب. تأكد من شيت Mahasiswa (NIM, Nama Lengkap, Nama Lengkap Arab).';
+        if (!Array.isArray(list)) return;
+        daftarMahasiswa = list;
+        writeStorage(LS_STUDENTS, list);
+        renderStudentOptions();
       } catch (err) {
-        studentListMeta.textContent = 'تعذر تحميل قائمة الطلاب.';
+        if (!daftarMahasiswa.length) {
+          studentListMeta.textContent = 'تعذر تحميل قائمة الطلاب.';
+        }
       }
     }
 
-    mahasiswaSelect.addEventListener('change', async () => {
+    async function fetchRingkasan(nim, mhs, options) {
+      const open = !!(options && options.open);
+      const cached = ringkasanCache[nim] || null;
+
+      if (open) {
+        if (cached) {
+          showStudentToast(mhs, cached);
+        } else {
+          showStudentToast(mhs, null, 'جارٍ تحميل السجل...');
+        }
+      }
+
+      const reqId = ++ringkasanRequestId;
+
+      try {
+        const res = await callBackend('getRingkasanMahasiswa', { nim });
+        if (reqId !== ringkasanRequestId) return;
+
+        if (!res || res.status !== 'success') {
+          const msg = (res && res.pesan) || 'تعذر تحميل السجل.';
+          if (open && currentToastNim === nim) {
+            showStudentToast(mhs, cached, cached ? 'تعذر تحديث السجل.' : msg);
+          }
+          return;
+        }
+
+        const jumlah = cleanJumlah(res.ringkasan && res.ringkasan.jumlah);
+        ringkasanCache[nim] = jumlah;
+        writeStorage(LS_RINGKASAN, ringkasanCache);
+
+        if (open) {
+          if (currentToastNim === nim) showStudentToast(mhs, jumlah);
+        } else {
+          updateToastIfOpen(nim, mhs, jumlah, null);
+        }
+      } catch (err) {
+        if (reqId !== ringkasanRequestId) return;
+        if (open && currentToastNim === nim) {
+          showStudentToast(mhs, cached, cached ? 'تعذر تحديث السجل.' : 'تعذر تحميل السجل.');
+        }
+      }
+    }
+
+    mahasiswaSelect.addEventListener('change', () => {
       hideAlert();
       const nim = mahasiswaSelect.value;
       const mhs = daftarMahasiswa.find((m) => m.nim === nim);
@@ -547,24 +689,7 @@
 
       fillStudentFields(mhs);
       submitBtn.disabled = false;
-
-      const reqId = ++ringkasanRequestId;
-      showStudentToast(mhs, { izin: 0, sakit: 0, ghoib: 0 });
-      studentToastNote.textContent = 'جاري تحميل ملخص السجل...';
-
-      try {
-        const res = await callBackend('getRingkasanMahasiswa', { nim });
-        if (reqId !== ringkasanRequestId) return;
-        if (!res || res.status !== 'success') {
-          studentToastNote.textContent = (res && res.pesan) || 'تعذر تحميل ملخص السجل.';
-          return;
-        }
-        const jumlah = (res.ringkasan && res.ringkasan.jumlah) || {};
-        showStudentToast(mhs, jumlah);
-      } catch (err) {
-        if (reqId !== ringkasanRequestId) return;
-        studentToastNote.textContent = 'تعذر الاتصال بالخادم لتحميل ملخص السجل.';
-      }
+      fetchRingkasan(nim, mhs, { open: true });
     });
 
     /* ==================== السجل ==================== */
@@ -591,13 +716,12 @@
 
         const nameEl = document.createElement('div');
         nameEl.className = 'truncate font-bold text-brand-950';
-        nameEl.textContent = item.nama || '-';
+        nameEl.textContent = displayNameOf({ namaArab: item.namaArab, nim: item.nim });
 
         const metaEl = document.createElement('div');
         metaEl.className = 'mt-0.5 truncate text-xs font-medium text-slate-500';
-        const arabic = item.namaArab ? ` • ${item.namaArab}` : '';
         const kelas = item.kelas ? ` • ${item.kelas}` : '';
-        metaEl.textContent = `${item.nim || '-'}${arabic}${kelas} • ${item.waktu || '-'}`;
+        metaEl.textContent = `الرقم الجامعي ${item.nim || '-'}${kelas} • ${item.waktu || '-'}`;
 
         info.appendChild(nameEl);
         info.appendChild(metaEl);
@@ -626,15 +750,31 @@
       });
     }
 
-    async function loadHistory() {
-      historyTitle.textContent = 'سجل الطلاب اليوم';
-      historyContainer.innerHTML = '<p class="text-slate-500">جاري تحميل السجل...</p>';
+    async function fetchHistoryFresh() {
       try {
         const rows = await callBackend('getRiwayatMahasiswaHariIni');
+        if (!Array.isArray(rows)) return;
+        historyCache = { date: todayKey(), rows };
+        writeStorage(LS_HISTORY, historyCache);
         renderHistory(rows);
       } catch (err) {
-        historyContainer.innerHTML = '<p class="rounded-xl border border-rose-200 bg-rose-50 p-4 text-center text-sm font-semibold text-rose-600">تعذر تحميل سجل اليوم.</p>';
+        const today = todayKey();
+        const hasCache = historyCache && historyCache.date === today && Array.isArray(historyCache.rows);
+        if (!hasCache) {
+          historyContainer.innerHTML = '<p class="rounded-xl border border-rose-200 bg-rose-50 p-4 text-center text-sm font-semibold text-rose-600">تعذر تحميل سجل اليوم.</p>';
+        }
       }
+    }
+
+    function loadHistory() {
+      historyTitle.textContent = 'سجل الطلاب اليوم';
+      const today = todayKey();
+      if (historyCache && historyCache.date === today && Array.isArray(historyCache.rows)) {
+        renderHistory(historyCache.rows);
+      } else {
+        historyContainer.innerHTML = '<p class="text-slate-500">جارٍ تحميل السجل...</p>';
+      }
+      fetchHistoryFresh();
     }
 
     /* ==================== SUBMIT ==================== */
@@ -655,25 +795,27 @@
       }
 
       submitBtn.disabled = true;
-      submitBtn.textContent = 'جاري الحفظ...';
+      submitBtn.textContent = 'جارٍ الحفظ...';
 
       try {
         const payload = { nim, jenis, catatan, bukti: selectedProof };
         const res = await callBackend('simpanAbsensiMahasiswa', payload);
         if (!res || !res.status) {
-          throw new Error('لم ترد استجابة صحيحة من الخادم.');
+          throw new Error('استجابة غير صحيحة');
         }
 
         showAlert(res.status, res.pesan || 'تمت العملية.', res.linkBukti || '');
         if (res.status === 'success') {
-          const jumlah = (res.ringkasan && res.ringkasan.jumlah) || { izin: 0, sakit: 0, ghoib: 0 };
+          const jumlah = cleanJumlah(res.ringkasan && res.ringkasan.jumlah);
+          ringkasanCache[nim] = jumlah;
+          writeStorage(LS_RINGKASAN, ringkasanCache);
           showStudentToast(mhs, jumlah);
           resetFileState();
           notesInput.value = '';
-          await loadHistory();
+          await fetchHistoryFresh();
         }
       } catch (err) {
-        showAlert('error', 'حدث خطأ أثناء الإرسال: ' + (err.message || err));
+        showAlert('error', 'حدث خطأ أثناء الإرسال. حاول مرة أخرى.');
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = 'حفظ التسجيل';
@@ -688,10 +830,30 @@
     });
 
     refreshBtn.addEventListener('click', () => {
+      loadStudents();
       loadHistory();
       const nim = mahasiswaSelect.value;
-      if (nim) mahasiswaSelect.dispatchEvent(new Event('change'));
+      const mhs = daftarMahasiswa.find((m) => m.nim === nim);
+      if (nim && mhs) fetchRingkasan(nim, mhs, { open: false });
     });
+
+    /* ==================== تحديث تلقائي عند العودة للصفحة ==================== */
+
+    function refreshSilently() {
+      const now = Date.now();
+      if (now - lastAutoRefresh < 5000) return;
+      lastAutoRefresh = now;
+      loadStudents();
+      fetchHistoryFresh();
+      const nim = mahasiswaSelect.value;
+      const mhs = daftarMahasiswa.find((m) => m.nim === nim);
+      if (nim && mhs) fetchRingkasan(nim, mhs, { open: false });
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) refreshSilently();
+    });
+    window.addEventListener('focus', refreshSilently);
 
     /* ==================== INIT ==================== */
 
