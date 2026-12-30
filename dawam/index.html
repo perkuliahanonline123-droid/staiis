@@ -176,16 +176,7 @@
           <span class="mt-0.5 block font-display text-[0.67rem] font-bold tracking-[0.4px] text-[#f7df8b]">Sistem Manajemen Absensi</span>
         </span>
       </a>
-      <div class="clock-pill w-full rounded-2xl px-4 py-2.5 sm:w-auto sm:rounded-xl sm:px-3.5 sm:py-2">
-        <div class="flex items-center justify-between gap-3 sm:flex-col sm:justify-center sm:gap-0">
-          <div class="whitespace-nowrap text-[9.5px] font-semibold leading-tight text-emerald-50/90 sm:text-[11px]">
-            <span id="liveDate"></span>
-            <span class="mx-1 text-[#f7df8b]">—</span>
-            <span id="liveHijri" class="font-bold text-[#f7df8b]"></span>
-          </div>
-          <div id="liveClock" class="flex-none font-mono text-base font-bold leading-tight text-white sm:text-lg" dir="ltr"></div>
-        </div>
-      </div>
+
     </div>
   </header>
 
@@ -480,7 +471,6 @@
     }
     let rekapRincian = null;
     let activeRekapType = null;
-    let liveHijriEl = document.getElementById('liveHijri');
 
     /* ==================== التخزين المؤقت ==================== */
 
@@ -527,30 +517,6 @@
       const ar = String(mhs.namaArab || '').trim();
       if (ar) return ar;
       return 'طالب ' + String(mhs.nim || '');
-    }
-
-    function updateClock() {
-      const now = new Date();
-      document.getElementById('liveDate').textContent = now.toLocaleDateString('ar-EG', {
-        weekday: 'long',
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric'
-      });
-      try {
-        if (liveHijriEl) {
-          liveHijriEl.textContent = now.toLocaleDateString('ar-SA-u-ca-islamic-umalqura', {
-            day: 'numeric',
-            month: 'long',
-            year: 'numeric'
-          });
-        }
-      } catch (e) {
-        if (liveHijriEl) liveHijriEl.textContent = '';
-      }
-      document.getElementById('liveClock').textContent = now.toLocaleTimeString('id-ID', {
-        hour12: false
-      });
     }
 
     function showAlert(type, message, linkUrl) {
@@ -1323,8 +1289,6 @@
 
     /* ==================== INIT ==================== */
 
-    updateClock();
-    setInterval(updateClock, 1000);
     updateRekapCards();
     loadStudents();
     loadHistory();
