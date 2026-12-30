@@ -412,7 +412,7 @@
     const MAX_COMPRESSED_BYTES = 650 * 1024;
 
     const LS_STUDENTS = 'staiis_dawam_students_v2';
-    const LS_RINGKASAN = 'staiis_dawam_ringkasan_v2';
+    const LS_RINGKASAN = 'staiis_dawam_ringkasan_v3';
     const LS_HISTORY = 'staiis_dawam_history_v3';
     const LS_REKAP = 'staiis_dawam_rekap_v2';
 
@@ -1177,6 +1177,27 @@
       }
     }
 
+    function syncRingkasanFromRekap() {
+      if (!rekapRincian) return;
+      const fresh = {};
+      daftarMahasiswa.forEach((m) => {
+        if (m && m.nim) fresh[String(m.nim)] = { izin: 0, sakit: 0, ghoib: 0 };
+      });
+      ['izin', 'sakit', 'ghoib'].forEach((type) => {
+        const list = Array.isArray(rekapRincian[type]) ? rekapRincian[type] : [];
+        list.forEach((item) => {
+          const nim = String((item && item.nim) || '');
+          if (!nim) return;
+          if (!fresh[nim]) fresh[nim] = { izin: 0, sakit: 0, ghoib: 0 };
+          fresh[nim][type] = Number(item.jumlah || 0);
+        });
+      });
+      if (Object.keys(fresh).length) {
+        ringkasanCache = fresh;
+        writeStorage(LS_RINGKASAN, ringkasanCache);
+      }
+    }
+
     async function loadRekap() {
       if (rekapCache) renderRekap(rekapCache);
       try {
@@ -1196,6 +1217,7 @@
         rekapCache = data;
         writeStorage(LS_REKAP, data);
         renderRekap(data);
+        syncRingkasanFromRekap();
       } catch (err) {}
     }
 
