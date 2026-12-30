@@ -171,9 +171,9 @@
                 </span>
                 <div class="grid grid-cols-3 gap-2.5">
                   <label class="cursor-pointer">
-                    <input type="radio" name="jenisMahasiswa" value="الإذن" class="peer sr-only" />
+                    <input type="radio" name="jenisMahasiswa" value="إذن" class="peer sr-only" />
                     <div class="rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2.5 text-center text-sm font-bold text-slate-600 transition peer-checked:border-amber-500 peer-checked:bg-amber-500 peer-checked:text-white peer-checked:shadow-md">
-                      الإذن
+                      إذن
                     </div>
                   </label>
                   <label class="cursor-pointer">
@@ -260,7 +260,7 @@
         </div>
         <div class="grid grid-cols-3 gap-3 sm:gap-5">
           <button type="button" id="rekapCardIzin" data-rekap-type="izin" aria-pressed="false" class="rekap-card w-full cursor-pointer rounded-2xl border border-amber-200 bg-amber-50 px-3 py-4 text-center sm:py-6">
-            <div class="text-xs font-bold text-amber-700 sm:text-base">الإذن</div>
+            <div class="text-xs font-bold text-amber-700 sm:text-base">إذن</div>
             <div id="rekapIzin" class="mt-1 font-mono text-3xl font-extrabold text-amber-800 sm:text-5xl">…</div>
           </button>
           <button type="button" id="rekapCardSakit" data-rekap-type="sakit" aria-pressed="false" class="rekap-card w-full cursor-pointer rounded-2xl border border-rose-200 bg-rose-50 px-3 py-4 text-center sm:py-6">
@@ -298,7 +298,7 @@
     <div class="flex flex-1 flex-col justify-center space-y-4 p-5 sm:space-y-6 sm:p-8">
       <div id="studentToastCounts" class="grid grid-cols-3 gap-3 sm:gap-5">
         <div class="rounded-2xl border border-amber-200 bg-amber-50 px-3 py-5 text-center sm:py-8">
-          <div class="text-xs font-bold text-amber-700 sm:text-lg">الإذن</div>
+          <div class="text-xs font-bold text-amber-700 sm:text-lg">إذن</div>
           <div id="studentToastIzin" class="mt-1 font-mono text-4xl font-extrabold text-amber-800 sm:text-6xl">…</div>
         </div>
         <div class="rounded-2xl border border-rose-200 bg-rose-50 px-3 py-5 text-center sm:py-8">
@@ -871,7 +871,7 @@
       }
 
       const badgeMap = {
-        'الإذن': 'bg-amber-50 text-amber-700 border-amber-200',
+        'إذن': 'bg-amber-50 text-amber-700 border-amber-200',
         'مرض': 'bg-rose-50 text-rose-700 border-rose-200',
         'غياب': 'bg-slate-100 text-slate-700 border-slate-200'
       };
@@ -899,7 +899,8 @@
         const right = document.createElement('div');
         right.className = 'flex shrink-0 items-center gap-2';
 
-        const jenisLabel = item.jenis === 'إجازة' ? 'الإذن' : (item.jenis || '-');
+        let jenisLabel = item.jenis || '-';
+        if (jenisLabel === 'إجازة' || jenisLabel === 'الإذن') jenisLabel = 'إذن';
         const badge = document.createElement('span');
         badge.className = `rounded-lg border px-2.5 py-1 text-xs font-bold ${badgeMap[jenisLabel] || 'border-slate-200 bg-slate-50 text-slate-600'}`;
         badge.textContent = jenisLabel;
