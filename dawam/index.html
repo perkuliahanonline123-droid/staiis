@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#14724e" />
+  <title>نظام ضبط الدوام — STAI Imam Syafi'i Cianjur</title>
+  <link rel="icon" href="https://i.ibb.co.com/fGv3qQ11/logo-staiis.webp" type="image/webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['IBM Plex Sans Arabic', 'Plus Jakarta Sans', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'IBM Plex Sans Arabic', 'sans-serif']
+          },
+          colors: {
+            brand: {
+              950: '#0b4630',
+              900: '#064e3b',
+              800: '#065f46',
+              700: '#0b6b4f',
+              600: '#14724e',
+              500: '#1b8a60',
+              400: '#34a97b',
+              100: '#d1fae5',
+              50: '#ecfdf5'
+            },
+            gold: { 400: '#e8c766', 500: '#d4af37', 100: '#f7df8b' }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: #f4f8f6;
+      background-image:
+        radial-gradient(ellipse 90% 45% at 50% -5%, rgba(20, 114, 78, 0.12) 0%, transparent 75%),
+        radial-gradient(circle at 88% 14%, rgba(212, 175, 55, 0.09) 0%, transparent 38%),
+        radial-gradient(rgba(20, 114, 78, 0.09) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+      color: #111f18;
+    }
+    .font-arabic-title { font-family: 'Amiri', serif; }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+    }
+    .topbar {
+      background: linear-gradient(135deg, #0b4630 0%, #14724e 58%, #1c7a55 100%);
+      border-bottom: 3px solid #d4af37;
+      box-shadow: 0 4px 16px rgba(11, 70, 48, 0.18);
+    }
+    .clock-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(247, 223, 139, 0.45);
+      color: #ffffff;
+    }
+    input::placeholder, textarea::placeholder { color: #94a69c; }
+    input[type="file"]::file-selector-button {
+      border: 0;
+      border-radius: 9px;
+      padding: 7px 12px;
+      margin-left: 10px;
+      background: #e6f4ed;
+      color: #0b4630;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    @media print {
+      .topbar, footer, .no-print { display: none !important; }
+      body { background: #fff !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased flex flex-col">
+
+  <header class="topbar sticky top-0 z-40">
+    <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <a href="/" class="flex items-center gap-3 text-white no-underline min-w-0">
+        <span class="flex h-11 w-11 flex-none items-center justify-center overflow-hidden rounded-full bg-white shadow-md">
+          <img src="https://i.ibb.co.com/fGv3qQ11/logo-staiis.webp" alt="Logo STAI Imam Syafi'i Cianjur" class="h-full w-full object-cover" />
+        </span>
+        <span class="min-w-0">
+          <span class="block font-display text-[0.98rem] font-extrabold uppercase leading-tight tracking-wide text-white">STAI Imam Syafi'i Cianjur</span>
+          <span class="mt-0.5 block text-[0.67rem] font-bold uppercase tracking-[1.1px] text-[#f7df8b]">نظام ضبط الدوام</span>
+        </span>
+      </a>
+      <div class="clock-pill rounded-xl px-3.5 py-2 text-left sm:text-right">
+        <div id="liveDate" class="text-[11px] font-semibold text-emerald-50/90"></div>
+        <div id="liveClock" class="font-mono text-lg font-bold leading-tight text-white" dir="ltr"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full px-4 py-6 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-5xl space-y-6">
+
+      <div class="text-center">
+        <div class="inline-flex items-center gap-2 rounded-full border border-brand-100 bg-brand-50 px-4 py-1.5 text-xs font-bold text-brand-700 shadow-sm">
+          <span class="h-1.5 w-1.5 rounded-full bg-gold-500"></span>
+          نظام الحضور والانصراف الرسمي
+        </div>
+        <h1 class="font-arabic-title mt-3 text-3xl font-bold text-brand-950 sm:text-4xl">نظام ضبط الدوام</h1>
+        <p class="mt-1 text-sm font-medium text-slate-500">تسجيل الحضور والانصراف والإجازات مع إرفاق إثبات اختياري</p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <section class="lg:col-span-7 glass-card rounded-[1.75rem] border border-slate-200/70 p-5 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.08)] sm:p-6">
+          <div class="mb-4 flex items-center gap-2.5">
+            <span class="flex h-9 w-9 flex-none items-center justify-center rounded-xl border border-brand-100 bg-brand-50 text-brand-600">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </span>
+            <h2 class="text-lg font-extrabold text-brand-950">نموذج تسجيل الدوام</h2>
+          </div>
+
+          <div id="alertBox" class="hidden mb-4 rounded-xl border px-4 py-3 text-sm"></div>
+
+          <form id="dawamForm" class="space-y-4" novalidate>
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label for="karyawanSelect" class="mb-1.5 block text-sm font-semibold text-slate-600">
+                  اختيار من القائمة (اختياري)
+                </label>
+                <select id="karyawanSelect" class="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm font-medium text-slate-800 outline-none transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-500/20">
+                  <option value="">-- اختر الاسم --</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="empId" class="mb-1.5 block text-sm font-semibold text-slate-600">
+                  الرقم الوظيفي <span class="text-rose-500">*</span>
+                </label>
+                <input id="empId" name="id" type="text" required placeholder="مثال: 1024" class="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm font-medium text-slate-800 outline-none transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-500/20" />
+              </div>
+            </div>
+
+            <div>
+              <label for="empName" class="mb-1.5 block text-sm font-semibold text-slate-600">
+                الاسم الكامل <span class="text-rose-500">*</span>
+              </label>
+              <input id="empName" name="nama" type="text" required placeholder="أدخل الاسم الكامل" class="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm font-medium text-slate-800 outline-none transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-500/20" />
+            </div>
+
+            <div>
+              <span class="mb-2 block text-sm font-semibold text-slate-600">
+                نوع التسجيل <span class="text-rose-500">*</span>
+              </span>
+              <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                <label class="cursor-pointer">
+                  <input type="radio" name="jenis" value="حضور" class="peer sr-only" checked />
+                  <div class="rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2.5 text-center text-sm font-bold text-slate-600 transition peer-checked:border-brand-600 peer-checked:bg-brand-600 peer-checked:text-white peer-checked:shadow-md">
+                    حضور
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="jenis" value="انصراف" class="peer sr-only" />
+                  <div class="rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2.5 text-center text-sm font-bold text-slate-600 transition peer-checked:border-sky-600 peer-checked:bg-sky-600 peer-checked:text-white peer-checked:shadow-md">
+                    انصراف
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="jenis" value="إجازة" class="peer sr-only" />
+                  <div class="rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2.5 text-center text-sm font-bold text-slate-600 transition peer-checked:border-amber-500 peer-checked:bg-amber-500 peer-checked:text-white peer-checked:shadow-md">
+                    إجازة
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="jenis" value="مرض" class="peer sr-only" />
+                  <div class="rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2.5 text-center text-sm font-bold text-slate-600 transition peer-checked:border-rose-600 peer-checked:bg-rose-600 peer-checked:text-white peer-checked:shadow-md">
+                    مرض
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <label for="notes" class="mb-1.5 block text-sm font-semibold text-slate-600">
+                ملاحظات (اختياري)
+              </label>
+              <textarea id="notes" name="catatan" rows="2" placeholder="سبب الإجازة أو المرض أو أي ملاحظة إضافية" class="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm font-medium text-slate-800 outline-none transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-500/20"></textarea>
+            </div>
+
+            <div>
+              <label for="proofFile" class="mb-1.5 block text-sm font-semibold text-slate-600">
+                إرفاق إثبات مرض أو إجازة (اختياري - JPG, PNG, WEBP, PDF - حد أقصى 5MB)
+              </label>
+              <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
+                <input id="proofFile" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf" class="block w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2 text-xs text-slate-600 outline-none transition focus:border-brand-500 file:font-bold" />
+                <button type="button" id="clearFileBtn" class="hidden shrink-0 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-bold text-rose-600 transition hover:bg-rose-100">
+                  إزالة الملف
+                </button>
+              </div>
+              <p id="fileMeta" class="mt-1.5 text-xs font-medium text-slate-500"></p>
+            </div>
+
+            <div class="flex items-center gap-3 pt-2">
+              <button type="submit" id="submitBtn" class="flex-1 rounded-xl bg-gradient-to-l from-brand-600 to-brand-700 px-5 py-3 text-sm font-extrabold text-white shadow-md shadow-brand-700/20 transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-60">
+                حفظ التسجيل
+              </button>
+              <button type="reset" id="resetBtn" class="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-bold text-slate-600 transition hover:bg-slate-100">
+                تفريغ
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section class="lg:col-span-5 glass-card rounded-[1.75rem] border border-slate-200/70 p-5 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.08)] sm:p-6">
+          <div class="mb-4 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <span class="flex h-9 w-9 flex-none items-center justify-center rounded-xl border border-gold-500/40 bg-amber-50 text-amber-700">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              </span>
+              <h2 class="text-lg font-extrabold text-brand-950">سجل اليوم</h2>
+            </div>
+            <button type="button" id="refreshBtn" class="rounded-lg border border-brand-100 bg-brand-50 px-3 py-1.5 text-xs font-bold text-brand-700 transition hover:bg-brand-100">
+              تحديث
+            </button>
+          </div>
+          <div id="historyContainer" class="space-y-2.5 text-sm">
+            <p class="text-slate-500">جاري تحميل السجل...</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="w-full px-4 py-5 text-center text-[11px] font-semibold text-slate-500">
+    <div class="flex flex-wrap items-center justify-center gap-2">
+      <span>&copy; 2026 STAI Imam Syafi'i Cianjur</span>
+      <span class="text-slate-300">•</span>
+      <span>نظام ضبط الدوام</span>
+      <span class="text-slate-300">•</span>
+      <span id="staiisVisitor" aria-label="Jumlah pengunjung" class="inline-flex items-center gap-1.5 opacity-85">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span id="staiisVisitorCount">…</span> pengunjung
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwDfCxaKO9gDjU06BqxLGKWWv_KPmyUyUNKRjg1BmFYNt-r9uBH3---RRuMjLw2nPk/exec';
+    const MAX_FILE_BYTES = 5 * 1024 * 1024;
+    const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
+
+    const form = document.getElementById('dawamForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const refreshBtn = document.getElementById('refreshBtn');
+    const alertBox = document.getElementById('alertBox');
+    const karyawanSelect = document.getElementById('karyawanSelect');
+    const empIdInput = document.getElementById('empId');
+    const empNameInput = document.getElementById('empName');
+    const notesInput = document.getElementById('notes');
+    const proofFileInput = document.getElementById('proofFile');
+    const clearFileBtn = document.getElementById('clearFileBtn');
+    const fileMeta = document.getElementById('fileMeta');
+    const historyContainer = document.getElementById('historyContainer');
+
+    let daftarKaryawan = [];
+    let selectedProof = null;
+
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('liveDate').textContent = now.toLocaleDateString('ar-EG', {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
+      document.getElementById('liveClock').textContent = now.toLocaleTimeString('id-ID', {
+        hour12: false
+      });
+    }
+
+    function showAlert(type, message, linkUrl) {
+      const styles = {
+        success: 'border-emerald-200 bg-emerald-50 text-emerald-700',
+        warning: 'border-amber-200 bg-amber-50 text-amber-700',
+        error: 'border-rose-200 bg-rose-50 text-rose-700'
+      };
+      alertBox.className = `mb-4 rounded-xl border px-4 py-3 text-sm font-semibold ${styles[type] || styles.error}`;
+      alertBox.innerHTML = '';
+
+      const span = document.createElement('span');
+      span.textContent = message;
+      alertBox.appendChild(span);
+
+      if (linkUrl) {
+        const sep = document.createTextNode(' — ');
+        const a = document.createElement('a');
+        a.href = linkUrl;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.className = 'font-bold underline';
+        a.textContent = 'عرض الإثبات';
+        alertBox.appendChild(sep);
+        alertBox.appendChild(a);
+      }
+      alertBox.classList.remove('hidden');
+    }
+
+    function hideAlert() {
+      alertBox.classList.add('hidden');
+    }
+
+    function isAppsScriptEnv() {
+      return typeof google !== 'undefined' && google.script && google.script.run;
+    }
+
+    function callBackend(fnName, payload) {
+      if (isAppsScriptEnv()) {
+        return new Promise((resolve, reject) => {
+          const runner = google.script.run
+            .withSuccessHandler(resolve)
+            .withFailureHandler(reject);
+          if (typeof payload === 'undefined') {
+            runner[fnName]();
+          } else {
+            runner[fnName](payload);
+          }
+        });
+      }
+
+      const body = payload === undefined
+        ? JSON.stringify({ action: fnName })
+        : JSON.stringify({ action: fnName, data: payload });
+
+      return fetch(WEB_APP_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body
+      }).then(async (res) => {
+        const text = await res.text();
+        try {
+          return JSON.parse(text);
+        } catch (e) {
+          throw new Error('تعذر قراءة استجابة الخادم. تأكد من دعم doPost في Code.gs أو افتح الرابط المباشر.');
+        }
+      });
+    }
+
+    function fileToBase64Payload(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const result = String(reader.result || '');
+          const commaIndex = result.indexOf(',');
+          const base64 = commaIndex >= 0 ? result.slice(commaIndex + 1) : result;
+          resolve({
+            namaFile: file.name,
+            mimeType: file.type || 'application/octet-stream',
+            base64
+          });
+        };
+        reader.onerror = () => reject(new Error('فشل قراءة الملف المرفق.'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function resetFileState() {
+      selectedProof = null;
+      proofFileInput.value = '';
+      fileMeta.textContent = '';
+      clearFileBtn.classList.add('hidden');
+    }
+
+    proofFileInput.addEventListener('change', async () => {
+      hideAlert();
+      const file = proofFileInput.files && proofFileInput.files[0];
+      if (!file) {
+        resetFileState();
+        return;
+      }
+
+      if (!ALLOWED_TYPES.includes(file.type)) {
+        resetFileState();
+        showAlert('error', 'نوع الملف غير مدعوم. يُسمح فقط بـ JPG, PNG, WEBP, أو PDF.');
+        return;
+      }
+
+      if (file.size > MAX_FILE_BYTES) {
+        resetFileState();
+        showAlert('error', 'حجم الملف يتجاوز الحد المسموح (5 ميجابايت).');
+        return;
+      }
+
+      try {
+        selectedProof = await fileToBase64Payload(file);
+        const sizeKb = (file.size / 1024).toFixed(1);
+        fileMeta.textContent = `الملف المحدد: ${file.name} (${sizeKb} KB)`;
+        clearFileBtn.classList.remove('hidden');
+      } catch (err) {
+        resetFileState();
+        showAlert('error', err.message || 'تعذر تجهيز الملف.');
+      }
+    });
+
+    clearFileBtn.addEventListener('click', () => {
+      resetFileState();
+      hideAlert();
+    });
+
+    karyawanSelect.addEventListener('change', () => {
+      const selectedId = karyawanSelect.value;
+      const found = daftarKaryawan.find((k) => k.id === selectedId);
+      if (found) {
+        empIdInput.value = found.id;
+        empNameInput.value = found.nama;
+      }
+    });
+
+    function renderHistory(rows) {
+      if (!Array.isArray(rows) || rows.length === 0) {
+        historyContainer.innerHTML = '<p class="rounded-xl border border-dashed border-slate-200 bg-slate-50/60 p-4 text-center text-sm font-medium text-slate-500">لا توجد سجلات لليوم حتى الآن.</p>';
+        return;
+      }
+
+      const badgeMap = {
+        'حضور': 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        'انصراف': 'bg-sky-50 text-sky-700 border-sky-200',
+        'إجازة': 'bg-amber-50 text-amber-700 border-amber-200',
+        'مرض': 'bg-rose-50 text-rose-700 border-rose-200'
+      };
+
+      historyContainer.innerHTML = '';
+      rows.forEach((item) => {
+        const card = document.createElement('div');
+        card.className = 'flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-3 shadow-sm';
+
+        const info = document.createElement('div');
+        const nameEl = document.createElement('div');
+        nameEl.className = 'font-bold text-brand-950';
+        nameEl.textContent = item.nama || '-';
+
+        const metaEl = document.createElement('div');
+        metaEl.className = 'mt-0.5 text-xs font-medium text-slate-500';
+        metaEl.textContent = `${item.id || '-'} • ${item.waktu || '-'}`;
+
+        info.appendChild(nameEl);
+        info.appendChild(metaEl);
+
+        const right = document.createElement('div');
+        right.className = 'flex shrink-0 items-center gap-2';
+
+        const badge = document.createElement('span');
+        badge.className = `rounded-lg border px-2.5 py-1 text-xs font-bold ${badgeMap[item.jenis] || 'border-slate-200 bg-slate-50 text-slate-600'}`;
+        badge.textContent = item.jenis || '-';
+        right.appendChild(badge);
+
+        if (item.linkBukti) {
+          const link = document.createElement('a');
+          link.href = item.linkBukti;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.className = 'rounded-lg border border-brand-200 bg-brand-50 px-2 py-1 text-xs font-bold text-brand-700 transition hover:bg-brand-100';
+          link.textContent = 'إثبات';
+          right.appendChild(link);
+        }
+
+        card.appendChild(info);
+        card.appendChild(right);
+        historyContainer.appendChild(card);
+      });
+    }
+
+    async function loadEmployees() {
+      try {
+        const list = await callBackend('getDaftarKaryawan');
+        if (!Array.isArray(list)) return;
+        daftarKaryawan = list;
+        karyawanSelect.innerHTML = '<option value="">-- اختر الاسم --</option>';
+        list.forEach((item) => {
+          const opt = document.createElement('option');
+          opt.value = item.id;
+          opt.textContent = `${item.nama} (${item.id})`;
+          karyawanSelect.appendChild(opt);
+        });
+      } catch (_) {
+        // Mengabaikan error daftar karyawan agar form tetap bisa dipakai manual
+      }
+    }
+
+    async function loadHistory() {
+      try {
+        const rows = await callBackend('getRiwayatHariIni');
+        renderHistory(rows);
+      } catch (err) {
+        historyContainer.innerHTML = '<p class="rounded-xl border border-rose-200 bg-rose-50 p-4 text-center text-sm font-semibold text-rose-600">تعذر تحميل سجل اليوم.</p>';
+      }
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideAlert();
+
+      const id = empIdInput.value.trim();
+      const nama = empNameInput.value.trim();
+      const jenisEl = form.querySelector('input[name="jenis"]:checked');
+      const jenis = jenisEl ? jenisEl.value : '';
+      const catatan = notesInput.value.trim();
+
+      if (!id || !nama || !jenis) {
+        showAlert('error', 'يرجى إدخال الرقم الوظيفي والاسم الكامل واختيار نوع التسجيل.');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'جاري الحفظ...';
+
+      try {
+        const payload = { id, nama, jenis, catatan, bukti: selectedProof };
+        const res = await callBackend('simpanAbsensi', payload);
+        if (!res || !res.status) {
+          throw new Error('لم ترد استجابة صحيحة من الخادم.');
+        }
+
+        showAlert(res.status, res.pesan || 'تمت العملية.', res.linkBukti || '');
+        if (res.status === 'success') {
+          resetFileState();
+          notesInput.value = '';
+          await loadHistory();
+        }
+      } catch (err) {
+        showAlert('error', 'حدث خطأ أثناء الإرسال: ' + (err.message || err));
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'حفظ التسجيل';
+      }
+    });
+
+    resetBtn.addEventListener('click', () => {
+      hideAlert();
+      resetFileState();
+      karyawanSelect.value = '';
+    });
+
+    refreshBtn.addEventListener('click', loadHistory);
+
+    updateClock();
+    setInterval(updateClock, 1000);
+    loadEmployees();
+    loadHistory();
+  </script>
+
+  <script>
+  (function () {
+    var el = document.getElementById('staiisVisitorCount');
+    if (!el) return;
+    var CACHE_KEY = 'staiis_visitor_count_v1';
+    try {
+      var cached = localStorage.getItem(CACHE_KEY);
+      if (cached) el.textContent = new Intl.NumberFormat('id-ID', { notation: 'compact', maximumFractionDigits: 1 }).format(Number(cached));
+    } catch (e) {}
+    fetch('https://abacus.jasoncameron.dev/hit/staiis/pengunjung', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+      .then(function (d) {
+        if (d && typeof d.value === 'number') {
+          el.textContent = new Intl.NumberFormat('id-ID', { notation: 'compact', maximumFractionDigits: 1 }).format(d.value);
+          try { localStorage.setItem(CACHE_KEY, String(d.value)); } catch (e) {}
+        }
+      })
+      .catch(function () {
+        if (!el.textContent || el.textContent === '…') el.textContent = '—';
+      });
+  })();
+  </script>
+</body>
+</html>
