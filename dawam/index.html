@@ -241,6 +241,34 @@
           </div>
         </section>
       </div>
+
+      <section class="glass-card rounded-[1.75rem] border border-slate-200/70 p-5 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.08)] sm:p-6">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="flex h-9 w-9 flex-none items-center justify-center rounded-xl border border-brand-100 bg-brand-50 text-brand-600">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-5"/><path d="M12 16V8"/><path d="M17 16v-3"/></svg>
+            </span>
+            <h2 class="text-lg font-extrabold text-brand-950">إحصائية جميع السجلات</h2>
+          </div>
+          <span class="rounded-full border border-gold-500/40 bg-amber-50 px-3.5 py-1.5 text-xs font-bold text-amber-800">
+            إجمالي السجلات: <span id="rekapTotal">…</span>
+          </span>
+        </div>
+        <div class="grid grid-cols-3 gap-3 sm:gap-5">
+          <div class="rounded-2xl border border-amber-200 bg-amber-50 px-3 py-4 text-center sm:py-6">
+            <div class="text-xs font-bold text-amber-700 sm:text-base">الإذن</div>
+            <div id="rekapIzin" class="mt-1 font-mono text-3xl font-extrabold text-amber-800 sm:text-5xl">…</div>
+          </div>
+          <div class="rounded-2xl border border-rose-200 bg-rose-50 px-3 py-4 text-center sm:py-6">
+            <div class="text-xs font-bold text-rose-700 sm:text-base">مرض</div>
+            <div id="rekapSakit" class="mt-1 font-mono text-3xl font-extrabold text-rose-800 sm:text-5xl">…</div>
+          </div>
+          <div class="rounded-2xl border border-slate-200 bg-slate-50 px-3 py-4 text-center sm:py-6">
+            <div class="text-xs font-bold text-slate-600 sm:text-base">غياب</div>
+            <div id="rekapGhoib" class="mt-1 font-mono text-3xl font-extrabold text-slate-800 sm:text-5xl">…</div>
+          </div>
+        </div>
+      </section>
     </div>
   </main>
 
@@ -293,6 +321,7 @@
     const LS_STUDENTS = 'staiis_dawam_students_v2';
     const LS_RINGKASAN = 'staiis_dawam_ringkasan_v2';
     const LS_HISTORY = 'staiis_dawam_history_v3';
+    const LS_REKAP = 'staiis_dawam_rekap_v1';
 
     const form = document.getElementById('dawamForm');
     const submitBtn = document.getElementById('submitBtn');
@@ -315,6 +344,10 @@
     const clearFileBtn = document.getElementById('clearFileBtn');
     const fileMeta = document.getElementById('fileMeta');
     const historyContainer = document.getElementById('historyContainer');
+    const rekapTotal = document.getElementById('rekapTotal');
+    const rekapIzin = document.getElementById('rekapIzin');
+    const rekapSakit = document.getElementById('rekapSakit');
+    const rekapGhoib = document.getElementById('rekapGhoib');
 
     const studentToast = document.getElementById('studentToast');
     const studentToastClose = document.getElementById('studentToastClose');
@@ -338,6 +371,10 @@
     let historyCache = readStorage(LS_HISTORY, {});
     if (!historyCache || typeof historyCache !== 'object' || Array.isArray(historyCache)) {
       historyCache = {};
+    }
+    let rekapCache = readStorage(LS_REKAP, null);
+    if (!rekapCache || typeof rekapCache !== 'object' || Array.isArray(rekapCache)) {
+      rekapCache = null;
     }
 
     /* ==================== التخزين المؤقت ==================== */
@@ -369,18 +406,6 @@
 
     function selectedDateKey() {
       return tanggalInput.value || todayKey();
-    }
-
-    function formatDisplayDate(iso) {
-      const parts = String(iso || '').split('-').map(Number);
-      if (parts.length !== 3 || !parts[0]) return '';
-      const d = new Date(parts[0], parts[1] - 1, parts[2]);
-      return d.toLocaleDateString('ar-EG', {
-        weekday: 'long',
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric'
-      });
     }
 
     function cleanJumlah(raw) {
@@ -883,13 +908,38 @@
 
     function loadHistory() {
       const tanggal = selectedDateKey();
-      historyTitle.textContent = `سجل الطلاب — ${formatDisplayDate(tanggal)}`;
+      historyTitle.textContent = 'سجل الطلاب اليوم';
       if (Array.isArray(historyCache[tanggal])) {
         renderHistory(historyCache[tanggal]);
       } else {
         historyContainer.innerHTML = '<p class="text-slate-500">جارٍ تحميل السجل...</p>';
       }
       fetchHistoryFresh();
+    }
+
+    function renderRekap(data) {
+      if (!data) return;
+      rekapTotal.textContent = String(Number(data.total || 0));
+      rekapIzin.textContent = String(Number(data.izin || 0));
+      rekapSakit.textContent = String(Number(data.sakit || 0));
+      rekapGhoib.textContent = String(Number(data.ghoib || 0));
+    }
+
+    async function loadRekap() {
+      if (rekapCache) renderRekap(rekapCache);
+      try {
+        const res = await callBackend('getRekapAbsensiMahasiswa');
+        if (!res || res.status !== 'success') return;
+        const data = {
+          total: Number(res.total || 0),
+          izin: Number((res.jumlah && res.jumlah.izin) || 0),
+          sakit: Number((res.jumlah && res.jumlah.sakit) || 0),
+          ghoib: Number((res.jumlah && res.jumlah.ghoib) || 0)
+        };
+        rekapCache = data;
+        writeStorage(LS_REKAP, data);
+        renderRekap(data);
+      } catch (err) {}
     }
 
     /* ==================== SUBMIT ==================== */
@@ -934,6 +984,7 @@
           resetFileState();
           notesInput.value = '';
           await fetchHistoryFresh();
+          loadRekap();
         }
       } catch (err) {
         showAlert('error', 'حدث خطأ أثناء الإرسال. حاول مرة أخرى.');
@@ -953,6 +1004,7 @@
     refreshBtn.addEventListener('click', () => {
       loadStudents();
       loadHistory();
+      loadRekap();
       const mhs = daftarMahasiswa.find((m) => m.nim === selectedNim);
       if (selectedNim && mhs) fetchRingkasan(selectedNim, mhs, { open: false });
     });
@@ -965,6 +1017,7 @@
       lastAutoRefresh = now;
       loadStudents();
       fetchHistoryFresh();
+      loadRekap();
       const mhs = daftarMahasiswa.find((m) => m.nim === selectedNim);
       if (selectedNim && mhs) fetchRingkasan(selectedNim, mhs, { open: false });
     }
@@ -988,6 +1041,7 @@
     setInterval(updateClock, 1000);
     loadStudents();
     loadHistory();
+    loadRekap();
   </script>
 
   <script>
