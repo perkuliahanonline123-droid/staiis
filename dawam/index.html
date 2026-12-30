@@ -567,6 +567,7 @@
     }
     let rekapRincian = null;
     let activeRekapType = null;
+    let rekapRequestId = 0;
 
     /* ==================== التخزين المؤقت ==================== */
 
@@ -1024,26 +1025,25 @@
 
     async function fetchRingkasan(nim, mhs, options) {
       const open = !!(options && options.open);
-      const cached = ringkasanCache[nim] || null;
+      const reqId = ++ringkasanRequestId;
 
       if (open) {
-        if (cached) {
-          showStudentToast(mhs, cached);
+        const awal = ringkasanCache[nim];
+        if (awal) {
+          showStudentToast(mhs, awal);
         } else {
           showStudentToast(mhs, null, 'جارٍ تحميل السجل...');
         }
       }
 
-      const reqId = ++ringkasanRequestId;
-
       try {
         const res = await callBackend('getRingkasanMahasiswa', { nim });
-        if (reqId !== ringkasanRequestId) return;
 
         if (!res || res.status !== 'success') {
           const msg = (res && res.pesan) || 'تعذر تحميل السجل.';
-          if (currentToastNim === nim) {
-            updateToastIfOpen(nim, mhs, cached, cached ? 'تعذر تحديث السجل.' : msg);
+          if (reqId === ringkasanRequestId && currentToastNim === nim) {
+            const cur = ringkasanCache[nim] || null;
+            updateToastIfOpen(nim, mhs, cur, cur ? 'تعذر تحديث السجل.' : msg);
           }
           return;
         }
@@ -1052,11 +1052,14 @@
         ringkasanCache[nim] = jumlah;
         writeStorage(LS_RINGKASAN, ringkasanCache);
 
-        updateToastIfOpen(nim, mhs, jumlah, null);
+        if (reqId === ringkasanRequestId && currentToastNim === nim) {
+          updateToastIfOpen(nim, mhs, jumlah, null);
+        }
       } catch (err) {
         if (reqId !== ringkasanRequestId) return;
         if (currentToastNim === nim) {
-          updateToastIfOpen(nim, mhs, cached, cached ? 'تعذر تحديث السجل.' : 'تعذر تحميل السجل.');
+          const cur = ringkasanCache[nim] || null;
+          updateToastIfOpen(nim, mhs, cur, cur ? 'تعذر تحديث السجل.' : 'تعذر تحميل السجل.');
         }
       }
     }
@@ -1261,10 +1264,13 @@
     }
 
     async function loadRekap() {
+      const reqId = ++rekapRequestId;
       if (rekapCache) renderRekap(rekapCache);
       try {
         const res = await callBackend('getRekapAbsensiMahasiswa');
+        if (reqId !== rekapRequestId) return;
         if (!res || res.status !== 'success') return;
+        const adaRincian = !!(res.rincian && typeof res.rincian === 'object');
         const data = {
           total: Number(res.total || 0),
           izin: Number((res.jumlah && res.jumlah.izin) || 0),
@@ -1279,7 +1285,7 @@
         rekapCache = data;
         writeStorage(LS_REKAP, data);
         renderRekap(data);
-        syncRingkasanFromRekap();
+        if (adaRincian) syncRingkasanFromRekap();
       } catch (err) {}
     }
 
