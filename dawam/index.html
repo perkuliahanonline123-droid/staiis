@@ -102,8 +102,11 @@
         </span>
       </a>
       <div class="clock-pill rounded-xl px-3.5 py-2 text-center">
-        <div id="liveDate" class="text-[11px] font-semibold text-emerald-50/90"></div>
-        <div id="liveHijri" class="text-[11px] font-bold leading-tight text-[#f7df8b]"></div>
+        <div class="whitespace-nowrap text-[10px] font-semibold leading-tight text-emerald-50/90 sm:text-[11px]">
+          <span id="liveDate"></span>
+          <span class="mx-1 text-[#f7df8b]">—</span>
+          <span id="liveHijri" class="font-bold text-[#f7df8b]"></span>
+        </div>
         <div id="liveClock" class="font-mono text-lg font-bold leading-tight text-white" dir="ltr"></div>
       </div>
     </div>
