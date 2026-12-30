@@ -74,6 +74,11 @@
       font-weight: 700;
       cursor: pointer;
     }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(-10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .toast-anim { animation: toastIn 0.22s ease-out; }
     @media print {
       .topbar, footer, .no-print { display: none !important; }
       body { background: #fff !important; }
@@ -109,7 +114,18 @@
           نظام الحضور والانصراف الرسمي
         </div>
         <h1 class="font-arabic-title mt-3 text-3xl font-bold text-brand-950 sm:text-4xl">نظام ضبط الدوام</h1>
-        <p class="mt-1 text-sm font-medium text-slate-500">تسجيل الحضور والانصراف والإجازات مع إرفاق إثبات اختياري</p>
+        <p class="mt-1 text-sm font-medium text-slate-500">تسجيل الحضور والانصراف والإجازات للموظفين، والإجازة والمرض والغياب للطلاب</p>
+      </div>
+
+      <div class="flex justify-center">
+        <div class="inline-flex rounded-2xl border border-slate-200 bg-white p-1.5 shadow-sm">
+          <button type="button" data-mode="mahasiswa" class="mode-tab rounded-xl px-5 py-2 text-sm font-extrabold transition">
+            الطلاب
+          </button>
+          <button type="button" data-mode="karyawan" class="mode-tab rounded-xl px-5 py-2 text-sm font-extrabold transition">
+            الموظفون
+          </button>
+        </div>
       </div>
 
       <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
@@ -118,66 +134,125 @@
             <span class="flex h-9 w-9 flex-none items-center justify-center rounded-xl border border-brand-100 bg-brand-50 text-brand-600">
               <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
             </span>
-            <h2 class="text-lg font-extrabold text-brand-950">نموذج تسجيل الدوام</h2>
+            <h2 id="formTitle" class="text-lg font-extrabold text-brand-950">نموذج تسجيل الطالب</h2>
           </div>
 
           <div id="alertBox" class="hidden mb-4 rounded-xl border px-4 py-3 text-sm"></div>
 
           <form id="dawamForm" class="space-y-4" novalidate>
-            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <!-- ==================== بيانات الطالب ==================== -->
+            <div id="studentFields" class="space-y-4">
               <div>
-                <label for="karyawanSelect" class="mb-1.5 block text-sm font-semibold text-slate-600">
-                  اختيار من القائمة (اختياري)
+                <label for="mahasiswaSelect" class="mb-1.5 block text-sm font-semibold text-slate-600">
+                  اختيار الطالب <span class="text-rose-500">*</span>
                 </label>
-                <select id="karyawanSelect" class="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm font-medium text-slate-800 outline-none transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-500/20">
-                  <option value="">-- اختر الاسم --</option>
+                <select id="mahasiswaSelect" class="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm font-medium text-slate-800 outline-none transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-500/20">
+                  <option value="">-- اختر اسم الطالب --</option>
                 </select>
+                <p id="studentListMeta" class="mt-1.5 text-xs font-medium text-slate-400"></p>
+              </div>
+
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label for="mhsNim" class="mb-1.5 block text-sm font-semibold text-slate-600">NIM</label>
+                  <input id="mhsNim" type="text" readonly placeholder="يُملأ تلقائياً" dir="ltr" class="w-full cursor-default rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2.5 text-sm font-bold text-brand-800 outline-none" />
+                </div>
+                <div>
+                  <label for="mhsNama" class="mb-1.5 block text-sm font-semibold text-slate-600">الاسم الكامل</label>
+                  <input id="mhsNama" type="text" readonly placeholder="يُملأ تلقائياً" class="w-full cursor-default rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2.5 text-sm font-bold text-brand-950 outline-none" />
+                </div>
               </div>
 
               <div>
-                <label for="empId" class="mb-1.5 block text-sm font-semibold text-slate-600">
-                  الرقم الوظيفي <span class="text-rose-500">*</span>
-                </label>
-                <input id="empId" name="id" type="text" required placeholder="مثال: 1024" class="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm font-medium text-slate-800 outline-none transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-500/20" />
+                <label for="mhsNamaArab" class="mb-1.5 block text-sm font-semibold text-slate-600">الاسم الكامل بالعربية</label>
+                <input id="mhsNamaArab" type="text" readonly placeholder="يُملأ تلقائياً" class="w-full cursor-default rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2.5 text-base font-bold text-brand-900 outline-none" />
+              </div>
+
+              <div>
+                <span class="mb-2 block text-sm font-semibold text-slate-600">
+                  نوع التسجيل <span class="text-rose-500">*</span>
+                </span>
+                <div class="grid grid-cols-3 gap-2.5">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="jenisMahasiswa" value="إجازة" class="peer sr-only" checked />
+                    <div class="rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2.5 text-center text-sm font-bold text-slate-600 transition peer-checked:border-amber-500 peer-checked:bg-amber-500 peer-checked:text-white peer-checked:shadow-md">
+                      إجازة
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="jenisMahasiswa" value="مرض" class="peer sr-only" />
+                    <div class="rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2.5 text-center text-sm font-bold text-slate-600 transition peer-checked:border-rose-600 peer-checked:bg-rose-600 peer-checked:text-white peer-checked:shadow-md">
+                      مرض
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="jenisMahasiswa" value="غياب" class="peer sr-only" />
+                    <div class="rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2.5 text-center text-sm font-bold text-slate-600 transition peer-checked:border-slate-700 peer-checked:bg-slate-700 peer-checked:text-white peer-checked:shadow-md">
+                      غياب
+                    </div>
+                  </label>
+                </div>
+                <p class="mt-1.5 text-xs font-medium text-slate-400">لا يوجد تسجيل حضور للطلاب — فقط الإجازة والمرض والغياب.</p>
               </div>
             </div>
 
-            <div>
-              <label for="empName" class="mb-1.5 block text-sm font-semibold text-slate-600">
-                الاسم الكامل <span class="text-rose-500">*</span>
-              </label>
-              <input id="empName" name="nama" type="text" required placeholder="أدخل الاسم الكامل" class="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm font-medium text-slate-800 outline-none transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-500/20" />
-            </div>
+            <!-- ==================== بيانات الموظف ==================== -->
+            <div id="employeeFields" class="hidden space-y-4">
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label for="karyawanSelect" class="mb-1.5 block text-sm font-semibold text-slate-600">
+                    اختيار من القائمة (اختياري)
+                  </label>
+                  <select id="karyawanSelect" class="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm font-medium text-slate-800 outline-none transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-500/20">
+                    <option value="">-- اختر الاسم --</option>
+                  </select>
+                </div>
 
-            <div>
-              <span class="mb-2 block text-sm font-semibold text-slate-600">
-                نوع التسجيل <span class="text-rose-500">*</span>
-              </span>
-              <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-                <label class="cursor-pointer">
-                  <input type="radio" name="jenis" value="حضور" class="peer sr-only" checked />
-                  <div class="rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2.5 text-center text-sm font-bold text-slate-600 transition peer-checked:border-brand-600 peer-checked:bg-brand-600 peer-checked:text-white peer-checked:shadow-md">
-                    حضور
-                  </div>
+                <div>
+                  <label for="empId" class="mb-1.5 block text-sm font-semibold text-slate-600">
+                    الرقم الوظيفي <span class="text-rose-500">*</span>
+                  </label>
+                  <input id="empId" name="id" type="text" required placeholder="مثال: 1024" class="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm font-medium text-slate-800 outline-none transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-500/20" />
+                </div>
+              </div>
+
+              <div>
+                <label for="empName" class="mb-1.5 block text-sm font-semibold text-slate-600">
+                  الاسم الكامل <span class="text-rose-500">*</span>
                 </label>
-                <label class="cursor-pointer">
-                  <input type="radio" name="jenis" value="انصراف" class="peer sr-only" />
-                  <div class="rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2.5 text-center text-sm font-bold text-slate-600 transition peer-checked:border-sky-600 peer-checked:bg-sky-600 peer-checked:text-white peer-checked:shadow-md">
-                    انصراف
-                  </div>
-                </label>
-                <label class="cursor-pointer">
-                  <input type="radio" name="jenis" value="إجازة" class="peer sr-only" />
-                  <div class="rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2.5 text-center text-sm font-bold text-slate-600 transition peer-checked:border-amber-500 peer-checked:bg-amber-500 peer-checked:text-white peer-checked:shadow-md">
-                    إجازة
-                  </div>
-                </label>
-                <label class="cursor-pointer">
-                  <input type="radio" name="jenis" value="مرض" class="peer sr-only" />
-                  <div class="rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2.5 text-center text-sm font-bold text-slate-600 transition peer-checked:border-rose-600 peer-checked:bg-rose-600 peer-checked:text-white peer-checked:shadow-md">
-                    مرض
-                  </div>
-                </label>
+                <input id="empName" name="nama" type="text" required placeholder="أدخل الاسم الكامل" class="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm font-medium text-slate-800 outline-none transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-500/20" />
+              </div>
+
+              <div>
+                <span class="mb-2 block text-sm font-semibold text-slate-600">
+                  نوع التسجيل <span class="text-rose-500">*</span>
+                </span>
+                <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="jenisKaryawan" value="حضور" class="peer sr-only" checked />
+                    <div class="rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2.5 text-center text-sm font-bold text-slate-600 transition peer-checked:border-brand-600 peer-checked:bg-brand-600 peer-checked:text-white peer-checked:shadow-md">
+                      حضور
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="jenisKaryawan" value="انصراف" class="peer sr-only" />
+                    <div class="rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2.5 text-center text-sm font-bold text-slate-600 transition peer-checked:border-sky-600 peer-checked:bg-sky-600 peer-checked:text-white peer-checked:shadow-md">
+                      انصراف
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="jenisKaryawan" value="إجازة" class="peer sr-only" />
+                    <div class="rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2.5 text-center text-sm font-bold text-slate-600 transition peer-checked:border-amber-500 peer-checked:bg-amber-500 peer-checked:text-white peer-checked:shadow-md">
+                      إجازة
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="jenisKaryawan" value="مرض" class="peer sr-only" />
+                    <div class="rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2.5 text-center text-sm font-bold text-slate-600 transition peer-checked:border-rose-600 peer-checked:bg-rose-600 peer-checked:text-white peer-checked:shadow-md">
+                      مرض
+                    </div>
+                  </label>
+                </div>
               </div>
             </div>
 
@@ -218,7 +293,7 @@
               <span class="flex h-9 w-9 flex-none items-center justify-center rounded-xl border border-gold-500/40 bg-amber-50 text-amber-700">
                 <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
               </span>
-              <h2 class="text-lg font-extrabold text-brand-950">سجل اليوم</h2>
+              <h2 id="historyTitle" class="text-lg font-extrabold text-brand-950">سجل اليوم</h2>
             </div>
             <button type="button" id="refreshBtn" class="rounded-lg border border-brand-100 bg-brand-50 px-3 py-1.5 text-xs font-bold text-brand-700 transition hover:bg-brand-100">
               تحديث
@@ -231,6 +306,35 @@
       </div>
     </div>
   </main>
+
+  <!-- إشعار ملخص سجل الطالب -->
+  <div id="studentToast" class="hidden fixed right-4 top-4 z-[60] w-[min(92vw,360px)] overflow-hidden rounded-2xl border border-gold-500/60 bg-white shadow-[0_18px_50px_-12px_rgba(11,70,48,0.45)]" role="status" aria-live="polite">
+    <div class="relative bg-gradient-to-l from-brand-700 to-brand-600 px-4 py-3 pr-12 text-white">
+      <div class="text-[10px] font-bold uppercase tracking-wider text-[#f7df8b]">إشعار سجل الطالب</div>
+      <div id="studentToastTitle" class="truncate text-sm font-extrabold">ملخص السجل</div>
+      <button type="button" id="studentToastClose" aria-label="إغلاق الإشعار" class="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition hover:bg-white/25">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="space-y-2.5 p-4">
+      <div id="studentToastName" class="text-xs font-semibold leading-relaxed text-slate-500"></div>
+      <div id="studentToastCounts" class="grid grid-cols-3 gap-2">
+        <div class="rounded-xl border border-amber-200 bg-amber-50 px-2 py-2.5 text-center">
+          <div class="text-[11px] font-bold text-amber-700">إجازة</div>
+          <div id="studentToastIzin" class="font-mono text-xl font-extrabold text-amber-800">0</div>
+        </div>
+        <div class="rounded-xl border border-rose-200 bg-rose-50 px-2 py-2.5 text-center">
+          <div class="text-[11px] font-bold text-rose-700">مرض</div>
+          <div id="studentToastSakit" class="font-mono text-xl font-extrabold text-rose-800">0</div>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-slate-50 px-2 py-2.5 text-center">
+          <div class="text-[11px] font-bold text-slate-600">غياب</div>
+          <div id="studentToastGhoib" class="font-mono text-xl font-extrabold text-slate-800">0</div>
+        </div>
+      </div>
+      <p id="studentToastNote" class="text-[11px] font-medium text-slate-400">اضغط × في الزاوية اليمنى العليا لإغلاق الإشعار.</p>
+    </div>
+  </div>
 
   <footer class="w-full px-4 py-5 text-center text-[11px] font-semibold text-slate-500">
     <div class="flex flex-wrap items-center justify-center gap-2">
@@ -249,12 +353,26 @@
     const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwDfCxaKO9gDjU06BqxLGKWWv_KPmyUyUNKRjg1BmFYNt-r9uBH3---RRuMjLw2nPk/exec';
     const MAX_FILE_BYTES = 5 * 1024 * 1024;
     const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
+    const MODE_KEY = 'staiis_dawam_mode_v1';
 
     const form = document.getElementById('dawamForm');
     const submitBtn = document.getElementById('submitBtn');
     const resetBtn = document.getElementById('resetBtn');
     const refreshBtn = document.getElementById('refreshBtn');
     const alertBox = document.getElementById('alertBox');
+    const formTitle = document.getElementById('formTitle');
+    const historyTitle = document.getElementById('historyTitle');
+    const modeTabs = Array.from(document.querySelectorAll('.mode-tab'));
+
+    const studentFields = document.getElementById('studentFields');
+    const employeeFields = document.getElementById('employeeFields');
+
+    const mahasiswaSelect = document.getElementById('mahasiswaSelect');
+    const studentListMeta = document.getElementById('studentListMeta');
+    const mhsNimInput = document.getElementById('mhsNim');
+    const mhsNamaInput = document.getElementById('mhsNama');
+    const mhsNamaArabInput = document.getElementById('mhsNamaArab');
+
     const karyawanSelect = document.getElementById('karyawanSelect');
     const empIdInput = document.getElementById('empId');
     const empNameInput = document.getElementById('empName');
@@ -264,8 +382,20 @@
     const fileMeta = document.getElementById('fileMeta');
     const historyContainer = document.getElementById('historyContainer');
 
+    const studentToast = document.getElementById('studentToast');
+    const studentToastClose = document.getElementById('studentToastClose');
+    const studentToastTitle = document.getElementById('studentToastTitle');
+    const studentToastName = document.getElementById('studentToastName');
+    const studentToastIzin = document.getElementById('studentToastIzin');
+    const studentToastSakit = document.getElementById('studentToastSakit');
+    const studentToastGhoib = document.getElementById('studentToastGhoib');
+    const studentToastNote = document.getElementById('studentToastNote');
+
     let daftarKaryawan = [];
+    let daftarMahasiswa = [];
     let selectedProof = null;
+    let currentMode = 'mahasiswa';
+    let ringkasanRequestId = 0;
 
     function updateClock() {
       const now = new Date();
@@ -311,6 +441,36 @@
       alertBox.classList.add('hidden');
     }
 
+    /* ==================== إشعار سجل الطالب ==================== */
+
+    function hideStudentToast() {
+      studentToast.classList.add('hidden');
+      studentToast.classList.remove('toast-anim');
+    }
+
+    function showStudentToast(mhs, jumlah) {
+      const j = jumlah || { izin: 0, sakit: 0, ghoib: 0 };
+      studentToastTitle.textContent = (mhs && mhs.nama) ? `سجل: ${mhs.nama}` : 'ملخص السجل';
+      if (mhs) {
+        const arabic = mhs.namaArab ? ` — ${mhs.namaArab}` : '';
+        studentToastName.textContent = `NIM ${mhs.nim}${arabic}`;
+      } else {
+        studentToastName.textContent = '';
+      }
+      studentToastIzin.textContent = Number(j.izin || 0);
+      studentToastSakit.textContent = Number(j.sakit || 0);
+      studentToastGhoib.textContent = Number(j.ghoib || 0);
+      studentToastNote.textContent = 'اضغط × في الزاوية اليمنى العليا لإغلاق الإشعار.';
+      studentToast.classList.remove('hidden');
+      studentToast.classList.remove('toast-anim');
+      void studentToast.offsetWidth;
+      studentToast.classList.add('toast-anim');
+    }
+
+    studentToastClose.addEventListener('click', hideStudentToast);
+
+    /* ==================== BACKEND ==================== */
+
     function isAppsScriptEnv() {
       return typeof google !== 'undefined' && google.script && google.script.run;
     }
@@ -346,6 +506,8 @@
         }
       });
     }
+
+    /* ==================== المرفقات ==================== */
 
     function fileToBase64Payload(file) {
       return new Promise((resolve, reject) => {
@@ -408,6 +570,8 @@
       hideAlert();
     });
 
+    /* ==================== الموظفون ==================== */
+
     karyawanSelect.addEventListener('change', () => {
       const selectedId = karyawanSelect.value;
       const found = daftarKaryawan.find((k) => k.id === selectedId);
@@ -417,7 +581,94 @@
       }
     });
 
-    function renderHistory(rows) {
+    async function loadEmployees() {
+      try {
+        const list = await callBackend('getDaftarKaryawan');
+        if (!Array.isArray(list)) return;
+        daftarKaryawan = list;
+        karyawanSelect.innerHTML = '<option value="">-- اختر الاسم --</option>';
+        list.forEach((item) => {
+          const opt = document.createElement('option');
+          opt.value = item.id;
+          opt.textContent = `${item.nama} (${item.id})`;
+          karyawanSelect.appendChild(opt);
+        });
+      } catch (_) {
+        // Mengabaikan error daftar karyawan agar form tetap bisa dipakai manual
+      }
+    }
+
+    /* ==================== الطلاب ==================== */
+
+    function clearStudentSelection(hideToast) {
+      mahasiswaSelect.value = '';
+      mhsNimInput.value = '';
+      mhsNamaInput.value = '';
+      mhsNamaArabInput.value = '';
+      if (hideToast !== false) hideStudentToast();
+      ringkasanRequestId++;
+    }
+
+    function fillStudentFields(mhs) {
+      mhsNimInput.value = mhs ? mhs.nim : '';
+      mhsNamaInput.value = mhs ? mhs.nama : '';
+      mhsNamaArabInput.value = mhs ? (mhs.namaArab || '') : '';
+    }
+
+    async function loadStudents() {
+      try {
+        const list = await callBackend('getDaftarMahasiswa');
+        daftarMahasiswa = Array.isArray(list) ? list : [];
+        mahasiswaSelect.innerHTML = '<option value="">-- اختر اسم الطالب --</option>';
+        daftarMahasiswa.forEach((item) => {
+          const opt = document.createElement('option');
+          opt.value = item.nim;
+          opt.textContent = `${item.nama} (${item.nim})`;
+          mahasiswaSelect.appendChild(opt);
+        });
+        studentListMeta.textContent = daftarMahasiswa.length
+          ? `${daftarMahasiswa.length} طالباً مسجلاً في شيت Mahasiswa`
+          : 'لا توجد بيانات طلاب. تأكد من شيت Mahasiswa (NIM, Nama Lengkap, Nama Lengkap Arab).';
+      } catch (err) {
+        studentListMeta.textContent = 'تعذر تحميل قائمة الطلاب.';
+      }
+    }
+
+    mahasiswaSelect.addEventListener('change', async () => {
+      hideAlert();
+      const nim = mahasiswaSelect.value;
+      const mhs = daftarMahasiswa.find((m) => m.nim === nim);
+
+      if (!mhs) {
+        clearStudentSelection();
+        return;
+      }
+
+      fillStudentFields(mhs);
+      submitBtn.disabled = false;
+
+      const reqId = ++ringkasanRequestId;
+      showStudentToast(mhs, { izin: 0, sakit: 0, ghoib: 0 });
+      studentToastNote.textContent = 'جاري تحميل ملخص السجل...';
+
+      try {
+        const res = await callBackend('getRingkasanMahasiswa', { nim });
+        if (reqId !== ringkasanRequestId) return;
+        if (!res || res.status !== 'success') {
+          studentToastNote.textContent = (res && res.pesan) || 'تعذر تحميل ملخص السجل.';
+          return;
+        }
+        const jumlah = (res.ringkasan && res.ringkasan.jumlah) || {};
+        showStudentToast(mhs, jumlah);
+      } catch (err) {
+        if (reqId !== ringkasanRequestId) return;
+        studentToastNote.textContent = 'تعذر الاتصال بالخادم لتحميل ملخص السجل.';
+      }
+    });
+
+    /* ==================== السجل ==================== */
+
+    function renderHistory(rows, mode) {
       if (!Array.isArray(rows) || rows.length === 0) {
         historyContainer.innerHTML = '<p class="rounded-xl border border-dashed border-slate-200 bg-slate-50/60 p-4 text-center text-sm font-medium text-slate-500">لا توجد سجلات لليوم حتى الآن.</p>';
         return;
@@ -427,7 +678,8 @@
         'حضور': 'bg-emerald-50 text-emerald-700 border-emerald-200',
         'انصراف': 'bg-sky-50 text-sky-700 border-sky-200',
         'إجازة': 'bg-amber-50 text-amber-700 border-amber-200',
-        'مرض': 'bg-rose-50 text-rose-700 border-rose-200'
+        'مرض': 'bg-rose-50 text-rose-700 border-rose-200',
+        'غياب': 'bg-slate-100 text-slate-700 border-slate-200'
       };
 
       historyContainer.innerHTML = '';
@@ -436,13 +688,20 @@
         card.className = 'flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-3 shadow-sm';
 
         const info = document.createElement('div');
+        info.className = 'min-w-0';
+
         const nameEl = document.createElement('div');
-        nameEl.className = 'font-bold text-brand-950';
+        nameEl.className = 'truncate font-bold text-brand-950';
         nameEl.textContent = item.nama || '-';
 
         const metaEl = document.createElement('div');
-        metaEl.className = 'mt-0.5 text-xs font-medium text-slate-500';
-        metaEl.textContent = `${item.id || '-'} • ${item.waktu || '-'}`;
+        metaEl.className = 'mt-0.5 truncate text-xs font-medium text-slate-500';
+        if (mode === 'mahasiswa') {
+          const arabic = item.namaArab ? ` • ${item.namaArab}` : '';
+          metaEl.textContent = `${item.nim || '-'}${arabic} • ${item.waktu || '-'}`;
+        } else {
+          metaEl.textContent = `${item.id || '-'} • ${item.waktu || '-'}`;
+        }
 
         info.appendChild(nameEl);
         info.appendChild(metaEl);
@@ -471,41 +730,108 @@
       });
     }
 
-    async function loadEmployees() {
-      try {
-        const list = await callBackend('getDaftarKaryawan');
-        if (!Array.isArray(list)) return;
-        daftarKaryawan = list;
-        karyawanSelect.innerHTML = '<option value="">-- اختر الاسم --</option>';
-        list.forEach((item) => {
-          const opt = document.createElement('option');
-          opt.value = item.id;
-          opt.textContent = `${item.nama} (${item.id})`;
-          karyawanSelect.appendChild(opt);
-        });
-      } catch (_) {
-        // Mengabaikan error daftar karyawan agar form tetap bisa dipakai manual
-      }
-    }
-
     async function loadHistory() {
+      const mode = currentMode;
+      historyTitle.textContent = mode === 'mahasiswa' ? 'سجل الطلاب اليوم' : 'سجل الموظفين اليوم';
+      historyContainer.innerHTML = '<p class="text-slate-500">جاري تحميل السجل...</p>';
       try {
-        const rows = await callBackend('getRiwayatHariIni');
-        renderHistory(rows);
+        const rows = await callBackend(mode === 'mahasiswa' ? 'getRiwayatMahasiswaHariIni' : 'getRiwayatHariIni');
+        if (mode !== currentMode) return;
+        renderHistory(rows, mode);
       } catch (err) {
+        if (mode !== currentMode) return;
         historyContainer.innerHTML = '<p class="rounded-xl border border-rose-200 bg-rose-50 p-4 text-center text-sm font-semibold text-rose-600">تعذر تحميل سجل اليوم.</p>';
       }
     }
+
+    /* ==================== MODE ==================== */
+
+    function setMode(mode, opts) {
+      const options = opts || {};
+      currentMode = mode === 'karyawan' ? 'karyawan' : 'mahasiswa';
+      const isStudent = currentMode === 'mahasiswa';
+
+      studentFields.classList.toggle('hidden', !isStudent);
+      employeeFields.classList.toggle('hidden', isStudent);
+
+      formTitle.textContent = isStudent ? 'نموذج تسجيل الطالب' : 'نموذج تسجيل الموظف';
+      submitBtn.textContent = 'حفظ التسجيل';
+
+      modeTabs.forEach((btn) => {
+        const active = btn.dataset.mode === currentMode;
+        btn.classList.toggle('bg-brand-600', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('shadow-md', active);
+        btn.classList.toggle('text-slate-600', !active);
+        btn.classList.toggle('hover:bg-slate-100', !active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+
+      hideAlert();
+      if (!isStudent) hideStudentToast();
+
+      try { localStorage.setItem(MODE_KEY, currentMode); } catch (e) {}
+
+      if (!options.silent) loadHistory();
+    }
+
+    modeTabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (btn.dataset.mode === currentMode) return;
+        setMode(btn.dataset.mode);
+      });
+    });
+
+    /* ==================== SUBMIT ==================== */
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       hideAlert();
 
+      const catatan = notesInput.value.trim();
+
+      if (currentMode === 'mahasiswa') {
+        const nim = mhsNimInput.value.trim();
+        const mhs = daftarMahasiswa.find((m) => m.nim === mahasiswaSelect.value);
+        const jenisEl = form.querySelector('input[name="jenisMahasiswa"]:checked');
+        const jenis = jenisEl ? jenisEl.value : '';
+
+        if (!nim || !mhs || !jenis) {
+          showAlert('error', 'يرجى اختيار الطالب من القائمة واختيار نوع التسجيل (إجازة / مرض / غياب).');
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'جاري الحفظ...';
+
+        try {
+          const payload = { nim, jenis, catatan, bukti: selectedProof };
+          const res = await callBackend('simpanAbsensiMahasiswa', payload);
+          if (!res || !res.status) {
+            throw new Error('لم ترد استجابة صحيحة من الخادم.');
+          }
+
+          showAlert(res.status, res.pesan || 'تمت العملية.', res.linkBukti || '');
+          if (res.status === 'success') {
+            const jumlah = (res.ringkasan && res.ringkasan.jumlah) || { izin: 0, sakit: 0, ghoib: 0 };
+            showStudentToast(mhs, jumlah);
+            resetFileState();
+            notesInput.value = '';
+            await loadHistory();
+          }
+        } catch (err) {
+          showAlert('error', 'حدث خطأ أثناء الإرسال: ' + (err.message || err));
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'حفظ التسجيل';
+        }
+        return;
+      }
+
       const id = empIdInput.value.trim();
       const nama = empNameInput.value.trim();
-      const jenisEl = form.querySelector('input[name="jenis"]:checked');
+      const jenisEl = form.querySelector('input[name="jenisKaryawan"]:checked');
       const jenis = jenisEl ? jenisEl.value : '';
-      const catatan = notesInput.value.trim();
 
       if (!id || !nama || !jenis) {
         showAlert('error', 'يرجى إدخال الرقم الوظيفي والاسم الكامل واختيار نوع التسجيل.');
@@ -540,13 +866,36 @@
       hideAlert();
       resetFileState();
       karyawanSelect.value = '';
+      notesInput.value = '';
+      clearStudentSelection();
+      if (currentMode === 'karyawan') {
+        empIdInput.value = '';
+        empNameInput.value = '';
+        karyawanSelect.dispatchEvent(new Event('change'));
+      }
     });
 
-    refreshBtn.addEventListener('click', loadHistory);
+    refreshBtn.addEventListener('click', () => {
+      loadHistory();
+      if (currentMode === 'mahasiswa') {
+        const nim = mahasiswaSelect.value;
+        if (nim) mahasiswaSelect.dispatchEvent(new Event('change'));
+      }
+    });
+
+    /* ==================== INIT ==================== */
+
+    let savedMode = 'mahasiswa';
+    try {
+      const stored = localStorage.getItem(MODE_KEY);
+      if (stored === 'karyawan' || stored === 'mahasiswa') savedMode = stored;
+    } catch (e) {}
 
     updateClock();
     setInterval(updateClock, 1000);
+    setMode(savedMode, { silent: true });
     loadEmployees();
+    loadStudents();
     loadHistory();
   </script>
 
