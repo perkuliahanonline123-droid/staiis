@@ -75,8 +75,8 @@
       cursor: pointer;
     }
     @keyframes toastIn {
-      from { opacity: 0; transform: translateY(-10px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
     .toast-anim { animation: toastIn 0.22s ease-out; }
     @media print {
@@ -159,6 +159,11 @@
               </div>
 
               <div>
+                <label for="mhsKelas" class="mb-1.5 block text-sm font-semibold text-slate-600">الفصل / Kelas</label>
+                <input id="mhsKelas" type="text" readonly placeholder="يُملأ تلقائياً من عمود Kelas di شيت Mahasiswa" class="w-full cursor-default rounded-xl border border-gold-500/50 bg-amber-50/70 px-3.5 py-2.5 text-base font-extrabold text-amber-800 outline-none" />
+              </div>
+
+              <div>
                 <span class="mb-2 block text-sm font-semibold text-slate-600">
                   نوع التسجيل <span class="text-rose-500">*</span>
                 </span>
@@ -238,31 +243,31 @@
   </main>
 
   <!-- إشعار ملخص سجل الطالب -->
-  <div id="studentToast" class="hidden fixed right-4 top-4 z-[60] w-[min(92vw,360px)] overflow-hidden rounded-2xl border border-gold-500/60 bg-white shadow-[0_18px_50px_-12px_rgba(11,70,48,0.45)]" role="status" aria-live="polite">
-    <div class="relative bg-gradient-to-l from-brand-700 to-brand-600 px-4 py-3 pr-12 text-white">
-      <div class="text-[10px] font-bold uppercase tracking-wider text-[#f7df8b]">إشعار سجل الطالب</div>
-      <div id="studentToastTitle" class="truncate text-sm font-extrabold">ملخص السجل</div>
-      <button type="button" id="studentToastClose" aria-label="إغلاق الإشعار" class="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition hover:bg-white/25">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+  <div id="studentToast" class="hidden fixed left-1/2 top-1/2 z-[60] max-h-[88vh] flex w-[min(92vw,1200px)] -translate-x-1/2 -translate-y-1/2 flex-col overflow-y-auto rounded-3xl sm:min-h-[56vh] border-2 border-gold-500/60 bg-white shadow-[0_30px_90px_-15px_rgba(11,70,48,0.6)]" role="status" aria-live="polite">
+    <div class="relative bg-gradient-to-l from-brand-700 to-brand-600 px-5 py-4 pr-16 text-white sm:px-8 sm:py-6 sm:pr-20">
+      <div class="text-[11px] font-bold uppercase tracking-wider text-[#f7df8b] sm:text-sm">إشعار سجل الطالب</div>
+      <div id="studentToastTitle" class="mt-0.5 truncate text-lg font-extrabold sm:text-3xl">ملخص السجل</div>
+      <button type="button" id="studentToastClose" aria-label="إغلاق الإشعار" class="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition hover:bg-white/25 sm:right-5 sm:h-12 sm:w-12">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
       </button>
     </div>
-    <div class="space-y-2.5 p-4">
-      <div id="studentToastName" class="text-xs font-semibold leading-relaxed text-slate-500"></div>
-      <div id="studentToastCounts" class="grid grid-cols-3 gap-2">
-        <div class="rounded-xl border border-amber-200 bg-amber-50 px-2 py-2.5 text-center">
-          <div class="text-[11px] font-bold text-amber-700">إجازة</div>
-          <div id="studentToastIzin" class="font-mono text-xl font-extrabold text-amber-800">0</div>
+    <div class="flex flex-1 flex-col justify-center space-y-4 p-5 sm:space-y-6 sm:p-8">
+      <div id="studentToastName" class="text-sm font-semibold leading-relaxed text-slate-500 sm:text-lg"></div>
+      <div id="studentToastCounts" class="grid grid-cols-3 gap-3 sm:gap-5">
+        <div class="rounded-2xl border border-amber-200 bg-amber-50 px-3 py-5 text-center sm:py-8">
+          <div class="text-xs font-bold text-amber-700 sm:text-lg">إجازة</div>
+          <div id="studentToastIzin" class="mt-1 font-mono text-4xl font-extrabold text-amber-800 sm:text-6xl">0</div>
         </div>
-        <div class="rounded-xl border border-rose-200 bg-rose-50 px-2 py-2.5 text-center">
-          <div class="text-[11px] font-bold text-rose-700">مرض</div>
-          <div id="studentToastSakit" class="font-mono text-xl font-extrabold text-rose-800">0</div>
+        <div class="rounded-2xl border border-rose-200 bg-rose-50 px-3 py-5 text-center sm:py-8">
+          <div class="text-xs font-bold text-rose-700 sm:text-lg">مرض</div>
+          <div id="studentToastSakit" class="mt-1 font-mono text-4xl font-extrabold text-rose-800 sm:text-6xl">0</div>
         </div>
-        <div class="rounded-xl border border-slate-200 bg-slate-50 px-2 py-2.5 text-center">
-          <div class="text-[11px] font-bold text-slate-600">غياب</div>
-          <div id="studentToastGhoib" class="font-mono text-xl font-extrabold text-slate-800">0</div>
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 px-3 py-5 text-center sm:py-8">
+          <div class="text-xs font-bold text-slate-600 sm:text-lg">غياب</div>
+          <div id="studentToastGhoib" class="mt-1 font-mono text-4xl font-extrabold text-slate-800 sm:text-6xl">0</div>
         </div>
       </div>
-      <p id="studentToastNote" class="text-[11px] font-medium text-slate-400">اضغط × في الزاوية اليمنى العليا لإغلاق الإشعار.</p>
+      <p id="studentToastNote" class="text-center text-xs font-medium text-slate-400 sm:text-sm">اضغط × في الزاوية اليمنى العليا لإغلاق الإشعار.</p>
     </div>
   </div>
 
@@ -297,6 +302,7 @@
     const mhsNimInput = document.getElementById('mhsNim');
     const mhsNamaInput = document.getElementById('mhsNama');
     const mhsNamaArabInput = document.getElementById('mhsNamaArab');
+    const mhsKelasInput = document.getElementById('mhsKelas');
 
     const notesInput = document.getElementById('notes');
     const proofFileInput = document.getElementById('proofFile');
@@ -373,7 +379,8 @@
       studentToastTitle.textContent = (mhs && mhs.nama) ? `سجل: ${mhs.nama}` : 'ملخص السجل';
       if (mhs) {
         const arabic = mhs.namaArab ? ` — ${mhs.namaArab}` : '';
-        studentToastName.textContent = `NIM ${mhs.nim}${arabic}`;
+        const kelas = mhs.kelas ? ` • ${mhs.kelas}` : '';
+        studentToastName.textContent = `NIM ${mhs.nim}${arabic}${kelas}`;
       } else {
         studentToastName.textContent = '';
       }
@@ -497,6 +504,7 @@
       mhsNimInput.value = '';
       mhsNamaInput.value = '';
       mhsNamaArabInput.value = '';
+      mhsKelasInput.value = '';
       if (hideToast !== false) hideStudentToast();
       ringkasanRequestId++;
     }
@@ -505,6 +513,7 @@
       mhsNimInput.value = mhs ? mhs.nim : '';
       mhsNamaInput.value = mhs ? mhs.nama : '';
       mhsNamaArabInput.value = mhs ? (mhs.namaArab || '') : '';
+      mhsKelasInput.value = mhs ? (mhs.kelas || '') : '';
     }
 
     async function loadStudents() {
@@ -515,7 +524,7 @@
         daftarMahasiswa.forEach((item) => {
           const opt = document.createElement('option');
           opt.value = item.nim;
-          opt.textContent = `${item.nama} (${item.nim})`;
+          opt.textContent = `${item.nama} (${item.nim})${item.kelas ? ' — ' + item.kelas : ''}`;
           mahasiswaSelect.appendChild(opt);
         });
         studentListMeta.textContent = daftarMahasiswa.length
@@ -587,7 +596,8 @@
         const metaEl = document.createElement('div');
         metaEl.className = 'mt-0.5 truncate text-xs font-medium text-slate-500';
         const arabic = item.namaArab ? ` • ${item.namaArab}` : '';
-        metaEl.textContent = `${item.nim || '-'}${arabic} • ${item.waktu || '-'}`;
+        const kelas = item.kelas ? ` • ${item.kelas}` : '';
+        metaEl.textContent = `${item.nim || '-'}${arabic}${kelas} • ${item.waktu || '-'}`;
 
         info.appendChild(nameEl);
         info.appendChild(metaEl);
