@@ -82,13 +82,81 @@
     .rekap-card { outline: 2px solid transparent; outline-offset: 2px; transition: outline-color 0.15s ease, transform 0.15s ease; }
     .rekap-card:hover { transform: translateY(-1px); }
     .rekap-card.rekap-active { outline-color: #d4af37; transform: translateY(-1px); }
+    body.locked > header, body.locked > main, body.locked > footer { display: none !important; }
+    .lock-screen {
+      background-color: #f4f8f6;
+      background-image:
+        radial-gradient(ellipse 90% 45% at 50% -5%, rgba(20, 114, 78, 0.12) 0%, transparent 75%),
+        radial-gradient(circle at 88% 14%, rgba(212, 175, 55, 0.09) 0%, transparent 38%),
+        radial-gradient(rgba(20, 114, 78, 0.09) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+    }
     @media print {
       .topbar, footer, .no-print { display: none !important; }
       body { background: #fff !important; }
     }
   </style>
 </head>
-<body class="min-h-screen antialiased flex flex-col">
+<body class="min-h-screen antialiased flex flex-col locked">
+
+  <div id="lockScreen" class="lock-screen fixed inset-0 z-[100] flex items-center justify-center px-4">
+    <form id="lockForm" class="glass-card w-full max-w-sm rounded-[1.75rem] border border-slate-200/70 p-6 text-center shadow-[0_20px_60px_-15px_rgba(11,70,48,0.35)] sm:p-8" novalidate>
+      <span class="mx-auto flex h-16 w-16 items-center justify-center overflow-hidden rounded-full bg-white shadow-md">
+        <img src="https://i.ibb.co.com/fGv3qQ11/logo-staiis.webp" alt="شعار المعهد" class="h-full w-full object-cover" />
+      </span>
+      <h1 class="font-arabic-title mt-4 text-2xl font-bold text-brand-950">نظام ضبط الدوام</h1>
+      <p class="mt-1 text-sm font-medium text-slate-500">أدخل رمز الدخول للمتابعة</p>
+      <div class="mt-5">
+        <label for="lockPassword" class="mb-1.5 block text-right text-sm font-semibold text-slate-600">رمز الدخول</label>
+        <input id="lockPassword" type="password" dir="ltr" autocomplete="current-password" placeholder="••••••••" class="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-center text-lg font-bold tracking-widest text-slate-800 outline-none transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-500/20" />
+        <p id="lockError" class="mt-2 hidden text-sm font-semibold text-rose-600">رمز الدخول غير صحيح</p>
+      </div>
+      <button type="submit" class="mt-4 w-full rounded-xl bg-gradient-to-l from-brand-600 to-brand-700 px-5 py-3 text-sm font-extrabold text-white shadow-md shadow-brand-700/20 transition hover:opacity-95">
+        دخول
+      </button>
+    </form>
+  </div>
+
+  <script>
+  (function () {
+    var AUTH_KEY = 'staiis_dawam_auth_v1';
+    var PASSWORD = 'dosen26';
+    var body = document.body;
+    var lockScreen = document.getElementById('lockScreen');
+    var lockForm = document.getElementById('lockForm');
+    var lockPassword = document.getElementById('lockPassword');
+    var lockError = document.getElementById('lockError');
+
+    function isAuthed() {
+      try { return localStorage.getItem(AUTH_KEY) === '1'; } catch (e) { return false; }
+    }
+
+    function unlockPage() {
+      body.classList.remove('locked');
+      lockScreen.classList.add('hidden');
+    }
+
+    if (isAuthed()) {
+      unlockPage();
+    } else {
+      body.classList.add('locked');
+      if (lockPassword) lockPassword.focus();
+    }
+
+    lockForm.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var value = String(lockPassword.value || '').trim();
+      if (value === PASSWORD) {
+        try { localStorage.setItem(AUTH_KEY, '1'); } catch (e) {}
+        unlockPage();
+      } else {
+        lockError.classList.remove('hidden');
+        lockPassword.value = '';
+        lockPassword.focus();
+      }
+    });
+  })();
+  </script>
 
   <header class="topbar sticky top-0 z-40">
     <div class="mx-auto flex max-w-5xl flex-row-reverse flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
