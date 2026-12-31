@@ -1337,11 +1337,36 @@
 
       const cache = rekapCache || { total: 0, izin: 0, sakit: 0, ghoib: 0 };
       const r = rekapRincian || { izin: [], sakit: [], ghoib: [] };
-      const sections = [
-        { key: 'izin', title: 'الإذن', color: '#92400e', bg: '#fef3c7', border: '#fcd34d' },
-        { key: 'sakit', title: 'مرض', color: '#9f1239', bg: '#ffe4e6', border: '#fda4af' },
-        { key: 'ghoib', title: 'غياب', color: '#334155', bg: '#f1f5f9', border: '#cbd5e1' }
-      ];
+
+      const siswaMap = {};
+      ['izin', 'sakit', 'ghoib'].forEach((type) => {
+        const list = Array.isArray(r[type]) ? r[type] : [];
+        list.forEach((item) => {
+          const nim = String((item && item.nim) || '');
+          if (!nim) return;
+          if (!siswaMap[nim]) {
+            siswaMap[nim] = {
+              nim: nim,
+              namaArab: item.namaArab || '',
+              nama: item.nama || '',
+              kelas: item.kelas || '',
+              izin: 0,
+              sakit: 0,
+              ghoib: 0
+            };
+          }
+          siswaMap[nim][type] = Number(item.jumlah || 0);
+          if (!siswaMap[nim].namaArab && item.namaArab) siswaMap[nim].namaArab = item.namaArab;
+          if (!siswaMap[nim].kelas && item.kelas) siswaMap[nim].kelas = item.kelas;
+        });
+      });
+
+      const siswaList = Object.keys(siswaMap).map((k) => siswaMap[k]).sort((a, b) => {
+        const ka = String(a.kelas || '');
+        const kb = String(b.kelas || '');
+        if (ka !== kb) return ka.localeCompare(kb, 'ar');
+        return displayNameOf(a).localeCompare(displayNameOf(b), 'ar');
+      });
 
       const totalCard = (label, value, color, bg, border) => `
         <div style="flex:1;min-width:0;border:1px solid ${border};background:${bg};border-radius:14px;padding:14px 10px;text-align:center;">
@@ -1349,43 +1374,53 @@
           <div style="font-size:34px;font-weight:800;color:${color};line-height:1;font-family:'Plus Jakarta Sans',sans-serif;">${escapePdfHtml(arNum(value))}</div>
         </div>`;
 
-      let sectionsHtml = '';
-      sections.forEach((sec, idx) => {
-        const list = Array.isArray(r[sec.key]) ? r[sec.key] : [];
-        const rowsHtml = list.length
-          ? list.map((item, i) => `
-              <tr style="background:${i % 2 === 0 ? '#ffffff' : '#f8fafc'};">
-                <td style="padding:8px 8px;border-bottom:1px solid #e2e8f0;text-align:center;color:#64748b;font-size:13px;font-family:'Plus Jakarta Sans',sans-serif;">${arNum(i + 1)}</td>
-                <td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;font-weight:700;color:#0b4630;">${escapePdfHtml(displayNameOf({ namaArab: item.namaArab, nim: item.nim }))}</td>
-                <td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;color:#475569;">${escapePdfHtml(item.kelas || '-')}</td>
-                <td style="padding:8px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-weight:800;color:${sec.color};font-family:'Plus Jakarta Sans',sans-serif;">${arNum(item.jumlah || 0)}</td>
-                <td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;text-align:center;color:#64748b;font-size:13px;">${escapePdfHtml(item.terakhir ? formatArabicDate(item.terakhir) : '-')}</td>
-              </tr>`).join('')
-          : `<tr><td colspan="5" style="padding:18px 10px;text-align:center;color:#94a3b8;border-bottom:1px solid #e2e8f0;">لا توجد سجلات لهذا النوع.</td></tr>`;
+      const numCell = (value, color, bg) => {
+        const v = Number(value || 0);
+        const c = v > 0 ? color : '#cbd5e1';
+        const b = v > 0 ? bg : 'transparent';
+        return `<td style="padding:8px 6px;border-bottom:1px solid #e2e8f0;text-align:center;font-weight:800;color:${c};background:${b};font-family:'Plus Jakarta Sans',sans-serif;">${arNum(v)}</td>`;
+      };
 
-        sectionsHtml += `
-          <div style="margin-top:20px;">
-            <div class="pdf-section-head" style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;border-right:5px solid ${sec.color};padding-right:10px;">
-              <div style="font-size:20px;font-weight:800;color:${sec.color};">حالات ${sec.title}</div>
-              <div style="display:inline-flex;align-items:center;gap:5px;direction:rtl;font-size:13px;font-weight:700;color:#64748b;background:${sec.bg};border:1px solid ${sec.border};border-radius:999px;padding:4px 12px;white-space:nowrap;"><span>عدد الطلاب:</span><span style="font-family:'Plus Jakarta Sans',sans-serif;">${arNum(list.length)}</span></div>
-            </div>
-            <table style="width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;">
-              <colgroup>
-                <col style="width:6%;"><col style="width:39%;"><col style="width:17%;"><col style="width:13%;"><col style="width:25%;">
-              </colgroup>
-              <thead>
-                <tr style="background:${sec.bg};">
-                  <th style="padding:9px 6px;text-align:center;color:${sec.color};font-size:13px;border-bottom:1px solid ${sec.border};">م</th>
-                  <th style="padding:9px 10px;text-align:right;color:${sec.color};font-size:14px;border-bottom:1px solid ${sec.border};">اسم الطالب</th>
-                  <th style="padding:9px 10px;text-align:right;color:${sec.color};font-size:14px;border-bottom:1px solid ${sec.border};">السنة</th>
-                  <th style="padding:9px 6px;text-align:center;color:${sec.color};font-size:14px;border-bottom:1px solid ${sec.border};">عدد الحالات</th>
-                  <th style="padding:9px 10px;text-align:center;color:${sec.color};font-size:14px;border-bottom:1px solid ${sec.border};">آخر تسجيل</th>
-                </tr>
-              </thead>
-              <tbody>${rowsHtml}</tbody>
-            </table>
-          </div>`;
-      });
+      const rowsHtml = siswaList.length
+        ? siswaList.map((item, i) => {
+            const total = Number(item.izin || 0) + Number(item.sakit || 0) + Number(item.ghoib || 0);
+            return `
+              <tr style="background:${i % 2 === 0 ? '#ffffff' : '#f8fafc'};">
+                <td style="padding:8px 6px;border-bottom:1px solid #e2e8f0;text-align:center;color:#64748b;font-size:13px;font-family:'Plus Jakarta Sans',sans-serif;">${arNum(i + 1)}</td>
+                <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;font-weight:700;color:#0b4630;word-break:break-word;">${escapePdfHtml(displayNameOf({ namaArab: item.namaArab, nim: item.nim }))}</td>
+                <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;color:#475569;font-size:13px;">${escapePdfHtml(item.kelas || '-')}</td>
+                ${numCell(item.izin, '#92400e', '#fffbeb')}
+                ${numCell(item.sakit, '#9f1239', '#fff1f2')}
+                ${numCell(item.ghoib, '#334155', '#f1f5f9')}
+                <td style="padding:8px 6px;border-bottom:1px solid #e2e8f0;text-align:center;font-weight:800;color:#14724e;background:#f0fdf4;font-family:'Plus Jakarta Sans',sans-serif;">${arNum(total)}</td>
+              </tr>`;
+          }).join('')
+        : `<tr><td colspan="7" style="padding:18px 10px;text-align:center;color:#94a3b8;border-bottom:1px solid #e2e8f0;">لا توجد سجلات.</td></tr>`;
+
+      const studentsHtml = `
+        <div style="margin-top:22px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;">
+            <div class="pdf-section-head" style="font-size:20px;font-weight:800;color:#0b4630;border-right:5px solid #14724e;padding-right:10px;">سجل الطلاب</div>
+            <div style="display:inline-flex;align-items:center;gap:5px;direction:rtl;font-size:13px;font-weight:700;color:#64748b;background:#f8fafc;border:1px solid #e2e8f0;border-radius:999px;padding:4px 12px;white-space:nowrap;"><span>عدد الطلاب:</span><span style="font-family:'Plus Jakarta Sans',sans-serif;">${arNum(siswaList.length)}</span></div>
+          </div>
+          <table style="width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px;border:1px solid #e2e8f0;">
+            <colgroup>
+              <col style="width:6%;"><col style="width:34%;"><col style="width:17%;"><col style="width:10%;"><col style="width:10%;"><col style="width:10%;"><col style="width:13%;">
+            </colgroup>
+            <thead>
+              <tr>
+                <th style="padding:9px 6px;text-align:center;background:#ecfdf5;color:#0b4630;font-size:13px;border-bottom:1px solid #a7f3d0;">م</th>
+                <th style="padding:9px 10px;text-align:right;background:#ecfdf5;color:#0b4630;font-size:14px;border-bottom:1px solid #a7f3d0;">اسم الطالب</th>
+                <th style="padding:9px 10px;text-align:right;background:#ecfdf5;color:#0b4630;font-size:14px;border-bottom:1px solid #a7f3d0;">السنة</th>
+                <th style="padding:9px 6px;text-align:center;background:#fef3c7;color:#92400e;font-size:14px;border-bottom:1px solid #fcd34d;">إذن</th>
+                <th style="padding:9px 6px;text-align:center;background:#ffe4e6;color:#9f1239;font-size:14px;border-bottom:1px solid #fda4af;">مرض</th>
+                <th style="padding:9px 6px;text-align:center;background:#f1f5f9;color:#334155;font-size:14px;border-bottom:1px solid #cbd5e1;">غياب</th>
+                <th style="padding:9px 6px;text-align:center;background:#ecfdf5;color:#0b4630;font-size:14px;border-bottom:1px solid #a7f3d0;">الإجمالي</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>`;
 
       const wrapper = document.createElement('div');
       wrapper.id = 'rekapPrintRoot';
@@ -1421,7 +1456,7 @@
             </div>
           </div>
 
-          ${sectionsHtml}
+          ${studentsHtml}
 
           <div style="margin-top:26px;padding-top:12px;border-top:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#94a3b8;">
             <span>تقرير آلي من نظام ضبط الدوام — تسجيل الإذن والمرض والغياب للطلاب</span>
