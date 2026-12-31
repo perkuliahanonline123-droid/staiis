@@ -329,7 +329,13 @@
                 <label for="tanggalInput" class="mb-1.5 block text-sm font-semibold text-slate-600">
                   التاريخ <span class="text-rose-500">*</span>
                 </label>
-                <input id="tanggalInput" type="date" dir="ltr" class="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm font-bold text-slate-800 outline-none transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-500/20" />
+                <div class="relative rounded-xl border border-slate-200 bg-slate-50/70 transition focus-within:border-brand-500 focus-within:bg-white focus-within:ring-2 focus-within:ring-brand-500/20">
+                  <input id="tanggalInput" type="date" dir="ltr" aria-label="التاريخ" class="absolute inset-0 h-full w-full cursor-pointer opacity-0" />
+                  <div class="pointer-events-none flex items-center justify-between gap-3 px-3.5 py-2.5">
+                    <span id="tanggalDisplay" class="text-sm font-bold text-slate-800"></span>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-brand-600" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  </div>
+                </div>
               </div>
 
               <div>
@@ -518,6 +524,7 @@
     const historyTitle = document.getElementById('historyTitle');
 
     const tanggalInput = document.getElementById('tanggalInput');
+    const tanggalDisplay = document.getElementById('tanggalDisplay');
     const mahasiswaSearch = document.getElementById('mahasiswaSearch');
     const mahasiswaSuggestions = document.getElementById('mahasiswaSuggestions');
     const studentListMeta = document.getElementById('studentListMeta');
@@ -608,6 +615,23 @@
       return tanggalInput.value || todayKey();
     }
 
+    function updateTanggalDisplay() {
+      const val = tanggalInput.value;
+      if (tanggalDisplay) tanggalDisplay.textContent = val ? formatArabicDate(val) : '—';
+    }
+
+    function arDigits(value) {
+      return String(value == null ? '' : value).replace(/[0-9]/g, function (d) {
+        return '٠١٢٣٤٥٦٧٨٩'.charAt(Number(d));
+      });
+    }
+
+    function arNum(value) {
+      const n = Number(value || 0);
+      if (!isFinite(n)) return '٠';
+      return n.toLocaleString('ar-EG');
+    }
+
     function cleanJumlah(raw) {
       const j = raw || {};
       return {
@@ -634,7 +658,7 @@
       alertBox.innerHTML = '';
 
       const span = document.createElement('span');
-      span.textContent = message;
+      span.textContent = arDigits(message);
       alertBox.appendChild(span);
 
       if (linkUrl) {
@@ -668,9 +692,9 @@
 
       if (jumlah) {
         const j = cleanJumlah(jumlah);
-        studentToastIzin.textContent = String(j.izin);
-        studentToastSakit.textContent = String(j.sakit);
-        studentToastGhoib.textContent = String(j.ghoib);
+        studentToastIzin.textContent = arNum(j.izin);
+        studentToastSakit.textContent = arNum(j.sakit);
+        studentToastGhoib.textContent = arNum(j.ghoib);
       } else {
         studentToastIzin.textContent = '…';
         studentToastSakit.textContent = '…';
@@ -678,7 +702,7 @@
       }
 
       if (note) {
-        studentToastNote.textContent = note;
+        studentToastNote.textContent = arDigits(note);
         studentToastNote.classList.remove('hidden');
       } else {
         studentToastNote.textContent = '';
@@ -848,7 +872,7 @@
           base64
         };
         const sizeKb = Math.max(1, Math.round(dataUrlKeBytes(compressed) / 1024));
-        fileMeta.textContent = `تم ضغط الصورة (${sizeKb} كيلوبايت)`;
+        fileMeta.textContent = `تم ضغط الصورة (${arDigits(sizeKb)} كيلوبايت)`;
         clearFileBtn.classList.remove('hidden');
       } catch (err) {
         resetFileState();
@@ -893,13 +917,13 @@
     }
 
     function fillStudentFields(mhs) {
-      mhsNimInput.value = mhs ? mhs.nim : '';
+      mhsNimInput.value = mhs ? arDigits(mhs.nim) : '';
       mhsKelasInput.value = mhs ? (mhs.kelas || '') : '';
     }
 
     function renderStudentsFromList() {
       if (daftarMahasiswa.length) {
-        studentListMeta.textContent = `${daftarMahasiswa.length} طالباً مسجلاً`;
+        studentListMeta.textContent = `${arNum(daftarMahasiswa.length)} طالباً مسجلاً`;
       } else {
         studentListMeta.textContent = 'لا توجد بيانات طلاب في الشيت.';
       }
@@ -1091,7 +1115,7 @@
         const metaEl = document.createElement('div');
         metaEl.className = 'mt-0.5 truncate text-xs font-medium text-slate-500';
         const kelas = item.kelas ? ` • ${item.kelas}` : '';
-        metaEl.textContent = `الرقم الجامعي ${item.nim || '-'}${kelas} • ${item.waktu || '-'}`;
+        metaEl.textContent = `الرقم الجامعي ${arDigits(item.nim || '-')}${kelas} • ${arDigits(item.waktu || '-')}`;
 
         info.appendChild(nameEl);
         info.appendChild(metaEl);
@@ -1186,7 +1210,7 @@
       if (!rekapRincian) return;
 
       const list = Array.isArray(rekapRincian[activeRekapType]) ? rekapRincian[activeRekapType] : [];
-      rekapDetailCount.textContent = list.length ? `عدد الطلاب: ${list.length}` : '';
+      rekapDetailCount.textContent = list.length ? `عدد الطلاب: ${arNum(list.length)}` : '';
 
       if (!list.length) {
         rekapDetailList.innerHTML = '<p class="rounded-xl border border-dashed border-slate-200 bg-slate-50/60 p-4 text-center text-sm font-medium text-slate-500">لا توجد سجلات لهذا النوع.</p>';
@@ -1216,7 +1240,7 @@
 
         const badge = document.createElement('span');
         badge.className = 'shrink-0 rounded-lg border border-brand-200 bg-brand-50 px-2.5 py-1 font-mono text-sm font-extrabold text-brand-700';
-        badge.textContent = String(Number(item.jumlah || 0));
+        badge.textContent = arNum(item.jumlah || 0);
 
         row.appendChild(info);
         row.appendChild(badge);
@@ -1226,10 +1250,10 @@
 
     function renderRekap(data) {
       if (!data) return;
-      rekapTotal.textContent = String(Number(data.total || 0));
-      rekapIzin.textContent = String(Number(data.izin || 0));
-      rekapSakit.textContent = String(Number(data.sakit || 0));
-      rekapGhoib.textContent = String(Number(data.ghoib || 0));
+      rekapTotal.textContent = arNum(data.total || 0);
+      rekapIzin.textContent = arNum(data.izin || 0);
+      rekapSakit.textContent = arNum(data.sakit || 0);
+      rekapGhoib.textContent = arNum(data.ghoib || 0);
       if (data.rincian && typeof data.rincian === 'object') {
         rekapRincian = {
           izin: Array.isArray(data.rincian.izin) ? data.rincian.izin : [],
@@ -1281,12 +1305,6 @@
         .replace(/"/g, '&quot;');
     }
 
-    function arNum(value) {
-      const n = Number(value || 0);
-      if (!isFinite(n)) return '٠';
-      return n.toLocaleString('ar-EG');
-    }
-
     function waitPdfImages(root) {
       const imgs = Array.from(root.querySelectorAll('img'));
       return Promise.all(imgs.map((img) => new Promise((resolve) => {
@@ -1301,9 +1319,7 @@
 
     function buildRekapPdfElement() {
       const now = new Date();
-      const greg = now.toLocaleDateString('ar-EG', {
-        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
-      });
+      const greg = now.toLocaleDateString('ar-EG', { weekday: 'long' }) + ' ' + formatArabicDate(todayKey());
       let hijri = '';
       try {
         hijri = now.toLocaleDateString('ar-SA-u-ca-islamic-umalqura', {
@@ -1576,7 +1592,9 @@
     /* ==================== التاريخ ==================== */
 
     tanggalInput.value = todayKey();
+    updateTanggalDisplay();
     tanggalInput.addEventListener('change', () => {
+      updateTanggalDisplay();
       hideAlert();
       loadHistory();
     });
