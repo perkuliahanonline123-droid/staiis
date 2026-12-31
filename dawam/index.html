@@ -1281,6 +1281,12 @@
         .replace(/"/g, '&quot;');
     }
 
+    function arNum(value) {
+      const n = Number(value || 0);
+      if (!isFinite(n)) return '٠';
+      return n.toLocaleString('ar-EG');
+    }
+
     function waitPdfImages(root) {
       const imgs = Array.from(root.querySelectorAll('img'));
       return Promise.all(imgs.map((img) => new Promise((resolve) => {
@@ -1316,7 +1322,7 @@
       const totalCard = (label, value, color, bg, border) => `
         <div style="flex:1;min-width:0;border:1px solid ${border};background:${bg};border-radius:14px;padding:14px 10px;text-align:center;">
           <div style="font-size:14px;font-weight:700;color:${color};margin-bottom:4px;">${label}</div>
-          <div style="font-size:32px;font-weight:800;color:${color};line-height:1;font-family:'Plus Jakarta Sans',sans-serif;">${escapePdfHtml(value)}</div>
+          <div style="font-size:34px;font-weight:800;color:${color};line-height:1;font-family:'Plus Jakarta Sans',sans-serif;">${escapePdfHtml(arNum(value))}</div>
         </div>`;
 
       let sectionsHtml = '';
@@ -1325,10 +1331,10 @@
         const rowsHtml = list.length
           ? list.map((item, i) => `
               <tr style="background:${i % 2 === 0 ? '#ffffff' : '#f8fafc'};">
-                <td style="padding:7px 8px;border-bottom:1px solid #e2e8f0;text-align:center;color:#64748b;font-size:13px;font-family:'Plus Jakarta Sans',sans-serif;">${i + 1}</td>
+                <td style="padding:8px 8px;border-bottom:1px solid #e2e8f0;text-align:center;color:#64748b;font-size:13px;font-family:'Plus Jakarta Sans',sans-serif;">${arNum(i + 1)}</td>
                 <td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;font-weight:700;color:#0b4630;">${escapePdfHtml(displayNameOf({ namaArab: item.namaArab, nim: item.nim }))}</td>
                 <td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;color:#475569;">${escapePdfHtml(item.kelas || '-')}</td>
-                <td style="padding:7px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-weight:800;color:${sec.color};font-family:'Plus Jakarta Sans',sans-serif;">${Number(item.jumlah || 0)}</td>
+                <td style="padding:8px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-weight:800;color:${sec.color};font-family:'Plus Jakarta Sans',sans-serif;">${arNum(item.jumlah || 0)}</td>
                 <td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;text-align:center;color:#64748b;font-size:13px;">${escapePdfHtml(item.terakhir ? formatArabicDate(item.terakhir) : '-')}</td>
               </tr>`).join('')
           : `<tr><td colspan="5" style="padding:18px 10px;text-align:center;color:#94a3b8;border-bottom:1px solid #e2e8f0;">لا توجد سجلات لهذا النوع.</td></tr>`;
@@ -1337,7 +1343,7 @@
           <div style="margin-top:20px;">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;border-right:5px solid ${sec.color};padding-right:10px;">
               <div style="font-size:20px;font-weight:800;color:${sec.color};">حالات ${sec.title}</div>
-              <div style="font-size:12px;font-weight:700;color:#64748b;background:${sec.bg};border:1px solid ${sec.border};border-radius:999px;padding:4px 10px;">عدد الطلاب: ${list.length}</div>
+              <div style="font-size:13px;font-weight:700;color:#64748b;background:${sec.bg};border:1px solid ${sec.border};border-radius:999px;padding:4px 12px;white-space:nowrap;">عدد الطلاب: ${arNum(list.length)}</div>
             </div>
             <table style="width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;">
               <colgroup>
@@ -1345,11 +1351,11 @@
               </colgroup>
               <thead>
                 <tr style="background:${sec.bg};">
-                  <th style="padding:8px 6px;text-align:center;color:${sec.color};font-size:12px;border-bottom:1px solid ${sec.border};">#</th>
-                  <th style="padding:8px 10px;text-align:right;color:${sec.color};font-size:13px;border-bottom:1px solid ${sec.border};">اسم الطالب</th>
-                  <th style="padding:8px 10px;text-align:right;color:${sec.color};font-size:13px;border-bottom:1px solid ${sec.border};">السنة</th>
-                  <th style="padding:8px 6px;text-align:center;color:${sec.color};font-size:13px;border-bottom:1px solid ${sec.border};">عدد الحالات</th>
-                  <th style="padding:8px 10px;text-align:center;color:${sec.color};font-size:13px;border-bottom:1px solid ${sec.border};">آخر تسجيل</th>
+                  <th style="padding:9px 6px;text-align:center;color:${sec.color};font-size:13px;border-bottom:1px solid ${sec.border};">م</th>
+                  <th style="padding:9px 10px;text-align:right;color:${sec.color};font-size:14px;border-bottom:1px solid ${sec.border};">اسم الطالب</th>
+                  <th style="padding:9px 10px;text-align:right;color:${sec.color};font-size:14px;border-bottom:1px solid ${sec.border};">السنة</th>
+                  <th style="padding:9px 6px;text-align:center;color:${sec.color};font-size:14px;border-bottom:1px solid ${sec.border};">عدد الحالات</th>
+                  <th style="padding:9px 10px;text-align:center;color:${sec.color};font-size:14px;border-bottom:1px solid ${sec.border};">آخر تسجيل</th>
                 </tr>
               </thead>
               <tbody>${rowsHtml}</tbody>
@@ -1362,7 +1368,7 @@
       wrapper.setAttribute('dir', 'rtl');
       wrapper.style.cssText = 'position:absolute;left:0;top:0;width:210mm;background:#ffffff;z-index:-999;pointer-events:none;';
       wrapper.innerHTML = `
-        <div id="rekapPdfReport" dir="rtl" style="width:210mm;min-height:297mm;padding:12mm 10mm 14mm;box-sizing:border-box;background:#ffffff;color:#111f18;font-family:'Amiri',serif;direction:rtl;">
+        <div id="rekapPdfReport" dir="rtl" style="width:210mm;padding:11mm 12mm 13mm;box-sizing:border-box;background:#ffffff;color:#111f18;font-family:'Amiri',serif;direction:rtl;word-spacing:1px;">
           <div style="background:linear-gradient(135deg,#0b4630 0%,#14724e 60%,#1c7a55 100%);border-bottom:4px solid #d4af37;border-radius:18px;padding:20px 22px;color:#ffffff;display:flex;align-items:center;justify-content:space-between;gap:16px;">
             <div style="display:flex;align-items:center;gap:14px;min-width:0;">
               <span style="display:flex;width:62px;height:62px;flex:none;align-items:center;justify-content:center;border-radius:50%;background:#ffffff;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,0.25);">
@@ -1382,7 +1388,7 @@
           <div style="margin-top:22px;">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
               <div style="font-size:20px;font-weight:800;color:#0b4630;">ملخص جميع السجلات</div>
-              <div style="font-size:12px;font-weight:700;color:#92400e;background:#fef3c7;border:1px solid #fcd34d;border-radius:999px;padding:4px 12px;">إجمالي السجلات: <span style="font-family:'Plus Jakarta Sans',sans-serif;">${Number(cache.total || 0)}</span></div>
+              <div style="font-size:13px;font-weight:700;color:#92400e;background:#fef3c7;border:1px solid #fcd34d;border-radius:999px;padding:4px 12px;white-space:nowrap;">إجمالي السجلات: <span style="font-family:'Plus Jakarta Sans',sans-serif;">${arNum(cache.total || 0)}</span></div>
             </div>
             <div style="display:flex;gap:10px;">
               ${totalCard('إذن', cache.izin || 0, '#92400e', '#fef3c7', '#fcd34d')}
@@ -1429,7 +1435,7 @@
         await new Promise((resolve) => setTimeout(resolve, 150));
 
         await html2pdf().set({
-          margin: [7, 7, 9, 7],
+          margin: 0,
           filename: 'dawam-rekap-' + todayKey() + '.pdf',
           image: { type: 'jpeg', quality: 0.98 },
           html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', scrollX: 0, scrollY: 0 },
