@@ -1327,7 +1327,7 @@
 
     function buildRekapPdfElement() {
       const now = new Date();
-      const greg = now.toLocaleDateString('ar-EG', { weekday: 'long' }) + ' ' + formatArabicDate(todayKey());
+      const greg = now.toLocaleDateString('ar-EG', { weekday: 'long' }) + '، ' + formatArabicDate(todayKey());
       let hijri = '';
       try {
         hijri = now.toLocaleDateString('ar-SA-u-ca-islamic-umalqura', {
@@ -1367,7 +1367,7 @@
           <div style="margin-top:20px;">
             <div class="pdf-section-head" style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;border-right:5px solid ${sec.color};padding-right:10px;">
               <div style="font-size:20px;font-weight:800;color:${sec.color};">حالات ${sec.title}</div>
-              <div style="font-size:13px;font-weight:700;color:#64748b;background:${sec.bg};border:1px solid ${sec.border};border-radius:999px;padding:4px 12px;white-space:nowrap;">عدد الطلاب: ${arNum(list.length)}</div>
+              <div style="display:inline-flex;align-items:center;gap:5px;direction:rtl;font-size:13px;font-weight:700;color:#64748b;background:${sec.bg};border:1px solid ${sec.border};border-radius:999px;padding:4px 12px;white-space:nowrap;"><span>عدد الطلاب:</span><span style="font-family:'Plus Jakarta Sans',sans-serif;">${arNum(list.length)}</span></div>
             </div>
             <table style="width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;">
               <colgroup>
@@ -1403,7 +1403,7 @@
                 <div style="font-size:14px;font-weight:700;color:#f7df8b;margin-top:3px;">تقرير إحصائيات السجلات</div>
               </div>
             </div>
-            <div style="text-align:left;flex:none;font-size:11px;line-height:1.7;color:#ecfdf5;">
+            <div dir="rtl" style="direction:rtl;text-align:left;flex:none;font-size:11px;line-height:1.7;color:#ecfdf5;">
               <div>${escapePdfHtml(greg)}</div>
               ${hijri ? `<div style="color:#f7df8b;font-weight:700;">${escapePdfHtml(hijri)}</div>` : ''}
             </div>
@@ -1412,7 +1412,7 @@
           <div style="margin-top:22px;">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
               <div style="font-size:20px;font-weight:800;color:#0b4630;">ملخص جميع السجلات</div>
-              <div style="font-size:13px;font-weight:700;color:#92400e;background:#fef3c7;border:1px solid #fcd34d;border-radius:999px;padding:4px 12px;white-space:nowrap;">إجمالي السجلات: <span style="font-family:'Plus Jakarta Sans',sans-serif;">${arNum(cache.total || 0)}</span></div>
+              <div style="display:inline-flex;align-items:center;gap:5px;direction:rtl;font-size:13px;font-weight:700;color:#92400e;background:#fef3c7;border:1px solid #fcd34d;border-radius:999px;padding:4px 12px;white-space:nowrap;"><span>إجمالي السجلات:</span><span style="font-family:'Plus Jakarta Sans',sans-serif;">${arNum(cache.total || 0)}</span></div>
             </div>
             <div style="display:flex;gap:10px;">
               ${totalCard('إذن', cache.izin || 0, '#92400e', '#fef3c7', '#fcd34d')}
