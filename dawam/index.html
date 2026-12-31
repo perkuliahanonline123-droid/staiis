@@ -447,15 +447,15 @@
         <div class="grid grid-cols-3 gap-3 sm:gap-5">
           <button type="button" id="rekapCardIzin" data-rekap-type="izin" aria-pressed="false" class="rekap-card w-full cursor-pointer rounded-2xl border border-amber-200 bg-amber-50 px-3 py-4 text-center sm:py-6">
             <div class="text-xs font-bold text-amber-700 sm:text-base">إذن</div>
-            <div id="rekapIzin" class="mt-1 font-mono text-3xl font-extrabold text-amber-800 sm:text-5xl">…</div>
+            <div id="rekapIzin" class="mt-1 text-3xl font-extrabold text-amber-800 sm:text-5xl">…</div>
           </button>
           <button type="button" id="rekapCardSakit" data-rekap-type="sakit" aria-pressed="false" class="rekap-card w-full cursor-pointer rounded-2xl border border-rose-200 bg-rose-50 px-3 py-4 text-center sm:py-6">
             <div class="text-xs font-bold text-rose-700 sm:text-base">مرض</div>
-            <div id="rekapSakit" class="mt-1 font-mono text-3xl font-extrabold text-rose-800 sm:text-5xl">…</div>
+            <div id="rekapSakit" class="mt-1 text-3xl font-extrabold text-rose-800 sm:text-5xl">…</div>
           </button>
           <button type="button" id="rekapCardGhoib" data-rekap-type="ghoib" aria-pressed="false" class="rekap-card w-full cursor-pointer rounded-2xl border border-slate-200 bg-slate-50 px-3 py-4 text-center sm:py-6">
             <div class="text-xs font-bold text-slate-600 sm:text-base">غياب</div>
-            <div id="rekapGhoib" class="mt-1 font-mono text-3xl font-extrabold text-slate-800 sm:text-5xl">…</div>
+            <div id="rekapGhoib" class="mt-1 text-3xl font-extrabold text-slate-800 sm:text-5xl">…</div>
           </button>
         </div>
 
@@ -485,15 +485,15 @@
       <div id="studentToastCounts" class="grid grid-cols-3 gap-3 sm:gap-5">
         <div class="rounded-2xl border border-amber-200 bg-amber-50 px-3 py-5 text-center sm:py-8">
           <div class="text-xs font-bold text-amber-700 sm:text-lg">إذن</div>
-          <div id="studentToastIzin" class="mt-1 font-mono text-4xl font-extrabold text-amber-800 sm:text-6xl">…</div>
+          <div id="studentToastIzin" class="mt-1 text-4xl font-extrabold text-amber-800 sm:text-6xl">…</div>
         </div>
         <div class="rounded-2xl border border-rose-200 bg-rose-50 px-3 py-5 text-center sm:py-8">
           <div class="text-xs font-bold text-rose-700 sm:text-lg">مرض</div>
-          <div id="studentToastSakit" class="mt-1 font-mono text-4xl font-extrabold text-rose-800 sm:text-6xl">…</div>
+          <div id="studentToastSakit" class="mt-1 text-4xl font-extrabold text-rose-800 sm:text-6xl">…</div>
         </div>
         <div class="rounded-2xl border border-slate-200 bg-slate-50 px-3 py-5 text-center sm:py-8">
           <div class="text-xs font-bold text-slate-600 sm:text-lg">غياب</div>
-          <div id="studentToastGhoib" class="mt-1 font-mono text-4xl font-extrabold text-slate-800 sm:text-6xl">…</div>
+          <div id="studentToastGhoib" class="mt-1 text-4xl font-extrabold text-slate-800 sm:text-6xl">…</div>
         </div>
       </div>
       <p id="studentToastNote" class="hidden text-center text-xs font-medium text-slate-400 sm:text-sm"></p>
@@ -516,15 +516,15 @@
         <div class="grid grid-cols-3 gap-2.5 text-center">
           <div class="rounded-xl border border-amber-200 bg-amber-50 px-2 py-2">
             <div class="text-[11px] font-bold text-amber-700">إذن</div>
-            <div id="detailCountIzin" class="font-mono text-xl font-extrabold text-amber-800">…</div>
+            <div id="detailCountIzin" class="text-xl font-extrabold text-amber-800">…</div>
           </div>
           <div class="rounded-xl border border-rose-200 bg-rose-50 px-2 py-2">
             <div class="text-[11px] font-bold text-rose-700">مرض</div>
-            <div id="detailCountSakit" class="font-mono text-xl font-extrabold text-rose-800">…</div>
+            <div id="detailCountSakit" class="text-xl font-extrabold text-rose-800">…</div>
           </div>
           <div class="rounded-xl border border-slate-200 bg-white px-2 py-2">
             <div class="text-[11px] font-bold text-slate-600">غياب</div>
-            <div id="detailCountGhoib" class="font-mono text-xl font-extrabold text-slate-800">…</div>
+            <div id="detailCountGhoib" class="text-xl font-extrabold text-slate-800">…</div>
           </div>
         </div>
       </div>
@@ -1424,7 +1424,7 @@
         info.appendChild(metaEl);
 
         const badge = document.createElement('span');
-        badge.className = 'shrink-0 rounded-lg border border-brand-200 bg-brand-50 px-2.5 py-1 font-mono text-sm font-extrabold text-brand-700';
+        badge.className = 'shrink-0 rounded-lg border border-brand-200 bg-brand-50 px-2.5 py-1 text-sm font-extrabold text-brand-700';
         badge.textContent = arNum(item.jumlah || 0);
 
         row.appendChild(info);
@@ -1548,14 +1548,14 @@
       const totalCard = (label, value, color, bg, border) => `
         <div style="flex:1;min-width:0;border:1px solid ${border};background:${bg};border-radius:14px;padding:14px 10px;text-align:center;">
           <div style="font-size:14px;font-weight:700;color:${color};margin-bottom:4px;">${label}</div>
-          <div style="font-size:34px;font-weight:800;color:${color};line-height:1;font-family:'Plus Jakarta Sans',sans-serif;">${escapePdfHtml(arNum(value))}</div>
+          <div style="font-size:34px;font-weight:800;color:${color};line-height:1;font-family:'Amiri',serif;">${escapePdfHtml(arNum(value))}</div>
         </div>`;
 
       const numCell = (value, color, bg) => {
         const v = Number(value || 0);
         const c = v > 0 ? color : '#cbd5e1';
         const b = v > 0 ? bg : 'transparent';
-        return `<td style="padding:8px 6px;border-bottom:1px solid #e2e8f0;text-align:center;font-weight:800;color:${c};background:${b};font-family:'Plus Jakarta Sans',sans-serif;">${arNum(v)}</td>`;
+        return `<td style="padding:8px 6px;border-bottom:1px solid #e2e8f0;text-align:center;font-weight:800;color:${c};background:${b};font-family:'Amiri',serif;">${arNum(v)}</td>`;
       };
 
       const rowsHtml = siswaList.length
@@ -1563,13 +1563,13 @@
             const total = Number(item.izin || 0) + Number(item.sakit || 0) + Number(item.ghoib || 0);
             return `
               <tr style="background:${i % 2 === 0 ? '#ffffff' : '#f8fafc'};">
-                <td style="padding:8px 6px;border-bottom:1px solid #e2e8f0;text-align:center;color:#64748b;font-size:13px;font-family:'Plus Jakarta Sans',sans-serif;">${arNum(i + 1)}</td>
+                <td style="padding:8px 6px;border-bottom:1px solid #e2e8f0;text-align:center;color:#64748b;font-size:13px;font-family:'Amiri',serif;">${arNum(i + 1)}</td>
                 <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;font-weight:700;color:#0b4630;word-break:break-word;">${escapePdfHtml(displayNameOf({ namaArab: item.namaArab, nim: item.nim }))}</td>
                 <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;color:#475569;font-size:13px;">${escapePdfHtml(item.kelas || '-')}</td>
                 ${numCell(item.izin, '#92400e', '#fffbeb')}
                 ${numCell(item.sakit, '#9f1239', '#fff1f2')}
                 ${numCell(item.ghoib, '#334155', '#f1f5f9')}
-                <td style="padding:8px 6px;border-bottom:1px solid #e2e8f0;text-align:center;font-weight:800;color:#14724e;background:#f0fdf4;font-family:'Plus Jakarta Sans',sans-serif;">${arNum(total)}</td>
+                <td style="padding:8px 6px;border-bottom:1px solid #e2e8f0;text-align:center;font-weight:800;color:#14724e;background:#f0fdf4;font-family:'Amiri',serif;">${arNum(total)}</td>
               </tr>`;
           }).join('')
         : `<tr><td colspan="7" style="padding:18px 10px;text-align:center;color:#94a3b8;border-bottom:1px solid #e2e8f0;">لا توجد سجلات.</td></tr>`;
@@ -1578,7 +1578,7 @@
         <div style="margin-top:22px;">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;">
             <div class="pdf-section-head" style="font-size:20px;font-weight:800;color:#0b4630;border-right:5px solid #14724e;padding-right:10px;">سجل الطلاب</div>
-            <div style="display:inline-flex;align-items:center;gap:5px;direction:rtl;font-size:13px;font-weight:700;color:#64748b;background:#f8fafc;border:1px solid #e2e8f0;border-radius:999px;padding:4px 12px;white-space:nowrap;"><span>عدد الطلاب:</span><span style="font-family:'Plus Jakarta Sans',sans-serif;">${arNum(siswaList.length)}</span></div>
+            <div style="display:inline-flex;align-items:center;gap:5px;direction:rtl;font-size:13px;font-weight:700;color:#64748b;background:#f8fafc;border:1px solid #e2e8f0;border-radius:999px;padding:4px 12px;white-space:nowrap;"><span>عدد الطلاب:</span><span style="font-family:'Amiri',serif;">${arNum(siswaList.length)}</span></div>
           </div>
           <table style="width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px;border:1px solid #e2e8f0;">
             <colgroup>
@@ -1624,7 +1624,7 @@
           <div style="margin-top:22px;">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
               <div style="font-size:20px;font-weight:800;color:#0b4630;">ملخص جميع السجلات</div>
-              <div style="display:inline-flex;align-items:center;gap:5px;direction:rtl;font-size:13px;font-weight:700;color:#92400e;background:#fef3c7;border:1px solid #fcd34d;border-radius:999px;padding:4px 12px;white-space:nowrap;"><span>إجمالي السجلات:</span><span style="font-family:'Plus Jakarta Sans',sans-serif;">${arNum(cache.total || 0)}</span></div>
+              <div style="display:inline-flex;align-items:center;gap:5px;direction:rtl;font-size:13px;font-weight:700;color:#92400e;background:#fef3c7;border:1px solid #fcd34d;border-radius:999px;padding:4px 12px;white-space:nowrap;"><span>إجمالي السجلات:</span><span style="font-family:'Amiri',serif;">${arNum(cache.total || 0)}</span></div>
             </div>
             <div style="display:flex;gap:10px;">
               ${totalCard('إذن', cache.izin || 0, '#92400e', '#fef3c7', '#fcd34d')}
