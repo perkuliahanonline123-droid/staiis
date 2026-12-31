@@ -337,7 +337,7 @@
                 <label for="tanggalInput" class="mb-1.5 block text-sm font-semibold text-slate-600">
                   التاريخ <span class="text-rose-500">*</span>
                 </label>
-                <div class="relative rounded-xl border border-slate-200 bg-slate-50/70 transition focus-within:border-brand-500 focus-within:bg-white focus-within:ring-2 focus-within:ring-brand-500/20">
+                <div id="tanggalWrap" class="relative cursor-pointer rounded-xl border border-slate-200 bg-slate-50/70 transition focus-within:border-brand-500 focus-within:bg-white focus-within:ring-2 focus-within:ring-brand-500/20">
                   <input id="tanggalInput" type="date" dir="ltr" aria-label="التاريخ" class="absolute inset-0 h-full w-full cursor-pointer opacity-0" />
                   <div class="pointer-events-none flex items-center justify-between gap-3 px-3.5 py-2.5">
                     <span id="tanggalDisplay" class="text-sm font-bold text-slate-800"></span>
@@ -533,6 +533,7 @@
 
     const tanggalInput = document.getElementById('tanggalInput');
     const tanggalDisplay = document.getElementById('tanggalDisplay');
+    const tanggalWrap = document.getElementById('tanggalWrap');
     const mahasiswaSearch = document.getElementById('mahasiswaSearch');
     const mahasiswaSuggestions = document.getElementById('mahasiswaSuggestions');
     const studentListMeta = document.getElementById('studentListMeta');
@@ -1642,6 +1643,22 @@
 
     tanggalInput.value = todayKey();
     updateTanggalDisplay();
+    tanggalWrap.addEventListener('click', (e) => {
+      if (typeof tanggalInput.showPicker === 'function') {
+        e.preventDefault();
+        try {
+          tanggalInput.showPicker();
+        } catch (err) {
+          tanggalInput.focus();
+        }
+        return;
+      }
+      if (e.target !== tanggalInput) {
+        e.preventDefault();
+        tanggalInput.focus();
+        tanggalInput.click();
+      }
+    });
     tanggalInput.addEventListener('change', () => {
       updateTanggalDisplay();
       hideAlert();
