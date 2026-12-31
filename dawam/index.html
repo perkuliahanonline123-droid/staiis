@@ -10,7 +10,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -95,9 +94,18 @@
         radial-gradient(rgba(20, 114, 78, 0.09) 1px, transparent 1px);
       background-size: 100% 100%, 100% 100%, 24px 24px;
     }
+    .print-report { display: none; }
     @media print {
-      .topbar, footer, .no-print { display: none !important; }
-      body { background: #fff !important; }
+      @page { size: A4 portrait; margin: 10mm; }
+      body.printing-report { display: block !important; background: #fff !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; }
+      body.printing-report > *:not(#rekapPrintRoot) { display: none !important; }
+      #rekapPrintRoot { display: block !important; }
+      #rekapPdfReport { width: 100% !important; padding: 0 !important; }
+      #rekapPrintRoot, #rekapPrintRoot * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      #rekapPrintRoot table { page-break-inside: auto; }
+      #rekapPrintRoot tr { page-break-inside: avoid; page-break-after: auto; }
+      #rekapPrintRoot thead { display: table-header-group; }
+      .pdf-section-head { break-after: avoid; page-break-after: avoid; }
     }
   </style>
 </head>
@@ -431,8 +439,8 @@
               إجمالي السجلات: <span id="rekapTotal">…</span>
             </span>
             <button type="button" id="downloadRekapBtn" class="inline-flex items-center gap-2 rounded-full bg-gradient-to-l from-brand-600 to-brand-700 px-4 py-1.5 text-xs font-extrabold text-white shadow-sm transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-60">
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              تنزيل التقرير
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              معاينة التقرير
             </button>
           </div>
         </div>
@@ -1357,7 +1365,7 @@
 
         sectionsHtml += `
           <div style="margin-top:20px;">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;border-right:5px solid ${sec.color};padding-right:10px;">
+            <div class="pdf-section-head" style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;border-right:5px solid ${sec.color};padding-right:10px;">
               <div style="font-size:20px;font-weight:800;color:${sec.color};">حالات ${sec.title}</div>
               <div style="font-size:13px;font-weight:700;color:#64748b;background:${sec.bg};border:1px solid ${sec.border};border-radius:999px;padding:4px 12px;white-space:nowrap;">عدد الطلاب: ${arNum(list.length)}</div>
             </div>
@@ -1380,11 +1388,11 @@
       });
 
       const wrapper = document.createElement('div');
-      wrapper.id = 'rekapPdfWrapper';
+      wrapper.id = 'rekapPrintRoot';
+      wrapper.className = 'print-report';
       wrapper.setAttribute('dir', 'rtl');
-      wrapper.style.cssText = 'position:absolute;left:0;top:0;width:210mm;background:#ffffff;z-index:-999;pointer-events:none;';
       wrapper.innerHTML = `
-        <div id="rekapPdfReport" dir="rtl" style="width:210mm;padding:11mm 12mm 13mm;box-sizing:border-box;background:#ffffff;color:#111f18;font-family:'Amiri',serif;direction:rtl;word-spacing:1px;">
+        <div id="rekapPdfReport" dir="rtl" style="width:100%;padding:0;box-sizing:border-box;background:#ffffff;color:#111f18;font-family:'Amiri',serif;direction:rtl;word-spacing:1px;">
           <div style="background:linear-gradient(135deg,#0b4630 0%,#14724e 60%,#1c7a55 100%);border-bottom:4px solid #d4af37;border-radius:18px;padding:20px 22px;color:#ffffff;display:flex;align-items:center;justify-content:space-between;gap:16px;">
             <div style="display:flex;align-items:center;gap:14px;min-width:0;">
               <span style="display:flex;width:62px;height:62px;flex:none;align-items:center;justify-content:center;border-radius:50%;background:#ffffff;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,0.25);">
@@ -1428,42 +1436,48 @@
       hideAlert();
       const original = downloadRekapBtn.innerHTML;
       downloadRekapBtn.disabled = true;
-      downloadRekapBtn.textContent = 'جارٍ إعداد التقرير...';
+      downloadRekapBtn.textContent = 'جارٍ إعداد المعاينة...';
       let wrapper = null;
+      let cleaned = false;
+
+      const cleanup = () => {
+        if (cleaned) return;
+        cleaned = true;
+        if (wrapper && wrapper.parentNode) wrapper.parentNode.removeChild(wrapper);
+        wrapper = null;
+        document.body.classList.remove('printing-report');
+      };
 
       try {
+        const oldRoot = document.getElementById('rekapPrintRoot');
+        if (oldRoot) oldRoot.remove();
+        document.body.classList.remove('printing-report');
+
         await loadRekap();
         if (!rekapRincian) {
           showAlert('error', 'تعذر تحميل بيانات التقرير. حاول مرة أخرى.');
           return;
         }
-        if (typeof html2pdf === 'undefined') {
-          showAlert('error', 'تعذر تجهيز ملف التقرير. حاول مرة أخرى.');
-          return;
-        }
 
         wrapper = buildRekapPdfElement();
         document.body.appendChild(wrapper);
+        wrapper.style.display = 'none';
         await waitPdfImages(wrapper);
         try {
           if (document.fonts && document.fonts.ready) await document.fonts.ready;
         } catch (e) {}
-        await new Promise((resolve) => setTimeout(resolve, 150));
+        wrapper.style.display = '';
 
-        await html2pdf().set({
-          margin: 0,
-          filename: 'dawam-rekap-' + todayKey() + '.pdf',
-          image: { type: 'jpeg', quality: 0.98 },
-          html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', scrollX: 0, scrollY: 0 },
-          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
-          pagebreak: { mode: ['css', 'legacy'] }
-        }).from(wrapper.querySelector('#rekapPdfReport') || wrapper).save();
+        window.addEventListener('afterprint', cleanup, { once: true });
+        document.body.classList.add('printing-report');
+        window.print();
       } catch (err) {
-        showAlert('error', 'تعذر إنشاء ملف التقرير. حاول مرة أخرى.');
+        cleanup();
+        showAlert('error', 'تعذر إعداد معاينة التقرير. حاول مرة أخرى.');
       } finally {
-        if (wrapper && wrapper.parentNode) wrapper.parentNode.removeChild(wrapper);
         downloadRekapBtn.disabled = false;
         downloadRekapBtn.innerHTML = original;
+        if (wrapper && cleaned) wrapper = null;
       }
     });
 
