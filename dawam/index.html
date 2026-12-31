@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -419,9 +420,15 @@
             </span>
             <h2 class="text-lg font-extrabold text-brand-950">إحصائية جميع السجلات</h2>
           </div>
-          <span class="rounded-full border border-gold-500/40 bg-amber-50 px-3.5 py-1.5 text-xs font-bold text-amber-800">
-            إجمالي السجلات: <span id="rekapTotal">…</span>
-          </span>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="rounded-full border border-gold-500/40 bg-amber-50 px-3.5 py-1.5 text-xs font-bold text-amber-800">
+              إجمالي السجلات: <span id="rekapTotal">…</span>
+            </span>
+            <button type="button" id="downloadRekapBtn" class="inline-flex items-center gap-2 rounded-full bg-gradient-to-l from-brand-600 to-brand-700 px-4 py-1.5 text-xs font-extrabold text-white shadow-sm transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-60">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              تنزيل التقرير
+            </button>
+          </div>
         </div>
         <div class="grid grid-cols-3 gap-3 sm:gap-5">
           <button type="button" id="rekapCardIzin" data-rekap-type="izin" aria-pressed="false" class="rekap-card w-full cursor-pointer rounded-2xl border border-amber-200 bg-amber-50 px-3 py-4 text-center sm:py-6">
@@ -1262,6 +1269,176 @@
         activeRekapType = activeRekapType === card.type ? null : card.type;
         renderRekapDetail();
       });
+    });
+
+    /* ==================== تنزيل تقرير PDF ==================== */
+
+    function escapePdfHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function waitPdfImages(root) {
+      const imgs = Array.from(root.querySelectorAll('img'));
+      return Promise.all(imgs.map((img) => new Promise((resolve) => {
+        if (img.complete && img.naturalWidth) { resolve(); return; }
+        let done = false;
+        const finish = () => { if (!done) { done = true; resolve(); } };
+        img.addEventListener('load', finish, { once: true });
+        img.addEventListener('error', finish, { once: true });
+        setTimeout(finish, 2000);
+      })));
+    }
+
+    function buildRekapPdfElement() {
+      const now = new Date();
+      const greg = now.toLocaleDateString('ar-EG', {
+        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+      });
+      let hijri = '';
+      try {
+        hijri = now.toLocaleDateString('ar-SA-u-ca-islamic-umalqura', {
+          day: 'numeric', month: 'long', year: 'numeric'
+        });
+      } catch (e) {}
+
+      const cache = rekapCache || { total: 0, izin: 0, sakit: 0, ghoib: 0 };
+      const r = rekapRincian || { izin: [], sakit: [], ghoib: [] };
+      const sections = [
+        { key: 'izin', title: 'الإذن', color: '#92400e', bg: '#fef3c7', border: '#fcd34d' },
+        { key: 'sakit', title: 'مرض', color: '#9f1239', bg: '#ffe4e6', border: '#fda4af' },
+        { key: 'ghoib', title: 'غياب', color: '#334155', bg: '#f1f5f9', border: '#cbd5e1' }
+      ];
+
+      const totalCard = (label, value, color, bg, border) => `
+        <div style="flex:1;min-width:0;border:1px solid ${border};background:${bg};border-radius:14px;padding:14px 10px;text-align:center;">
+          <div style="font-size:14px;font-weight:700;color:${color};margin-bottom:4px;">${label}</div>
+          <div style="font-size:32px;font-weight:800;color:${color};line-height:1;font-family:'Plus Jakarta Sans',sans-serif;">${escapePdfHtml(value)}</div>
+        </div>`;
+
+      let sectionsHtml = '';
+      sections.forEach((sec, idx) => {
+        const list = Array.isArray(r[sec.key]) ? r[sec.key] : [];
+        const rowsHtml = list.length
+          ? list.map((item, i) => `
+              <tr style="background:${i % 2 === 0 ? '#ffffff' : '#f8fafc'};">
+                <td style="padding:7px 8px;border-bottom:1px solid #e2e8f0;text-align:center;color:#64748b;font-size:13px;font-family:'Plus Jakarta Sans',sans-serif;">${i + 1}</td>
+                <td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;font-weight:700;color:#0b4630;">${escapePdfHtml(displayNameOf({ namaArab: item.namaArab, nim: item.nim }))}</td>
+                <td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;color:#475569;">${escapePdfHtml(item.kelas || '-')}</td>
+                <td style="padding:7px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-weight:800;color:${sec.color};font-family:'Plus Jakarta Sans',sans-serif;">${Number(item.jumlah || 0)}</td>
+                <td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;text-align:center;color:#64748b;font-size:13px;">${escapePdfHtml(item.terakhir ? formatArabicDate(item.terakhir) : '-')}</td>
+              </tr>`).join('')
+          : `<tr><td colspan="5" style="padding:18px 10px;text-align:center;color:#94a3b8;border-bottom:1px solid #e2e8f0;">لا توجد سجلات لهذا النوع.</td></tr>`;
+
+        sectionsHtml += `
+          <div style="margin-top:20px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;border-right:5px solid ${sec.color};padding-right:10px;">
+              <div style="font-size:20px;font-weight:800;color:${sec.color};">حالات ${sec.title}</div>
+              <div style="font-size:12px;font-weight:700;color:#64748b;background:${sec.bg};border:1px solid ${sec.border};border-radius:999px;padding:4px 10px;">عدد الطلاب: ${list.length}</div>
+            </div>
+            <table style="width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;">
+              <colgroup>
+                <col style="width:6%;"><col style="width:39%;"><col style="width:17%;"><col style="width:13%;"><col style="width:25%;">
+              </colgroup>
+              <thead>
+                <tr style="background:${sec.bg};">
+                  <th style="padding:8px 6px;text-align:center;color:${sec.color};font-size:12px;border-bottom:1px solid ${sec.border};">#</th>
+                  <th style="padding:8px 10px;text-align:right;color:${sec.color};font-size:13px;border-bottom:1px solid ${sec.border};">اسم الطالب</th>
+                  <th style="padding:8px 10px;text-align:right;color:${sec.color};font-size:13px;border-bottom:1px solid ${sec.border};">السنة</th>
+                  <th style="padding:8px 6px;text-align:center;color:${sec.color};font-size:13px;border-bottom:1px solid ${sec.border};">عدد الحالات</th>
+                  <th style="padding:8px 10px;text-align:center;color:${sec.color};font-size:13px;border-bottom:1px solid ${sec.border};">آخر تسجيل</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>`;
+      });
+
+      const wrapper = document.createElement('div');
+      wrapper.id = 'rekapPdfWrapper';
+      wrapper.setAttribute('dir', 'rtl');
+      wrapper.style.cssText = 'position:fixed;left:-10000px;top:0;width:794px;background:#ffffff;color:#111f18;font-family:"Amiri",serif;direction:rtl;z-index:-1;';
+      wrapper.innerHTML = `
+        <div style="padding:34px 32px 38px;box-sizing:border-box;background:#ffffff;min-height:1123px;">
+          <div style="background:linear-gradient(135deg,#0b4630 0%,#14724e 60%,#1c7a55 100%);border-bottom:4px solid #d4af37;border-radius:18px;padding:20px 22px;color:#ffffff;display:flex;align-items:center;justify-content:space-between;gap:16px;">
+            <div style="display:flex;align-items:center;gap:14px;min-width:0;">
+              <span style="display:flex;width:62px;height:62px;flex:none;align-items:center;justify-content:center;border-radius:50%;background:#ffffff;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,0.25);">
+                <img src="https://i.ibb.co.com/fGv3qQ11/logo-staiis.webp" crossorigin="anonymous" style="width:100%;height:100%;object-fit:cover;" />
+              </span>
+              <div style="min-width:0;">
+                <div style="font-size:26px;font-weight:800;line-height:1.2;">نظام ضبط الدوام</div>
+                <div style="font-size:14px;font-weight:700;color:#f7df8b;margin-top:3px;">تقرير إحصائيات السجلات</div>
+              </div>
+            </div>
+            <div style="text-align:left;flex:none;font-size:11px;line-height:1.7;color:#ecfdf5;">
+              <div>${escapePdfHtml(greg)}</div>
+              ${hijri ? `<div style="color:#f7df8b;font-weight:700;">${escapePdfHtml(hijri)}</div>` : ''}
+            </div>
+          </div>
+
+          <div style="margin-top:22px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
+              <div style="font-size:20px;font-weight:800;color:#0b4630;">ملخص جميع السجلات</div>
+              <div style="font-size:12px;font-weight:700;color:#92400e;background:#fef3c7;border:1px solid #fcd34d;border-radius:999px;padding:4px 12px;">إجمالي السجلات: <span style="font-family:'Plus Jakarta Sans',sans-serif;">${Number(cache.total || 0)}</span></div>
+            </div>
+            <div style="display:flex;gap:10px;">
+              ${totalCard('إذن', cache.izin || 0, '#92400e', '#fef3c7', '#fcd34d')}
+              ${totalCard('مرض', cache.sakit || 0, '#9f1239', '#ffe4e6', '#fda4af')}
+              ${totalCard('غياب', cache.ghoib || 0, '#334155', '#f1f5f9', '#cbd5e1')}
+            </div>
+          </div>
+
+          ${sectionsHtml}
+
+          <div style="margin-top:26px;padding-top:12px;border-top:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#94a3b8;">
+            <span>تقرير آلي من نظام ضبط الدوام — تسجيل الإذن والمرض والغياب للطلاب</span>
+            <span>${escapePdfHtml(greg)}</span>
+          </div>
+        </div>`;
+      return wrapper;
+    }
+
+    const downloadRekapBtn = document.getElementById('downloadRekapBtn');
+    downloadRekapBtn.addEventListener('click', async () => {
+      hideAlert();
+      const original = downloadRekapBtn.innerHTML;
+      downloadRekapBtn.disabled = true;
+      downloadRekapBtn.textContent = 'جارٍ إعداد التقرير...';
+      let wrapper = null;
+
+      try {
+        await loadRekap();
+        if (!rekapRincian) {
+          showAlert('error', 'تعذر تحميل بيانات التقرير. حاول مرة أخرى.');
+          return;
+        }
+        if (typeof html2pdf === 'undefined') {
+          showAlert('error', 'تعذر تجهيز ملف التقرير. حاول مرة أخرى.');
+          return;
+        }
+
+        wrapper = buildRekapPdfElement();
+        document.body.appendChild(wrapper);
+        await waitPdfImages(wrapper);
+
+        await html2pdf().set({
+          margin: [7, 7, 9, 7],
+          filename: 'dawam-rekap-' + todayKey() + '.pdf',
+          image: { type: 'jpeg', quality: 0.98 },
+          html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', scrollX: 0, scrollY: 0, windowWidth: 900 },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+          pagebreak: { mode: ['css', 'legacy'] }
+        }).from(wrapper).save();
+      } catch (err) {
+        showAlert('error', 'تعذر إنشاء ملف التقرير. حاول مرة أخرى.');
+      } finally {
+        if (wrapper && wrapper.parentNode) wrapper.parentNode.removeChild(wrapper);
+        downloadRekapBtn.disabled = false;
+        downloadRekapBtn.innerHTML = original;
+      }
     });
 
     /* ==================== SUBMIT ==================== */
