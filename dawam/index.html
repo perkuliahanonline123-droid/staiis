@@ -500,6 +500,40 @@
     </div>
   </div>
 
+  <!-- نافذة تفاصيل سجل الطالب -->
+  <div id="studentDetailModal" class="fixed inset-0 z-[95] items-center justify-center p-4" style="display:none;" role="dialog" aria-modal="true" aria-label="تفاصيل سجل الطالب">
+    <div id="studentDetailBackdrop" class="absolute inset-0 bg-[#081a12]/55"></div>
+    <div class="relative z-10 flex max-h-[86vh] w-full max-w-xl flex-col overflow-hidden rounded-3xl border-2 border-gold-500/50 bg-white shadow-[0_30px_90px_-15px_rgba(11,70,48,0.6)]">
+      <div class="relative flex-none bg-gradient-to-l from-brand-700 to-brand-600 px-5 py-4 pr-16 text-white">
+        <div class="text-[11px] font-bold text-[#f7df8b]">تفاصيل سجل الطالب</div>
+        <div id="detailStudentName" class="mt-0.5 truncate text-lg font-extrabold sm:text-2xl"></div>
+        <div id="detailStudentMeta" class="mt-0.5 truncate text-xs font-semibold text-emerald-50/90 sm:text-sm"></div>
+        <button type="button" id="detailCloseBtn" aria-label="إغلاق التفاصيل" class="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition hover:bg-white/25 sm:right-5 sm:h-11 sm:w-11">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="flex-none border-b border-slate-100 bg-slate-50/60 px-4 py-3">
+        <div class="grid grid-cols-3 gap-2.5 text-center">
+          <div class="rounded-xl border border-amber-200 bg-amber-50 px-2 py-2">
+            <div class="text-[11px] font-bold text-amber-700">إذن</div>
+            <div id="detailCountIzin" class="font-mono text-xl font-extrabold text-amber-800">…</div>
+          </div>
+          <div class="rounded-xl border border-rose-200 bg-rose-50 px-2 py-2">
+            <div class="text-[11px] font-bold text-rose-700">مرض</div>
+            <div id="detailCountSakit" class="font-mono text-xl font-extrabold text-rose-800">…</div>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-white px-2 py-2">
+            <div class="text-[11px] font-bold text-slate-600">غياب</div>
+            <div id="detailCountGhoib" class="font-mono text-xl font-extrabold text-slate-800">…</div>
+          </div>
+        </div>
+      </div>
+      <div id="detailList" class="flex-1 space-y-2.5 overflow-y-auto p-4 text-sm">
+        <p class="rounded-xl border border-dashed border-slate-200 bg-slate-50/60 p-4 text-center text-sm font-medium text-slate-500">جارٍ تحميل التفاصيل...</p>
+      </div>
+    </div>
+  </div>
+
   <footer dir="ltr" class="w-full px-4 py-5 text-center font-display text-[11px] font-semibold text-slate-500">
     <div class="flex flex-wrap items-center justify-center gap-2">
       <span>&copy; 2026 STAI Imam Syafi'i Cianjur</span>
@@ -567,10 +601,20 @@
     const studentToastSakit = document.getElementById('studentToastSakit');
     const studentToastGhoib = document.getElementById('studentToastGhoib');
     const studentToastNote = document.getElementById('studentToastNote');
+    const studentDetailModal = document.getElementById('studentDetailModal');
+    const studentDetailBackdrop = document.getElementById('studentDetailBackdrop');
+    const detailCloseBtn = document.getElementById('detailCloseBtn');
+    const detailStudentName = document.getElementById('detailStudentName');
+    const detailStudentMeta = document.getElementById('detailStudentMeta');
+    const detailCountIzin = document.getElementById('detailCountIzin');
+    const detailCountSakit = document.getElementById('detailCountSakit');
+    const detailCountGhoib = document.getElementById('detailCountGhoib');
+    const detailList = document.getElementById('detailList');
 
     let daftarMahasiswa = [];
     let selectedProof = null;
     let ringkasanRequestId = 0;
+    let detailRequestId = 0;
     let currentToastNim = null;
     let selectedNim = '';
     let lastAutoRefresh = 0;
@@ -735,6 +779,132 @@
     }
 
     studentToastClose.addEventListener('click', hideStudentToast);
+
+    /* ==================== تفاصيل سجل الطالب ==================== */
+
+    function closeStudentDetail() {
+      detailRequestId++;
+      studentDetailModal.style.display = 'none';
+      document.body.style.overflow = '';
+    }
+
+    function renderDetailRiwayat(rows) {
+      if (!Array.isArray(rows) || rows.length === 0) {
+        detailList.innerHTML = '<p class="rounded-xl border border-dashed border-slate-200 bg-slate-50/60 p-4 text-center text-sm font-medium text-slate-500">لا توجد سجلات لهذا الطالب.</p>';
+        return;
+      }
+
+      const badgeMap = {
+        'إذن': 'border-amber-200 bg-amber-50 text-amber-700',
+        'مرض': 'border-rose-200 bg-rose-50 text-rose-700',
+        'غياب': 'border-slate-200 bg-slate-100 text-slate-700'
+      };
+
+      detailList.innerHTML = '';
+      rows.forEach((item) => {
+        let jenis = item.jenis || '-';
+        if (jenis === 'إجازة' || jenis === 'الإذن') jenis = 'إذن';
+
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm';
+
+        const top = document.createElement('div');
+        top.className = 'flex flex-wrap items-center justify-between gap-2';
+
+        const badge = document.createElement('span');
+        badge.className = `rounded-lg border px-2.5 py-1 text-xs font-bold ${badgeMap[jenis] || 'border-slate-200 bg-slate-50 text-slate-600'}`;
+        badge.textContent = jenis;
+
+        const when = document.createElement('span');
+        when.className = 'text-xs font-semibold text-slate-500';
+        when.textContent = `${formatArabicDate(item.tanggal)} • ${arDigits(item.waktu || '-')}`;
+
+        top.appendChild(badge);
+        top.appendChild(when);
+
+        const noteRow = document.createElement('div');
+        noteRow.className = 'mt-2.5 rounded-xl border border-slate-100 bg-slate-50/70 px-3 py-2 text-sm leading-relaxed';
+
+        const noteLabel = document.createElement('span');
+        noteLabel.className = 'font-bold text-slate-600';
+        noteLabel.textContent = 'ملاحظات: ';
+
+        const noteText = document.createElement('span');
+        noteText.className = 'font-medium text-slate-700';
+        noteText.textContent = item.catatan ? arDigits(item.catatan) : 'لا توجد ملاحظات';
+
+        noteRow.appendChild(noteLabel);
+        noteRow.appendChild(noteText);
+
+        const fileRow = document.createElement('div');
+        fileRow.className = 'mt-2 flex items-center justify-between gap-2';
+
+        const fileLabel = document.createElement('span');
+        fileLabel.className = 'text-xs font-bold text-slate-500';
+        fileLabel.textContent = 'الملف المرفق:';
+        fileRow.appendChild(fileLabel);
+
+        if (item.linkBukti) {
+          const link = document.createElement('a');
+          link.href = item.linkBukti;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.className = 'inline-flex items-center gap-1.5 rounded-lg border border-brand-200 bg-brand-50 px-3 py-1.5 text-xs font-bold text-brand-700 transition hover:bg-brand-100';
+          link.textContent = 'عرض الإثبات';
+          fileRow.appendChild(link);
+        } else {
+          const none = document.createElement('span');
+          none.className = 'text-xs font-semibold text-slate-400';
+          none.textContent = 'لا يوجد ملف مرفق';
+          fileRow.appendChild(none);
+        }
+
+        card.appendChild(top);
+        card.appendChild(noteRow);
+        card.appendChild(fileRow);
+        detailList.appendChild(card);
+      });
+    }
+
+    async function openStudentDetail(mhs) {
+      if (!mhs || !mhs.nim) return;
+      hideAlert();
+      const reqId = ++detailRequestId;
+      detailStudentName.textContent = displayNameOf(mhs);
+      detailStudentMeta.textContent = `الرقم الجامعي ${arDigits(mhs.nim)}${mhs.kelas ? ' • ' + mhs.kelas : ''}`;
+      detailCountIzin.textContent = '…';
+      detailCountSakit.textContent = '…';
+      detailCountGhoib.textContent = '…';
+      detailList.innerHTML = '<p class="rounded-xl border border-dashed border-slate-200 bg-slate-50/60 p-4 text-center text-sm font-medium text-slate-500">جارٍ تحميل التفاصيل...</p>';
+      studentDetailModal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+
+      try {
+        const res = await callBackend('getDetailAbsensiMahasiswa', { nim: mhs.nim });
+        if (reqId !== detailRequestId) return;
+        if (!res || res.status !== 'success') {
+          detailList.innerHTML = '<p class="rounded-xl border border-rose-200 bg-rose-50 p-4 text-center text-sm font-semibold text-rose-600">تعذر تحميل تفاصيل الطالب.</p>';
+          return;
+        }
+        const dataMhs = res.mahasiswa || mhs;
+        detailStudentName.textContent = displayNameOf(dataMhs);
+        detailStudentMeta.textContent = `الرقم الجامعي ${arDigits(dataMhs.nim || mhs.nim)}${(dataMhs.kelas || mhs.kelas) ? ' • ' + (dataMhs.kelas || mhs.kelas) : ''}`;
+        const j = cleanJumlah(res.jumlah);
+        detailCountIzin.textContent = arNum(j.izin);
+        detailCountSakit.textContent = arNum(j.sakit);
+        detailCountGhoib.textContent = arNum(j.ghoib);
+        renderDetailRiwayat(res.riwayat || []);
+      } catch (err) {
+        if (reqId !== detailRequestId) return;
+        detailList.innerHTML = '<p class="rounded-xl border border-rose-200 bg-rose-50 p-4 text-center text-sm font-semibold text-rose-600">تعذر الاتصال بالخادم.</p>';
+      }
+    }
+
+    detailCloseBtn.addEventListener('click', closeStudentDetail);
+    studentDetailBackdrop.addEventListener('click', closeStudentDetail);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && studentDetailModal.style.display !== 'none') closeStudentDetail();
+    });
 
     /* ==================== BACKEND ==================== */
 
@@ -1112,7 +1282,11 @@
       historyContainer.innerHTML = '';
       rows.forEach((item) => {
         const card = document.createElement('div');
-        card.className = 'flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-3 shadow-sm';
+        card.className = 'flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-3 shadow-sm transition hover:border-brand-200 hover:bg-brand-50/40';
+        card.addEventListener('click', (ev) => {
+          if (ev.target && ev.target.closest && ev.target.closest('a')) return;
+          openStudentDetail({ nim: item.nim, namaArab: item.namaArab, kelas: item.kelas });
+        });
 
         const info = document.createElement('div');
         info.className = 'min-w-0';
@@ -1228,8 +1402,10 @@
 
       rekapDetailList.innerHTML = '';
       list.forEach((item) => {
-        const row = document.createElement('div');
-        row.className = 'flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-3 shadow-sm';
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = 'flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-3 text-right shadow-sm transition hover:border-brand-200 hover:bg-brand-50/40';
+        row.addEventListener('click', () => openStudentDetail(item));
 
         const info = document.createElement('div');
         info.className = 'min-w-0';
