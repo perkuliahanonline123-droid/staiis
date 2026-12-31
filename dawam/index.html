@@ -1360,9 +1360,9 @@
       const wrapper = document.createElement('div');
       wrapper.id = 'rekapPdfWrapper';
       wrapper.setAttribute('dir', 'rtl');
-      wrapper.style.cssText = 'position:fixed;left:0;top:0;width:794px;background:#ffffff;color:#111f18;font-family:"Amiri",serif;direction:rtl;z-index:-999;pointer-events:none;';
+      wrapper.style.cssText = 'position:absolute;left:0;top:0;width:210mm;background:#ffffff;z-index:-999;pointer-events:none;';
       wrapper.innerHTML = `
-        <div style="padding:34px 32px 38px;box-sizing:border-box;background:#ffffff;min-height:1123px;">
+        <div id="rekapPdfReport" dir="rtl" style="width:210mm;min-height:297mm;padding:12mm 10mm 14mm;box-sizing:border-box;background:#ffffff;color:#111f18;font-family:'Amiri',serif;direction:rtl;">
           <div style="background:linear-gradient(135deg,#0b4630 0%,#14724e 60%,#1c7a55 100%);border-bottom:4px solid #d4af37;border-radius:18px;padding:20px 22px;color:#ffffff;display:flex;align-items:center;justify-content:space-between;gap:16px;">
             <div style="display:flex;align-items:center;gap:14px;min-width:0;">
               <span style="display:flex;width:62px;height:62px;flex:none;align-items:center;justify-content:center;border-radius:50%;background:#ffffff;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,0.25);">
@@ -1435,7 +1435,7 @@
           html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', scrollX: 0, scrollY: 0 },
           jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
           pagebreak: { mode: ['css', 'legacy'] }
-        }).from(wrapper).save();
+        }).from(wrapper.querySelector('#rekapPdfReport') || wrapper).save();
       } catch (err) {
         showAlert('error', 'تعذر إنشاء ملف التقرير. حاول مرة أخرى.');
       } finally {
