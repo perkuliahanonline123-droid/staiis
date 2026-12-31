@@ -1504,16 +1504,21 @@
         } catch (e) {}
         wrapper.style.display = '';
 
-        window.addEventListener('afterprint', cleanup, { once: true });
         document.body.classList.add('printing-report');
         window.print();
+        setTimeout(() => {
+          if (wrapper && wrapper.parentNode) {
+            wrapper.parentNode.removeChild(wrapper);
+            wrapper = null;
+            document.body.classList.remove('printing-report');
+          }
+        }, 180000);
       } catch (err) {
         cleanup();
         showAlert('error', 'تعذر إعداد معاينة التقرير. حاول مرة أخرى.');
       } finally {
         downloadRekapBtn.disabled = false;
         downloadRekapBtn.innerHTML = original;
-        if (wrapper && cleaned) wrapper = null;
       }
     });
 
