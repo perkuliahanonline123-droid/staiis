@@ -1248,9 +1248,6 @@
       syaratList.innerHTML = SYARAT_LIST.map((item) => {
         const status = (syaratSelected && syaratStatusMap[item.no]) ? normalStatusSyarat(syaratStatusMap[item.no]) : '';
         if (status === 'Terverifikasi') disetujui++;
-        const linkHtml = item.link
-          ? `<a href="${item.link}" target="_blank" rel="noopener noreferrer" class="mt-1 inline-block break-all text-xs font-bold text-brand-600 underline underline-offset-2 hover:text-brand-800">bit.ly/softfileSkripsiSTAIS</a>`
-          : '';
         const catatan = (syaratSelected && syaratCatatanMap[item.no]) ? String(syaratCatatanMap[item.no]) : '';
         const catatanHtml = status === 'Ditolak' && catatan ? `<p class="mt-1 text-[11px] font-semibold text-rose-600">Catatan admin: ${catatan}</p>` : '';
         return `
@@ -1259,7 +1256,6 @@
               <span class="flex h-8 w-8 flex-none items-center justify-center rounded-xl border border-brand-100 bg-brand-50 text-xs font-extrabold text-brand-700">${item.no}</span>
               <div class="min-w-0">
                 <p class="text-sm font-bold leading-relaxed text-slate-800">${item.teks}</p>
-                ${linkHtml}
                 <p class="mt-1.5 text-[11px] font-semibold text-slate-400">Penanggung jawab: <span class="text-brand-700">${item.pic}</span></p>
                 ${catatanHtml}
               </div>
