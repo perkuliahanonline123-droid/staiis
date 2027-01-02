@@ -387,9 +387,9 @@
       </details>
       <details class="kel-drawer-group">
         <summary>Kelulusan <span class="text-xs">▾</span></summary>
-        <a href="/kelulusan/?view=syarat">Syarat Ijazah</a>
+        <a href="/kelulusan/">Syarat Ijazah</a>
         <a href="/kelulusan/?view=skripsi">Unggah Skripsi</a>
-        <a href="/kelulusan/?view=kelulusan">Unggah Artikel</a>
+        <a href="/kelulusan/?view=artikel">Unggah Artikel</a>
         <a href="/kelulusan/?view=buku">Sumbangan Buku</a>
       </details>
     </nav>
@@ -2488,7 +2488,7 @@
     const viewBuku = document.getElementById('viewBuku');
 
     const VIEW_META = {
-      kelulusan: {
+      artikel: {
         title: 'Unggah Artikel',
         desc: 'Lengkapi data berikut untuk mengirimkan draft artikel Anda. Artikel akan masuk ke daftar Artikel Jurnal setelah disetujui admin.'
       },
@@ -2507,19 +2507,21 @@
     };
 
     function setMainView(view, updateUrl) {
-      const valid = ['kelulusan', 'skripsi', 'syarat', 'buku'];
-      const active = valid.indexOf(view) !== -1 ? view : 'syarat';
-      viewKelulusan.classList.toggle('hidden', active !== 'kelulusan');
+      let requested = String(view || '').trim().toLowerCase();
+      if (requested === 'kelulusan') requested = 'artikel';
+      const valid = ['artikel', 'skripsi', 'syarat', 'buku'];
+      const active = valid.indexOf(requested) !== -1 ? requested : 'syarat';
+      viewKelulusan.classList.toggle('hidden', active !== 'artikel');
       viewSkripsi.classList.toggle('hidden', active !== 'skripsi');
       viewSyarat.classList.toggle('hidden', active !== 'syarat');
       viewBuku.classList.toggle('hidden', active !== 'buku');
-      const meta = VIEW_META[active] || VIEW_META.kelulusan;
+      const meta = VIEW_META[active] || VIEW_META.syarat;
       if (heroTitle) heroTitle.textContent = meta.title;
       if (heroSubtitle) heroSubtitle.textContent = meta.desc;
       const tabDefs = [
         { el: mainTabSyarat, key: 'syarat' },
         { el: mainTabSkripsi, key: 'skripsi' },
-        { el: mainTabKelulusan, key: 'kelulusan' },
+        { el: mainTabKelulusan, key: 'artikel' },
         { el: mainTabBuku, key: 'buku' }
       ];
       tabDefs.forEach((t) => {
@@ -2533,19 +2535,26 @@
       });
       if (updateUrl) {
         try {
-          const q = active === 'kelulusan' ? '' : '?view=' + active;
+          const q = active === 'syarat' ? '' : '?view=' + active;
           history.replaceState(null, '', location.pathname + q);
         } catch (e) {}
       }
     }
 
-    mainTabKelulusan.addEventListener('click', () => setMainView('kelulusan', true));
+    mainTabKelulusan.addEventListener('click', () => setMainView('artikel', true));
     mainTabSkripsi.addEventListener('click', () => setMainView('skripsi', true));
     mainTabBuku.addEventListener('click', () => setMainView('buku', true));
     mainTabSyarat.addEventListener('click', () => setMainView('syarat', true));
     try {
       const params = new URLSearchParams(location.search);
-      setMainView(params.get('view') || 'syarat', false);
+      const rawView = params.get('view') || 'syarat';
+      const initialView = rawView === 'kelulusan' ? 'artikel' : rawView;
+      setMainView(initialView, false);
+      if (rawView === 'kelulusan') {
+        const q = new URLSearchParams(location.search);
+        q.set('view', 'artikel');
+        history.replaceState(null, '', location.pathname + '?' + q.toString() + location.hash);
+      }
     } catch (e) {
       setMainView('syarat', false);
     }
