@@ -19,7 +19,7 @@
       return a;
     }
 
-    wrap.appendChild(buatLink('Admin Unggah Artikel', '/kelulusan/?admin=syarat'));
+    wrap.appendChild(buatLink('Admin Syarat Ijazah', '/kelulusan/?admin=syarat'));
     wrap.appendChild(buatLink('Admin Sumbangan Buku', '/kelulusan/?admin=buku'));
     footer.appendChild(wrap);
   }
