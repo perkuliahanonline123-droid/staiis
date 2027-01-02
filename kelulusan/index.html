@@ -620,7 +620,7 @@
       <div id="adminSyaratListBox" class="mt-4 hidden overflow-y-auto pr-1">
         <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-3.5">
           <div class="text-sm font-extrabold text-slate-800">Kelola Syarat per Mahasiswa</div>
-          <p class="mt-1 text-[11px] font-medium leading-relaxed text-slate-500">Pilih nama mahasiswa dari data KTM, lalu tentukan persetujuan setiap syarat.</p>
+          <p class="mt-1 text-[11px] font-medium leading-relaxed text-slate-500">Pilih nama mahasiswa dari data KTM, lalu setujui syarat berikut.</p>
           <div class="relative mt-3">
             <div class="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 transition focus-within:border-brand-500 focus-within:ring-2 focus-within:ring-brand-500/20">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-slate-400" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -1421,6 +1421,7 @@
       { no: 6, teks: 'Menyerahkan draf artikel yang siap dipublikasikan.', pic: 'Abdul Hakim, S.H., M.A.', link: '' },
       { no: 7, teks: 'Surat keterangan bebas tanggungan.', pic: 'Zaki Syaiful Alam, M.H.', link: '' }
     ];
+    const ADMIN_SYARAT_MANUAL = [1, 2, 4, 7];
     const SYARAT_STATUS_STYLE = {
       '': 'border-slate-200 bg-slate-50 text-slate-500',
       'Menunggu': 'border-amber-200 bg-amber-50 text-amber-700',
@@ -2100,7 +2101,7 @@
     function renderAdminSyaratManageList() {
       adminSyaratManageList.innerHTML = '';
       if (!adminSyaratStudent) return;
-      SYARAT_LIST.forEach((item) => {
+      SYARAT_LIST.filter((item) => ADMIN_SYARAT_MANUAL.indexOf(item.no) !== -1).forEach((item) => {
         const status = normalStatusSyarat(adminSyaratStatusMap[item.no]);
         const card = document.createElement('div');
         card.className = 'flex flex-col gap-2 rounded-xl border border-slate-200 bg-white p-3 sm:flex-row sm:items-center sm:justify-between';
@@ -2120,18 +2121,12 @@
         actions.className = 'flex flex-none items-center gap-1.5';
         const btnOk = document.createElement('button');
         btnOk.type = 'button';
-        btnOk.className = 'rounded-lg bg-emerald-600 px-3 py-1.5 text-[11px] font-extrabold text-white transition hover:bg-emerald-700 disabled:opacity-60';
-        btnOk.textContent = 'Verifikasi';
-        btnOk.disabled = normalStatusSyarat(status) === 'Terverifikasi';
+        btnOk.className = 'rounded-lg bg-emerald-600 px-3 py-1.5 text-[11px] font-extrabold text-white transition hover:bg-emerald-700 disabled:cursor-default disabled:bg-emerald-50 disabled:text-emerald-700 disabled:ring-1 disabled:ring-emerald-200';
+        const sudah = status === 'Terverifikasi';
+        btnOk.textContent = sudah ? 'Sudah Disetujui' : 'Setujui';
+        btnOk.disabled = sudah;
         btnOk.addEventListener('click', () => setAdminSyarat(item.no, 'Terverifikasi', btnOk));
-        const btnNo = document.createElement('button');
-        btnNo.type = 'button';
-        btnNo.className = 'rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-[11px] font-extrabold text-rose-600 transition hover:bg-rose-100 disabled:opacity-60';
-        btnNo.textContent = 'Tolak';
-        btnNo.disabled = status === 'Ditolak';
-        btnNo.addEventListener('click', () => setAdminSyarat(item.no, 'Ditolak', btnNo));
         actions.appendChild(btnOk);
-        actions.appendChild(btnNo);
 
         card.appendChild(info);
         card.appendChild(actions);
