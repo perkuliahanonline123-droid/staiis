@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>
     tailwind.config = {
@@ -71,6 +72,43 @@
       body { background: #fff !important; }
     }
   </style>
+  <style id="sumbangan-buku-style">
+* { box-sizing: border-box; }
+        html { -webkit-text-size-adjust: 100%; }
+        
+        .hero-mesh {
+            background-image:
+                radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.16), transparent 28%),
+                radial-gradient(circle at 85% 80%, rgba(255, 255, 255, 0.10), transparent 32%),
+                linear-gradient(135deg, #082f22 0%, #0d5a3f 48%, #0b8a63 100%);
+        }
+        input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .fade-up { animation: fadeUp 0.45s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+        @keyframes shimmer { 100% { transform: translateX(100%); } }
+        .skeleton { position: relative; overflow: hidden; background: #e7edeb; border-radius: 8px; }
+        .skeleton::after {
+            content: ""; position: absolute; inset: 0; transform: translateX(-100%);
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
+            animation: shimmer 1.35s infinite;
+        }
+        .tab-btn {
+            display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px;
+            border-radius: 12px; font-size: 13px; font-weight: 700; color: #475569;
+            transition: all 0.2s ease; white-space: nowrap;
+        }
+        .tab-btn:hover { color: #0b6b4f; }
+        .tab-btn.active { background: #0b6b4f; color: #fff; box-shadow: 0 8px 18px -10px rgba(11, 107, 79, 0.75); }
+        .chip-prodi {
+            display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px;
+            border-radius: 999px; font-size: 12px; font-weight: 700;
+            border: 1px solid #e2e8f0; background: #fff; color: #475569;
+            transition: all 0.2s ease; cursor: pointer;
+        }
+        .chip-prodi:hover { border-color: #a7f3d0; color: #047857; }
+        .chip-prodi.active { background: #0b6b4f; border-color: #0b6b4f; color: #fff; box-shadow: 0 8px 18px -10px rgba(11, 107, 79, 0.7); }
+    
+  </style>
 </head>
 <body class="min-h-screen antialiased flex flex-col">
 
@@ -93,7 +131,16 @@
   </header>
 
   <main class="flex-1 w-full px-4 py-7 sm:px-6 lg:px-8">
-    <div class="mx-auto max-w-3xl space-y-6">
+    <div class="mx-auto max-w-5xl space-y-6">
+
+      <div class="flex justify-center">
+        <div class="inline-flex rounded-2xl border border-slate-200 bg-white p-1.5 shadow-sm">
+          <button type="button" id="mainTabKelulusan" class="rounded-xl bg-brand-600 px-5 py-2 text-sm font-extrabold text-white shadow-md transition">Kelulusan</button>
+          <button type="button" id="mainTabBuku" class="rounded-xl px-5 py-2 text-sm font-extrabold text-slate-600 transition hover:bg-slate-100">Sumbangan Buku</button>
+        </div>
+      </div>
+
+      <div id="viewKelulusan" class="mx-auto max-w-3xl space-y-6">
 
       <div class="text-center fade-up">
         <div class="inline-flex items-center gap-2 rounded-full border border-brand-100 bg-brand-50 px-4 py-1.5 text-xs font-bold text-brand-700 shadow-sm">
@@ -174,14 +221,246 @@
           <button type="button" id="resetBtn" class="text-sm font-bold text-brand-700 underline-offset-4 transition hover:underline">Kosongkan formulir</button>
         </div>
       </form>
+      </div>
+
+      <div id="viewBuku" class="hidden">
+<!-- HERO -->
+        <section class="max-w-5xl mx-auto px-4 pt-6 md:pt-8">
+            <div class="hero-mesh relative overflow-hidden rounded-[28px] p-6 md:p-10 text-white shadow-[0_24px_60px_-24px_rgba(4,88,68,0.65)]">
+                <div class="absolute -top-24 -right-16 w-72 h-72 rounded-full bg-white/10 blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-28 -left-16 w-72 h-72 rounded-full bg-emerald-300/10 blur-3xl pointer-events-none"></div>
+
+                <div class="relative">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 ring-1 ring-white/15 text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-50/90">
+                        <i class="fa-solid fa-book-bookmark text-[10px]"></i> Katalog Donasi
+                    </span>
+
+                    <h1 class="mt-4 text-[26px] md:text-4xl font-extrabold leading-[1.12] tracking-tight">
+                        Buku yang Telah Disumbangkan
+                    </h1>
+                    <p class="mt-3 text-[13px] md:text-[15px] leading-relaxed text-emerald-50/80 font-medium max-w-xl">
+                        Setiap judul di bawah ini adalah wujud dukungan untuk perpustakaan STAI Imam Syafi'i Cianjur.
+                        Terima kasih kepada seluruh penyumbang.
+                    </p>
+
+                    <div class="mt-7 grid grid-cols-2 gap-3 sm:gap-4 max-w-md">
+                        <div class="rounded-2xl bg-white/10 ring-1 ring-white/15 backdrop-blur-sm px-4 py-3.5 md:px-5">
+                            <div class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-100/75">
+                                <i class="fa-solid fa-book-open text-[10px]"></i> Judul Buku
+                            </div>
+                            <div id="statBuku" class="mt-1.5 text-3xl md:text-[34px] font-extrabold leading-none tabular-nums">—</div>
+                        </div>
+                        <div class="rounded-2xl bg-white/10 ring-1 ring-white/15 backdrop-blur-sm px-4 py-3.5 md:px-5">
+                            <div class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-100/75">
+                                <i class="fa-solid fa-hand-holding-heart text-[10px]"></i> Penyumbang
+                            </div>
+                            <div id="statPenyumbang" class="mt-1.5 text-3xl md:text-[34px] font-extrabold leading-none tabular-nums">—</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB -->
+        <section class="max-w-5xl mx-auto px-4 mt-6">
+            <div class="inline-flex p-1 rounded-2xl bg-white/80 backdrop-blur border border-slate-200/70 shadow-sm" role="tablist">
+                <button id="tabDonasi" type="button" role="tab" class="tab-btn active" onclick="switchTab('donasi')">
+                    <i class="fa-solid fa-book-open text-[11px]"></i> Buku Tersumbang
+                </button>
+                <button id="tabSaran" type="button" role="tab" class="tab-btn" onclick="switchTab('saran')">
+                    <i class="fa-solid fa-lightbulb text-[11px]"></i> Saran Buku
+                </button>
+            </div>
+        </section>
+
+        <!-- ===================== PANEL: BUKU TERSEMBANG ===================== -->
+        <section id="panelDonasi" class="max-w-5xl mx-auto px-4 mt-4 pb-14">
+            <div class="flex items-center gap-2 rounded-2xl border border-slate-200/80 bg-white/90 backdrop-blur px-3 sm:px-4 py-2 shadow-[0_4px_18px_-10px_rgba(15,23,42,0.22)] focus-within:border-emerald-400 focus-within:ring-4 focus-within:ring-emerald-100/70 transition">
+                <i class="fa-solid fa-magnifying-glass text-slate-400 text-sm shrink-0"></i>
+                <input id="search" type="search" autocomplete="off" aria-label="Cari buku tersumbang"
+                    placeholder="Cari judul buku, penulis, atau penyumbang…"
+                    class="flex-1 min-w-0 bg-transparent py-2.5 text-sm font-semibold text-slate-700 placeholder:text-slate-400 placeholder:font-medium outline-none">
+                <button id="clearSearch" type="button" aria-label="Hapus pencarian"
+                    class="hidden w-8 h-8 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100 items-center justify-center shrink-0 transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="flex items-center justify-between gap-3 px-1.5 mt-3">
+                <p id="resultInfo" class="text-xs font-bold text-slate-500"></p>
+            </div>
+
+            <div class="mt-3">
+                <div id="loadingBox" class="space-y-3"></div>
+
+                <div id="errorBox" class="hidden bg-rose-50/90 border border-rose-100 rounded-3xl px-6 py-10 text-center">
+                    <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-xl mx-auto mb-3">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                    <p id="errorText" class="text-sm font-bold text-rose-700"></p>
+                    <button type="button" onclick="muatBuku()" class="mt-4 inline-flex items-center gap-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition-colors">
+                        <i class="fa-solid fa-rotate-right"></i> Coba lagi
+                    </button>
+                </div>
+
+                <div id="list" class="space-y-3"></div>
+
+                <div id="emptyBox" class="hidden bg-white/90 border border-slate-200/70 rounded-3xl px-6 py-14 text-center shadow-[0_6px_24px_-14px_rgba(15,23,42,0.22)]">
+                    <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center text-xl mx-auto mb-3">
+                        <i class="fa-solid fa-book"></i>
+                    </div>
+                    <p class="text-sm font-bold text-slate-600">Tidak ada buku yang cocok dengan pencarian.</p>
+                    <p class="text-xs font-medium text-slate-400 mt-1">Coba kata kunci lain.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== PANEL: SARAN BUKU ===================== -->
+        <section id="panelSaran" class="max-w-5xl mx-auto px-4 mt-4 pb-14 hidden">
+            <div class="rounded-3xl bg-white/90 backdrop-blur border border-slate-200/70 shadow-[0_10px_40px_-24px_rgba(15,23,42,0.35)] p-5 md:p-7">
+
+                <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+                    <div>
+                        <span class="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-emerald-700/80">
+                            <i class="fa-solid fa-lightbulb"></i> Saran Buku
+                        </span>
+                        <h2 class="mt-1.5 text-xl md:text-2xl font-extrabold text-slate-800 tracking-tight">Buku yang Belum Ada di Daftar</h2>
+                        <p class="mt-1 text-xs md:text-sm font-medium text-slate-500 leading-relaxed max-w-xl">
+                            Rekomendasi buku untuk Prodi Hukum Keluarga Islam dan Pendidikan Bahasa Arab.
+                            Pilih prodi lalu cari judul yang ingin Anda sumbangkan — atau tambahkan buku lain yang sudah Anda beli.
+                        </p>
+                    </div>
+                    <button id="btnBukaUsulan" type="button"
+                        class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0b6b4f] hover:bg-[#08543e] text-white text-xs font-bold px-4 py-3 transition-colors shrink-0 shadow-[0_10px_24px_-12px_rgba(11,107,79,0.8)]">
+                        <i class="fa-solid fa-plus text-[11px]"></i> Sumbangkan Buku
+                    </button>
+                </div>
+
+                <div class="mt-5 flex flex-wrap gap-2" id="chipProdi">
+                    <button type="button" class="chip-prodi active" data-prodi="">Semua</button>
+                    <button type="button" class="chip-prodi" data-prodi="HKI">Hukum Keluarga Islam</button>
+                    <button type="button" class="chip-prodi" data-prodi="PBA">Pendidikan Bahasa Arab</button>
+                </div>
+
+                <div class="mt-3 flex items-center gap-2 rounded-2xl border border-slate-200/80 bg-white px-3 sm:px-4 py-1.5 focus-within:border-emerald-400 focus-within:ring-4 focus-within:ring-emerald-100/70 transition">
+                    <i class="fa-solid fa-magnifying-glass text-slate-400 text-sm shrink-0"></i>
+                    <input id="saranSearch" type="search" autocomplete="off" aria-label="Cari saran buku"
+                        placeholder="Cari judul buku yang ingin disumbangkan…"
+                        class="flex-1 min-w-0 bg-transparent py-2.5 text-sm font-semibold text-slate-700 placeholder:text-slate-400 placeholder:font-medium outline-none">
+                    <button id="saranClear" type="button" aria-label="Hapus pencarian"
+                        class="hidden w-8 h-8 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100 items-center justify-center shrink-0 transition-colors">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <p id="saranInfo" class="text-xs font-bold text-slate-500 mt-3 px-1"></p>
+
+                <div id="saranList" class="mt-3 space-y-2.5"></div>
+
+                <div id="saranEmpty" class="hidden bg-white border border-slate-200/70 rounded-3xl px-6 py-12 text-center mt-3">
+                    <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center text-xl mx-auto mb-3">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+                    <p class="text-sm font-bold text-slate-600">Belum ada saran yang cocok.</p>
+                    <p class="text-xs font-medium text-slate-400 mt-1">Coba kata kunci lain, atau tulis usulan buku Anda sendiri.</p>
+                </div>
+
+                <p class="text-[11px] font-semibold text-slate-400 mt-5 leading-relaxed">
+                    Buku yang disumbangkan akan masuk ke daftar Buku Tersumbang setelah disetujui admin.
+                </p>
+            </div>
+        </section>
+      </div>
     </div>
   </main>
+
+<!-- MODAL: USULAN BUKU -->
+    <div id="modalUsulan" class="hidden fixed inset-0 z-50 items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+        <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl p-6 relative max-h-[90vh] overflow-y-auto">
+            <button type="button" aria-label="Tutup" onclick="tutupModal('modalUsulan')"
+                class="absolute top-4 right-4 w-9 h-9 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100 flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="text-lg font-extrabold text-slate-800 tracking-tight pr-8">Sumbangkan Buku</h3>
+            <p class="text-xs font-medium text-slate-500 mt-1 leading-relaxed">
+                Judul & penulis terisi otomatis bila dipilih dari kartu saran — cukup lengkapi nama dan prodi. Buku masuk ke daftar Buku Tersumbang setelah disetujui admin.
+            </p>
+
+            <form id="formUsulan" class="mt-4 space-y-3">
+                <div>
+                    <label for="uNama" class="block text-[11px] font-bold text-slate-600 mb-1.5">Nama Mahasiswa <span class="text-rose-500">*</span></label>
+                    <input id="uNama" type="text" required maxlength="120" autocomplete="name"
+                        class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-slate-700 outline-none focus:border-emerald-400 focus:ring-4 focus:ring-emerald-100/70 focus:bg-white transition">
+                </div>
+                <div>
+                    <label for="uProdi" class="block text-[11px] font-bold text-slate-600 mb-1.5">Program Studi <span class="text-rose-500">*</span></label>
+                    <select id="uProdi" required
+                        class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-slate-700 outline-none focus:border-emerald-400 focus:ring-4 focus:ring-emerald-100/70 focus:bg-white transition">
+                        <option value="">-- Pilih Prodi --</option>
+                        <option value="HKI">Hukum Keluarga Islam (HKI)</option>
+                        <option value="PBA">Pendidikan Bahasa Arab (PBA)</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="uJudul" class="block text-[11px] font-bold text-slate-600 mb-1.5">Judul Buku <span class="text-rose-500">*</span></label>
+                    <input id="uJudul" type="text" required maxlength="200"
+                        class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-slate-700 outline-none focus:border-emerald-400 focus:ring-4 focus:ring-emerald-100/70 focus:bg-white transition">
+                </div>
+                <div>
+                    <label for="uPenulis" class="block text-[11px] font-bold text-slate-600 mb-1.5">Penulis <span class="text-rose-500">*</span></label>
+                    <input id="uPenulis" type="text" required maxlength="120"
+                        class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-slate-700 outline-none focus:border-emerald-400 focus:ring-4 focus:ring-emerald-100/70 focus:bg-white transition">
+                </div>
+                <p id="uMsg" class="text-xs font-bold leading-relaxed"></p>
+                <button id="uSubmit" type="submit"
+                    class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#0b6b4f] hover:bg-[#08543e] disabled:opacity-60 text-white text-sm font-bold py-3 transition-colors">
+                    <i class="fa-solid fa-paper-plane text-xs"></i> Kirim Usulan
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: ADMIN -->
+    <div id="modalAdmin" class="hidden fixed inset-0 z-50 items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+        <div class="w-full max-w-lg bg-white rounded-3xl shadow-2xl p-6 relative max-h-[90vh] flex flex-col">
+            <button type="button" aria-label="Tutup" onclick="tutupModal('modalAdmin')"
+                class="absolute top-4 right-4 w-9 h-9 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100 flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="pr-8">
+                <span class="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-emerald-700/80">
+                    <i class="fa-solid fa-shield-halved"></i> Panel Admin
+                </span>
+                <h3 class="mt-1.5 text-lg font-extrabold text-slate-800 tracking-tight">Persetujuan Usulan Buku</h3>
+            </div>
+
+            <div id="adminLoginBox" class="mt-4">
+                <p class="text-xs font-medium text-slate-500 leading-relaxed">
+                    Masukkan sandi admin untuk melihat usulan mahasiswa yang menunggu persetujuan.
+                </p>
+                <div class="mt-3 flex flex-col sm:flex-row gap-2">
+                    <input id="adminPin" type="password" autocomplete="off" placeholder="Sandi admin"
+                        class="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-slate-700 outline-none focus:border-emerald-400 focus:ring-4 focus:ring-emerald-100/70 focus:bg-white transition">
+                    <button id="adminLoginBtn" type="button"
+                        class="rounded-xl bg-[#0b6b4f] hover:bg-[#08543e] text-white text-xs font-bold px-4 py-2.5 transition-colors shrink-0">
+                        Buka
+                    </button>
+                </div>
+                <p id="adminLoginMsg" class="text-xs font-bold text-rose-600 mt-2"></p>
+            </div>
+
+            <div id="adminListBox" class="hidden mt-4 overflow-y-auto pr-1">
+                <p id="adminInfo" class="text-xs font-bold text-slate-500"></p>
+                <div id="adminList" class="mt-2.5 space-y-2.5"></div>
+            </div>
+        </div>
+    </div>
 
   <footer class="w-full px-4 py-5 text-center text-[11px] font-semibold text-slate-500">
     <div class="flex flex-wrap items-center justify-center gap-2">
       <span>&copy; <span id="tahunIni"></span> STAI Imam Syafi'i Cianjur</span>
       <span class="text-slate-300">•</span>
-      <span>Layanan Kelulusan</span>
+      <span>Layanan Kelulusan &amp; Perpustakaan</span>
       <span class="text-slate-300">•</span>
       <span id="staiisVisitor" aria-label="Jumlah pengunjung" class="inline-flex items-center gap-1.5 opacity-85">
         <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
@@ -533,6 +812,750 @@
     });
 
     loadKtm();
+
+    /* ==================== TAB UTAMA: KELULUSAN / SUMBANGAN BUKU ==================== */
+    const mainTabKelulusan = document.getElementById('mainTabKelulusan');
+    const mainTabBuku = document.getElementById('mainTabBuku');
+    const viewKelulusan = document.getElementById('viewKelulusan');
+    const viewBuku = document.getElementById('viewBuku');
+
+    function setMainView(view, updateUrl) {
+      const isBuku = view === 'buku';
+      if (isBuku) {
+        viewKelulusan.classList.add('hidden');
+        viewBuku.classList.remove('hidden');
+      } else {
+        viewBuku.classList.add('hidden');
+        viewKelulusan.classList.remove('hidden');
+      }
+      mainTabKelulusan.className = isBuku
+        ? 'rounded-xl px-5 py-2 text-sm font-extrabold text-slate-600 transition hover:bg-slate-100'
+        : 'rounded-xl bg-brand-600 px-5 py-2 text-sm font-extrabold text-white shadow-md transition';
+      mainTabBuku.className = isBuku
+        ? 'rounded-xl bg-brand-600 px-5 py-2 text-sm font-extrabold text-white shadow-md transition'
+        : 'rounded-xl px-5 py-2 text-sm font-extrabold text-slate-600 transition hover:bg-slate-100';
+      if (updateUrl) {
+        try {
+          const url = location.pathname + (isBuku ? '?view=buku' : '');
+          history.replaceState(null, '', url);
+        } catch (e) {}
+      }
+    }
+
+    mainTabKelulusan.addEventListener('click', () => setMainView('kelulusan', true));
+    mainTabBuku.addEventListener('click', () => setMainView('buku', true));
+    try {
+      const params = new URLSearchParams(location.search);
+      setMainView(params.get('view') === 'buku' ? 'buku' : 'kelulusan', false);
+    } catch (e) {
+      setMainView('kelulusan', false);
+    }
+  </script>
+
+  <script>
+(function () {
+        const API_URL = 'https://script.google.com/macros/s/AKfycbzN6Dvuh6H1wvouEi5nIms86LqKmJefocOyQZ7lvnyyDJaioDbEtQyXl-XKNMb12Umx/exec';
+
+        let semuaBuku = [];
+        let semuaSaran = [];
+        let kataCari = '';
+        let prodiAktif = '';
+        let saranCari = '';
+        let pinAdmin = '';
+
+        function esc(s) {
+            return String(s === null || s === undefined ? '' : s)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function tampilkanKotak(mana) {
+            ['loadingBox', 'errorBox', 'emptyBox'].forEach(function (id) {
+                document.getElementById(id).classList.add('hidden');
+            });
+            if (mana) document.getElementById(mana).classList.remove('hidden');
+        }
+
+        function bukaModal(id) {
+            const m = document.getElementById(id);
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function tutupModal(id) {
+            const m = document.getElementById(id);
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function switchTab(tab) {
+            const donasi = tab === 'donasi';
+            document.getElementById('panelDonasi').classList.toggle('hidden', !donasi);
+            document.getElementById('panelSaran').classList.toggle('hidden', donasi);
+            document.getElementById('tabDonasi').classList.toggle('active', donasi);
+            document.getElementById('tabSaran').classList.toggle('active', !donasi);
+            if (!donasi) muatSaran();
+        }
+
+        function buatSkeleton() {
+            const box = document.getElementById('loadingBox');
+            let html = '';
+            for (let i = 0; i < 6; i++) {
+                html +=
+                    '<div class="bg-white/90 rounded-2xl border border-slate-200/60 p-4 md:p-5 flex items-start gap-4 shadow-[0_6px_24px_-14px_rgba(15,23,42,0.2)]">' +
+                        '<div class="skeleton w-10 h-10 rounded-xl shrink-0"></div>' +
+                        '<div class="flex-1 min-w-0 space-y-2.5">' +
+                            '<div class="skeleton h-4" style="width:' + (45 + (i % 3) * 12) + '%"></div>' +
+                            '<div class="skeleton h-3" style="width:' + (25 + (i % 2) * 10) + '%"></div>' +
+                        '</div>' +
+                        '<div class="skeleton h-7 w-24 rounded-full shrink-0 hidden sm:block"></div>' +
+                    '</div>';
+            }
+            box.innerHTML = html;
+        }
+
+        /* ------------------------- TAB BUKU TERSEMBANG ------------------------- */
+        function kelompokkanBuku(list) {
+            const map = {};
+            const hasil = [];
+
+            list.forEach(function (b) {
+                const judul = String(b.judul || '').trim();
+                const penulis = String(b.penulis || '').trim();
+                const kunci = normalJudul(judul) + '|' + normalJudul(penulis);
+
+                if (!map[kunci]) {
+                    map[kunci] = { judul: judul, penulis: penulis, nama: '', donors: [], jumlah: 0 };
+                    hasil.push(map[kunci]);
+                }
+
+                const g = map[kunci];
+                g.jumlah++;
+
+                const nm = String(b.nama || '').trim();
+                if (nm && g.donors.indexOf(nm) === -1) g.donors.push(nm);
+            });
+
+            hasil.forEach(function (g) {
+                g.nama = g.donors.join(', ');
+            });
+
+            // Urutkan dari jumlah terbanyak (stabil: yang sama jumlah tetap urut terbaru)
+            hasil.sort(function (a, b) { return b.jumlah - a.jumlah; });
+
+            return hasil;
+        }
+
+        function render() {
+            const list = document.getElementById('list');
+            const info = document.getElementById('resultInfo');
+            const q = kataCari.trim().toLowerCase();
+
+            let items = semuaBuku;
+            if (q) {
+                items = semuaBuku.filter(function (b) {
+                    return [b.judul, b.nama, b.penulis].some(function (v) {
+                        return String(v || '').toLowerCase().indexOf(q) !== -1;
+                    });
+                });
+            }
+
+            info.textContent = q
+                ? 'Menampilkan ' + items.length + ' dari ' + semuaBuku.length + ' buku untuk "' + kataCari.trim() + '"'
+                : semuaBuku.length + ' judul buku';
+
+            if (!items.length) {
+                list.innerHTML = '';
+                tampilkanKotak('emptyBox');
+                return;
+            }
+
+            tampilkanKotak(null);
+
+            list.innerHTML = items.map(function (b, i) {
+                const nomor = String(i + 1).padStart(2, '0');
+
+                const jumlahChip = (b.jumlah > 1)
+                    ? '<span class="inline-flex items-center gap-1 rounded-full bg-amber-50 ring-1 ring-amber-200 px-2 py-0.5 text-[10px] font-extrabold text-amber-700">Jumlah: ' + b.jumlah + '</span>'
+                    : '';
+
+                const penulisHtml = (b.penulis || b.jumlah > 1)
+                    ? '<div class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1.5 text-xs font-semibold text-slate-500 leading-snug">' +
+                          (b.penulis
+                              ? '<span class="flex items-center gap-1.5"><i class="fa-solid fa-feather-pointed text-[10px] text-emerald-500"></i><span>Penulis: <span class="text-slate-700 font-bold">' + esc(b.penulis) + '</span></span></span>'
+                              : '') +
+                          jumlahChip +
+                      '</div>'
+                    : '';
+
+                const daftarDonor = (b.donors && b.donors.length) ? b.donors : (b.nama ? [b.nama] : []);
+                const penyumbangHtml = daftarDonor.length
+                    ? '<p class="mt-1.5 text-xs font-semibold text-slate-500 leading-relaxed">' +
+                          '<i class="fa-solid fa-heart text-[10px] text-rose-400 mr-1.5"></i>' +
+                          'Penyumbang: <span class="font-bold text-slate-700">' + esc(daftarDonor.join(' \u00b7 ')) + '</span>' +
+                      '</p>'
+                    : '';
+
+                return '' +
+                    '<article class="fade-up group bg-white rounded-2xl border border-slate-200/70 p-4 md:p-5 ' +
+                        'shadow-[0_6px_24px_-14px_rgba(15,23,42,0.22)] hover:shadow-[0_16px_36px_-18px_rgba(4,120,87,0.4)] ' +
+                        'hover:border-emerald-200/90 transition-all duration-300 flex items-start gap-3.5 md:gap-4" ' +
+                        'style="animation-delay:' + Math.min(i * 30, 360) + 'ms">' +
+
+                        '<span class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-50 to-emerald-100/80 ring-1 ring-emerald-100/80 ' +
+                            'text-[#0b6b4f] font-extrabold text-[11px] flex items-center justify-center shrink-0 tabular-nums">' + nomor + '</span>' +
+
+                        '<div class="min-w-0 flex-1">' +
+                            '<h3 class="text-[14.5px] md:text-[15px] font-extrabold text-slate-800 leading-snug group-hover:text-[#0b5d45] transition-colors">' +
+                                esc(b.judul || '-') +
+                            '</h3>' +
+                            penulisHtml +
+                            penyumbangHtml +
+                        '</div>' +
+                    '</article>';
+            }).join('');
+        }
+
+        /* ------------------------------ TAB SARAN ------------------------------ */
+        function labelProdi(kode) {
+            if (kode === 'HKI') return 'Hukum Keluarga Islam';
+            if (kode === 'PBA') return 'Pendidikan Bahasa Arab';
+            return kode || 'Umum';
+        }
+
+        function linkToko(b) {
+            const l = String(b.link || '').trim();
+            if (/^https?:\/\//i.test(l)) return l;
+            return 'https://shopee.co.id/search?keyword=' + encodeURIComponent((b.judul || '') + (b.penulis ? ' ' + b.penulis : ''));
+        }
+
+        function renderSaran() {
+            const box = document.getElementById('saranList');
+            const empty = document.getElementById('saranEmpty');
+            const info = document.getElementById('saranInfo');
+
+            info.textContent = semuaSaran.length + ' saran buku';
+
+            if (!semuaSaran.length) {
+                box.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+            empty.classList.add('hidden');
+
+            box.innerHTML = semuaSaran.map(function (b, i) {
+                const badgeCls = b.prodi === 'PBA'
+                    ? 'bg-sky-50 text-sky-700 ring-sky-100'
+                    : (b.prodi === 'HKI' ? 'bg-emerald-50 text-emerald-700 ring-emerald-100' : 'bg-slate-50 text-slate-600 ring-slate-200');
+                const penulis = b.penulis
+                    ? '<p class="mt-1 text-xs font-semibold text-slate-500 leading-snug">Penulis: <span class="text-slate-700 font-bold">' + esc(b.penulis) + '</span></p>'
+                    : '';
+                const asal = b.asal === 'usulan'
+                    ? '<p class="mt-1 text-[11px] font-semibold text-emerald-600 inline-flex items-center gap-1">' +
+                          '<i class="fa-solid fa-graduation-cap text-[9px]"></i> Usulan mahasiswa' + (b.oleh ? ': ' + esc(b.oleh) : '') +
+                      '</p>'
+                    : '';
+                const link = linkToko(b);
+                const labelLink = /^https?:\/\//i.test(String(b.link || '').trim()) ? 'Lihat di Toko' : 'Cari di Shopee';
+
+                return '' +
+                    '<article class="saran-item fade-up bg-white rounded-2xl border border-slate-200/70 p-4 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 ' +
+                        'hover:border-emerald-200 hover:shadow-[0_12px_28px_-18px_rgba(4,120,87,0.35)] transition-all" ' +
+                        'style="animation-delay:' + Math.min(i * 25, 300) + 'ms">' +
+                        '<div class="flex items-start gap-3 min-w-0 flex-1">' +
+                            '<span class="shrink-0 rounded-lg px-2 py-1 text-[10px] font-extrabold uppercase tracking-wider ring-1 ' + badgeCls + '" title="' + esc(labelProdi(b.prodi)) + '">' + esc(b.prodi || '-') + '</span>' +
+                            '<div class="min-w-0">' +
+                                '<h4 class="text-[13.5px] md:text-sm font-extrabold text-slate-800 leading-snug">' + esc(b.judul) + '</h4>' +
+                                penulis + asal +
+                            '</div>' +
+                        '</div>' +
+                        '<div class="flex items-center gap-2 shrink-0">' +
+                            '<a href="' + esc(link) + '" target="_blank" rel="noopener noreferrer" ' +
+                                'class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-orange-200 bg-orange-50 hover:bg-orange-100 text-orange-700 text-[11px] font-bold px-3 py-2 transition-colors">' +
+                                '<i class="fa-solid fa-bag-shopping text-[10px]"></i> ' + labelLink +
+                            '</a>' +
+                            '<button type="button" onclick="bukaSumbanganDariSaran(' + i + ')" ' +
+                                'class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#0b6b4f] hover:bg-[#08543e] text-white text-[11px] font-bold px-3 py-2 transition-colors">' +
+                                '<i class="fa-solid fa-hand-holding-heart text-[10px]"></i> Sumbangkan' +
+                            '</button>' +
+                        '</div>' +
+                    '</article>';
+            }).join('');
+        }
+
+        let saranReqId = 0;
+        let timerSaran = null;
+        let promiseDonasi = null;
+        const cacheSaranLokal = {};
+
+        const KUNCI_PRODI = {
+            HKI: { kode: 'HKI', nama: 'Hukum Keluarga Islam', utama: 'hukum keluarga islam', akhiran: ' hukum islam' },
+            PBA: { kode: 'PBA', nama: 'Pendidikan Bahasa Arab', utama: 'pembelajaran bahasa arab', akhiran: ' bahasa arab' }
+        };
+
+        function normalJudul(s) {
+            return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+        }
+
+        async function fetchGoogleBooks(query) {
+            try {
+                const url = 'https://www.googleapis.com/books/v1/volumes?q=' + encodeURIComponent(query) +
+                    '&langRestrict=id&printType=books&maxResults=20';
+                const res = await fetch(url);
+                if (!res.ok) return [];
+                const json = await res.json();
+                const items = Array.isArray(json.items) ? json.items : [];
+                return items.map(function (it) {
+                    const v = it.volumeInfo || {};
+                    return { judul: v.title || '', penulis: Array.isArray(v.authors) ? v.authors.join(', ') : '' };
+                }).filter(function (b) { return b.judul; });
+            } catch (e) { return []; }
+        }
+
+        async function fetchOpenLibrary(query, pakaiBahasa) {
+            try {
+                const url = 'https://openlibrary.org/search.json?q=' + encodeURIComponent(query) +
+                    '&limit=20&fields=title,author_name' + (pakaiBahasa ? '&language=ind' : '');
+                const res = await fetch(url);
+                if (!res.ok) return [];
+                const json = await res.json();
+                const docs = Array.isArray(json.docs) ? json.docs : [];
+                return docs.map(function (d) {
+                    return {
+                        judul: d.title || '',
+                        penulis: Array.isArray(d.author_name) ? d.author_name.slice(0, 2).join(', ') : ''
+                    };
+                }).filter(function (b) { return b.judul; });
+            } catch (e) { return []; }
+        }
+
+        async function cariBukuLuar(qUser, prodi) {
+            const q = String(qUser || '').trim();
+            const kunciCache = (prodi || 'ALL') + '|' + q.toLowerCase();
+            if (cacheSaranLokal[kunciCache]) return cacheSaranLokal[kunciCache];
+
+            const daftar = (prodi === 'HKI' || prodi === 'PBA') ? [prodi] : ['HKI', 'PBA'];
+
+            const hasilPerProdi = await Promise.all(daftar.map(async function (p) {
+                const k = KUNCI_PRODI[p];
+                const query = q ? (q + k.akhiran) : k.utama;
+
+                const dua = await Promise.all([
+                    fetchGoogleBooks(query),
+                    fetchOpenLibrary(query, true)
+                ]);
+                let list = [].concat(dua[0], dua[1]);
+
+                if (!list.length && q) {
+                    const ol = await Promise.all([
+                        fetchOpenLibrary(q, true),
+                        fetchOpenLibrary(q, false)
+                    ]);
+                    list = [].concat(ol[0], ol[1]);
+                }
+                if (!list.length) {
+                    list = await fetchOpenLibrary(query, false);
+                }
+
+                return list.map(function (b) {
+                    return { prodi: p, judul: b.judul, penulis: b.penulis, asal: 'google', oleh: '' };
+                });
+            }));
+
+            const hasil = [].concat.apply([], hasilPerProdi);
+            cacheSaranLokal[kunciCache] = hasil;
+            return hasil;
+        }
+
+        function jadwalkanMuatSaran() {
+            clearTimeout(timerSaran);
+            timerSaran = setTimeout(muatSaran, 380);
+        }
+
+        async function muatSaran() {
+            const box = document.getElementById('saranList');
+            const empty = document.getElementById('saranEmpty');
+            const info = document.getElementById('saranInfo');
+            const reqId = ++saranReqId;
+
+            if (promiseDonasi) { try { await promiseDonasi; } catch (e) {} }
+
+            info.textContent = 'Mencari saran buku…';
+            box.innerHTML =
+                '<div class="text-center text-xs font-bold text-slate-400 py-10">' +
+                    '<i class="fa-solid fa-spinner fa-spin mr-1"></i> Mencari saran buku…' +
+                '</div>';
+            empty.classList.add('hidden');
+
+            const q = saranCari.trim();
+
+            try {
+                // Pencarian buku di Google Books + Open Library langsung dari browser
+                const luar = await cariBukuLuar(q, prodiAktif);
+
+                if (reqId !== saranReqId) return;
+
+                // Buang yang sudah disumbangkan & duplikat
+                const terdonasi = {};
+                semuaBuku.forEach(function (b) {
+                    const n = normalJudul(b.judul);
+                    if (n) terdonasi[n] = true;
+                });
+
+                const sudah = {};
+                const gabung = [];
+                luar.forEach(function (b) {
+                    const j = String(b.judul || '').trim();
+                    if (!j) return;
+                    const n = normalJudul(j);
+                    if (!n || terdonasi[n] || sudah[n]) return;
+                    sudah[n] = true;
+                    gabung.push({
+                        prodi: b.prodi || '',
+                        judul: j,
+                        penulis: b.penulis || '',
+                        asal: b.asal || 'google',
+                        oleh: ''
+                    });
+                });
+
+                semuaSaran = gabung.slice(0, 60);
+                renderSaran();
+            } catch (err) {
+                if (reqId !== saranReqId) return;
+                box.innerHTML = '';
+                info.textContent = '';
+                empty.classList.remove('hidden');
+                const p = empty.querySelector('p');
+                if (p) p.textContent = (err && err.message) ? err.message : 'Gagal memuat saran buku. Coba lagi.';
+            }
+        }
+
+        /* ------------------------------ MUAT DATA ------------------------------ */
+        async function muatBuku() {
+            tampilkanKotak('loadingBox');
+            buatSkeleton();
+            document.getElementById('list').innerHTML = '';
+            document.getElementById('resultInfo').textContent = '';
+            document.getElementById('statBuku').textContent = '—';
+            document.getElementById('statPenyumbang').textContent = '—';
+
+            if (!API_URL || API_URL.indexOf('ISI_') === 0) {
+                document.getElementById('errorText').textContent = 'Alamat API belum diatur (API_URL di /buku/).';
+                tampilkanKotak('errorBox');
+                return;
+            }
+
+            try {
+                const res = await fetch(API_URL + (API_URL.indexOf('?') === -1 ? '?' : '&') + 't=' + Date.now(), { cache: 'no-store' });
+                const json = await res.json();
+
+                if (!json || json.status !== 'success') {
+                    throw new Error((json && json.message) || 'Gagal memuat data.');
+                }
+
+                const mentah = Array.isArray(json.data) ? json.data : [];
+
+                const unik = new Set(
+                    mentah.map(function (b) { return String(b.nama || '').trim().toLowerCase(); }).filter(Boolean)
+                );
+                document.getElementById('statPenyumbang').textContent = unik.size;
+
+                semuaBuku = kelompokkanBuku(mentah);
+                document.getElementById('statBuku').textContent = semuaBuku.length;
+
+                render();
+            } catch (err) {
+                document.getElementById('errorText').textContent = (err && err.message) ? err.message : 'Gagal terhubung ke server.';
+                tampilkanKotak('errorBox');
+            }
+        }
+
+        /* ------------------------------ FORM USULAN ------------------------------ */
+        function bukaSumbanganDariSaran(idx) {
+            const b = semuaSaran[idx];
+            if (!b) return;
+
+            document.getElementById('formUsulan').reset();
+            document.getElementById('uNama').value = '';
+            document.getElementById('uProdi').value = (b.prodi === 'HKI' || b.prodi === 'PBA') ? b.prodi : '';
+            document.getElementById('uJudul').value = b.judul || '';
+            document.getElementById('uPenulis').value = b.penulis || '';
+            document.getElementById('uMsg').textContent = '';
+
+            bukaModal('modalUsulan');
+            setTimeout(function () { document.getElementById('uNama').focus(); }, 80);
+        }
+
+        document.getElementById('btnBukaUsulan').addEventListener('click', function () {
+            document.getElementById('formUsulan').reset();
+            document.getElementById('uMsg').textContent = '';
+            bukaModal('modalUsulan');
+            setTimeout(function () { document.getElementById('uNama').focus(); }, 80);
+        });
+
+        document.getElementById('formUsulan').addEventListener('submit', async function (ev) {
+            ev.preventDefault();
+            const msg = document.getElementById('uMsg');
+            const btn = document.getElementById('uSubmit');
+
+            const payload = {
+                action: 'usulan',
+                nama: document.getElementById('uNama').value.trim(),
+                prodi: document.getElementById('uProdi').value,
+                judul: document.getElementById('uJudul').value.trim(),
+                penulis: document.getElementById('uPenulis').value.trim()
+            };
+
+            if (!payload.nama || !payload.prodi || !payload.judul || !payload.penulis) {
+                msg.className = 'text-xs font-bold leading-relaxed text-rose-600';
+                msg.textContent = 'Nama, program studi, judul buku, dan penulis wajib diisi.';
+                return;
+            }
+
+            btn.disabled = true;
+            const teksAwal = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin text-xs"></i> Mengirim…';
+            msg.textContent = '';
+
+            try {
+                const res = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+                const json = await res.json();
+
+                if (!json || json.status !== 'success') {
+                    throw new Error((json && json.message) || 'Gagal mengirim usulan.');
+                }
+
+                msg.className = 'text-xs font-bold leading-relaxed text-emerald-700';
+                msg.textContent = json.message || 'Usulan terkirim. Menunggu persetujuan admin.';
+                document.getElementById('formUsulan').reset();
+
+                setTimeout(function () {
+                    tutupModal('modalUsulan');
+                    msg.textContent = '';
+                }, 1800);
+
+            } catch (err) {
+                msg.className = 'text-xs font-bold leading-relaxed text-rose-600';
+                msg.textContent = (err && err.message) ? err.message : 'Gagal terhubung ke server.';
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = teksAwal;
+            }
+        });
+
+        /* -------------------------------- ADMIN -------------------------------- */
+        function renderAdminList(items) {
+            const box = document.getElementById('adminList');
+            const info = document.getElementById('adminInfo');
+
+            info.textContent = items.length
+                ? items.length + ' usulan menunggu persetujuan'
+                : 'Tidak ada usulan yang menunggu.';
+
+            if (!items.length) {
+                box.innerHTML =
+                    '<div class="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-8 text-center">' +
+                        '<i class="fa-solid fa-circle-check text-2xl text-emerald-500"></i>' +
+                        '<p class="text-xs font-bold text-slate-500 mt-2">Semua usulan sudah diproses.</p>' +
+                    '</div>';
+                return;
+            }
+
+            box.innerHTML = items.map(function (it) {
+                return '' +
+                    '<div class="rounded-2xl border border-slate-200 p-3.5">' +
+                        '<div class="flex items-center justify-between gap-2">' +
+                            '<span class="rounded-lg bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100 px-2 py-0.5 text-[10px] font-extrabold uppercase">' + esc(it.prodi || '-') + '</span>' +
+                            '<span class="text-[10px] font-semibold text-slate-400">' + esc(it.waktu || '') + '</span>' +
+                        '</div>' +
+                        '<h4 class="mt-2 text-sm font-extrabold text-slate-800 leading-snug">' + esc(it.judul || '-') + '</h4>' +
+                        (it.penulis ? '<p class="text-xs font-semibold text-slate-500 mt-0.5">Penulis: <span class="text-slate-700">' + esc(it.penulis) + '</span></p>' : '') +
+                        '<p class="text-[11px] font-semibold text-slate-400 mt-1">Diusulkan oleh: ' + esc(it.nama || '-') + '</p>' +
+                        '<div class="mt-3 flex gap-2">' +
+                            '<button type="button" onclick="putuskanUsulan(' + it.row + ', \'Disetujui\')" ' +
+                                'class="flex-1 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 transition-colors">' +
+                                '<i class="fa-solid fa-check text-[10px] mr-1"></i> Setujui</button>' +
+                            '<button type="button" onclick="putuskanUsulan(' + it.row + ', \'Ditolak\')" ' +
+                                'class="flex-1 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold py-2.5 transition-colors">' +
+                                '<i class="fa-solid fa-xmark text-[10px] mr-1"></i> Tolak</button>' +
+                        '</div>' +
+                    '</div>';
+            }).join('');
+        }
+
+        async function muatAdminList() {
+            try {
+                const res = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: 'adminlist', pin: pinAdmin })
+                });
+                const json = await res.json();
+                if (!json || json.status !== 'success') {
+                    throw new Error((json && json.message) || 'Sandi admin salah.');
+                }
+                renderAdminList(Array.isArray(json.data) ? json.data : []);
+            } catch (err) {
+                const box = document.getElementById('adminList');
+                box.innerHTML = '<p class="text-xs font-bold text-rose-600">' + esc(err.message || 'Gagal memuat usulan.') + '</p>';
+            }
+        }
+
+        async function adminLogin() {
+            const pin = document.getElementById('adminPin').value.trim();
+            const msg = document.getElementById('adminLoginMsg');
+            if (!pin) return;
+
+            msg.textContent = 'Memeriksa…';
+            try {
+                const res = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: 'adminlist', pin: pin })
+                });
+                const json = await res.json();
+                if (!json || json.status !== 'success') {
+                    throw new Error((json && json.message) || 'Sandi admin salah.');
+                }
+
+                pinAdmin = pin;
+                msg.textContent = '';
+                document.getElementById('adminPin').value = '';
+                document.getElementById('adminLoginBox').classList.add('hidden');
+                document.getElementById('adminListBox').classList.remove('hidden');
+                renderAdminList(Array.isArray(json.data) ? json.data : []);
+
+            } catch (err) {
+                msg.textContent = (err && err.message) ? err.message : 'Sandi admin salah.';
+            }
+        }
+
+        async function putuskanUsulan(row, keputusan) {
+            if (!pinAdmin) return;
+            try {
+                const res = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: 'putuskan', pin: pinAdmin, row: row, keputusan: keputusan })
+                });
+                const json = await res.json();
+                if (!json || json.status !== 'success') {
+                    throw new Error((json && json.message) || 'Gagal memproses usulan.');
+                }
+                await muatAdminList();
+                await muatBuku();
+                await muatSaran();
+            } catch (err) {
+                alert(err.message || 'Gagal memproses usulan.');
+            }
+        }
+
+        document.getElementById('adminLoginBtn').addEventListener('click', adminLogin);
+        document.getElementById('adminPin').addEventListener('keydown', function (ev) {
+            if (ev.key === 'Enter') adminLogin();
+        });
+
+        function bukaPanelAdmin() {
+            document.getElementById('adminLoginBox').classList.add('hidden');
+            document.getElementById('adminListBox').classList.add('hidden');
+            document.getElementById('adminLoginMsg').textContent = '';
+
+            if (pinAdmin) {
+                document.getElementById('adminListBox').classList.remove('hidden');
+                muatAdminList();
+            } else {
+                document.getElementById('adminLoginBox').classList.remove('hidden');
+            }
+            bukaModal('modalAdmin');
+            setTimeout(function () { document.getElementById('adminPin').focus(); }, 80);
+        }
+
+        document.querySelectorAll('.admin-open').forEach(function (btn) {
+            btn.addEventListener('click', bukaPanelAdmin);
+        });
+
+        /* ------------------------------ PENCARIAN ------------------------------ */
+        function toggleClear(btnId, input) {
+            const btn = document.getElementById(btnId);
+            const ada = input.value.length > 0;
+            btn.classList.toggle('hidden', !ada);
+            btn.classList.toggle('flex', ada);
+        }
+
+        document.getElementById('search').addEventListener('input', function () {
+            kataCari = this.value;
+            toggleClear('clearSearch', this);
+            if (semuaBuku.length) render();
+        });
+        document.getElementById('clearSearch').addEventListener('click', function () {
+            const el = document.getElementById('search');
+            el.value = ''; kataCari = '';
+            toggleClear('clearSearch', el);
+            el.focus();
+            if (semuaBuku.length) render();
+        });
+
+        document.getElementById('saranSearch').addEventListener('input', function () {
+            saranCari = this.value;
+            toggleClear('saranClear', this);
+            jadwalkanMuatSaran();
+        });
+        document.getElementById('saranClear').addEventListener('click', function () {
+            const el = document.getElementById('saranSearch');
+            el.value = ''; saranCari = '';
+            toggleClear('saranClear', el);
+            el.focus();
+            jadwalkanMuatSaran();
+        });
+
+        document.querySelectorAll('#chipProdi .chip-prodi').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                document.querySelectorAll('#chipProdi .chip-prodi').forEach(function (b) { b.classList.remove('active'); });
+                this.classList.add('active');
+                prodiAktif = this.getAttribute('data-prodi') || '';
+                muatSaran();
+            });
+        });
+
+        /* modal backdrop klik */
+        ['modalUsulan', 'modalAdmin'].forEach(function (id) {
+            document.getElementById(id).addEventListener('click', function (ev) {
+                if (ev.target === this) tutupModal(id);
+            });
+        });
+
+        document.addEventListener('keydown', function (ev) {
+            if (ev.key === 'Escape') {
+                tutupModal('modalUsulan');
+                tutupModal('modalAdmin');
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', function () {
+            document.getElementById('tahunIni').textContent = new Date().getFullYear();
+            buatSkeleton();
+            tampilkanKotak('loadingBox');
+            promiseDonasi = muatBuku();
+            promiseDonasi.then(function () { muatSaran(); });
+        });
+
+
+    window.switchTab = switchTab;
+    window.tutupModal = tutupModal;
+    window.bukaModal = bukaModal;
+    window.muatBuku = muatBuku;
+    window.putuskanUsulan = putuskanUsulan;
+    window.bukaSumbanganDariSaran = bukaSumbanganDariSaran;
+})();
+
   </script>
 
   <script>
