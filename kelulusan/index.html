@@ -41,19 +41,73 @@
   <style>
     body {
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      background-color: #f4f8f6;
-      background-image:
-        radial-gradient(ellipse 90% 45% at 50% -5%, rgba(20, 114, 78, 0.12) 0%, transparent 75%),
-        radial-gradient(circle at 88% 14%, rgba(212, 175, 55, 0.09) 0%, transparent 38%),
-        radial-gradient(rgba(20, 114, 78, 0.09) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 24px 24px;
+      background-color: #f5f7f7;
       color: #111f18;
     }
-    .glass-card { background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(10px); }
-    .topbar {
-      background: linear-gradient(135deg, #0b4630 0%, #14724e 58%, #1c7a55 100%);
-      border-bottom: 3px solid #d4af37;
-      box-shadow: 0 4px 16px rgba(11, 70, 48, 0.18);
+    .glass-card { background: rgba(255, 255, 255, 0.98); }
+    .kel-header {
+      background-color: #0b5345;
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.07' stroke-width='1.1'%3E%3Cpath d='M60 2c11 20 11 40 0 58-11-18-11-38 0-58z'/%3E%3Cpath d='M118 60c-20 11-40 11-58 0 18-11 38-11 58 0z'/%3E%3Cpath d='M60 118c-11-20-11-40 0-58 11 18 11 38 0 58z'/%3E%3Cpath d='M2 60c20-11 40-11 58 0-18 11-38 11-58 0z'/%3E%3Ccircle cx='60' cy='60' r='9'/%3E%3Ccircle cx='0' cy='0' r='22'/%3E%3Ccircle cx='120' cy='120' r='22'/%3E%3C/g%3E%3C/svg%3E"),
+        radial-gradient(circle at 80% 0%, rgba(255,255,255,.08), transparent 35%),
+        linear-gradient(135deg, #073b31 0%, #0a5143 52%, #0e6654 100%);
+      background-size: 120px 120px, 100% 100%, 100% 100%;
+      color: #ffffff;
+    }
+    .kel-nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.97);
+      border-radius: 999px;
+      padding: 9px 12px 9px 14px;
+      box-shadow: 0 18px 42px -18px rgba(0, 0, 0, 0.55);
+    }
+    .kel-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: none;
+      text-decoration: none;
+      color: inherit;
+      padding-right: 4px;
+    }
+    .kel-menu {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      flex: 1 1 auto;
+      min-width: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .kel-menu::-webkit-scrollbar { display: none; }
+    .kel-menu button { white-space: nowrap; cursor: pointer; }
+    .kel-portal {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      padding: 8px 11px;
+      color: #0b5446;
+      font-size: 12px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .2s ease;
+    }
+    .kel-portal:hover { background: #ecfdf5; }
+    .kel-hero { padding: 34px 4px 54px; }
+    .kel-hero-title { margin: 0; font-size: 2.35rem; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
+    .kel-hero-desc { margin: 9px 0 0; max-width: 560px; font-size: 0.9rem; line-height: 1.6; font-weight: 500; color: rgba(236, 253, 245, 0.86); }
+    #viewBuku > section:first-of-type { display: none !important; }
+    @media (max-width: 640px) {
+      .kel-nav { border-radius: 22px; flex-wrap: wrap; justify-content: space-between; padding: 8px 10px; }
+      .kel-menu { order: 3; flex: 1 1 100%; justify-content: flex-start; padding-top: 2px; }
+      .kel-hero { padding: 22px 2px 40px; }
+      .kel-hero-title { font-size: 1.85rem; }
+      .kel-hero-desc { font-size: 0.82rem; }
     }
     input::placeholder, textarea::placeholder { color: #94a69c; }
     input[type="file"]::file-selector-button { display: none; }
@@ -68,7 +122,7 @@
     @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
     .fade-up { animation: fadeUp 0.35s ease-out both; }
     @media print {
-      .topbar, footer, .no-print { display: none !important; }
+      .kel-header, footer, .no-print { display: none !important; }
       body { background: #fff !important; }
     }
   </style>
@@ -112,48 +166,40 @@
 </head>
 <body class="min-h-screen antialiased flex flex-col">
 
-  <header class="topbar sticky top-0 z-40">
-    <div class="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-      <a href="/" class="flex items-center gap-3 text-white no-underline min-w-0">
-        <span class="flex h-11 w-11 flex-none items-center justify-center overflow-hidden rounded-full bg-white shadow-md">
-          <img src="https://i.ibb.co.com/fGv3qQ11/logo-staiis.webp" alt="Logo STAI Imam Syafi'i Cianjur" class="h-full w-full object-cover" />
-        </span>
-        <span class="min-w-0">
-          <span class="block font-extrabold uppercase leading-tight tracking-wide text-white text-[0.95rem]">STAI Imam Syafi'i Cianjur</span>
-          <span class="mt-0.5 block text-[0.67rem] font-bold uppercase tracking-[1.1px] text-[#f7df8b]">Unggah Artikel</span>
-        </span>
-      </a>
-      <a href="/" class="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-3.5 py-2 text-xs font-bold text-white transition hover:bg-white/20">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><polyline points="12 19 5 12 12 5"/></svg>
-        Portal
-      </a>
+  <header class="kel-header no-print">
+    <div class="mx-auto max-w-5xl px-4 pt-5 sm:px-6">
+      <nav class="kel-nav" aria-label="Navigasi layanan kelulusan">
+        <a href="/" class="kel-brand">
+          <span class="flex h-9 w-9 flex-none items-center justify-center overflow-hidden rounded-full bg-white shadow-sm ring-1 ring-slate-200">
+            <img src="https://i.ibb.co.com/fGv3qQ11/logo-staiis.webp" alt="Logo STAI Imam Syafi'i Cianjur" class="h-full w-full object-cover" />
+          </span>
+          <span class="leading-none">
+            <span class="block text-[1.05rem] font-extrabold tracking-tight text-brand-700">STAIIS</span>
+            <span class="mt-0.5 block text-[9px] font-bold uppercase tracking-[0.16em] text-slate-400">Kelulusan</span>
+          </span>
+        </a>
+        <div class="kel-menu" role="tablist" aria-label="Menu layanan">
+          <button type="button" id="mainTabSyarat" role="tab" class="rounded-full px-4 py-2 text-sm font-bold text-slate-600 transition hover:bg-slate-100 hover:text-brand-700">Syarat Ijazah</button>
+          <button type="button" id="mainTabSkripsi" role="tab" class="rounded-full px-4 py-2 text-sm font-bold text-slate-600 transition hover:bg-slate-100 hover:text-brand-700">Unggah Skripsi</button>
+          <button type="button" id="mainTabKelulusan" role="tab" class="rounded-full bg-emerald-50 px-4 py-2 text-sm font-extrabold text-brand-700 transition">Unggah Artikel</button>
+          <button type="button" id="mainTabBuku" role="tab" class="rounded-full px-4 py-2 text-sm font-bold text-slate-600 transition hover:bg-slate-100 hover:text-brand-700">Sumbangan Buku</button>
+        </div>
+        <a href="/" class="kel-portal" title="Kembali ke Portal Akademik">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+          <span class="hidden sm:inline">Portal</span>
+        </a>
+      </nav>
+      <div class="kel-hero">
+        <h1 id="heroTitle" class="kel-hero-title">Unggah Artikel</h1>
+        <p id="heroSubtitle" class="kel-hero-desc">Lengkapi data berikut untuk mengirimkan draft artikel Anda. Artikel akan masuk ke daftar Artikel Jurnal setelah disetujui admin.</p>
+      </div>
     </div>
   </header>
 
   <main class="flex-1 w-full px-4 py-7 sm:px-6 lg:px-8">
     <div class="mx-auto max-w-5xl space-y-6">
 
-      <div class="flex justify-center">
-        <div class="inline-flex flex-wrap justify-center gap-1 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-sm">
-          <button type="button" id="mainTabSyarat" class="rounded-xl px-4 py-2 text-sm font-extrabold text-slate-600 transition hover:bg-slate-100 sm:px-5">Syarat Ijazah</button>
-          <button type="button" id="mainTabSkripsi" class="rounded-xl px-4 py-2 text-sm font-extrabold text-slate-600 transition hover:bg-slate-100 sm:px-5">Unggah Skripsi</button>
-          <button type="button" id="mainTabKelulusan" class="rounded-xl bg-brand-600 px-4 py-2 text-sm font-extrabold text-white shadow-md transition sm:px-5">Unggah Artikel</button>
-          <button type="button" id="mainTabBuku" class="rounded-xl px-4 py-2 text-sm font-extrabold text-slate-600 transition hover:bg-slate-100 sm:px-5">Sumbangan Buku</button>
-        </div>
-      </div>
-
       <div id="viewKelulusan" class="mx-auto max-w-3xl space-y-6">
-
-      <div class="text-center fade-up">
-        <div class="inline-flex items-center gap-2 rounded-full border border-brand-100 bg-brand-50 px-4 py-1.5 text-xs font-bold text-brand-700 shadow-sm">
-          <span class="h-1.5 w-1.5 rounded-full bg-gold-500"></span>
-          Layanan Unggah Artikel
-        </div>
-        <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-brand-950 sm:text-4xl">Unggah Artikel</h1>
-        <p class="mx-auto mt-2 max-w-xl text-sm font-medium leading-relaxed text-slate-500">
-          Lengkapi data berikut untuk mengirimkan draft artikel Anda. Artikel akan masuk ke daftar Artikel Jurnal setelah disetujui admin.
-        </p>
-      </div>
 
       <form id="kelulusanForm" class="space-y-4" novalidate>
         <div id="formAlert" class="hidden rounded-2xl border px-4 py-3 text-sm font-semibold leading-relaxed"></div>
@@ -342,17 +388,6 @@
       </div>
 
       <div id="viewSkripsi" class="hidden mx-auto max-w-3xl space-y-6">
-        <div class="text-center fade-up">
-          <div class="inline-flex items-center gap-2 rounded-full border border-brand-100 bg-brand-50 px-4 py-1.5 text-xs font-bold text-brand-700 shadow-sm">
-            <span class="h-1.5 w-1.5 rounded-full bg-gold-500"></span>
-            Layanan Unggah Skripsi
-          </div>
-          <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-brand-950 sm:text-4xl">Unggah Skripsi</h1>
-          <p class="mx-auto mt-2 max-w-xl text-sm font-medium leading-relaxed text-slate-500">
-            Lengkapi data berikut untuk mengirimkan berkas skripsi dalam format Word dan PDF. Skripsi akan diverifikasi oleh admin.
-          </p>
-        </div>
-
         <form id="skripsiForm" class="space-y-4" novalidate>
           <div id="skripsiAlert" class="hidden rounded-2xl border px-4 py-3 text-sm font-semibold leading-relaxed"></div>
 
@@ -2200,6 +2235,8 @@
     renderSyaratList();
 
     /* ==================== TAB UTAMA: KELULUSAN / SUMBANGAN BUKU ==================== */
+    const heroTitle = document.getElementById('heroTitle');
+    const heroSubtitle = document.getElementById('heroSubtitle');
     const mainTabKelulusan = document.getElementById('mainTabKelulusan');
     const mainTabSkripsi = document.getElementById('mainTabSkripsi');
     const mainTabBuku = document.getElementById('mainTabBuku');
@@ -2209,6 +2246,25 @@
     const viewSyarat = document.getElementById('viewSyarat');
     const viewBuku = document.getElementById('viewBuku');
 
+    const VIEW_META = {
+      kelulusan: {
+        title: 'Unggah Artikel',
+        desc: 'Lengkapi data berikut untuk mengirimkan draft artikel Anda. Artikel akan masuk ke daftar Artikel Jurnal setelah disetujui admin.'
+      },
+      skripsi: {
+        title: 'Unggah Skripsi',
+        desc: 'Lengkapi data berikut untuk mengirimkan berkas skripsi dalam format Word dan PDF. Skripsi akan diverifikasi oleh admin.'
+      },
+      syarat: {
+        title: 'Syarat Ijazah',
+        desc: 'Pilih nama mahasiswa dari data KTM untuk melihat syarat ijazah yang sudah diverifikasi admin. Data ini hanya dapat dilihat.'
+      },
+      buku: {
+        title: 'Sumbangan Buku',
+        desc: 'Daftar buku yang telah disumbangkan, saran buku, dan pengajuan sumbangan buku perpustakaan.'
+      }
+    };
+
     function setMainView(view, updateUrl) {
       const valid = ['kelulusan', 'skripsi', 'syarat', 'buku'];
       const active = valid.indexOf(view) !== -1 ? view : 'kelulusan';
@@ -2216,17 +2272,22 @@
       viewSkripsi.classList.toggle('hidden', active !== 'skripsi');
       viewSyarat.classList.toggle('hidden', active !== 'syarat');
       viewBuku.classList.toggle('hidden', active !== 'buku');
+      const meta = VIEW_META[active] || VIEW_META.kelulusan;
+      if (heroTitle) heroTitle.textContent = meta.title;
+      if (heroSubtitle) heroSubtitle.textContent = meta.desc;
       const tabDefs = [
-        { el: mainTabKelulusan, key: 'kelulusan' },
+        { el: mainTabSyarat, key: 'syarat' },
         { el: mainTabSkripsi, key: 'skripsi' },
-        { el: mainTabBuku, key: 'buku' },
-        { el: mainTabSyarat, key: 'syarat' }
+        { el: mainTabKelulusan, key: 'kelulusan' },
+        { el: mainTabBuku, key: 'buku' }
       ];
       tabDefs.forEach((t) => {
         if (t.key === active) {
-          t.el.className = 'rounded-xl bg-brand-600 px-4 py-2 text-sm font-extrabold text-white shadow-md transition sm:px-5';
+          t.el.className = 'rounded-full bg-emerald-50 px-4 py-2 text-sm font-extrabold text-brand-700 transition';
+          t.el.setAttribute('aria-selected', 'true');
         } else {
-          t.el.className = 'rounded-xl px-4 py-2 text-sm font-extrabold text-slate-600 transition hover:bg-slate-100 sm:px-5';
+          t.el.className = 'rounded-full px-4 py-2 text-sm font-bold text-slate-600 transition hover:bg-slate-100 hover:text-brand-700';
+          t.el.setAttribute('aria-selected', 'false');
         }
       });
       if (updateUrl) {
