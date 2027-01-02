@@ -1421,7 +1421,7 @@
       { no: 6, teks: 'Menyerahkan draf artikel yang siap dipublikasikan.', pic: 'Abdul Hakim, S.H., M.A.', link: '' },
       { no: 7, teks: 'Surat keterangan bebas tanggungan.', pic: 'Zaki Syaiful Alam, M.H.', link: '' }
     ];
-    const ADMIN_SYARAT_MANUAL = [1, 2, 4, 7];
+    const ADMIN_SYARAT_MANUAL = [2, 4, 7];
     const SYARAT_STATUS_STYLE = {
       '': 'border-slate-200 bg-slate-50 text-slate-500',
       'Menunggu': 'border-amber-200 bg-amber-50 text-amber-700',
@@ -1674,7 +1674,7 @@
         const status = (syaratSelected && syaratStatusMap[item.no]) ? normalStatusSyarat(syaratStatusMap[item.no]) : '';
         if (status === 'Terverifikasi') disetujui++;
         const catatan = (syaratSelected && syaratCatatanMap[item.no]) ? String(syaratCatatanMap[item.no]) : '';
-        const catatanHtml = status === 'Ditolak' && catatan ? `<p class="mt-1 text-[11px] font-semibold text-rose-600">Catatan admin: ${catatan}</p>` : '';
+        const catatanHtml = status === 'Ditolak' && catatan ? `<p class="mt-1 text-[11px] font-semibold text-rose-600">Keterangan: ${catatan}</p>` : '';
         return `
           <div class="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm sm:flex-row sm:items-start sm:justify-between">
             <div class="flex min-w-0 items-start gap-3">
@@ -1768,7 +1768,7 @@
     async function loadSyaratStatus(nim) {
       const reqId = ++syaratReqId;
       try {
-        const res = await callKelulusanApi({ action: 'syarat_status', nim: nim });
+        const res = await callKelulusanApi({ action: 'syarat_status', nim: nim, nama: (syaratSelected && syaratSelected.nama) || '', programStudi: (syaratSelected && syaratSelected.programStudi) || '' });
         if (reqId !== syaratReqId) return;
         if (!res || res.status !== 'success') {
           showSyaratAlert('error', (res && (res.pesan || res.message)) || 'Gagal memuat status syarat.');
@@ -2155,7 +2155,7 @@
     async function loadAdminSyaratStatus(nim) {
       const reqId = ++adminSyaratReqId;
       try {
-        const res = await callKelulusanApi({ action: 'syarat_status', nim: nim });
+        const res = await callKelulusanApi({ action: 'syarat_status', nim: nim, nama: (adminSyaratStudent && adminSyaratStudent.nama) || '', programStudi: (adminSyaratStudent && adminSyaratStudent.programStudi) || '' });
         if (reqId !== adminSyaratReqId) return;
         if (!res || res.status !== 'success') {
           alert((res && (res.pesan || res.message)) || 'Gagal memuat status syarat.');
