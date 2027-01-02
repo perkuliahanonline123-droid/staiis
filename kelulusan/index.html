@@ -151,6 +151,78 @@
       .kel-shell { border-radius: 20px; padding: 16px 12px 20px; }
       .kel-nav { border-radius: 22px; }
     }
+    .kel-menu-toggle {
+      width: 42px;
+      height: 42px;
+      flex: 0 0 42px;
+      border-radius: 50%;
+      border: 0;
+      background: #fef2f2;
+      color: #7f1d1d;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background .2s ease;
+    }
+    .kel-menu-toggle:hover { background: #fee2e2; }
+    .kel-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(15,23,42,.45);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .2s ease, visibility .2s ease;
+    }
+    .kel-drawer-backdrop.open { opacity: 1; visibility: visible; }
+    .kel-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 300px;
+      max-width: 84vw;
+      z-index: 90;
+      background: #ffffff;
+      box-shadow: -8px 0 30px rgba(15,23,42,.28);
+      transform: translateX(100%);
+      transition: transform .2s ease;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+    .kel-drawer.open { transform: translateX(0); }
+    .kel-drawer-head {
+      background: linear-gradient(135deg, #450a0a 0%, #7f1d1d 55%, #991b1b 100%);
+      color: #fff;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .kel-drawer-close {
+      width: 36px; height: 36px; flex: 0 0 36px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.12);
+      color: #fff; font-size: 18px; line-height: 1; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .kel-drawer-close:hover { background: rgba(255,255,255,.22); }
+    .kel-drawer-group { border-bottom: 1px solid #f1f5f9; }
+    .kel-drawer-group summary {
+      list-style: none; cursor: pointer; display: flex; align-items: center;
+      justify-content: space-between; gap: 8px; padding: 14px 18px;
+      font-size: .9rem; font-weight: 800; color: #1e293b;
+    }
+    .kel-drawer-group summary::-webkit-details-marker { display: none; }
+    .kel-drawer-group summary:hover { background: #fef2f2; color: #991b1b; }
+    .kel-drawer-group[open] summary { color: #991b1b; }
+    .kel-drawer-group a {
+      display: block; padding: 11px 18px 11px 30px; font-size: .84rem;
+      font-weight: 600; color: #334155; text-decoration: none; background: #f8fafc;
+    }
+    .kel-drawer-group a:hover { background: #fef2f2; color: #991b1b; }
     .kel-footer {
       background: transparent;
       color: #94a3b8;
@@ -230,10 +302,9 @@
           <span class="mt-0.5 block truncate text-[0.67rem] font-bold uppercase tracking-[1.1px] text-[#991b1b]">STAI IMAM SYAFI'I CIANJUR</span>
         </span>
       </a>
-      <a href="/" class="kel-portal" title="Kembali ke Portal Akademik">
-        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
-        <span class="hidden sm:inline">Portal</span>
-      </a>
+      <button type="button" id="kelDrawerToggle" class="kel-menu-toggle" aria-label="Buka menu" aria-controls="kelDrawer" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
     </nav>
     <div class="kel-hero mx-auto w-full max-w-[820px] px-4 sm:px-5">
       <h1 id="heroTitle" class="kel-hero-title">Syarat Ijazah</h1>
@@ -246,6 +317,70 @@
       </div>
     </div>
   </header>
+
+  <div id="kelDrawerBackdrop" class="kel-drawer-backdrop"></div>
+  <aside id="kelDrawer" class="kel-drawer" aria-label="Menu navigasi">
+    <div class="kel-drawer-head">
+      <div class="flex min-w-0 items-center gap-3">
+        <span class="flex h-10 w-10 flex-none items-center justify-center overflow-hidden rounded-full bg-white shadow">
+          <img src="https://i.ibb.co.com/fGv3qQ11/logo-staiis.webp" alt="Logo STAI Imam Syafi'i Cianjur" class="h-full w-full object-cover" />
+        </span>
+        <div class="min-w-0">
+          <div class="truncate text-sm font-extrabold">KELULUSAN</div>
+          <div class="truncate text-[10px] font-bold text-red-100/80">STAI IMAM SYAFI'I CIANJUR</div>
+        </div>
+      </div>
+      <button type="button" id="kelDrawerClose" class="kel-drawer-close" aria-label="Tutup menu">&#10005;</button>
+    </div>
+    <nav class="py-1">
+      <details class="kel-drawer-group" open>
+        <summary>Kelulusan <span class="text-xs">▾</span></summary>
+        <a href="/kelulusan/?view=syarat">Syarat Ijazah</a>
+        <a href="/kelulusan/?view=skripsi">Unggah Skripsi</a>
+        <a href="/kelulusan/?view=kelulusan">Unggah Artikel</a>
+        <a href="/kelulusan/?view=buku">Sumbangan Buku</a>
+      </details>
+      <details class="kel-drawer-group">
+        <summary>Mahasiswa <span class="text-xs">▾</span></summary>
+        <a href="/ktm/">Cetak KTM</a>
+        <a href="/krs/">Kartu Rencana Studi (KRS)</a>
+        <a href="/khs/">Hasil Studi (KHS)</a>
+        <a href="/tugas/">Tugas Kuliah</a>
+        <a href="/remidi/">Tugas Remedial</a>
+        <a href="/perbaikannilai/">Perbaikan Nilai</a>
+        <a href="/layanan/">Layanan Akademik</a>
+        <a href="/laporanpplkkn/">Laporan PPL &amp; KKN</a>
+      </details>
+      <details class="kel-drawer-group">
+        <summary>Dosen &amp; Perkuliahan <span class="text-xs">▾</span></summary>
+        <a href="/pintasandosen/">Portal Dosen</a>
+        <a href="/presensi/">Daftar Hadir Perkuliahan</a>
+        <a href="/rekappresensi/">Rekap Kehadiran Mahasiswa</a>
+        <a href="/jurnalpembelajaran/">Jurnal Perkuliahan</a>
+        <a href="/inputnilai/">Input Nilai Mahasiswa</a>
+        <a href="/nilaikelas/">Daftar Nilai Akhir</a>
+        <a href="/evaluasi/">Evaluasi Perkuliahan</a>
+        <a href="/rps/">Rencana Pembelajaran (RPS)</a>
+        <a href="/lbkd/">Laporan Beban Kerja (LBKD)</a>
+        <a href="/publikasi/">Publikasi Ilmiah</a>
+        <a href="https://drive.google.com/drive/folders/1t8qr9wLFla1MVWhz7xeNZvEQcM01N14T?usp=sharing" target="_blank" rel="noopener noreferrer">Surat Tugas Mengajar</a>
+        <a href="https://drive.google.com/drive/folders/199vPMILIVewt9Opy_Fu3y6HPpXkg10Xh" target="_blank" rel="noopener noreferrer">Surat Tugas Penelitian &amp; PkM</a>
+      </details>
+      <details class="kel-drawer-group">
+        <summary>SPMB &amp; Verifikasi <span class="text-xs">▾</span></summary>
+        <a href="/spmb/">Pendaftaran Mahasiswa Baru</a>
+        <a href="/soal/">Ujian Seleksi SPMB</a>
+        <a href="/pilihanprodi/">Pemilihan Program Studi</a>
+        <a href="/uktmaba/">Administrasi UKT Maba</a>
+        <a href="/verifikasi/">Verifikasi Dokumen</a>
+      </details>
+      <details class="kel-drawer-group">
+        <summary>LPPM &amp; Kelembagaan <span class="text-xs">▾</span></summary>
+        <a href="/lppm/">Penelitian &amp; PkM (LPPM)</a>
+        <a href="/proker/">Program Kerja</a>
+      </details>
+    </nav>
+  </aside>
 
   <main class="kel-main flex-1 w-full">
     <div class="kel-shell space-y-6">
@@ -794,11 +929,9 @@
 
   <footer class="kel-footer w-full px-4 py-6 text-center text-[11px] font-semibold tracking-wide" data-staiis-admin-footer="1">
     <div class="flex flex-wrap items-center justify-center gap-2.5">
-      <button type="button" id="footerAdminTrigger" title="Buka Panel Admin" class="cursor-pointer transition hover:underline">© <span id="tahunIni"></span> STAI Imam Syafi'i Cianjur</button>
+      <button type="button" id="footerAdminTrigger" title="Buka Panel Admin" class="cursor-pointer transition hover:underline">STAI Imam Syafi'i Cianjur <span id="tahunIni" class="hidden"></span></button>
       <span class="text-slate-300">•</span>
       <span>Kelulusan &amp; Perpustakaan</span>
-      <span class="text-slate-300">•</span>
-      <a href="/" class="transition">Portal Akademik</a>
       <span class="text-slate-300">•</span>
       <span id="staiisVisitor" aria-label="Jumlah pengunjung" class="inline-flex items-center gap-1.5 opacity-90">
         <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
@@ -2286,6 +2419,37 @@
     });
 
     renderSyaratList();
+
+    /* ==================== DRAWER MENU ==================== */
+    const kelDrawer = document.getElementById('kelDrawer');
+    const kelDrawerBackdrop = document.getElementById('kelDrawerBackdrop');
+    const kelDrawerToggle = document.getElementById('kelDrawerToggle');
+    const kelDrawerClose = document.getElementById('kelDrawerClose');
+    const kelDrawerGroups = Array.from(document.querySelectorAll('.kel-drawer-group'));
+
+    function openKelDrawer() {
+      kelDrawer.classList.add('open');
+      kelDrawerBackdrop.classList.add('open');
+      kelDrawerToggle.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeKelDrawer() {
+      kelDrawer.classList.remove('open');
+      kelDrawerBackdrop.classList.remove('open');
+      kelDrawerToggle.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+    kelDrawerToggle.addEventListener('click', openKelDrawer);
+    kelDrawerClose.addEventListener('click', closeKelDrawer);
+    kelDrawerBackdrop.addEventListener('click', closeKelDrawer);
+    kelDrawerGroups.forEach((g) => {
+      g.addEventListener('toggle', () => {
+        if (g.open) kelDrawerGroups.forEach((o) => { if (o !== g) o.open = false; });
+      });
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && kelDrawer.classList.contains('open')) closeKelDrawer();
+    });
 
     /* ==================== TAB UTAMA: KELULUSAN / SUMBANGAN BUKU ==================== */
     const heroTitle = document.getElementById('heroTitle');
