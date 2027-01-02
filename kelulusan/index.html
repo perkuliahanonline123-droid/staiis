@@ -162,12 +162,8 @@
               Syarat Kelulusan Mahasiswa
             </div>
             <h2 class="mt-2.5 text-xl font-extrabold tracking-tight text-brand-950 sm:text-2xl">Ringkasan Syarat Kelulusan</h2>
-            <p class="mt-1.5 max-w-2xl text-sm font-medium leading-relaxed text-slate-500">Pilih nama mahasiswa dari data KTM, lalu ajukan setiap syarat yang sudah dipenuhi. Setiap pengajuan harus disetujui admin.</p>
+            <p class="mt-1.5 max-w-2xl text-sm font-medium leading-relaxed text-slate-500">Pilih nama mahasiswa dari data KTM untuk melihat syarat kelulusan yang sudah disetujui admin. Data ini hanya dapat dilihat.</p>
           </div>
-          <button type="button" id="adminSyaratBtn" class="inline-flex flex-none items-center gap-2 rounded-xl border border-brand-100 bg-brand-50 px-3.5 py-2 text-xs font-extrabold text-brand-700 transition hover:bg-brand-100">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            Admin
-          </button>
         </div>
 
         <div class="mt-4">
@@ -277,11 +273,6 @@
       </div>
 
       <div id="viewBuku" class="hidden">
-        <div class="flex justify-end">
-          <button type="button" class="admin-open inline-flex items-center gap-2 rounded-xl border border-brand-100 bg-brand-50 px-3.5 py-2 text-xs font-extrabold text-brand-700 transition hover:bg-brand-100">
-            <i class="fa-solid fa-lock text-[10px]"></i> Admin Sumbangan Buku
-          </button>
-        </div>
 <!-- HERO -->
         <section class="max-w-5xl mx-auto px-4 pt-6 md:pt-8">
             <div class="hero-mesh relative overflow-hidden rounded-[28px] p-6 md:p-10 text-white shadow-[0_24px_60px_-24px_rgba(4,88,68,0.65)]">
@@ -433,7 +424,7 @@
 
 <!-- MODAL: ADMIN SYARAT KELULUSAN -->
   <div id="modalAdminSyarat" class="hidden fixed inset-0 z-[60] items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
-    <div class="relative flex max-h-[90vh] w-full max-w-lg flex-col rounded-3xl bg-white p-6 shadow-2xl">
+    <div class="relative flex max-h-[90vh] w-full max-w-2xl flex-col rounded-3xl bg-white p-6 shadow-2xl">
       <button type="button" id="adminSyaratClose" aria-label="Tutup" class="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full text-slate-400 transition hover:bg-slate-100 hover:text-slate-600">
         <i class="fa-solid fa-xmark"></i>
       </button>
@@ -454,8 +445,28 @@
       </div>
 
       <div id="adminSyaratListBox" class="mt-4 hidden overflow-y-auto pr-1">
-        <p id="adminSyaratInfo" class="text-xs font-bold text-slate-500"></p>
-        <div id="adminSyaratList" class="mt-2.5 space-y-2.5"></div>
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-3.5">
+          <div class="text-sm font-extrabold text-slate-800">Kelola Syarat per Mahasiswa</div>
+          <p class="mt-1 text-[11px] font-medium leading-relaxed text-slate-500">Pilih nama mahasiswa dari data KTM, lalu tentukan persetujuan setiap syarat.</p>
+          <div class="relative mt-3">
+            <div class="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 transition focus-within:border-brand-500 focus-within:ring-2 focus-within:ring-brand-500/20">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-slate-400" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input id="adminSyaratNama" type="text" autocomplete="off" spellcheck="false" placeholder="Ketik nama mahasiswa..." class="w-full bg-transparent text-sm font-semibold text-slate-800 outline-none" />
+            </div>
+            <div id="adminSyaratNamaSuggestions" class="hidden absolute right-0 left-0 top-full z-30 mt-2 max-h-64 overflow-y-auto rounded-2xl border border-slate-200 bg-white py-1 shadow-xl"></div>
+          </div>
+          <div id="adminSyaratSelected" class="mt-3 hidden rounded-xl border border-brand-100 bg-brand-50 px-3.5 py-2.5">
+            <div id="adminSyaratSelectedNama" class="truncate text-sm font-extrabold text-brand-900"></div>
+            <div id="adminSyaratSelectedMeta" class="mt-0.5 truncate text-[11px] font-semibold text-brand-700"></div>
+          </div>
+          <div id="adminSyaratManageList" class="mt-3 space-y-2"></div>
+        </div>
+
+        <div class="mt-4">
+          <div class="text-sm font-extrabold text-slate-800">Artikel Menunggu Persetujuan</div>
+          <p id="adminSyaratInfo" class="mt-1 text-xs font-bold text-slate-500"></p>
+          <div id="adminSyaratList" class="mt-2.5 space-y-2.5"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -543,7 +554,7 @@
         </div>
     </div>
 
-  <footer class="w-full px-4 py-5 text-center text-[11px] font-semibold text-slate-500">
+  <footer class="w-full px-4 py-5 text-center text-[11px] font-semibold text-slate-500" data-staiis-admin-footer="1">
     <div class="flex flex-wrap items-center justify-center gap-2">
       <span>&copy; <span id="tahunIni"></span> STAI Imam Syafi'i Cianjur</span>
       <span class="text-slate-300">•</span>
@@ -553,6 +564,10 @@
         <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
         <span id="staiisVisitorCount">…</span> pengunjung
       </span>
+    </div>
+    <div class="mt-2 flex flex-wrap items-center justify-center gap-2 text-[10px]">
+      <button type="button" id="adminSyaratBtn" class="rounded-full border border-slate-200 bg-white px-3 py-1 font-bold text-slate-500 transition hover:border-brand-200 hover:text-brand-700">Admin Unggah Artikel</button>
+      <button type="button" class="admin-open rounded-full border border-slate-200 bg-white px-3 py-1 font-bold text-slate-500 transition hover:border-brand-200 hover:text-brand-700">Admin Sumbangan Buku</button>
     </div>
   </footer>
 
@@ -949,12 +964,22 @@
     const adminSyaratLoginMsg = document.getElementById('adminSyaratLoginMsg');
     const adminSyaratInfo = document.getElementById('adminSyaratInfo');
     const adminSyaratList = document.getElementById('adminSyaratList');
+    const adminSyaratNama = document.getElementById('adminSyaratNama');
+    const adminSyaratNamaSuggestions = document.getElementById('adminSyaratNamaSuggestions');
+    const adminSyaratSelected = document.getElementById('adminSyaratSelected');
+    const adminSyaratSelectedNama = document.getElementById('adminSyaratSelectedNama');
+    const adminSyaratSelectedMeta = document.getElementById('adminSyaratSelectedMeta');
+    const adminSyaratManageList = document.getElementById('adminSyaratManageList');
 
     let syaratSelected = null;
     let syaratStatusMap = {};
     let syaratCatatanMap = {};
     let syaratReqId = 0;
     let pinAdminSyarat = '';
+    let adminSyaratStudent = null;
+    let adminSyaratStatusMap = {};
+    let adminSyaratCatatanMap = {};
+    let adminSyaratReqId = 0;
 
     function showSyaratAlert(type, message) {
       const styles = {
@@ -983,7 +1008,7 @@
 
     function syaratBadge(status) {
       const s = status || '';
-      const label = s || 'Belum Diajukan';
+      const label = s === 'Menunggu' ? 'Menunggu Persetujuan' : (s || 'Belum Disetujui');
       return `<span class="inline-flex items-center rounded-lg border px-2.5 py-1 text-[11px] font-bold ${SYARAT_STATUS_STYLE[s] || SYARAT_STATUS_STYLE['']}">${label}</span>`;
     }
 
@@ -996,18 +1021,6 @@
         const linkHtml = item.link
           ? `<a href="${item.link}" target="_blank" rel="noopener noreferrer" class="mt-1 inline-block break-all text-xs font-bold text-brand-600 underline underline-offset-2 hover:text-brand-800">bit.ly/softfileSkripsiSTAIS</a>`
           : '';
-        let actionHtml = '';
-        if (syaratSelected) {
-          if (status === 'Menunggu') {
-            actionHtml = '<span class="inline-flex items-center gap-1.5 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] font-bold text-amber-700"><i class="fa-solid fa-clock"></i> Menunggu</span>';
-          } else if (status === 'Disetujui') {
-            actionHtml = '<span class="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-[11px] font-bold text-emerald-700"><i class="fa-solid fa-circle-check"></i> Disetujui</span>';
-          } else if (item.no === 6) {
-            actionHtml = `<button type="button" data-unggah="6" class="rounded-xl bg-brand-700 px-4 py-2 text-[11px] font-extrabold text-white transition hover:bg-brand-800">${status === 'Ditolak' ? 'Unggah Ulang Artikel' : 'Unggah Artikel'}</button>`;
-          } else {
-            actionHtml = `<button type="button" data-ajukan="${item.no}" class="rounded-xl bg-brand-700 px-4 py-2 text-[11px] font-extrabold text-white transition hover:bg-brand-800">${status === 'Ditolak' ? 'Ajukan Ulang' : 'Ajukan'}</button>`;
-          }
-        }
         const catatan = (syaratSelected && syaratCatatanMap[item.no]) ? String(syaratCatatanMap[item.no]) : '';
         const catatanHtml = status === 'Ditolak' && catatan ? `<p class="mt-1 text-[11px] font-semibold text-rose-600">Catatan admin: ${catatan}</p>` : '';
         return `
@@ -1021,9 +1034,8 @@
                 ${catatanHtml}
               </div>
             </div>
-            <div class="flex flex-none items-center justify-between gap-2 sm:flex-col sm:items-end">
+            <div class="flex flex-none items-center">
               ${syaratBadge(status)}
-              ${actionHtml}
             </div>
           </div>`;
       }).join('');
@@ -1158,43 +1170,6 @@
       }
     });
 
-    syaratList.addEventListener('click', async (e) => {
-      const btnUnggah = e.target.closest ? e.target.closest('[data-unggah]') : null;
-      if (btnUnggah && syaratSelected) {
-        hideSyaratAlert();
-        chooseStudent(syaratSelected);
-        const formEl = document.getElementById('kelulusanForm');
-        if (formEl) formEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        return;
-      }
-      const btn = e.target.closest ? e.target.closest('[data-ajukan]') : null;
-      if (!btn || !syaratSelected) return;
-      const no = parseInt(btn.getAttribute('data-ajukan'), 10);
-      if (!no) return;
-      hideSyaratAlert();
-      btn.disabled = true;
-      btn.textContent = 'Mengirim...';
-      try {
-        const res = await callKelulusanApi({
-          action: 'syarat_ajukan',
-          nim: syaratSelected.nim,
-          nama: syaratSelected.nama || '',
-          programStudi: syaratSelected.programStudi || '',
-          nomor: no
-        });
-        if (!res || (res.status !== 'success' && res.status !== 'warning')) {
-          showSyaratAlert('error', (res && (res.pesan || res.message)) || 'Gagal mengajukan syarat.');
-          renderSyaratList();
-          return;
-        }
-        showSyaratAlert(res.status === 'success' ? 'success' : 'warning', res.pesan || res.message || 'Pengajuan terkirim.');
-        await loadSyaratStatus(syaratSelected.nim);
-      } catch (err) {
-        showSyaratAlert('error', 'Gagal mengirim pengajuan. Periksa koneksi Anda.');
-        renderSyaratList();
-      }
-    });
-
     /* ===== Admin Syarat Kelulusan ===== */
     function openAdminSyaratModal() {
       adminSyaratLoginMsg.textContent = '';
@@ -1289,6 +1264,11 @@
         adminSyaratLoginBox.classList.add('hidden');
         adminSyaratListBox.classList.remove('hidden');
         renderAdminSyaratList(res.data || []);
+        if (adminSyaratStudent) {
+          await loadAdminSyaratStatus(adminSyaratStudent.nim);
+        } else {
+          renderAdminSyaratManageList();
+        }
       } catch (err) {
         adminSyaratLoginMsg.textContent = 'Gagal memuat data. Periksa koneksi Anda.';
       }
@@ -1326,6 +1306,181 @@
         btn.disabled = false;
       }
     }
+
+    /* ===== Kelola Syarat per Mahasiswa (Admin) ===== */
+    function hideAdminSyaratSuggestions() {
+      adminSyaratNamaSuggestions.classList.add('hidden');
+      adminSyaratNamaSuggestions.innerHTML = '';
+    }
+
+    function renderAdminSyaratSuggestions(query) {
+      const q = normalize(query);
+      if (!q) {
+        hideAdminSyaratSuggestions();
+        return;
+      }
+      const matches = daftarMahasiswa.filter((item) => {
+        const nama = normalize(item.nama);
+        const arab = normalize(item.namaArab);
+        const nim = String(item.nim || '');
+        return nama.includes(q) || arab.includes(q) || nim.startsWith(q);
+      }).slice(0, 20);
+      adminSyaratNamaSuggestions.innerHTML = '';
+      if (!matches.length) {
+        const empty = document.createElement('div');
+        empty.className = 'px-4 py-3 text-center text-xs font-semibold text-slate-400';
+        empty.textContent = daftarMahasiswa.length ? 'Nama tidak ditemukan.' : 'Data KTM belum tersedia.';
+        adminSyaratNamaSuggestions.appendChild(empty);
+        adminSyaratNamaSuggestions.classList.remove('hidden');
+        return;
+      }
+      matches.forEach((item) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'flex w-full items-center justify-between gap-3 border-b border-slate-100 px-4 py-2.5 text-left transition hover:bg-brand-50';
+        const left = document.createElement('span');
+        left.className = 'min-w-0';
+        const nameEl = document.createElement('span');
+        nameEl.className = 'block truncate text-sm font-extrabold text-slate-800';
+        nameEl.textContent = item.nama || item.namaArab || '';
+        const metaEl = document.createElement('span');
+        metaEl.className = 'mt-0.5 block truncate text-[11px] font-semibold text-slate-400';
+        metaEl.textContent = `${item.nim || '-'} • ${item.programStudi || '-'}`;
+        left.appendChild(nameEl);
+        left.appendChild(metaEl);
+        btn.appendChild(left);
+        btn.addEventListener('mousedown', (ev) => ev.preventDefault());
+        btn.addEventListener('click', () => chooseAdminSyaratStudent(item));
+        adminSyaratNamaSuggestions.appendChild(btn);
+      });
+      adminSyaratNamaSuggestions.classList.remove('hidden');
+    }
+
+    function renderAdminSyaratManageList() {
+      adminSyaratManageList.innerHTML = '';
+      if (!adminSyaratStudent) return;
+      SYARAT_LIST.forEach((item) => {
+        const status = adminSyaratStatusMap[item.no] || '';
+        const card = document.createElement('div');
+        card.className = 'flex flex-col gap-2 rounded-xl border border-slate-200 bg-white p-3 sm:flex-row sm:items-center sm:justify-between';
+
+        const info = document.createElement('div');
+        info.className = 'min-w-0';
+        const title = document.createElement('div');
+        title.className = 'text-xs font-bold leading-relaxed text-slate-700';
+        title.textContent = `${item.no}. ${item.teks}`;
+        const statusWrap = document.createElement('div');
+        statusWrap.className = 'mt-1';
+        statusWrap.innerHTML = syaratBadge(status);
+        info.appendChild(title);
+        info.appendChild(statusWrap);
+
+        const actions = document.createElement('div');
+        actions.className = 'flex flex-none items-center gap-1.5';
+        const btnOk = document.createElement('button');
+        btnOk.type = 'button';
+        btnOk.className = 'rounded-lg bg-emerald-600 px-3 py-1.5 text-[11px] font-extrabold text-white transition hover:bg-emerald-700 disabled:opacity-60';
+        btnOk.textContent = 'Setujui';
+        btnOk.disabled = status === 'Disetujui';
+        btnOk.addEventListener('click', () => setAdminSyarat(item.no, 'Disetujui', btnOk));
+        const btnNo = document.createElement('button');
+        btnNo.type = 'button';
+        btnNo.className = 'rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-[11px] font-extrabold text-rose-600 transition hover:bg-rose-100 disabled:opacity-60';
+        btnNo.textContent = 'Tolak';
+        btnNo.disabled = status === 'Ditolak';
+        btnNo.addEventListener('click', () => setAdminSyarat(item.no, 'Ditolak', btnNo));
+        actions.appendChild(btnOk);
+        actions.appendChild(btnNo);
+
+        card.appendChild(info);
+        card.appendChild(actions);
+        adminSyaratManageList.appendChild(card);
+      });
+    }
+
+    async function loadAdminSyaratStatus(nim) {
+      const reqId = ++adminSyaratReqId;
+      try {
+        const res = await callKelulusanApi({ action: 'syarat_status', nim: nim });
+        if (reqId !== adminSyaratReqId) return;
+        if (!res || res.status !== 'success') {
+          alert((res && (res.pesan || res.message)) || 'Gagal memuat status syarat.');
+          return;
+        }
+        adminSyaratStatusMap = res.statusSyarat || {};
+        adminSyaratCatatanMap = res.catatan || {};
+        if (res.mahasiswa) {
+          adminSyaratSelectedNama.textContent = res.mahasiswa.nama || '';
+          adminSyaratSelectedMeta.textContent = `${res.mahasiswa.nim || nim} • ${res.mahasiswa.programStudi || '-'}`;
+        }
+        renderAdminSyaratManageList();
+      } catch (err) {
+        alert('Gagal memuat status syarat.');
+      }
+    }
+
+    function chooseAdminSyaratStudent(item) {
+      if (!item) return;
+      adminSyaratStudent = item;
+      adminSyaratNama.value = item.nama || item.namaArab || '';
+      hideAdminSyaratSuggestions();
+      adminSyaratSelected.classList.remove('hidden');
+      adminSyaratSelectedNama.textContent = item.nama || item.namaArab || '';
+      adminSyaratSelectedMeta.textContent = `${item.nim || '-'} • ${item.programStudi || '-'}`;
+      adminSyaratStatusMap = {};
+      adminSyaratCatatanMap = {};
+      renderAdminSyaratManageList();
+      loadAdminSyaratStatus(item.nim);
+    }
+
+    async function setAdminSyarat(no, keputusan, btn) {
+      if (!pinAdminSyarat || !adminSyaratStudent) return;
+      btn.disabled = true;
+      try {
+        const res = await callKelulusanApi({
+          action: 'syarat_admin_set',
+          pin: pinAdminSyarat,
+          nim: adminSyaratStudent.nim,
+          nama: adminSyaratStudent.nama || '',
+          prodi: adminSyaratStudent.programStudi || '',
+          nomor: no,
+          keputusan: keputusan
+        });
+        if (!res || res.status !== 'success') {
+          alert((res && (res.pesan || res.message)) || 'Gagal memperbarui syarat.');
+          btn.disabled = false;
+          return;
+        }
+        await loadAdminSyaratStatus(adminSyaratStudent.nim);
+        await muatAdminSyarat();
+        if (syaratSelected && syaratSelected.nim === adminSyaratStudent.nim) {
+          await loadSyaratStatus(syaratSelected.nim);
+        }
+      } catch (err) {
+        alert('Gagal memperbarui syarat. Periksa koneksi Anda.');
+        btn.disabled = false;
+      }
+    }
+
+    adminSyaratNama.addEventListener('input', () => {
+      if (adminSyaratStudent) {
+        adminSyaratStudent = null;
+        adminSyaratStatusMap = {};
+        adminSyaratSelected.classList.add('hidden');
+        adminSyaratManageList.innerHTML = '';
+      }
+      renderAdminSyaratSuggestions(adminSyaratNama.value);
+    });
+    adminSyaratNama.addEventListener('focus', () => {
+      if (adminSyaratStudent) {
+        adminSyaratNama.select();
+        return;
+      }
+      if (adminSyaratNama.value.trim()) renderAdminSyaratSuggestions(adminSyaratNama.value);
+    });
+    adminSyaratNama.addEventListener('blur', () => {
+      setTimeout(hideAdminSyaratSuggestions, 130);
+    });
 
     adminSyaratBtn.addEventListener('click', openAdminSyaratModal);
     adminSyaratClose.addEventListener('click', closeAdminSyaratModal);
@@ -1382,6 +1537,23 @@
     } catch (e) {
       setMainView('kelulusan', false);
     }
+
+    /* ===== Buka panel admin otomatis dari link footer halaman lain ===== */
+    window.addEventListener('load', () => {
+      try {
+        const params = new URLSearchParams(location.search);
+        const adminParam = params.get('admin');
+        if (adminParam === 'buku') {
+          setMainView('buku', false);
+          setTimeout(() => {
+            const btn = document.querySelector('.admin-open');
+            if (btn) btn.click();
+          }, 120);
+        } else if (adminParam === 'syarat') {
+          setTimeout(() => openAdminSyaratModal(), 120);
+        }
+      } catch (e) {}
+    });
   </script>
 
   <script>
