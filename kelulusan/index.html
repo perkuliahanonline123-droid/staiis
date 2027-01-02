@@ -149,7 +149,7 @@
         </div>
         <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-brand-950 sm:text-4xl">Unggah Artikel</h1>
         <p class="mx-auto mt-2 max-w-xl text-sm font-medium leading-relaxed text-slate-500">
-          Lengkapi data berikut untuk mengirimkan draft artikel jurnal Anda sebagai salah satu syarat kelulusan di STAI Imam Syafi'i Cianjur.
+          Lengkapi data berikut untuk mengirimkan draft artikel Anda. Artikel akan masuk ke daftar Artikel Jurnal setelah disetujui admin.
         </p>
       </div>
 
@@ -240,10 +240,15 @@
           <select id="statusInput" class="mt-2.5 w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm font-semibold text-slate-800 outline-none transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-500/20 sm:max-w-xs">
             <option value="">Pilih</option>
             <option value="Draft">Draft</option>
-            <option value="Revisi">Revisi</option>
-            <option value="Siap Publikasi">Siap Publikasi</option>
-            <option value="Sudah Publikasi">Sudah Publikasi</option>
+            <option value="Terpublikasi">Terpublikasi</option>
           </select>
+        </div>
+
+        <!-- Email Address -->
+        <div class="field-card">
+          <label for="emailInput" class="block text-sm font-extrabold text-brand-950">Email Address</label>
+          <input id="emailInput" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="nama@email.com" class="mt-2.5 w-full border-b-2 border-slate-200 bg-transparent pb-2 text-sm font-semibold text-slate-800 outline-none transition focus:border-brand-600" />
+          <p class="mt-2 text-[11px] font-medium text-slate-400">Opsional — untuk konfirmasi status artikel.</p>
         </div>
 
         <!-- Berkas Artikel -->
@@ -567,6 +572,7 @@
     const terpilihMeta = document.getElementById('terpilihMeta');
     const ktmMeta = document.getElementById('ktmMeta');
     const waInput = document.getElementById('waInput');
+    const emailInput = document.getElementById('emailInput');
     const statusInput = document.getElementById('statusInput');
     const berkasInput = document.getElementById('berkasInput');
     const hapusBerkasBtn = document.getElementById('hapusBerkasBtn');
@@ -818,6 +824,7 @@
       clearSelection(false);
       hideSuggestions();
       waInput.value = '';
+      emailInput.value = '';
       statusInput.value = '';
       resetFile();
       hideAlert();
@@ -865,6 +872,7 @@
           nama: selectedStudent.nama || '',
           programStudi: selectedStudent.programStudi || '',
           wa: wa,
+          email: emailInput.value.trim(),
           status: status,
           berkas: {
             namaFile: selectedFile.name,
@@ -994,6 +1002,8 @@
             actionHtml = '<span class="inline-flex items-center gap-1.5 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] font-bold text-amber-700"><i class="fa-solid fa-clock"></i> Menunggu</span>';
           } else if (status === 'Disetujui') {
             actionHtml = '<span class="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-[11px] font-bold text-emerald-700"><i class="fa-solid fa-circle-check"></i> Disetujui</span>';
+          } else if (item.no === 6) {
+            actionHtml = `<button type="button" data-unggah="6" class="rounded-xl bg-brand-700 px-4 py-2 text-[11px] font-extrabold text-white transition hover:bg-brand-800">${status === 'Ditolak' ? 'Unggah Ulang Artikel' : 'Unggah Artikel'}</button>`;
           } else {
             actionHtml = `<button type="button" data-ajukan="${item.no}" class="rounded-xl bg-brand-700 px-4 py-2 text-[11px] font-extrabold text-white transition hover:bg-brand-800">${status === 'Ditolak' ? 'Ajukan Ulang' : 'Ajukan'}</button>`;
           }
@@ -1149,6 +1159,14 @@
     });
 
     syaratList.addEventListener('click', async (e) => {
+      const btnUnggah = e.target.closest ? e.target.closest('[data-unggah]') : null;
+      if (btnUnggah && syaratSelected) {
+        hideSyaratAlert();
+        chooseStudent(syaratSelected);
+        const formEl = document.getElementById('kelulusanForm');
+        if (formEl) formEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
       const btn = e.target.closest ? e.target.closest('[data-ajukan]') : null;
       if (!btn || !syaratSelected) return;
       const no = parseInt(btn.getAttribute('data-ajukan'), 10);
