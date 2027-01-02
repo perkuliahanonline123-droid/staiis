@@ -437,9 +437,9 @@
 
         <!-- Alamat Email -->
         <div class="field-card">
-          <label for="emailInput" class="block text-sm font-extrabold text-brand-950">Alamat Email</label>
-          <input id="emailInput" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="nama@email.com" class="mt-2.5 w-full border-b-2 border-slate-200 bg-transparent pb-2 text-sm font-semibold text-slate-800 outline-none transition focus:border-brand-600" />
-          <p class="mt-2 text-[11px] font-medium text-slate-400">Opsional — untuk konfirmasi status artikel.</p>
+          <label for="emailInput" class="block text-sm font-extrabold text-brand-950">Alamat Email <span class="text-rose-500">*</span></label>
+          <input id="emailInput" type="email" inputmode="email" autocomplete="email" maxlength="120" required placeholder="nama@email.com" class="mt-2.5 w-full border-b-2 border-slate-200 bg-transparent pb-2 text-sm font-semibold text-slate-800 outline-none transition focus:border-brand-600" />
+          <p class="mt-2 text-[11px] font-medium text-slate-400">Untuk konfirmasi status artikel.</p>
         </div>
 
         <!-- Berkas Artikel -->
@@ -1247,7 +1247,12 @@
         return;
       }
       const email = emailInput.value.trim();
-      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      if (!email) {
+        showAlert('error', 'Alamat email wajib diisi.');
+        emailInput.focus();
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         showAlert('error', 'Format alamat email tidak valid.');
         emailInput.focus();
         return;
