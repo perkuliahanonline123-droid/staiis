@@ -871,23 +871,30 @@
             </button>
             <h3 class="text-lg font-extrabold text-slate-800 tracking-tight pr-8">Sumbangkan Buku</h3>
             <p class="text-xs font-medium text-slate-500 mt-1 leading-relaxed">
-                Judul & penulis terisi otomatis bila dipilih dari kartu saran — cukup lengkapi nama dan prodi. Buku masuk ke daftar Buku Tersumbang setelah disetujui admin.
+                Judul &amp; penulis terisi otomatis bila dipilih dari kartu saran — cukup pilih nama mahasiswa dari data KTM. Program studi terisi otomatis. Buku masuk ke daftar Buku Tersumbang setelah disetujui admin.
             </p>
 
             <form id="formUsulan" class="mt-4 space-y-3">
                 <div>
                     <label for="uNama" class="block text-[11px] font-bold text-slate-600 mb-1.5">Nama Mahasiswa <span class="text-rose-500">*</span></label>
-                    <input id="uNama" type="text" required maxlength="120" autocomplete="name"
-                        class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-slate-700 outline-none focus:border-emerald-400 focus:ring-4 focus:ring-emerald-100/70 focus:bg-white transition">
-                </div>
-                <div>
-                    <label for="uProdi" class="block text-[11px] font-bold text-slate-600 mb-1.5">Program Studi <span class="text-rose-500">*</span></label>
-                    <select id="uProdi" required
-                        class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-slate-700 outline-none focus:border-emerald-400 focus:ring-4 focus:ring-emerald-100/70 focus:bg-white transition">
-                        <option value="">-- Pilih Prodi --</option>
-                        <option value="HKI">Hukum Keluarga Islam (HKI)</option>
-                        <option value="PBA">Pendidikan Bahasa Arab (PBA)</option>
-                    </select>
+                    <p class="mb-1.5 text-[11px] font-medium text-slate-400">Ketik minimal satu huruf</p>
+                    <div class="relative">
+                        <div class="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 transition focus-within:border-emerald-400 focus-within:bg-white focus-within:ring-4 focus-within:ring-emerald-100/70">
+                            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-slate-400" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                            <input id="uNama" type="text" required maxlength="120" autocomplete="off" spellcheck="false" placeholder="Ketik nama Anda..."
+                                class="w-full bg-transparent text-sm font-semibold text-slate-700 outline-none">
+                        </div>
+                        <div id="uNamaSuggestions" class="hidden absolute left-0 right-0 top-full z-50 mt-1 max-h-56 overflow-y-auto rounded-2xl border border-slate-200 bg-white py-1 shadow-[0_18px_50px_-12px_rgba(11,70,48,0.35)]"></div>
+                    </div>
+                    <div id="uNamaTerpilih" class="mt-2.5 hidden items-center justify-between gap-3 rounded-xl border border-emerald-100 bg-emerald-50 px-3.5 py-2.5">
+                        <div class="min-w-0">
+                            <div id="uTerpilihNama" class="truncate text-sm font-extrabold text-emerald-900"></div>
+                            <div id="uTerpilihMeta" class="mt-0.5 truncate text-[11px] font-semibold text-emerald-700"></div>
+                        </div>
+                        <span class="flex h-6 w-6 flex-none items-center justify-center rounded-full bg-emerald-600 text-white">
+                            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                        </span>
+                    </div>
                 </div>
                 <div>
                     <label for="uJudul" class="block text-[11px] font-bold text-slate-600 mb-1.5">Judul Buku <span class="text-rose-500">*</span></label>
@@ -3063,26 +3070,129 @@
         }
 
         /* ------------------------------ FORM USULAN ------------------------------ */
+        const uNamaInput = document.getElementById('uNama');
+        const uNamaSuggestions = document.getElementById('uNamaSuggestions');
+        const uNamaTerpilih = document.getElementById('uNamaTerpilih');
+        const uTerpilihNama = document.getElementById('uTerpilihNama');
+        const uTerpilihMeta = document.getElementById('uTerpilihMeta');
+        let uSelectedStudent = null;
+
+        function uHideSuggestions() {
+            uNamaSuggestions.classList.add('hidden');
+            uNamaSuggestions.innerHTML = '';
+        }
+
+        function uClearSelection(keepInput) {
+            uSelectedStudent = null;
+            uNamaTerpilih.classList.add('hidden');
+            uNamaTerpilih.classList.remove('flex');
+            if (!keepInput) uNamaInput.value = '';
+        }
+
+        function uRenderSuggestions(query) {
+            const q = normalize(query);
+            if (!q) {
+                uHideSuggestions();
+                return;
+            }
+            const list = (typeof daftarMahasiswa !== 'undefined' && Array.isArray(daftarMahasiswa)) ? daftarMahasiswa : [];
+            const matches = list.filter(function (item) {
+                const nama = normalize(item.nama);
+                const arab = normalize(item.namaArab);
+                const nim = String(item.nim || '');
+                return nama.includes(q) || arab.includes(q) || nim.startsWith(q);
+            }).slice(0, 20);
+            uNamaSuggestions.innerHTML = '';
+            if (!matches.length) {
+                const empty = document.createElement('div');
+                empty.className = 'px-4 py-3 text-center text-xs font-semibold text-slate-400';
+                empty.textContent = list.length ? 'Nama tidak ditemukan. Coba ketik huruf lain.' : 'Data KTM belum tersedia.';
+                uNamaSuggestions.appendChild(empty);
+                uNamaSuggestions.classList.remove('hidden');
+                return;
+            }
+            matches.forEach(function (item) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'flex w-full items-center justify-between gap-3 border-b border-slate-100 px-4 py-2.5 text-left transition hover:bg-emerald-50';
+                const left = document.createElement('span');
+                left.className = 'min-w-0';
+                const nameEl = document.createElement('span');
+                nameEl.className = 'block truncate text-sm font-extrabold text-slate-800';
+                nameEl.textContent = item.nama || item.namaArab || '';
+                const metaEl = document.createElement('span');
+                metaEl.className = 'mt-0.5 block truncate text-[11px] font-semibold text-slate-400';
+                metaEl.textContent = `${item.nim || '-'} • ${item.programStudi || '-'}`;
+                left.appendChild(nameEl);
+                left.appendChild(metaEl);
+                btn.appendChild(left);
+                const nimBadge = document.createElement('span');
+                nimBadge.className = 'flex-none rounded-lg border border-emerald-100 bg-emerald-50 px-2 py-1 text-[10px] font-bold text-emerald-700';
+                nimBadge.textContent = item.nim || '';
+                btn.appendChild(nimBadge);
+                btn.addEventListener('mousedown', function (ev) { ev.preventDefault(); });
+                btn.addEventListener('click', function () { uChooseStudent(item); });
+                uNamaSuggestions.appendChild(btn);
+            });
+            uNamaSuggestions.classList.remove('hidden');
+        }
+
+        function uChooseStudent(item) {
+            if (!item) return;
+            uSelectedStudent = item;
+            uNamaInput.value = item.nama || item.namaArab || '';
+            uHideSuggestions();
+            uNamaTerpilih.classList.remove('hidden');
+            uNamaTerpilih.classList.add('flex');
+            uTerpilihNama.textContent = item.nama || item.namaArab || '';
+            uTerpilihMeta.textContent = `${item.nim || '-'} • ${item.programStudi || '-'}`;
+        }
+
+        uNamaInput.addEventListener('input', function () {
+            if (uSelectedStudent) uClearSelection(true);
+            uRenderSuggestions(uNamaInput.value);
+        });
+        uNamaInput.addEventListener('focus', function () {
+            if (uSelectedStudent) {
+                uNamaInput.select();
+                return;
+            }
+            if (uNamaInput.value.trim()) uRenderSuggestions(uNamaInput.value);
+        });
+        uNamaInput.addEventListener('blur', function () {
+            setTimeout(uHideSuggestions, 140);
+        });
+        uNamaInput.addEventListener('keydown', function (ev) {
+            if (ev.key === 'Escape') {
+                uHideSuggestions();
+                uNamaInput.blur();
+            }
+        });
+
+        function resetFormUsulan() {
+            document.getElementById('formUsulan').reset();
+            uClearSelection(false);
+            uHideSuggestions();
+        }
+
         function bukaSumbanganDariSaran(idx) {
             const b = semuaSaran[idx];
             if (!b) return;
 
-            document.getElementById('formUsulan').reset();
-            document.getElementById('uNama').value = '';
-            document.getElementById('uProdi').value = (b.prodi === 'HKI' || b.prodi === 'PBA') ? b.prodi : '';
+            resetFormUsulan();
             document.getElementById('uJudul').value = b.judul || '';
             document.getElementById('uPenulis').value = b.penulis || '';
             document.getElementById('uMsg').textContent = '';
 
             bukaModal('modalUsulan');
-            setTimeout(function () { document.getElementById('uNama').focus(); }, 80);
+            setTimeout(function () { uNamaInput.focus(); }, 80);
         }
 
         document.getElementById('btnBukaUsulan').addEventListener('click', function () {
-            document.getElementById('formUsulan').reset();
+            resetFormUsulan();
             document.getElementById('uMsg').textContent = '';
             bukaModal('modalUsulan');
-            setTimeout(function () { document.getElementById('uNama').focus(); }, 80);
+            setTimeout(function () { uNamaInput.focus(); }, 80);
         });
 
         document.getElementById('formUsulan').addEventListener('submit', async function (ev) {
@@ -3090,19 +3200,37 @@
             const msg = document.getElementById('uMsg');
             const btn = document.getElementById('uSubmit');
 
-            const payload = {
-                action: 'usulan',
-                nama: document.getElementById('uNama').value.trim(),
-                prodi: document.getElementById('uProdi').value,
-                judul: document.getElementById('uJudul').value.trim(),
-                penulis: document.getElementById('uPenulis').value.trim()
-            };
-
-            if (!payload.nama || !payload.prodi || !payload.judul || !payload.penulis) {
+            if (!uSelectedStudent) {
                 msg.className = 'text-xs font-bold leading-relaxed text-rose-600';
-                msg.textContent = 'Nama, program studi, judul buku, dan penulis wajib diisi.';
+                msg.textContent = 'Nama mahasiswa harus dipilih dari rekomendasi data KTM.';
+                uNamaInput.focus();
                 return;
             }
+            const nim = String(uSelectedStudent.nim || '').trim();
+            const nama = String(uSelectedStudent.nama || '').trim();
+            const prodi = String(uSelectedStudent.programStudi || '').trim();
+            const judul = document.getElementById('uJudul').value.trim();
+            const penulis = document.getElementById('uPenulis').value.trim();
+
+            if (!nim || !nama || !prodi) {
+                msg.className = 'text-xs font-bold leading-relaxed text-rose-600';
+                msg.textContent = 'Data mahasiswa belum lengkap di KTM.';
+                return;
+            }
+            if (!judul || !penulis) {
+                msg.className = 'text-xs font-bold leading-relaxed text-rose-600';
+                msg.textContent = 'Judul buku dan penulis wajib diisi.';
+                return;
+            }
+
+            const payload = {
+                action: 'usulan',
+                nim: nim,
+                nama: nama,
+                prodi: prodi,
+                judul: judul,
+                penulis: penulis
+            };
 
             btn.disabled = true;
             const teksAwal = btn.innerHTML;
@@ -3123,7 +3251,7 @@
 
                 msg.className = 'text-xs font-bold leading-relaxed text-emerald-700';
                 msg.textContent = json.message || 'Usulan terkirim. Menunggu persetujuan admin.';
-                document.getElementById('formUsulan').reset();
+                resetFormUsulan();
 
                 setTimeout(function () {
                     tutupModal('modalUsulan');
