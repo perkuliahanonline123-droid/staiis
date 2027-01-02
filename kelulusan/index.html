@@ -1481,6 +1481,7 @@
     let syaratCatatanMap = {};
     let syaratReqId = 0;
     let syaratPenyerahan = { sudah: false };
+    let syaratLoading = false;
     let penyerahanFotoFile = null;
     let penyerahanSuratFile = null;
     const ADMIN_PANEL_KEY = 'staiis_admin_panel_auth_v1';
@@ -1669,12 +1670,16 @@
 
     function renderSyaratList() {
       if (!syaratList) return;
+      const loading = !!(syaratSelected && syaratLoading);
       let disetujui = 0;
       syaratList.innerHTML = SYARAT_LIST.map((item) => {
         const status = (syaratSelected && syaratStatusMap[item.no]) ? normalStatusSyarat(syaratStatusMap[item.no]) : '';
         if (status === 'Terverifikasi') disetujui++;
         const catatan = (syaratSelected && syaratCatatanMap[item.no]) ? String(syaratCatatanMap[item.no]) : '';
-        const catatanHtml = status === 'Ditolak' && catatan ? `<p class="mt-1 text-[11px] font-semibold text-rose-600">Keterangan: ${catatan}</p>` : '';
+        const catatanHtml = !loading && status === 'Ditolak' && catatan ? `<p class="mt-1 text-[11px] font-semibold text-rose-600">Keterangan: ${catatan}</p>` : '';
+        const badgeHtml = loading
+          ? '<span class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-bold text-slate-400"><i class="fa-solid fa-spinner fa-spin"></i> Memuat...</span>'
+          : syaratBadge(status);
         return `
           <div class="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm sm:flex-row sm:items-start sm:justify-between">
             <div class="flex min-w-0 items-start gap-3">
@@ -1686,7 +1691,7 @@
               </div>
             </div>
             <div class="flex flex-none items-center">
-              ${syaratBadge(status)}
+              ${badgeHtml}
             </div>
           </div>`;
       }).join('');
@@ -1694,7 +1699,7 @@
       if (syaratSelected) {
         syaratProgress.classList.remove('hidden');
         syaratProgress.classList.add('flex');
-        syaratProgressText.textContent = `${disetujui} / ${SYARAT_LIST.length} terverifikasi`;
+        syaratProgressText.textContent = loading ? 'Memuat status...' : `${disetujui} / ${SYARAT_LIST.length} terverifikasi`;
       } else {
         syaratProgress.classList.add('hidden');
         syaratProgress.classList.remove('flex');
@@ -1755,6 +1760,7 @@
       syaratStatusMap = {};
       syaratCatatanMap = {};
       syaratPenyerahan = { sudah: false };
+      syaratLoading = false;
       if (typeof resetPenyerahanInputs === 'function') resetPenyerahanInputs();
       penyerahanCard.classList.add('hidden');
       syaratReqId++;
@@ -1771,6 +1777,8 @@
         const res = await callKelulusanApi({ action: 'syarat_status', nim: nim, nama: (syaratSelected && syaratSelected.nama) || '', programStudi: (syaratSelected && syaratSelected.programStudi) || '' });
         if (reqId !== syaratReqId) return;
         if (!res || res.status !== 'success') {
+          syaratLoading = false;
+          renderSyaratList();
           showSyaratAlert('error', (res && (res.pesan || res.message)) || 'Gagal memuat status syarat.');
           return;
         }
@@ -1781,9 +1789,12 @@
         syaratStatusMap = res.statusSyarat || {};
         syaratCatatanMap = res.catatan || {};
         syaratPenyerahan = res.penyerahan || { sudah: false };
+        syaratLoading = false;
         renderSyaratList();
       } catch (err) {
         if (reqId !== syaratReqId) return;
+        syaratLoading = false;
+        renderSyaratList();
         showSyaratAlert('error', 'Gagal memuat status syarat. Periksa koneksi Anda.');
       }
     }
@@ -1801,6 +1812,7 @@
       syaratStatusMap = {};
       syaratCatatanMap = {};
       syaratPenyerahan = { sudah: false };
+      syaratLoading = true;
       resetPenyerahanInputs();
       renderSyaratList();
       loadSyaratStatus(item.nim);
