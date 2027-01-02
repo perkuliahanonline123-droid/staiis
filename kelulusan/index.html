@@ -1311,7 +1311,6 @@
     });
 
     loadKtm();
-    loadPenyerahanTerbaru();
 
     /* ==================== FORM UNGGAH SKRIPSI ==================== */
     const skripsiForm = document.getElementById('skripsiForm');
@@ -1757,6 +1756,8 @@
         penyerahanTerbaruList.appendChild(fail);
       }
     }
+
+    loadPenyerahanTerbaru();
 
     function renderPenyerahanCard() {
       if (!penyerahanCard) return;
