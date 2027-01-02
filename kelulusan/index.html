@@ -102,6 +102,13 @@
     .kel-hero-title { margin: 0; font-size: 2.35rem; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
     .kel-hero-desc { margin: 9px 0 0; max-width: 560px; font-size: 0.9rem; line-height: 1.6; font-weight: 500; color: rgba(236, 253, 245, 0.86); }
     #viewBuku > section:first-of-type { display: none !important; }
+    .kel-footer {
+      background-color: #0a4a3e;
+      background-image: linear-gradient(135deg, #073b31 0%, #0b5345 55%, #0e6654 100%);
+      color: #ecfdf5;
+      border-top: 3px solid #d4af37;
+    }
+    .kel-footer a:hover { color: #ffffff; }
     @media (max-width: 640px) {
       .kel-nav { border-radius: 22px; flex-wrap: wrap; justify-content: space-between; padding: 8px 10px; }
       .kel-menu { order: 3; flex: 1 1 100%; justify-content: flex-start; padding-top: 2px; }
@@ -179,9 +186,9 @@
           </span>
         </a>
         <div class="kel-menu" role="tablist" aria-label="Menu layanan">
-          <button type="button" id="mainTabSyarat" role="tab" class="rounded-full px-4 py-2 text-sm font-bold text-slate-600 transition hover:bg-slate-100 hover:text-brand-700">Syarat Ijazah</button>
+          <button type="button" id="mainTabSyarat" role="tab" aria-selected="true" class="rounded-full bg-emerald-50 px-4 py-2 text-sm font-extrabold text-brand-700 transition">Syarat Ijazah</button>
           <button type="button" id="mainTabSkripsi" role="tab" class="rounded-full px-4 py-2 text-sm font-bold text-slate-600 transition hover:bg-slate-100 hover:text-brand-700">Unggah Skripsi</button>
-          <button type="button" id="mainTabKelulusan" role="tab" class="rounded-full bg-emerald-50 px-4 py-2 text-sm font-extrabold text-brand-700 transition">Unggah Artikel</button>
+          <button type="button" id="mainTabKelulusan" role="tab" aria-selected="false" class="rounded-full px-4 py-2 text-sm font-bold text-slate-600 transition hover:bg-slate-100 hover:text-brand-700">Unggah Artikel</button>
           <button type="button" id="mainTabBuku" role="tab" class="rounded-full px-4 py-2 text-sm font-bold text-slate-600 transition hover:bg-slate-100 hover:text-brand-700">Sumbangan Buku</button>
         </div>
         <a href="/" class="kel-portal" title="Kembali ke Portal Akademik">
@@ -190,8 +197,8 @@
         </a>
       </nav>
       <div class="kel-hero">
-        <h1 id="heroTitle" class="kel-hero-title">Unggah Artikel</h1>
-        <p id="heroSubtitle" class="kel-hero-desc">Lengkapi data berikut untuk mengirimkan draft artikel Anda. Artikel akan masuk ke daftar Artikel Jurnal setelah disetujui admin.</p>
+        <h1 id="heroTitle" class="kel-hero-title">Syarat Ijazah</h1>
+        <p id="heroSubtitle" class="kel-hero-desc">Pilih nama mahasiswa dari data KTM untuk melihat syarat ijazah yang sudah diverifikasi admin. Data ini hanya dapat dilihat.</p>
       </div>
     </div>
   </header>
@@ -199,7 +206,7 @@
   <main class="flex-1 w-full px-4 py-7 sm:px-6 lg:px-8">
     <div class="mx-auto max-w-5xl space-y-6">
 
-      <div id="viewKelulusan" class="mx-auto max-w-3xl space-y-6">
+      <div id="viewKelulusan" class="hidden mx-auto max-w-3xl space-y-6">
 
       <form id="kelulusanForm" class="space-y-4" novalidate>
         <div id="formAlert" class="hidden rounded-2xl border px-4 py-3 text-sm font-semibold leading-relaxed"></div>
@@ -281,7 +288,7 @@
       </form>
       </div>
 
-      <div id="viewSyarat" class="hidden mx-auto max-w-3xl space-y-6">
+      <div id="viewSyarat" class="mx-auto max-w-3xl space-y-6">
       <!-- RINGKASAN SYARAT KELULUSAN -->
       <section class="glass-card rounded-[1.75rem] border border-slate-200/70 p-5 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.08)] sm:p-6">
         <div class="flex flex-wrap items-start justify-between gap-3">
@@ -741,16 +748,25 @@
         </div>
     </div>
 
-  <footer class="w-full px-4 py-5 text-center text-[11px] font-semibold text-slate-500" data-staiis-admin-footer="1">
-    <div class="flex flex-wrap items-center justify-center gap-2">
-      <button type="button" id="footerAdminTrigger" title="Buka Panel Admin" class="cursor-pointer rounded px-1 font-semibold transition hover:text-brand-700 hover:underline">© <span id="tahunIni"></span> STAI Imam Syafi'i Cianjur</button>
-      <span class="text-slate-300">•</span>
-      <span>Unggah Artikel &amp; Perpustakaan</span>
-      <span class="text-slate-300">•</span>
-      <span id="staiisVisitor" aria-label="Jumlah pengunjung" class="inline-flex items-center gap-1.5 opacity-85">
-        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
-        <span id="staiisVisitorCount">…</span> pengunjung
-      </span>
+  <footer class="kel-footer w-full" data-staiis-admin-footer="1">
+    <div class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-3 px-4 py-6 text-center sm:flex-row sm:px-6 sm:text-left">
+      <div class="flex items-center gap-3">
+        <span class="flex h-9 w-9 flex-none items-center justify-center overflow-hidden rounded-full bg-white shadow-sm">
+          <img src="https://i.ibb.co.com/fGv3qQ11/logo-staiis.webp" alt="Logo STAI Imam Syafi'i Cianjur" class="h-full w-full object-cover" />
+        </span>
+        <div>
+          <button type="button" id="footerAdminTrigger" title="Buka Panel Admin" class="block cursor-pointer text-left text-[13px] font-extrabold text-white transition hover:underline">© <span id="tahunIni"></span> STAI Imam Syafi'i Cianjur</button>
+          <span class="mt-0.5 block text-[10px] font-bold uppercase tracking-[0.14em] text-emerald-100/70">Kelulusan &amp; Perpustakaan</span>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-2.5 text-[11px] font-semibold text-emerald-50/80 sm:justify-end">
+        <a href="/" class="transition">Portal Akademik</a>
+        <span class="text-emerald-200/40">•</span>
+        <span id="staiisVisitor" aria-label="Jumlah pengunjung" class="inline-flex items-center gap-1.5 opacity-90">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+          <span id="staiisVisitorCount">…</span> pengunjung
+        </span>
+      </div>
     </div>
   </footer>
 
@@ -2267,7 +2283,7 @@
 
     function setMainView(view, updateUrl) {
       const valid = ['kelulusan', 'skripsi', 'syarat', 'buku'];
-      const active = valid.indexOf(view) !== -1 ? view : 'kelulusan';
+      const active = valid.indexOf(view) !== -1 ? view : 'syarat';
       viewKelulusan.classList.toggle('hidden', active !== 'kelulusan');
       viewSkripsi.classList.toggle('hidden', active !== 'skripsi');
       viewSyarat.classList.toggle('hidden', active !== 'syarat');
@@ -2304,9 +2320,9 @@
     mainTabSyarat.addEventListener('click', () => setMainView('syarat', true));
     try {
       const params = new URLSearchParams(location.search);
-      setMainView(params.get('view') || 'kelulusan', false);
+      setMainView(params.get('view') || 'syarat', false);
     } catch (e) {
-      setMainView('kelulusan', false);
+      setMainView('syarat', false);
     }
 
     /* ===== Buka panel admin otomatis dari link footer halaman lain ===== */
