@@ -1585,9 +1585,13 @@
     };
 
     function normalStatusSyarat(v) {
-      const t = String(v || '').trim();
-      if (t === 'Disetujui' || t === 'Terverifikasi') return 'Terverifikasi';
-      return t;
+      const raw = String(v || '').trim();
+      const t = raw.toLowerCase();
+      if (!t) return '';
+      if (t === 'disetujui' || t === 'terverifikasi' || t === 'diverifikasi' || t === 'verified' || t === 'setuju') return 'Terverifikasi';
+      if (t === 'ditolak' || t === 'rejected' || t === 'tidak valid') return 'Ditolak';
+      if (t === 'menunggu' || t === 'menunggu verifikasi' || t === 'pending') return 'Menunggu';
+      return raw;
     }
 
     const syaratNamaInput = document.getElementById('syaratNamaInput');
