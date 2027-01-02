@@ -1578,10 +1578,10 @@
     ];
     const ADMIN_SYARAT_MANUAL = [2, 4, 7];
     const SYARAT_STATUS_STYLE = {
-      '': 'border-slate-200 bg-slate-50 text-slate-500',
-      'Menunggu': 'border-amber-200 bg-amber-50 text-amber-700',
-      'Terverifikasi': 'border-emerald-200 bg-emerald-50 text-emerald-700',
-      'Ditolak': 'border-rose-200 bg-rose-50 text-rose-700'
+      '': 'text-slate-500 sm:border-slate-200 sm:bg-slate-50',
+      'Menunggu': 'text-amber-700 sm:border-amber-200 sm:bg-amber-50',
+      'Terverifikasi': 'text-emerald-700 sm:border-emerald-200 sm:bg-emerald-50',
+      'Ditolak': 'text-rose-700 sm:border-rose-200 sm:bg-rose-50'
     };
 
     function normalStatusSyarat(v) {
@@ -1883,7 +1883,7 @@
     function syaratBadge(status) {
       const s = normalStatusSyarat(status);
       const label = s === 'Menunggu' ? 'Menunggu Verifikasi' : (s || 'Belum Terverifikasi');
-      return `<span class="inline-flex items-center rounded-lg border px-2.5 py-1 text-[11px] font-bold ${SYARAT_STATUS_STYLE[s] || SYARAT_STATUS_STYLE['']}">${label}</span>`;
+      return `<span class="inline-flex items-center rounded-lg border-0 bg-transparent px-0 py-0 text-[11px] font-bold sm:border sm:px-2.5 sm:py-1 ${SYARAT_STATUS_STYLE[s] || SYARAT_STATUS_STYLE['']}">${label}</span>`;
     }
 
     function renderSyaratList() {
@@ -1907,7 +1907,7 @@
         const catatan = (syaratSelected && syaratCatatanMap[item.no]) ? String(syaratCatatanMap[item.no]) : '';
         const catatanHtml = !loading && status === 'Ditolak' && catatan ? `<p class="mt-1 text-[11px] font-semibold text-rose-600">Keterangan: ${catatan}</p>` : '';
         const badgeHtml = loading
-          ? '<span class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-bold text-slate-400"><i class="fa-solid fa-spinner fa-spin"></i> Memuat...</span>'
+          ? '<span class="inline-flex items-center gap-1.5 rounded-lg border-0 bg-transparent px-0 py-0 text-[11px] font-bold text-slate-400 sm:border sm:border-slate-200 sm:bg-slate-50 sm:px-2.5 sm:py-1"><i class="fa-solid fa-spinner fa-spin"></i> Memuat...</span>'
           : syaratBadge(status);
         return `
           <div class="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm sm:flex-row sm:items-start sm:justify-between">
