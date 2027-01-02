@@ -1483,7 +1483,9 @@
     let syaratPenyerahan = { sudah: false };
     let penyerahanFotoFile = null;
     let penyerahanSuratFile = null;
+    const ADMIN_PANEL_KEY = 'staiis_admin_panel_auth_v1';
     let pinAdminSyarat = '';
+    try { pinAdminSyarat = localStorage.getItem(ADMIN_PANEL_KEY) || ''; } catch (e) {}
     let adminSyaratStudent = null;
     let adminSyaratStatusMap = {};
     let adminSyaratCatatanMap = {};
@@ -1830,10 +1832,16 @@
     function openAdminSyaratModal() {
       adminSyaratLoginMsg.textContent = '';
       adminSyaratPin.value = '';
-      adminSyaratListBox.classList.add('hidden');
-      adminSyaratLoginBox.classList.remove('hidden');
       modalAdminSyarat.classList.remove('hidden');
       modalAdminSyarat.classList.add('flex');
+      if (pinAdminSyarat) {
+        adminSyaratLoginBox.classList.add('hidden');
+        adminSyaratListBox.classList.remove('hidden');
+        muatAdminSyarat();
+        return;
+      }
+      adminSyaratListBox.classList.add('hidden');
+      adminSyaratLoginBox.classList.remove('hidden');
       setTimeout(() => adminSyaratPin.focus(), 60);
     }
 
@@ -2000,7 +2008,9 @@
           adminSyaratLoginMsg.textContent = (res && (res.pesan || res.message)) || 'Sandi admin salah.';
           adminSyaratListBox.classList.add('hidden');
           adminSyaratLoginBox.classList.remove('hidden');
-          return;
+          pinAdminSyarat = '';
+          try { localStorage.removeItem(ADMIN_PANEL_KEY); } catch (e) {}
+          return false;
         }
         adminSyaratLoginBox.classList.add('hidden');
         adminSyaratListBox.classList.remove('hidden');
@@ -2011,8 +2021,10 @@
           renderAdminSyaratManageList();
         }
         await muatAdminBuku();
+        return true;
       } catch (err) {
         adminSyaratLoginMsg.textContent = 'Gagal memuat data. Periksa koneksi Anda.';
+        return false;
       }
     }
 
@@ -2025,7 +2037,13 @@
       pinAdminSyarat = pin;
       adminSyaratLoginBtn.disabled = true;
       try {
-        await muatAdminSyarat();
+        const ok = await muatAdminSyarat();
+        if (ok) {
+          try { localStorage.setItem(ADMIN_PANEL_KEY, pin); } catch (e) {}
+        } else {
+          pinAdminSyarat = '';
+          try { localStorage.removeItem(ADMIN_PANEL_KEY); } catch (e) {}
+        }
       } finally {
         adminSyaratLoginBtn.disabled = false;
       }

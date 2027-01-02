@@ -2213,7 +2213,13 @@
 (function () {
     'use strict';
     const API_URL = 'https://script.google.com/macros/s/AKfycbzjqUohhyd_nQeuxRhqZto7cHV-oVbLchO_l0DER-TMiaYQgBo_EE2qXw2UaR3s7Ug/exec';
+    const SOAL_ADMIN_KEY = 'staiis_soal_admin_sandi_v1';
     let adminSandi = '';
+    try { adminSandi = localStorage.getItem(SOAL_ADMIN_KEY) || ''; } catch (e) {}
+    function lupakanSandiSoal() {
+        adminSandi = '';
+        try { localStorage.removeItem(SOAL_ADMIN_KEY); } catch (e) {}
+    }
     let adminAdaPerubahan = false;
     let adminMenyimpan = false;
     let adminRiwayat = [];
@@ -2309,7 +2315,7 @@
             if (res && res.status === 'success') {
                 isiFormAdmin(res);
             } else if (res && res.code === 'AKSES') {
-                adminSandi = '';
+                lupakanSandiSoal();
                 tampilLoginAdmin();
                 admAlert('admLoginMsg', 'Sandi admin tidak valid. Silakan masukkan lagi.', 'err');
             } else {
@@ -2355,15 +2361,16 @@
                 gr('admSandi').value = '';
                 admAlert('admLoginMsg', '');
                 admAlert('admSaveMsg', '');
+                try { localStorage.setItem(SOAL_ADMIN_KEY, adminSandi); } catch (e) {}
                 isiFormAdmin(res);
                 tampilPanelAdmin();
             } else {
-                adminSandi = '';
+                lupakanSandiSoal();
                 admAlert('admLoginMsg', (res && res.message) || 'Sandi admin salah.', 'err');
             }
         }).catch(function () {
             btn.disabled = false;
-            adminSandi = '';
+            lupakanSandiSoal();
             admAlert('admLoginMsg', 'Gagal terhubung ke server.', 'err');
         });
     };
@@ -2401,7 +2408,7 @@
                 return;
             }
             if (res && res.code === 'AKSES') {
-                adminSandi = '';
+                lupakanSandiSoal();
                 tampilLoginAdmin();
                 admAlert('admLoginMsg', 'Sesi admin berakhir, masukkan sandi lagi.', 'err');
                 return;
@@ -2453,7 +2460,7 @@
                 adminRiwayat = res.data || [];
                 renderRiwayatAdmin();
             } else if (res && res.code === 'AKSES') {
-                adminSandi = '';
+                lupakanSandiSoal();
                 tampilLoginAdmin();
                 admAlert('admLoginMsg', 'Sesi admin berakhir, masukkan sandi lagi.', 'err');
             } else {

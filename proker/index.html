@@ -1066,9 +1066,15 @@
             event.stopPropagation();
             
             let actionText = isCurrentlySelesai ? "membatalkan status SELESAI" : "menyelesaikan pekerjaan";
-            let pass = prompt(`Masukkan sandi untuk ${actionText}:`);
+            const PROKER_PASS_KEY = 'staiis_proker_admin_pass_v1';
+            let pass = '';
+            try { pass = localStorage.getItem(PROKER_PASS_KEY) || ''; } catch (e) {}
+            if (!pass) {
+                pass = prompt(`Masukkan sandi untuk ${actionText}:`);
+            }
             
             if (pass === "admin241") {
+                try { localStorage.setItem(PROKER_PASS_KEY, pass); } catch (e) {}
                 if (isCurrentlySelesai) {
                     // Jika sebelumnya Selesai, hapus dari list selesai
                     delete completedTasks[taskId];

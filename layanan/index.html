@@ -877,6 +877,9 @@
         let globalData = [];
         let currentTab = 'baru';
         let sortAscending = false;
+        const ADM_TOKEN_KEY = 'staiis_layanan_admin_token_v1';
+        const ADM_TOKEN_EXP = 'staiis_layanan_admin_token_exp_v1';
+        const ADM_PIN_KEY = 'staiis_layanan_admin_pin_v1';
         let currentView = 'mahasiswa';
 
         // --- NAVIGASI ANTAR HALAMAN (MAHASISWA <-> PANEL ADMIN) ---
@@ -892,8 +895,8 @@
                 navMhsBtn.classList.remove('active');
                 navAdmBtn.classList.add('active');
 
-                const adminToken = sessionStorage.getItem('adminToken');
-                const adminTokenExp = Number(sessionStorage.getItem('adminTokenExp') || 0);
+                const adminToken = localStorage.getItem(ADM_TOKEN_KEY);
+                const adminTokenExp = Number(localStorage.getItem(ADM_TOKEN_EXP) || 0);
 
                 if (adminToken && adminTokenExp > Date.now()) {
                     loginOverlay.style.display = 'none';
@@ -901,11 +904,20 @@
                     viewAdm.style.display = 'block';
                     loadData();
                 } else {
-                    loginOverlay.style.display = 'flex';
-                    setTimeout(() => {
-                        const pinEl = document.getElementById('inputPin');
-                        if (pinEl) pinEl.focus();
-                    }, 80);
+                    let savedPin = '';
+                    try { savedPin = localStorage.getItem(ADM_PIN_KEY) || ''; } catch (e) {}
+                    if (savedPin) {
+                        loginOverlay.style.display = 'none';
+                        viewMhs.style.display = 'none';
+                        viewAdm.style.display = 'block';
+                        prosesLogin(savedPin, true);
+                    } else {
+                        loginOverlay.style.display = 'flex';
+                        setTimeout(() => {
+                            const pinEl = document.getElementById('inputPin');
+                            if (pinEl) pinEl.focus();
+                        }, 80);
+                    }
                 }
             } else {
                 currentView = 'mahasiswa';
@@ -1570,10 +1582,12 @@
         // =========================================================================
         // FUNGSI-FUNGSI PANEL ADMIN
         // =========================================================================
-        async function prosesLogin() {
-            const inputPin = document.getElementById('inputPin').value;
+        async function prosesLogin(pinOverride, isAuto) {
+            const inputPinEl = document.getElementById('inputPin');
+            const inputPin = (typeof pinOverride === 'string' && pinOverride.trim()) ? pinOverride.trim() : inputPinEl.value.trim();
             const errorMsg = document.getElementById('loginErrorMsg');
             const btnSubmit = document.getElementById('btnLoginSubmit');
+            const auto = !!isAuto;
 
             if (!inputPin) return;
 
@@ -1596,19 +1610,29 @@
 
                 if (data.status === 'success' && data.token) {
                     document.getElementById('loginOverlay').style.display = 'none';
-                    sessionStorage.setItem('adminToken', data.token);
-                    sessionStorage.setItem('adminTokenExp', String(data.expiresAt || 0));
+                    try {
+                        localStorage.setItem(ADM_TOKEN_KEY, data.token);
+                        localStorage.setItem(ADM_TOKEN_EXP, String(data.expiresAt || 0));
+                        localStorage.setItem(ADM_PIN_KEY, inputPin);
+                    } catch (e) {}
 
                     document.getElementById('viewMahasiswa').style.display = 'none';
                     document.getElementById('viewAdmin').style.display = 'block';
                     loadData();
                 } else {
+                    if (auto) {
+                        try { localStorage.removeItem(ADM_PIN_KEY); } catch (e) {}
+                        document.getElementById('loginOverlay').style.display = 'flex';
+                    }
                     errorMsg.innerText = data.message || "PIN yang Anda masukkan salah!";
                     errorMsg.classList.remove('hidden');
-                    document.getElementById('inputPin').value = '';
-                    document.getElementById('inputPin').focus();
+                    inputPinEl.value = '';
+                    if (!auto) inputPinEl.focus();
                 }
             } catch (error) {
+                if (auto) {
+                    document.getElementById('loginOverlay').style.display = 'flex';
+                }
                 errorMsg.innerText = "Gagal terhubung ke server. Coba lagi.";
                 errorMsg.classList.remove('hidden');
             } finally {
@@ -1618,7 +1642,7 @@
         }
 
         async function secureFetch(url, payload) {
-            payload.token = sessionStorage.getItem('adminToken') || "";
+            payload.token = localStorage.getItem(ADM_TOKEN_KEY) || "";
 
             try {
                 const response = await fetch(url, {
@@ -1664,17 +1688,13 @@
                 try {
                     rawData = await secureFetch(WEB_APP_URL, { action: 'getAllAdmin' });
                 } catch (authErr) {
-                    sessionStorage.removeItem('adminToken');
-                    sessionStorage.removeItem('adminTokenExp');
-                    alert("Sesi berakhir. Silakan login ulang.");
+                    try { localStorage.removeItem(ADM_TOKEN_KEY); localStorage.removeItem(ADM_TOKEN_EXP); } catch (e) {}
                     switchView('admin');
                     return;
                 }
 
                 if (!rawData || rawData.status === "error") {
-                    sessionStorage.removeItem('adminToken');
-                    sessionStorage.removeItem('adminTokenExp');
-                    alert("Sesi berakhir. Silakan login ulang.");
+                    try { localStorage.removeItem(ADM_TOKEN_KEY); localStorage.removeItem(ADM_TOKEN_EXP); } catch (e) {}
                     switchView('admin');
                     return;
                 }
@@ -2172,6 +2192,11 @@
         }
 
         function prosesLogout() {
+            try {
+                localStorage.removeItem(ADM_TOKEN_KEY);
+                localStorage.removeItem(ADM_TOKEN_EXP);
+                localStorage.removeItem(ADM_PIN_KEY);
+            } catch (e) {}
             sessionStorage.clear();
             tutupLogoutModal();
             switchView('mahasiswa');
