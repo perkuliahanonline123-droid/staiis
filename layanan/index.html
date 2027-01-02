@@ -869,7 +869,7 @@
         const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzowQaUWWhMgiLoQl6VTAjJERKos1YKzjk_VCU4ih2H69G_YAfktf5P-KWJrvymmkXeQQ/exec';
         const API_URL = WEB_APP_URL;
         const KTM_API_URL = 'https://script.google.com/macros/s/AKfycbw7pgDjQaj0hpuOXYCc1JJ5KWjd8er1_rfm9yK0_WOSv51Jvdqo54mGz0WSqGT5NCh3MA/exec';
-        const KTM_CACHE_KEY = 'staiis_kelulusan_ktm_v1';
+        const KTM_CACHE_KEY = 'staiis_layanan_mahasiswa_v2';
 
         let globalData = [];
         let currentTab = 'baru';
@@ -1063,10 +1063,54 @@
                 const cached = bacaCacheKTM();
                 if (cached.length) daftarMahasiswaKTM = cached;
                 try {
-                    const res = await fetch(KTM_API_URL + '?t=' + Date.now(), { cache: 'no-store' });
-                    if (!res.ok) throw new Error('http ' + res.status);
-                    const data = await res.json();
-                    const list = Array.isArray(data) ? data : (Array.isArray(data.data) ? data.data : []);
+                    const [resKTM, resDb] = await Promise.all([
+                        fetch(KTM_API_URL + '?t=' + Date.now(), { cache: 'no-store' }),
+                        fetch(WEB_APP_URL + '?action=getAllMahasiswaDB&t=' + Date.now(), { cache: 'no-store' })
+                    ]);
+                    let list = [];
+                    if (resKTM && resKTM.ok) {
+                        const data = await resKTM.json();
+                        const arr = Array.isArray(data) ? data : (Array.isArray(data.data) ? data.data : []);
+                        list = arr.map(function (item) {
+                            return {
+                                nim: item.nim || '',
+                                nama: item.nama || item.namaLengkap || '',
+                                namaArab: item.namaArab || '',
+                                programStudi: item.programStudi || item.prodi || ''
+                            };
+                        });
+                    }
+                    let tambahTamhidi = 0;
+                    if (resDb && resDb.ok) {
+                        const dbData = await resDb.json();
+                        if (dbData && dbData.status === 'success' && dbData.data) {
+                            const sudahAda = {};
+                            list.forEach(function (item) { sudahAda[normalNimKTM(item.nim)] = true; });
+                            Object.keys(dbData.data).forEach(function (nim) {
+                                const key = normalNimKTM(nim);
+                                if (!key || sudahAda[key]) return;
+                                const v = dbData.data[nim] || {};
+                                list.push({
+                                    nim: String(nim).trim(),
+                                    nama: v.nama || '',
+                                    namaArab: v.namaArab || '',
+                                    programStudi: 'Program Tamhidi'
+                                });
+                                sudahAda[key] = true;
+                                tambahTamhidi++;
+                            });
+                        }
+                    }
+                    if (!tambahTamhidi) {
+                        const cacheTamhidi = cached.filter(function (item) { return /tamhidi/i.test(item.programStudi || ''); });
+                        if (cacheTamhidi.length) {
+                            const adaNim = {};
+                            list.forEach(function (item) { adaNim[normalNimKTM(item.nim)] = true; });
+                            cacheTamhidi.forEach(function (item) {
+                                if (!adaNim[normalNimKTM(item.nim)]) list.push(item);
+                            });
+                        }
+                    }
                     if (list.length) {
                         daftarMahasiswaKTM = list;
                         try { localStorage.setItem(KTM_CACHE_KEY, JSON.stringify(list)); } catch (e) {}
