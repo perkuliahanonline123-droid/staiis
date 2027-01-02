@@ -425,11 +425,6 @@
           </div>
         </div>
 
-        <!-- NIM -->
-        <div class="field-card">
-          <label for="nimInput" class="block text-sm font-extrabold text-brand-950">NIM <span class="text-rose-500">*</span></label>
-          <input id="nimInput" type="text" readonly placeholder="Terisi otomatis dari nama" class="mt-2.5 w-full border-b-2 border-slate-200 bg-transparent pb-2 text-sm font-bold text-brand-800 outline-none" />
-        </div>
 
         <!-- Nomor WA -->
         <div class="field-card">
@@ -448,12 +443,6 @@
           </select>
         </div>
 
-        <!-- Email Address -->
-        <div class="field-card">
-          <label for="emailInput" class="block text-sm font-extrabold text-brand-950">Email Address</label>
-          <input id="emailInput" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="nama@email.com" class="mt-2.5 w-full border-b-2 border-slate-200 bg-transparent pb-2 text-sm font-semibold text-slate-800 outline-none transition focus:border-brand-600" />
-          <p class="mt-2 text-[11px] font-medium text-slate-400">Opsional — untuk konfirmasi status artikel.</p>
-        </div>
 
         <!-- Berkas Artikel -->
         <div class="field-card">
@@ -963,13 +952,11 @@
     const form = document.getElementById('kelulusanForm');
     const formAlert = document.getElementById('formAlert');
     const namaInput = document.getElementById('namaInput');
-    const nimInput = document.getElementById('nimInput');
     const namaSuggestions = document.getElementById('namaSuggestions');
     const namaTerpilih = document.getElementById('namaTerpilih');
     const terpilihNama = document.getElementById('terpilihNama');
     const terpilihMeta = document.getElementById('terpilihMeta');
     const waInput = document.getElementById('waInput');
-    const emailInput = document.getElementById('emailInput');
     const statusInput = document.getElementById('statusInput');
     const berkasInput = document.getElementById('berkasInput');
     const hapusBerkasBtn = document.getElementById('hapusBerkasBtn');
@@ -1066,7 +1053,6 @@
       selectedStudent = null;
       namaTerpilih.classList.add('hidden');
       namaTerpilih.classList.remove('flex');
-      if (nimInput) nimInput.value = '';
       if (!keepInput) namaInput.value = '';
       namaRequestId++;
     }
@@ -1129,7 +1115,6 @@
       if (!item) return;
       selectedStudent = item;
       namaInput.value = item.nama || item.namaArab || '';
-      if (nimInput) nimInput.value = item.nim || '';
       hideSuggestions();
       namaTerpilih.classList.remove('hidden');
       namaTerpilih.classList.add('flex');
@@ -1221,7 +1206,6 @@
       clearSelection(false);
       hideSuggestions();
       waInput.value = '';
-      emailInput.value = '';
       statusInput.value = '';
       resetFile();
       hideAlert();
@@ -1269,7 +1253,6 @@
           nama: selectedStudent.nama || '',
           programStudi: selectedStudent.programStudi || '',
           wa: wa,
-          email: emailInput.value.trim(),
           status: status,
           berkas: {
             namaFile: selectedFile.name,
