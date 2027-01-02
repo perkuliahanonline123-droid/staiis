@@ -177,7 +177,6 @@
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
             </span>
           </div>
-          <p id="ktmMeta" class="mt-2 text-[11px] font-medium text-slate-400"></p>
         </div>
 
         <!-- Nomor WA -->
@@ -239,7 +238,7 @@
               Syarat Ijazah
             </div>
             <h2 class="mt-2.5 text-xl font-extrabold tracking-tight text-brand-950 sm:text-2xl">Ringkasan Syarat Ijazah</h2>
-            <p class="mt-1.5 max-w-2xl text-sm font-medium leading-relaxed text-slate-500">Pilih nama mahasiswa dari data KTM untuk melihat syarat ijazah yang sudah disetujui admin. Data ini hanya dapat dilihat.</p>
+            <p class="mt-1.5 max-w-2xl text-sm font-medium leading-relaxed text-slate-500">Pilih nama mahasiswa dari data KTM untuk melihat syarat ijazah yang sudah diverifikasi admin. Data ini hanya dapat dilihat.</p>
           </div>
         </div>
 
@@ -262,16 +261,75 @@
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
             </span>
           </div>
-          <p id="syaratKtmMeta" class="mt-2 text-[11px] font-medium text-slate-400"></p>
         </div>
 
         <div id="syaratAlert" class="hidden mt-3 rounded-xl border px-4 py-3 text-sm font-semibold leading-relaxed"></div>
         <div id="syaratProgress" class="mt-4 hidden items-center justify-between gap-3 rounded-xl border border-brand-100 bg-brand-50 px-3.5 py-2.5">
-          <span class="text-xs font-bold text-brand-800">Syarat disetujui</span>
+          <span class="text-xs font-bold text-brand-800">Syarat terverifikasi</span>
           <span id="syaratProgressText" class="text-xs font-extrabold text-brand-700">٠ / ٧</span>
         </div>
 
         <div id="syaratList" class="mt-4 space-y-2.5"></div>
+
+        <!-- KARTU PENYERAHAN IJAZAH (muncul setelah semua syarat terverifikasi) -->
+        <div id="penyerahanCard" class="hidden mt-5 rounded-2xl border border-brand-100 bg-white p-4 shadow-sm sm:p-5">
+          <div class="flex items-start gap-3">
+            <span class="flex h-9 w-9 flex-none items-center justify-center rounded-xl border border-gold-500/50 bg-amber-50 text-amber-700">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </span>
+            <div class="min-w-0">
+              <h3 class="text-lg font-extrabold text-brand-950">Penyerahan Ijazah</h3>
+              <p class="mt-0.5 text-xs font-medium leading-relaxed text-slate-500">Semua syarat ijazah telah terverifikasi. Lengkapi form penyerahan ijazah berikut.</p>
+            </div>
+          </div>
+
+          <div id="penyerahanDone" class="hidden mt-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold leading-relaxed text-emerald-700"></div>
+
+          <form id="penyerahanForm" class="mt-4 space-y-4" novalidate>
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label for="penyerahanNama" class="mb-1.5 block text-sm font-extrabold text-brand-950">Nama Lengkap <span class="text-rose-500">*</span></label>
+                <input id="penyerahanNama" type="text" readonly class="w-full cursor-default rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2.5 text-sm font-bold text-brand-950 outline-none" />
+              </div>
+              <div>
+                <label for="penyerahanNim" class="mb-1.5 block text-sm font-extrabold text-brand-950">NIM <span class="text-rose-500">*</span></label>
+                <input id="penyerahanNim" type="text" readonly class="w-full cursor-default rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-2.5 text-sm font-bold text-brand-800 outline-none" />
+              </div>
+            </div>
+
+            <div class="field-card">
+              <label for="penyerahanFotoInput" class="block text-sm font-extrabold text-brand-950">Foto Bukti Serah Terima Ijazah <span class="text-rose-500">*</span></label>
+              <p class="mt-1 text-[11px] font-medium text-slate-400">Upload 1 file gambar atau PDF. Maks 10 MB.</p>
+              <div class="mt-3 flex flex-wrap items-center gap-2.5">
+                <input id="penyerahanFotoInput" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf" class="sr-only" />
+                <label for="penyerahanFotoInput" class="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-brand-200 bg-brand-50 px-4 py-2.5 text-xs font-extrabold text-brand-700 transition hover:bg-brand-100">
+                  <i class="fa-solid fa-upload text-[11px]"></i> Tambahkan file
+                </label>
+                <button type="button" id="hapusFotoBtn" class="hidden rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-bold text-rose-600 transition hover:bg-rose-100">Hapus file</button>
+              </div>
+              <p id="penyerahanFotoMeta" class="mt-2.5 text-xs font-semibold text-slate-500">Belum ada file dipilih.</p>
+            </div>
+
+            <div class="field-card">
+              <label for="penyerahanSuratInput" class="block text-sm font-extrabold text-brand-950">Surat Kuasa Bermaterai (Bagi yang Mewakilkan)</label>
+              <p class="mt-1 text-[11px] font-medium text-slate-400">Opsional — upload 1 file gambar atau PDF. Maks 10 MB.</p>
+              <div class="mt-3 flex flex-wrap items-center gap-2.5">
+                <input id="penyerahanSuratInput" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf" class="sr-only" />
+                <label for="penyerahanSuratInput" class="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-brand-200 bg-brand-50 px-4 py-2.5 text-xs font-extrabold text-brand-700 transition hover:bg-brand-100">
+                  <i class="fa-solid fa-upload text-[11px]"></i> Tambahkan file
+                </label>
+                <button type="button" id="hapusSuratBtn" class="hidden rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-bold text-rose-600 transition hover:bg-rose-100">Hapus file</button>
+              </div>
+              <p id="penyerahanSuratMeta" class="mt-2.5 text-xs font-semibold text-slate-500">Belum ada file dipilih.</p>
+            </div>
+
+            <div id="penyerahanAlert" class="hidden rounded-xl border px-4 py-3 text-sm font-semibold leading-relaxed"></div>
+
+            <button type="submit" id="penyerahanSubmit" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-l from-brand-600 to-brand-700 px-5 py-3 text-sm font-extrabold text-white shadow-md shadow-brand-700/20 transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-60">
+              <i class="fa-solid fa-paper-plane text-xs"></i> Kirim Penyerahan Ijazah
+            </button>
+          </form>
+        </div>
       </section>
 
       </div>
@@ -591,7 +649,6 @@
     const namaTerpilih = document.getElementById('namaTerpilih');
     const terpilihNama = document.getElementById('terpilihNama');
     const terpilihMeta = document.getElementById('terpilihMeta');
-    const ktmMeta = document.getElementById('ktmMeta');
     const waInput = document.getElementById('waInput');
     const emailInput = document.getElementById('emailInput');
     const statusInput = document.getElementById('statusInput');
@@ -650,10 +707,8 @@
       }
     }
 
-    function setKtmMeta(text) {
-      ktmMeta.textContent = text;
-      const el = document.getElementById('syaratKtmMeta');
-      if (el) el.textContent = text;
+    function setKtmMeta() {
+      // keterangan jumlah data KTM sengaja tidak ditampilkan
     }
 
     async function loadKtm() {
@@ -947,9 +1002,15 @@
     const SYARAT_STATUS_STYLE = {
       '': 'border-slate-200 bg-slate-50 text-slate-500',
       'Menunggu': 'border-amber-200 bg-amber-50 text-amber-700',
-      'Disetujui': 'border-emerald-200 bg-emerald-50 text-emerald-700',
+      'Terverifikasi': 'border-emerald-200 bg-emerald-50 text-emerald-700',
       'Ditolak': 'border-rose-200 bg-rose-50 text-rose-700'
     };
+
+    function normalStatusSyarat(v) {
+      const t = String(v || '').trim();
+      if (t === 'Disetujui' || t === 'Terverifikasi') return 'Terverifikasi';
+      return t;
+    }
 
     const syaratNamaInput = document.getElementById('syaratNamaInput');
     const syaratSuggestions = document.getElementById('syaratSuggestions');
@@ -960,6 +1021,19 @@
     const syaratProgress = document.getElementById('syaratProgress');
     const syaratProgressText = document.getElementById('syaratProgressText');
     const syaratList = document.getElementById('syaratList');
+    const penyerahanCard = document.getElementById('penyerahanCard');
+    const penyerahanDone = document.getElementById('penyerahanDone');
+    const penyerahanForm = document.getElementById('penyerahanForm');
+    const penyerahanNama = document.getElementById('penyerahanNama');
+    const penyerahanNim = document.getElementById('penyerahanNim');
+    const penyerahanFotoInput = document.getElementById('penyerahanFotoInput');
+    const hapusFotoBtn = document.getElementById('hapusFotoBtn');
+    const penyerahanFotoMeta = document.getElementById('penyerahanFotoMeta');
+    const penyerahanSuratInput = document.getElementById('penyerahanSuratInput');
+    const hapusSuratBtn = document.getElementById('hapusSuratBtn');
+    const penyerahanSuratMeta = document.getElementById('penyerahanSuratMeta');
+    const penyerahanAlert = document.getElementById('penyerahanAlert');
+    const penyerahanSubmit = document.getElementById('penyerahanSubmit');
     const footerAdminTrigger = document.getElementById('footerAdminTrigger');
     const modalAdminSyarat = document.getElementById('modalAdminSyarat');
     const adminSyaratClose = document.getElementById('adminSyaratClose');
@@ -983,6 +1057,9 @@
     let syaratStatusMap = {};
     let syaratCatatanMap = {};
     let syaratReqId = 0;
+    let syaratPenyerahan = { sudah: false };
+    let penyerahanFotoFile = null;
+    let penyerahanSuratFile = null;
     let pinAdminSyarat = '';
     let adminSyaratStudent = null;
     let adminSyaratStatusMap = {};
@@ -1014,9 +1091,154 @@
       try { return JSON.parse(text); } catch (err) { throw new Error('Respon server tidak dapat dibaca.'); }
     }
 
+    function showPenyerahanAlert(type, message) {
+      const styles = {
+        success: 'border-emerald-200 bg-emerald-50 text-emerald-700',
+        error: 'border-rose-200 bg-rose-50 text-rose-700'
+      };
+      penyerahanAlert.className = `rounded-xl border px-4 py-3 text-sm font-semibold leading-relaxed ${styles[type] || styles.error}`;
+      penyerahanAlert.textContent = message;
+      penyerahanAlert.classList.remove('hidden');
+    }
+
+    function hidePenyerahanAlert() {
+      penyerahanAlert.classList.add('hidden');
+    }
+
+    function resetPenyerahanInputs() {
+      penyerahanFotoFile = null;
+      penyerahanSuratFile = null;
+      penyerahanFotoInput.value = '';
+      penyerahanSuratInput.value = '';
+      penyerahanFotoMeta.textContent = 'Belum ada file dipilih.';
+      penyerahanSuratMeta.textContent = 'Belum ada file dipilih.';
+      hapusFotoBtn.classList.add('hidden');
+      hapusSuratBtn.classList.add('hidden');
+      hidePenyerahanAlert();
+    }
+
+    function renderPenyerahanCard() {
+      if (!penyerahanCard) return;
+      const semua = !!(syaratSelected && SYARAT_LIST.every((item) => normalStatusSyarat(syaratStatusMap[item.no]) === 'Terverifikasi'));
+      if (!semua) {
+        penyerahanCard.classList.add('hidden');
+        return;
+      }
+      penyerahanCard.classList.remove('hidden');
+      penyerahanNama.value = syaratSelected.nama || '';
+      penyerahanNim.value = syaratSelected.nim || '';
+
+      if (syaratPenyerahan && syaratPenyerahan.sudah) {
+        penyerahanForm.classList.add('hidden');
+        penyerahanDone.classList.remove('hidden');
+        penyerahanDone.textContent = 'Bukti penyerahan ijazah sudah dikirim' + (syaratPenyerahan.waktu ? ' pada ' + syaratPenyerahan.waktu : '') + '.';
+      } else {
+        penyerahanDone.classList.add('hidden');
+        penyerahanForm.classList.remove('hidden');
+      }
+    }
+
+    const ALLOWED_EXT_PENYERAHAN = ['jpg', 'jpeg', 'png', 'webp', 'pdf'];
+
+    function pasangInputPenyerahan(input, btnHapus, meta, jenis) {
+      input.addEventListener('change', () => {
+        hidePenyerahanAlert();
+        const file = input.files && input.files[0];
+        if (!file) {
+          if (jenis === 'foto') penyerahanFotoFile = null; else penyerahanSuratFile = null;
+          meta.textContent = 'Belum ada file dipilih.';
+          btnHapus.classList.add('hidden');
+          return;
+        }
+        if (ALLOWED_EXT_PENYERAHAN.indexOf(fileExt(file.name)) === -1) {
+          input.value = '';
+          if (jenis === 'foto') penyerahanFotoFile = null; else penyerahanSuratFile = null;
+          meta.textContent = 'Belum ada file dipilih.';
+          btnHapus.classList.add('hidden');
+          showPenyerahanAlert('error', 'Format berkas tidak didukung. Gunakan JPG, PNG, WEBP, atau PDF.');
+          return;
+        }
+        if (file.size > MAX_BYTES) {
+          input.value = '';
+          if (jenis === 'foto') penyerahanFotoFile = null; else penyerahanSuratFile = null;
+          meta.textContent = 'Belum ada file dipilih.';
+          btnHapus.classList.add('hidden');
+          showPenyerahanAlert('error', 'Ukuran berkas melebihi 10 MB.');
+          return;
+        }
+        if (jenis === 'foto') penyerahanFotoFile = file; else penyerahanSuratFile = file;
+        meta.textContent = `${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
+        btnHapus.classList.remove('hidden');
+      });
+      btnHapus.addEventListener('click', () => {
+        input.value = '';
+        if (jenis === 'foto') penyerahanFotoFile = null; else penyerahanSuratFile = null;
+        meta.textContent = 'Belum ada file dipilih.';
+        btnHapus.classList.add('hidden');
+        hidePenyerahanAlert();
+      });
+    }
+
+    pasangInputPenyerahan(penyerahanFotoInput, hapusFotoBtn, penyerahanFotoMeta, 'foto');
+    pasangInputPenyerahan(penyerahanSuratInput, hapusSuratBtn, penyerahanSuratMeta, 'surat');
+
+    penyerahanForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hidePenyerahanAlert();
+      if (!syaratSelected) return;
+      const semua = SYARAT_LIST.every((item) => normalStatusSyarat(syaratStatusMap[item.no]) === 'Terverifikasi');
+      if (!semua) {
+        showPenyerahanAlert('error', 'Semua syarat ijazah harus terverifikasi terlebih dahulu.');
+        return;
+      }
+      if (!penyerahanFotoFile) {
+        showPenyerahanAlert('error', 'Foto bukti serah terima ijazah wajib diunggah.');
+        return;
+      }
+      const original = penyerahanSubmit.innerHTML;
+      penyerahanSubmit.disabled = true;
+      penyerahanSubmit.textContent = 'Mengirim...';
+      try {
+        const fotoBase64 = await readFileBase64(penyerahanFotoFile);
+        let suratPayload = null;
+        if (penyerahanSuratFile) {
+          const suratBase64 = await readFileBase64(penyerahanSuratFile);
+          suratPayload = {
+            namaFile: penyerahanSuratFile.name,
+            mimeType: penyerahanSuratFile.type || 'application/octet-stream',
+            base64: suratBase64
+          };
+        }
+        const res = await callKelulusanApi({
+          action: 'kirim_penyerahan_ijazah',
+          nim: syaratSelected.nim,
+          nama: syaratSelected.nama || '',
+          programStudi: syaratSelected.programStudi || '',
+          foto: {
+            namaFile: penyerahanFotoFile.name,
+            mimeType: penyerahanFotoFile.type || 'application/octet-stream',
+            base64: fotoBase64
+          },
+          suratKuasa: suratPayload
+        });
+        if (!res || res.status !== 'success') {
+          showPenyerahanAlert('error', (res && (res.pesan || res.message)) || 'Gagal mengirim penyerahan ijazah.');
+          return;
+        }
+        resetPenyerahanInputs();
+        showSyaratAlert('success', res.pesan || 'Bukti penyerahan ijazah berhasil dikirim.');
+        await loadSyaratStatus(syaratSelected.nim);
+      } catch (err) {
+        showPenyerahanAlert('error', 'Gagal mengirim penyerahan ijazah. Periksa koneksi Anda.');
+      } finally {
+        penyerahanSubmit.disabled = false;
+        penyerahanSubmit.innerHTML = original;
+      }
+    });
+
     function syaratBadge(status) {
-      const s = status || '';
-      const label = s === 'Menunggu' ? 'Menunggu Persetujuan' : (s || 'Belum Disetujui');
+      const s = normalStatusSyarat(status);
+      const label = s === 'Menunggu' ? 'Menunggu Verifikasi' : (s || 'Belum Terverifikasi');
       return `<span class="inline-flex items-center rounded-lg border px-2.5 py-1 text-[11px] font-bold ${SYARAT_STATUS_STYLE[s] || SYARAT_STATUS_STYLE['']}">${label}</span>`;
     }
 
@@ -1024,8 +1246,8 @@
       if (!syaratList) return;
       let disetujui = 0;
       syaratList.innerHTML = SYARAT_LIST.map((item) => {
-        const status = (syaratSelected && syaratStatusMap[item.no]) ? String(syaratStatusMap[item.no]) : '';
-        if (status === 'Disetujui') disetujui++;
+        const status = (syaratSelected && syaratStatusMap[item.no]) ? normalStatusSyarat(syaratStatusMap[item.no]) : '';
+        if (status === 'Terverifikasi') disetujui++;
         const linkHtml = item.link
           ? `<a href="${item.link}" target="_blank" rel="noopener noreferrer" class="mt-1 inline-block break-all text-xs font-bold text-brand-600 underline underline-offset-2 hover:text-brand-800">bit.ly/softfileSkripsiSTAIS</a>`
           : '';
@@ -1051,11 +1273,12 @@
       if (syaratSelected) {
         syaratProgress.classList.remove('hidden');
         syaratProgress.classList.add('flex');
-        syaratProgressText.textContent = `${disetujui} / ${SYARAT_LIST.length} disetujui`;
+        syaratProgressText.textContent = `${disetujui} / ${SYARAT_LIST.length} terverifikasi`;
       } else {
         syaratProgress.classList.add('hidden');
         syaratProgress.classList.remove('flex');
       }
+      renderPenyerahanCard();
     }
 
     function hideSyaratSuggestions() {
@@ -1110,6 +1333,9 @@
       syaratSelected = null;
       syaratStatusMap = {};
       syaratCatatanMap = {};
+      syaratPenyerahan = { sudah: false };
+      if (typeof resetPenyerahanInputs === 'function') resetPenyerahanInputs();
+      penyerahanCard.classList.add('hidden');
       syaratReqId++;
       syaratTerpilih.classList.add('hidden');
       syaratTerpilih.classList.remove('flex');
@@ -1133,6 +1359,7 @@
         }
         syaratStatusMap = res.statusSyarat || {};
         syaratCatatanMap = res.catatan || {};
+        syaratPenyerahan = res.penyerahan || { sudah: false };
         renderSyaratList();
       } catch (err) {
         if (reqId !== syaratReqId) return;
@@ -1152,6 +1379,8 @@
       hideSyaratAlert();
       syaratStatusMap = {};
       syaratCatatanMap = {};
+      syaratPenyerahan = { sudah: false };
+      resetPenyerahanInputs();
       renderSyaratList();
       loadSyaratStatus(item.nim);
     }
@@ -1241,8 +1470,8 @@
         const btnOk = document.createElement('button');
         btnOk.type = 'button';
         btnOk.className = 'flex-1 rounded-xl bg-emerald-600 px-3 py-2 text-xs font-extrabold text-white transition hover:bg-emerald-700 disabled:opacity-60';
-        btnOk.textContent = 'Setujui';
-        btnOk.addEventListener('click', () => putuskanSyarat(it.row, 'Disetujui', btnOk));
+        btnOk.textContent = 'Verifikasi';
+        btnOk.addEventListener('click', () => putuskanSyarat(it.row, 'Terverifikasi', btnOk));
         const btnNo = document.createElement('button');
         btnNo.type = 'button';
         btnNo.className = 'flex-1 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-extrabold text-rose-600 transition hover:bg-rose-100 disabled:opacity-60';
@@ -1454,7 +1683,7 @@
       adminSyaratManageList.innerHTML = '';
       if (!adminSyaratStudent) return;
       SYARAT_LIST.forEach((item) => {
-        const status = adminSyaratStatusMap[item.no] || '';
+        const status = normalStatusSyarat(adminSyaratStatusMap[item.no]);
         const card = document.createElement('div');
         card.className = 'flex flex-col gap-2 rounded-xl border border-slate-200 bg-white p-3 sm:flex-row sm:items-center sm:justify-between';
 
@@ -1474,9 +1703,9 @@
         const btnOk = document.createElement('button');
         btnOk.type = 'button';
         btnOk.className = 'rounded-lg bg-emerald-600 px-3 py-1.5 text-[11px] font-extrabold text-white transition hover:bg-emerald-700 disabled:opacity-60';
-        btnOk.textContent = 'Setujui';
-        btnOk.disabled = status === 'Disetujui';
-        btnOk.addEventListener('click', () => setAdminSyarat(item.no, 'Disetujui', btnOk));
+        btnOk.textContent = 'Verifikasi';
+        btnOk.disabled = normalStatusSyarat(status) === 'Terverifikasi';
+        btnOk.addEventListener('click', () => setAdminSyarat(item.no, 'Terverifikasi', btnOk));
         const btnNo = document.createElement('button');
         btnNo.type = 'button';
         btnNo.className = 'rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-[11px] font-extrabold text-rose-600 transition hover:bg-rose-100 disabled:opacity-60';
