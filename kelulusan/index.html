@@ -1735,7 +1735,7 @@
         left.appendChild(num);
         left.appendChild(info);
         const timeEl = document.createElement('span');
-        timeEl.className = 'self-start rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[10px] font-bold text-emerald-700 sm:self-auto';
+        timeEl.className = 'ml-11 self-start rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[10px] font-bold text-emerald-700 sm:ml-0 sm:self-auto';
         timeEl.textContent = item.waktu || '-';
         row.appendChild(left);
         row.appendChild(timeEl);
@@ -1919,7 +1919,7 @@
                 ${catatanHtml}
               </div>
             </div>
-            <div class="flex flex-none items-center">
+            <div class="ml-11 flex flex-none items-center sm:ml-0">
               ${badgeHtml}
             </div>
           </div>`;
