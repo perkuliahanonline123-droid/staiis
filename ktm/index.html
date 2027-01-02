@@ -934,7 +934,7 @@
         let searchInput = document.getElementById("student-search");
         
         searchInput.disabled = false;
-        searchInput.placeholder = "Ketik NIM atau Nama Anda...";
+        searchInput.placeholder = "Ketik minimal satu huruf (NIM atau Nama)...";
       })
       .catch(error => {
         alert("Gagal memuat data dari server. Silakan cek URL atau koneksi.");
@@ -945,10 +945,11 @@
     const autocompleteList = document.getElementById('custom-autocomplete-list');
 
     searchInput.addEventListener('input', function() {
-      let val = this.value.toLowerCase();
+      let val = this.value.trim().toLowerCase();
       autocompleteList.innerHTML = '';
+      hideEditor();
 
-      if (val.length >= 3) {
+      if (val.length >= 1) {
         let filteredData = studentsData.filter(s => 
           s.nim.toLowerCase().includes(val) || s.nama.toLowerCase().includes(val)
         );

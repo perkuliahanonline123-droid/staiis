@@ -626,25 +626,45 @@
         // Ganti URL dengan URL Web App Apps Script Anda
         const API_URL = 'https://script.google.com/macros/s/AKfycbxzu7qxk1R_0GFkj8YOo0l8Ri8j5fg2kpbMQLw8Ps2OABit6lixPizZZrbcQrdu6L6hkA/exec'; 
         
+        const KTM_API_URL_REMIDI = 'https://script.google.com/macros/s/AKfycbw7pgDjQaj0hpuOXYCc1JJ5KWjd8er1_rfm9yK0_WOSv51Jvdqo54mGz0WSqGT5NCh3MA/exec';
+        const KTM_CACHE_KEY_REMIDI = 'staiis_kelulusan_ktm_v1';
         let dataMahasiswa = [];
         let masterRemidiCourses = [];
         let currentMhs = null;
 
+        function normalisasiMhsKTM(item) {
+            return {
+                nama: item.nama || item.namaLengkap || '',
+                nim: item.nim || '',
+                prodi: item.programStudi || item.prodi || '',
+                namaArab: item.namaArab || ''
+            };
+        }
+
         // 3. Inisialisasi Data dari Database
         document.addEventListener('DOMContentLoaded', async () => {
             try {
-                const [resRemidi, resNIM] = await Promise.all([
+                const [resRemidi, resKTM] = await Promise.all([
                     fetch(`${API_URL}?action=getRemidiCourses`), 
-                    fetch(`${API_URL}?action=getNIMs`)
+                    fetch(KTM_API_URL_REMIDI + '?t=' + Date.now(), { cache: 'no-store' })
                 ]);
 
-                if(!resRemidi.ok || !resNIM.ok) throw new Error("Gagal terhubung ke API");
+                if(!resRemidi.ok || !resKTM.ok) throw new Error("Gagal terhubung ke API");
 
                 const dataRemidi = await resRemidi.json();
-                const dataNIM = await resNIM.json();
+                const dataKTM = await resKTM.json();
 
                 if (dataRemidi.status === 'success') masterRemidiCourses = dataRemidi.data;
-                if (dataNIM.status === 'success') dataMahasiswa = dataNIM.data;
+                const listKTM = Array.isArray(dataKTM) ? dataKTM : (Array.isArray(dataKTM.data) ? dataKTM.data : []);
+                if (listKTM.length) {
+                    dataMahasiswa = listKTM.map(normalisasiMhsKTM);
+                    try { localStorage.setItem(KTM_CACHE_KEY_REMIDI, JSON.stringify(listKTM)); } catch (e) {}
+                } else {
+                    try {
+                        const cached = JSON.parse(localStorage.getItem(KTM_CACHE_KEY_REMIDI) || '[]');
+                        if (Array.isArray(cached)) dataMahasiswa = cached.map(normalisasiMhsKTM);
+                    } catch (e) {}
+                }
 
                 document.getElementById('overlay-loading').style.display = 'none'; 
             } catch (error) {
@@ -671,7 +691,7 @@
             selectMK.innerHTML = '<option value="" disabled selected>-- Pilih nama terlebih dahulu --</option>';
             selectMK.disabled = true;
 
-            if (inputVal.length >= 2) { 
+            if (inputVal.length >= 1) { 
                 const matches = dataMahasiswa.filter(m => 
                     m.nama.toLowerCase().includes(inputVal) || 
                     (m.nim && m.nim.toString().toLowerCase().includes(inputVal))

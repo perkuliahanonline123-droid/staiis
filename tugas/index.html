@@ -488,24 +488,44 @@
         // ⚠️ PASTE URL WEB APP BARU BAPAK DI SINI ⚠️
         const API_URL = 'https://script.google.com/macros/s/AKfycbxzu7qxk1R_0GFkj8YOo0l8Ri8j5fg2kpbMQLw8Ps2OABit6lixPizZZrbcQrdu6L6hkA/exec'; 
         
+        const KTM_API_URL_TUGAS = 'https://script.google.com/macros/s/AKfycbw7pgDjQaj0hpuOXYCc1JJ5KWjd8er1_rfm9yK0_WOSv51Jvdqo54mGz0WSqGT5NCh3MA/exec';
+        const KTM_CACHE_KEY_TUGAS = 'staiis_kelulusan_ktm_v1';
         let dataMahasiswa = [];
         let masterKurikulum = [];
         let currentMhs = null;
 
+        function normalisasiMhsKTM(item) {
+            return {
+                nama: item.nama || item.namaLengkap || '',
+                nim: item.nim || '',
+                prodi: item.programStudi || item.prodi || '',
+                namaArab: item.namaArab || ''
+            };
+        }
+
         document.addEventListener('DOMContentLoaded', async () => {
             try {
-                const [resKurikulum, resNIM] = await Promise.all([
+                const [resKurikulum, resKTM] = await Promise.all([
                     fetch(`${API_URL}?action=getKurikulum`), 
-                    fetch(`${API_URL}?action=getNIMs`)
+                    fetch(KTM_API_URL_TUGAS + '?t=' + Date.now(), { cache: 'no-store' })
                 ]);
 
-                if(!resKurikulum.ok || !resNIM.ok) throw new Error("Gagal terhubung ke API");
+                if(!resKurikulum.ok || !resKTM.ok) throw new Error("Gagal terhubung ke API");
 
                 const dataKurikulum = await resKurikulum.json();
-                const dataNIM = await resNIM.json();
+                const dataKTM = await resKTM.json();
 
                 if (dataKurikulum.status === 'success') masterKurikulum = dataKurikulum.data;
-                if (dataNIM.status === 'success') dataMahasiswa = dataNIM.data;
+                const listKTM = Array.isArray(dataKTM) ? dataKTM : (Array.isArray(dataKTM.data) ? dataKTM.data : []);
+                if (listKTM.length) {
+                    dataMahasiswa = listKTM.map(normalisasiMhsKTM);
+                    try { localStorage.setItem(KTM_CACHE_KEY_TUGAS, JSON.stringify(listKTM)); } catch (e) {}
+                } else {
+                    try {
+                        const cached = JSON.parse(localStorage.getItem(KTM_CACHE_KEY_TUGAS) || '[]');
+                        if (Array.isArray(cached)) dataMahasiswa = cached.map(normalisasiMhsKTM);
+                    } catch (e) {}
+                }
 
                 document.getElementById('overlay-loading').style.display = 'none'; 
             } catch (error) {
@@ -529,7 +549,7 @@
             selectMK.innerHTML = '<option value="" disabled selected>-- Pilih nama terlebih dahulu --</option>';
             selectMK.disabled = true;
 
-            if (inputVal.length >= 2) { 
+            if (inputVal.length >= 1) { 
                 // PERBAIKAN: Menangani berbagai kemungkinan penamaan key dari Google Sheet
                 const matches = dataMahasiswa.filter(m => {
                     const namaMhs = m['Nama Lengkap'] || m.namaLengkap || m.nama || "";

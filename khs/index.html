@@ -187,7 +187,7 @@
                       <div class="w-10 h-10 rounded-lg bg-white flex items-center justify-center text-slate-400 shrink-0 shadow-sm">
                           <i class="fas fa-search text-base"></i>
                       </div>
-                      <input type="text" id="searchKHSInput" placeholder="Ketik Nama Mahasiswa (min. 3 huruf)" autocomplete="off" oninput="handleInputKHS(event)" onkeypress="handleEnterKHS(event)" class="w-full bg-transparent outline-none font-bold text-slate-700 placeholder-slate-400 text-sm md:text-base">
+                      <input type="text" id="searchKHSInput" placeholder="Ketik minimal satu huruf" autocomplete="off" spellcheck="false" oninput="handleInputKHS(event)" onkeypress="handleEnterKHS(event)" class="w-full bg-transparent outline-none font-bold text-slate-700 placeholder-slate-400 text-sm md:text-base">
                   </div>
                   <!-- CUSTOM DROPDOWN -->
                   <div id="customDropdownKHS" class="absolute left-0 right-0 top-full mt-2 bg-white rounded-xl shadow-[0_10px_25px_-5px_rgba(0,0,0,0.1),0_8px_10px_-6px_rgba(0,0,0,0.1)] border border-slate-100 max-h-[300px] overflow-y-auto hidden custom-scrollbar">
@@ -322,11 +322,52 @@
     // VARIABEL GLOBAL KHS
     // ==========================================
     const SCRIPT_URL_KHS = 'https://script.google.com/macros/s/AKfycbxlS2O6Z0hEzUCYVnIyuZHg-v_bV12pRKF2mG-ujQE1TDEJeSmph5mnCqIX6bAS7rls0Q/exec'; 
+    const KTM_API_URL_KHS = 'https://script.google.com/macros/s/AKfycbw7pgDjQaj0hpuOXYCc1JJ5KWjd8er1_rfm9yK0_WOSv51Jvdqo54mGz0WSqGT5NCh3MA/exec';
+    const KTM_CACHE_KEY_KHS = 'staiis_kelulusan_ktm_v1';
     let khsGlobalData = null;
     let khsAllNames = [];
+    let ktmMahasiswaKHS = [];
+    let selectedKhsStudent = null;
     let currentKhsRecord = null;
     let isLoggingKHS = false;
     let toastKhsTimer = null;
+
+    function normNamaKHS(v) {
+        return String(v || '').toLowerCase().replace(/\s+/g, ' ').trim();
+    }
+    function normNimKHS(v) {
+        return String(v || '').replace(/\s+/g, '').trim();
+    }
+    function normalisasiMahasiswaKHS(item) {
+        return {
+            nama: item.nama || item.namaLengkap || '',
+            namaArab: item.namaArab || '',
+            nim: String(item.nim || '').trim(),
+            programStudi: item.programStudi || item.prodi || ''
+        };
+    }
+    function bacaCacheKtmKHS() {
+        try {
+            const raw = localStorage.getItem(KTM_CACHE_KEY_KHS);
+            if (!raw) return [];
+            const parsed = JSON.parse(raw);
+            return Array.isArray(parsed) ? parsed.map(normalisasiMahasiswaKHS) : [];
+        } catch (e) { return []; }
+    }
+    async function initKtmKHS() {
+        const cached = bacaCacheKtmKHS();
+        if (cached.length) ktmMahasiswaKHS = cached;
+        try {
+            const res = await fetch(KTM_API_URL_KHS + (KTM_API_URL_KHS.includes('?') ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' });
+            if (!res.ok) throw new Error('http ' + res.status);
+            const data = await res.json();
+            const list = Array.isArray(data) ? data : (Array.isArray(data.data) ? data.data : []);
+            if (list.length) {
+                ktmMahasiswaKHS = list.map(normalisasiMahasiswaKHS);
+                try { localStorage.setItem(KTM_CACHE_KEY_KHS, JSON.stringify(list)); } catch (e) {}
+            }
+        } catch (e) {}
+    }
 
     function showToastKhs(msg, isError = false) {
       const el = document.getElementById('toastKhs');
@@ -356,6 +397,7 @@
 
     window.onload = async function() {
       updateJam();
+      initKtmKHS();
       initDataKHS();
     };
 
@@ -392,7 +434,10 @@
     }
 
     function handleEnterKHS(e) {
-        if (e.key === 'Enter') cariKHS();
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            if (selectedKhsStudent) cariKHS();
+        }
     }
 
     function setStatusKHS(msg, type = 'normal') {
@@ -420,42 +465,64 @@
         }
     }
 
-    // Custom Dropdown Suggestion KHS
+    // Custom Dropdown Suggestion KHS dari data KTM
     function handleInputKHS(e) {
-        const val = e.target.value.trim().toLowerCase();
+        const val = normNamaKHS(e.target.value);
+        const rawVal = String(e.target.value || '').trim().toLowerCase();
         const dropdown = document.getElementById('customDropdownKHS');
         dropdown.innerHTML = '';
+        selectedKhsStudent = null;
 
-        if (val.length >= 3) {
-            const filteredNames = khsAllNames.filter(name => name.toLowerCase().includes(val));
-            
-            if (filteredNames.length > 0) {
-                filteredNames.forEach(name => {
-                    const div = document.createElement('div');
-                    div.className = 'px-5 py-3 hover:bg-brand-50 hover:text-brand-700 cursor-pointer transition-colors border-b border-slate-50 last:border-0 font-semibold text-slate-600 text-sm flex items-center gap-3';
-                    
-                    const regex = new RegExp(`(${val})`, "gi");
-                    const highlightedName = name.replace(regex, "<span class='text-brand-600 font-black'>$1</span>");
-                    
-                    div.innerHTML = `<i class="fas fa-user-graduate text-slate-300"></i> <span>${highlightedName}</span>`;
-                    
-                    div.onclick = function() {
-                        document.getElementById('searchKHSInput').value = name;
-                        dropdown.classList.add('hidden');
-                        cariKHS();
-                    };
-                    dropdown.appendChild(div);
-                });
-                dropdown.classList.remove('hidden');
-            } else {
-                const div = document.createElement('div');
-                div.className = 'px-5 py-4 text-slate-400 italic text-sm text-center';
-                div.innerHTML = '<i class="fas fa-search-minus mb-2 block text-2xl opacity-50"></i>Nama tidak ditemukan di database';
-                dropdown.appendChild(div);
-                dropdown.classList.remove('hidden');
-            }
-        } else {
+        if (!rawVal) {
             dropdown.classList.add('hidden');
+            return;
+        }
+        const matches = ktmMahasiswaKHS.filter(item => {
+            return normNamaKHS(item.nama).includes(val) ||
+                normNamaKHS(item.namaArab).includes(val) ||
+                normNimKHS(item.nim).toLowerCase().startsWith(rawVal);
+        }).slice(0, 20);
+
+        if (matches.length > 0) {
+            matches.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'px-5 py-3 hover:bg-brand-50 hover:text-brand-700 cursor-pointer transition-colors border-b border-slate-50 last:border-0 flex items-center justify-between gap-3';
+                const left = document.createElement('div');
+                left.className = 'min-w-0 flex items-center gap-3';
+                const icon = document.createElement('i');
+                icon.className = 'fas fa-user-graduate text-slate-300';
+                const wrap = document.createElement('div');
+                wrap.className = 'min-w-0';
+                const nameEl = document.createElement('div');
+                nameEl.className = 'font-bold text-slate-700 text-sm truncate';
+                nameEl.textContent = item.nama || item.namaArab || '';
+                const metaEl = document.createElement('div');
+                metaEl.className = 'text-[11px] font-semibold text-slate-400 truncate';
+                metaEl.textContent = `${item.nim || '-'} • ${item.programStudi || '-'}`;
+                wrap.appendChild(nameEl);
+                wrap.appendChild(metaEl);
+                left.appendChild(icon);
+                left.appendChild(wrap);
+                const badge = document.createElement('span');
+                badge.className = 'flex-none rounded-lg border border-brand-100 bg-brand-50 px-2 py-1 text-[10px] font-bold text-brand-700';
+                badge.textContent = item.nim || '';
+                div.appendChild(left);
+                div.appendChild(badge);
+                div.onclick = function() {
+                    selectedKhsStudent = item;
+                    document.getElementById('searchKHSInput').value = item.nama || item.namaArab || '';
+                    dropdown.classList.add('hidden');
+                    cariKHS();
+                };
+                dropdown.appendChild(div);
+            });
+            dropdown.classList.remove('hidden');
+        } else {
+            const div = document.createElement('div');
+            div.className = 'px-5 py-4 text-slate-400 italic text-sm text-center';
+            div.textContent = ktmMahasiswaKHS.length ? 'Nama tidak ditemukan di data KTM' : 'Memuat data KTM...';
+            dropdown.appendChild(div);
+            dropdown.classList.remove('hidden');
         }
     }
 
@@ -517,7 +584,14 @@
         document.getElementById('customDropdownKHS').classList.add('hidden');
         currentKhsRecord = null;
 
-        const namaInput = document.getElementById('searchKHSInput').value.trim().toLowerCase();
+        if (!selectedKhsStudent) {
+            setStatusKHS('Pilih nama mahasiswa dari rekomendasi data KTM terlebih dahulu.', 'error');
+            document.getElementById('cetakArea').style.display = 'none';
+            document.getElementById('printBtn').style.display = 'none';
+            return;
+        }
+        const namaInput = normNamaKHS(selectedKhsStudent.nama || '');
+        const targetNimKHS = normNimKHS(selectedKhsStudent.nim || '');
         const jenisCetak = document.getElementById('jenisCetak').value;
 
         if (!namaInput) return;
@@ -555,9 +629,10 @@
 
         // Filter semua baris untuk mencari mahasiswa dengan status GAGAL atau KELUAR
         const rowsGagal = dataGagal.filter(row => {
-            const nama = getSafeVal(row, 'mahasiswa').toLowerCase();
+            const nama = normNamaKHS(getSafeVal(row, 'mahasiswa'));
+            const nimRow = normNimKHS(getSafeVal(row, 'nim'));
             const status = getSafeVal(row, 'status').toUpperCase();
-            return nama === namaInput && (status === 'GAGAL' || status === 'KELUAR');
+            return (nama === namaInput || (targetNimKHS && nimRow === targetNimKHS)) && (status === 'GAGAL' || status === 'KELUAR');
         });
 
         if (rowsGagal.length > 0) {
@@ -647,7 +722,12 @@
         
         const mhsRows = semuaNilai.filter(row => {
             const nmKey = Object.keys(row).find(k => k.toLowerCase().includes('nama mahasiswa'));
-            return nmKey && row[nmKey] && row[nmKey].toString().trim().toLowerCase() === namaInput;
+            const nimKey = Object.keys(row).find(k => k.trim().toLowerCase() === 'nim');
+            const rowName = nmKey && row[nmKey] ? normNamaKHS(row[nmKey]) : '';
+            const rowNim = nimKey && row[nimKey] ? normNimKHS(row[nimKey]) : '';
+            const cocokNama = rowName && rowName === namaInput;
+            const cocokNim = targetNimKHS && rowNim && rowNim === targetNimKHS;
+            return cocokNama || cocokNim;
         });
 
         if (mhsRows.length === 0) {
@@ -666,36 +746,38 @@
             }
         });
 
-        let nimMhs = "-";
+        let nimMhs = targetNimKHS || "-";
 
-        // Cari NIM di seluruh sheet kecuali sheet Rekap
-        for (const sheetName in khsGlobalData) {
-            if (sheetName.toUpperCase().includes('REKAP')) continue;
-            const sheetData = khsGlobalData[sheetName];
-            if (!Array.isArray(sheetData)) continue;
-        
-            for (let i = 0; i < sheetData.length; i++) {
-                const row = sheetData[i];
-                const rowStr = JSON.stringify(row).toLowerCase();
-                
-                if (rowStr.includes(namaInput)) {
-                    for (const key in row) {
-                        if (key.toLowerCase().includes('nim') && row[key]) {
-                            nimMhs = row[key].toString().trim();
-                            break;
-                        }
-                    }
+        // Cari NIM di seluruh sheet kecuali sheet Rekap jika NIM dari KTM belum ada
+        if (nimMhs === "-" || nimMhs === "") {
+            for (const sheetName in khsGlobalData) {
+                if (sheetName.toUpperCase().includes('REKAP')) continue;
+                const sheetData = khsGlobalData[sheetName];
+                if (!Array.isArray(sheetData)) continue;
+            
+                for (let i = 0; i < sheetData.length; i++) {
+                    const row = sheetData[i];
+                    const rowStr = JSON.stringify(row).toLowerCase();
                     
-                    if (nimMhs === "-" || nimMhs === "") {
-                        const match = rowStr.match(/\b\d{8,12}\b/);
-                        if (match) {
-                            nimMhs = match[0];
+                    if (rowStr.includes(namaInput)) {
+                        for (const key in row) {
+                            if (key.toLowerCase().includes('nim') && row[key]) {
+                                nimMhs = row[key].toString().trim();
+                                break;
+                            }
+                        }
+                        
+                        if (nimMhs === "-" || nimMhs === "") {
+                            const match = rowStr.match(/\b\d{8,12}\b/);
+                            if (match) {
+                                nimMhs = match[0];
+                            }
                         }
                     }
+                    if (nimMhs !== "-") break;
                 }
                 if (nimMhs !== "-") break;
             }
-            if (nimMhs !== "-") break;
         }
 
         setStatusKHS(""); 
@@ -727,7 +809,10 @@
         
         const isASH = dataASH.find(row => {
             const nKey = Object.keys(row).find(k => k.toLowerCase().includes('nama mahasiswa'));
-            return nKey && row[nKey] && row[nKey].toString().trim().toLowerCase() === namaInput;
+            const nimKey = Object.keys(row).find(k => k.trim().toLowerCase() === 'nim');
+            const rowName = nKey && row[nKey] ? normNamaKHS(row[nKey]) : '';
+            const rowNim = nimKey && row[nimKey] ? normNimKHS(row[nimKey]) : '';
+            return (rowName && rowName === namaInput) || (targetNimKHS && rowNim && rowNim === targetNimKHS);
         });
         const prodiFinal = isASH ? 'Ahwal Al-Syakhshiyyah (ASH)' : 'Pendidikan Bahasa Arab (PBA)';
         document.getElementById('lblProdi').innerText = prodiFinal;

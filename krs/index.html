@@ -1854,7 +1854,7 @@ body{padding:0 0 48px;}
       elKrsContainer.innerHTML = `
         <div class="nim-row step-2-controls">
           <label for="nimInput" style="font-size:0.83rem; font-weight:600; color:var(--text-muted);">NIM Mahasiswa:</label>
-          <input type="text" id="nimInput" class="nim-input" placeholder="NIM belum terdaftar, ketik manual..." value="${escapeHtml(state.nimValue)}" />
+          <input type="text" id="nimInput" class="nim-input" placeholder="NIM otomatis dari data mahasiswa" value="${escapeHtml(state.nimValue)}" readonly aria-readonly="true" style="cursor:default;background:#f8fafc;" />
         </div>
 
         <div class="krs-sheet">
@@ -1920,15 +1920,6 @@ body{padding:0 0 48px;}
       `;
 
       elActionsBar.style.display = 'flex';
-
-      const nimInput = document.getElementById('nimInput');
-      if (nimInput) {
-        nimInput.addEventListener('input', (e) => {
-          state.nimValue = e.target.value.trim();
-          const disp = document.getElementById('krsNimDisplay');
-          if (disp) disp.textContent = ': ' + (state.nimValue || '-');
-        });
-      }
 
       elKrsContainer.querySelectorAll('.mk-check').forEach(chk => {
         chk.addEventListener('change', (e) => {

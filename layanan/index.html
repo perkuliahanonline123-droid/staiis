@@ -193,6 +193,8 @@
             <!-- BAGIAN 1: FORM PENGAJUAN (Tab 1) -->
             <div id="sectionForm">
                 <form id="suratForm">
+                    <input type="hidden" id="nim" value="">
+                    <input type="hidden" id="prodi" value="">
                     
                     <!-- SECTION 1: IDENTITAS MAHASISWA -->
                     <div class="flex items-center gap-4 mb-6 pb-5 border-b border-gray-100">
@@ -206,31 +208,34 @@
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-                        <div class="relative">
-                            <label class="block text-sm font-semibold text-gray-700 mb-2">Nomor Induk Mahasiswa (NIM) <span class="text-red-500">*</span></label>
-                            <input type="text" id="nim" inputmode="numeric" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-4 focus:ring-primary/10 focus:border-primary outline-none transition-all bg-gray-50 focus:bg-white text-sm pr-12" placeholder="Contoh: 12345678" required autocomplete="off">
-                            
-                            <span id="nimLoading" class="absolute right-4 top-[38px] hidden">
-                                <svg class="animate-spin h-5 w-5 text-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                                </svg>
-                            </span>
-                        </div>
-                        
-                        <div>
-                            <label class="block text-sm font-semibold text-gray-700 mb-2">Email Aktif Mahasiswa <span class="text-red-500">*</span></label>
-                            <input type="email" id="email" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-4 focus:ring-primary/10 focus:border-primary outline-none transition-all bg-gray-50 focus:bg-white text-sm" placeholder="nama@staiis.ac.id" required autocomplete="off">
-                        </div>
-                        
-                        <div class="col-span-1 md:col-span-2">
-                            <label class="block text-sm font-semibold text-gray-700 mb-2">Nama Lengkap Mahasiswa <span class="text-red-500">*</span></label>
-                            <input type="text" id="nama" class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-100 text-gray-600 font-bold outline-none cursor-not-allowed shadow-inner text-sm transition-colors" placeholder="Ketik NIM, maka nama akan terisi otomatis" required readonly autocomplete="off">
-                            
+                        <div class="col-span-1 md:col-span-2 relative">
+                            <label for="nama" class="block text-sm font-semibold text-gray-700 mb-1">Nama Lengkap Mahasiswa <span class="text-red-500">*</span></label>
+                            <p class="mb-2 text-[11px] font-medium text-gray-500">Ketik minimal satu huruf</p>
+                            <div class="relative">
+                                <div class="flex items-center gap-2 rounded-xl border border-gray-300 bg-gray-50 px-4 py-3 transition focus-within:border-primary focus-within:bg-white focus-within:ring-4 focus-within:ring-primary/10">
+                                    <svg class="w-5 h-5 text-gray-400 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                                    <input type="text" id="nama" class="w-full bg-transparent text-sm font-semibold text-gray-700 outline-none" placeholder="Ketik nama Anda..." required autocomplete="off" spellcheck="false">
+                                </div>
+                                <div id="namaSuggestions" class="hidden absolute left-0 right-0 top-full z-50 mt-2 max-h-60 overflow-y-auto rounded-xl border border-gray-200 bg-white py-1 shadow-lg"></div>
+                            </div>
+                            <div id="namaTerpilih" class="mt-3 hidden items-center justify-between gap-3 rounded-xl border border-emerald-100 bg-emerald-50 px-4 py-3">
+                                <div class="min-w-0">
+                                    <div id="namaTerpilihNama" class="truncate text-sm font-extrabold text-emerald-900"></div>
+                                    <div id="namaTerpilihMeta" class="mt-0.5 truncate text-[11px] font-semibold text-emerald-700"></div>
+                                </div>
+                                <span class="flex h-6 w-6 flex-none items-center justify-center rounded-full bg-emerald-600 text-white">
+                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                                </span>
+                            </div>
                             <p class="text-[11px] md:text-xs text-gray-600 mt-2.5 flex items-start gap-1.5 bg-amber-50 p-2.5 rounded-lg border border-amber-200/60 leading-relaxed">
                                 <svg class="w-4 h-4 text-amber-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                                <span><b>Catatan:</b> Nama terisi otomatis dari sistem. Jika penulisan nama salah atau tidak sesuai ijazah, harap segera menghubungi bagian <b>Idaroh</b>.</span>
+                                <span><b>Catatan:</b> Nama, NIM, dan program studi terisi otomatis dari data KTM yang dipilih. Jika data tidak sesuai, harap menghubungi bagian <b>Idaroh</b>.</span>
                             </p>
+                        </div>
+
+                        <div class="col-span-1 md:col-span-2">
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Email Aktif Mahasiswa <span class="text-red-500">*</span></label>
+                            <input type="email" id="email" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-4 focus:ring-primary/10 focus:border-primary outline-none transition-all bg-gray-50 focus:bg-white text-sm" placeholder="nama@staiis.ac.id" required autocomplete="off">
                         </div>
                         
                         <div id="wrapTempatLahir">
@@ -242,16 +247,6 @@
                             <input type="date" id="tanggalLahir" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-4 focus:ring-primary/10 focus:border-primary outline-none transition-all bg-gray-50 focus:bg-white text-sm" required>
                         </div>
                         
-                        <div id="wrapProdi" class="col-span-1 md:col-span-2 lg:col-span-1">
-                            <label class="block text-sm font-semibold text-gray-700 mb-2">Program Studi <span class="text-red-500">*</span></label>
-                            <select id="prodi" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-4 focus:ring-primary/10 focus:border-primary outline-none transition-all bg-gray-50 focus:bg-white text-sm cursor-pointer" required>
-                                <option value="" disabled selected>-- Pilih Program Studi --</option>
-                                <option value="Pendidikan Bahasa Arab">Pendidikan Bahasa Arab (PBA)</option>
-                                <option value="Hukum Keluarga Islam">Hukum Keluarga Islam (HKI)</option>
-                                <option value="Program Tamhidi">Program Tamhidi</option>
-                            </select>
-                        </div>
-
                         <div id="wrapper_sanah" style="display: none;">
                             <label class="block text-sm font-semibold text-gray-700 mb-2">Sanah (Tingkatan Tahun) <span class="text-red-500">*</span></label>
                             <select id="sanah" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-4 focus:ring-primary/10 focus:border-primary outline-none transition-all bg-gray-50 focus:bg-white text-sm cursor-pointer">
@@ -327,8 +322,8 @@
                     <div id="fieldMunaqosah" class="bg-teal-50 border border-teal-200 border-dashed rounded-xl p-6 mb-8 grid grid-cols-1 md:grid-cols-2 gap-5" style="display: none;">
                         <div class="col-span-1 md:col-span-2"><h4 class="text-sm font-bold text-teal-700 border-b border-teal-200 pb-2">بيانات قرار لجنة المناقشة — Keputusan Sidang Munaqosah</h4></div>
                         <div class="col-span-1 md:col-span-2">
-                            <label class="block text-sm font-semibold text-gray-700 mb-2" for="munaqosahNamaArab">اسم الطالب (Nama Mahasiswa - Bahasa Arab) <span class="text-xs font-normal text-gray-500">— otomatis dari NIM</span></label>
-                            <input type="text" id="munaqosahNamaArab" dir="rtl" lang="ar" readonly class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-100 text-gray-700 text-base outline-none cursor-not-allowed" placeholder="Terisi otomatis dari NIM">
+                            <label class="block text-sm font-semibold text-gray-700 mb-2" for="munaqosahNamaArab">اسم الطالب (Nama Mahasiswa - Bahasa Arab) <span class="text-xs font-normal text-gray-500">— otomatis dari nama</span></label>
+                            <input type="text" id="munaqosahNamaArab" dir="rtl" lang="ar" readonly class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-100 text-gray-700 text-base outline-none cursor-not-allowed" placeholder="Terisi otomatis dari nama">
                         </div>
                         <div>
                             <label class="block text-sm font-semibold text-gray-700 mb-2" for="munaqosahTakhossus">التخصص (Takhossus) <span class="text-red-500">*</span></label>
@@ -873,6 +868,8 @@
     <script>
         const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzowQaUWWhMgiLoQl6VTAjJERKos1YKzjk_VCU4ih2H69G_YAfktf5P-KWJrvymmkXeQQ/exec';
         const API_URL = WEB_APP_URL;
+        const KTM_API_URL = 'https://script.google.com/macros/s/AKfycbw7pgDjQaj0hpuOXYCc1JJ5KWjd8er1_rfm9yK0_WOSv51Jvdqo54mGz0WSqGT5NCh3MA/exec';
+        const KTM_CACHE_KEY = 'staiis_kelulusan_ktm_v1';
 
         let globalData = [];
         let currentTab = 'baru';
@@ -939,7 +936,7 @@
         function aktifkanAutoFormat() {
             const properCaseIds = [
                 'editNama', 'editTempatLahir', 'editNamaKegiatan', 'editLokasiKegiatan', 'editAlamatTujuan',
-                'nama', 'tempatLahir', 'namaKegiatan', 'lokasiKegiatan', 'detailAlamat'
+                'tempatLahir', 'namaKegiatan', 'lokasiKegiatan', 'detailAlamat'
             ];
 
             const upperCaseIds = [
@@ -1031,56 +1028,154 @@
             const fileBebas = document.getElementById('fileBebas');
             const fileIjazah = document.getElementById('fileIjazah');
 
-            // Auto-fill nama mahasiswa berbasis cache lokal
+            // Autocomplete nama mahasiswa dari data KTM (NIM & Prodi terisi otomatis)
             const inputNim = document.getElementById('nim');
             const inputNama = document.getElementById('nama');
-            const nimLoading = document.getElementById('nimLoading');
-            let dbMahasiswaLokal = null;
+            const namaSuggestions = document.getElementById('namaSuggestions');
+            const namaTerpilih = document.getElementById('namaTerpilih');
+            const namaTerpilihNama = document.getElementById('namaTerpilihNama');
+            const namaTerpilihMeta = document.getElementById('namaTerpilihMeta');
+            let daftarMahasiswaKTM = [];
+            let selectedMahasiswa = null;
 
-            if (inputNim && inputNama) {
-                fetch(`${WEB_APP_URL}?action=getAllMahasiswaDB`)
-                    .then(res => res.json())
-                    .then(hasil => {
-                        if (hasil.status === 'success') {
-                            dbMahasiswaLokal = hasil.data;
-                            if (inputNim.value.trim() !== "") {
-                                inputNim.dispatchEvent(new Event('input'));
-                            }
-                        }
-                    })
-                    .catch(err => console.error("Gagal sinkronisasi background", err));
+            function normalNamaKTM(v) {
+                return String(v || '').toLowerCase().replace(/\s+/g, ' ').trim();
+            }
+            function normalNimKTM(v) {
+                return String(v || '').replace(/\s+/g, '').trim();
+            }
+            function prodiDariKTM(v) {
+                const t = String(v || '').toLowerCase();
+                if (t.includes('tamhidi')) return 'Program Tamhidi';
+                if (t.includes('hki') || t.includes('keluarga') || t.includes('ahwal') || t.includes('syakhshiyyah')) return 'Hukum Keluarga Islam';
+                if (t.includes('pba') || t.includes('bahasa arab') || t.includes('arab')) return 'Pendidikan Bahasa Arab';
+                return String(v || '').trim();
+            }
+            function bacaCacheKTM() {
+                try {
+                    const raw = localStorage.getItem(KTM_CACHE_KEY);
+                    if (!raw) return [];
+                    const parsed = JSON.parse(raw);
+                    return Array.isArray(parsed) ? parsed : [];
+                } catch (e) { return []; }
+            }
+            async function muatDataKTM() {
+                const cached = bacaCacheKTM();
+                if (cached.length) daftarMahasiswaKTM = cached;
+                try {
+                    const res = await fetch(KTM_API_URL + '?t=' + Date.now(), { cache: 'no-store' });
+                    if (!res.ok) throw new Error('http ' + res.status);
+                    const data = await res.json();
+                    const list = Array.isArray(data) ? data : (Array.isArray(data.data) ? data.data : []);
+                    if (list.length) {
+                        daftarMahasiswaKTM = list;
+                        try { localStorage.setItem(KTM_CACHE_KEY, JSON.stringify(list)); } catch (e) {}
+                    }
+                } catch (e) {}
+            }
+            muatDataKTM();
 
-                inputNim.addEventListener('input', function() {
-                    const nimVal = this.value.trim();
-                    const inputNamaArab = document.getElementById('munaqosahNamaArab');
+            function hideNamaSuggestions() {
+                if (!namaSuggestions) return;
+                namaSuggestions.classList.add('hidden');
+                namaSuggestions.innerHTML = '';
+            }
+            function clearSelectedMahasiswa(keepInput) {
+                selectedMahasiswa = null;
+                if (inputNim) inputNim.value = '';
+                if (inputProdi) inputProdi.value = '';
+                if (namaTerpilih) {
+                    namaTerpilih.classList.add('hidden');
+                    namaTerpilih.classList.remove('flex');
+                }
+                const inputNamaArab = document.getElementById('munaqosahNamaArab');
+                if (inputNamaArab) inputNamaArab.value = '';
+                if (!keepInput && inputNama) inputNama.value = '';
+            }
+            function renderNamaSuggestions(query) {
+                if (!namaSuggestions || !inputNama) return;
+                const q = normalNamaKTM(query);
+                if (!q) {
+                    hideNamaSuggestions();
+                    return;
+                }
+                const rawQ = String(query || '').trim().toLowerCase();
+                const matches = daftarMahasiswaKTM.filter(function (item) {
+                    return normalNamaKTM(item.nama).includes(q) ||
+                        normalNamaKTM(item.namaArab).includes(q) ||
+                        normalNimKTM(item.nim).toLowerCase().startsWith(rawQ);
+                }).slice(0, 20);
+                namaSuggestions.innerHTML = '';
+                if (!matches.length) {
+                    const empty = document.createElement('div');
+                    empty.className = 'px-4 py-3 text-center text-xs font-semibold text-gray-400';
+                    empty.textContent = daftarMahasiswaKTM.length ? 'Nama tidak ditemukan. Coba ketik huruf lain.' : 'Memuat data KTM...';
+                    namaSuggestions.appendChild(empty);
+                    namaSuggestions.classList.remove('hidden');
+                    return;
+                }
+                matches.forEach(function (item) {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'flex w-full items-center justify-between gap-3 border-b border-gray-100 px-4 py-2.5 text-left transition hover:bg-emerald-50 last:border-0';
+                    const left = document.createElement('span');
+                    left.className = 'min-w-0';
+                    const nameEl = document.createElement('span');
+                    nameEl.className = 'block truncate text-sm font-extrabold text-gray-800';
+                    nameEl.textContent = item.nama || item.namaArab || '';
+                    const metaEl = document.createElement('span');
+                    metaEl.className = 'mt-0.5 block truncate text-[11px] font-semibold text-gray-400';
+                    metaEl.textContent = `${item.nim || '-'} • ${item.programStudi || '-'}`;
+                    left.appendChild(nameEl);
+                    left.appendChild(metaEl);
+                    btn.appendChild(left);
+                    const nimBadge = document.createElement('span');
+                    nimBadge.className = 'flex-none rounded-lg border border-emerald-100 bg-emerald-50 px-2 py-1 text-[10px] font-bold text-emerald-700';
+                    nimBadge.textContent = item.nim || '';
+                    btn.appendChild(nimBadge);
+                    btn.addEventListener('mousedown', function (ev) { ev.preventDefault(); });
+                    btn.addEventListener('click', function () { pilihMahasiswaKTM(item); });
+                    namaSuggestions.appendChild(btn);
+                });
+                namaSuggestions.classList.remove('hidden');
+            }
+            function pilihMahasiswaKTM(item) {
+                if (!item) return;
+                selectedMahasiswa = item;
+                inputNama.value = item.nama || item.namaArab || '';
+                inputNim.value = item.nim || '';
+                inputProdi.value = prodiDariKTM(item.programStudi || item.prodi || '');
+                const inputNamaArab = document.getElementById('munaqosahNamaArab');
+                if (inputNamaArab) inputNamaArab.value = item.namaArab || '';
+                hideNamaSuggestions();
+                if (namaTerpilih) {
+                    namaTerpilih.classList.remove('hidden');
+                    namaTerpilih.classList.add('flex');
+                }
+                if (namaTerpilihNama) namaTerpilihNama.textContent = item.nama || item.namaArab || '';
+                if (namaTerpilihMeta) namaTerpilihMeta.textContent = `${item.nim || '-'} • ${item.programStudi || '-'}`;
+                if (typeof tanganiPerubahanProdi === 'function') tanganiPerubahanProdi();
+            }
 
-                    if (!nimVal) {
-                        inputNama.value = "";
-                        inputNama.classList.remove('text-rose-600');
-                        if (inputNamaArab) inputNamaArab.value = "";
-                        if (nimLoading) nimLoading.classList.add('hidden');
+            if (inputNama) {
+                inputNama.addEventListener('input', function () {
+                    if (selectedMahasiswa) clearSelectedMahasiswa(true);
+                    renderNamaSuggestions(inputNama.value);
+                });
+                inputNama.addEventListener('focus', function () {
+                    if (selectedMahasiswa) {
+                        inputNama.select();
                         return;
                     }
-
-                    if (dbMahasiswaLokal === null) {
-                        inputNama.value = "Menyiapkan database...";
-                        if (nimLoading) nimLoading.classList.remove('hidden');
-                        return;
-                    }
-
-                    if (nimLoading) nimLoading.classList.add('hidden');
-
-                    const infoMhs = dbMahasiswaLokal[nimVal];
-                    if (infoMhs) {
-                        const namaLatin = (infoMhs && typeof infoMhs === 'object') ? (infoMhs.nama || '') : String(infoMhs || '');
-                        const namaArab = (infoMhs && typeof infoMhs === 'object') ? (infoMhs.namaArab || '') : '';
-                        inputNama.value = namaLatin;
-                        inputNama.classList.remove('text-rose-600');
-                        if (inputNamaArab) inputNamaArab.value = namaArab;
-                    } else {
-                        inputNama.value = "NIM tidak terdaftar.";
-                        inputNama.classList.add('text-rose-600');
-                        if (inputNamaArab) inputNamaArab.value = "";
+                    if (inputNama.value.trim()) renderNamaSuggestions(inputNama.value);
+                });
+                inputNama.addEventListener('blur', function () {
+                    setTimeout(hideNamaSuggestions, 140);
+                });
+                inputNama.addEventListener('keydown', function (ev) {
+                    if (ev.key === 'Escape') {
+                        hideNamaSuggestions();
+                        inputNama.blur();
                     }
                 });
             }
@@ -1298,7 +1393,6 @@
                     if (wrapProdi) wrapProdi.style.display = isMunaqosahDipilih ? 'none' : '';
                     if (elTempatLahir) elTempatLahir.required = !isMunaqosahDipilih;
                     if (elTanggalLahir) elTanggalLahir.required = !isMunaqosahDipilih;
-                    if (inputProdi) inputProdi.required = !isMunaqosahDipilih;
                     if (isMunaqosahDipilih) {
                         if (wrapperSanah) wrapperSanah.style.display = 'none';
                         if (inputSanah) inputSanah.required = false;
@@ -1329,6 +1423,12 @@
             if (form) {
                 form.addEventListener('submit', async function(e) {
                     e.preventDefault();
+
+                    if (!selectedMahasiswa) {
+                        alert('Nama mahasiswa harus dipilih dari rekomendasi data KTM. Ketik minimal satu huruf lalu pilih nama Anda.');
+                        if (inputNama) inputNama.focus();
+                        return;
+                    }
 
                     btnSubmit.disabled = true;
                     btnText.innerText = 'Mengirim... (Proses Upload)';
@@ -1423,6 +1523,7 @@
                             showToast("Permohonan berhasil dikirim! Mengalihkan ke Cek Status...");
 
                             form.reset();
+                            clearSelectedMahasiswa(false);
                             if (typeof tanganiPerubahanProdi === 'function') tanganiPerubahanProdi();
 
                             if (sectionForm && sectionStatus) {
@@ -1464,6 +1565,8 @@
             if (btnReset) {
                 btnReset.addEventListener('click', function() {
                     if (form) form.reset();
+                    clearSelectedMahasiswa(false);
+                    hideNamaSuggestions();
 
                     setTimeout(() => {
                         if (inputProdi) tanganiPerubahanProdi();

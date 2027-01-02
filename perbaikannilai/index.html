@@ -734,10 +734,21 @@
 
         const API_URL = 'https://script.google.com/macros/s/AKfycbxzu7qxk1R_0GFkj8YOo0l8Ri8j5fg2kpbMQLw8Ps2OABit6lixPizZZrbcQrdu6L6hkA/exec'; 
         
+        const KTM_API_URL_PERBAIKAN = 'https://script.google.com/macros/s/AKfycbw7pgDjQaj0hpuOXYCc1JJ5KWjd8er1_rfm9yK0_WOSv51Jvdqo54mGz0WSqGT5NCh3MA/exec';
+        const KTM_CACHE_KEY_PERBAIKAN = 'staiis_kelulusan_ktm_v1';
         let dataMahasiswa = [];
         let masterFailedCourses = [];
         let currentStudentCourses = []; 
         let currentMhs = null;
+
+        function normalisasiMhsKTM(item) {
+            return {
+                nama: item.nama || item.namaLengkap || '',
+                nim: item.nim || '',
+                prodi: item.programStudi || item.prodi || '',
+                namaArab: item.namaArab || ''
+            };
+        }
         
         const setTodayDate = () => {
             const today = new Date();
@@ -759,22 +770,29 @@
             setTodayDate(); 
 
             try {
-                const [resFailed, resNIM] = await Promise.all([
+                const [resFailed, resKTM] = await Promise.all([
                     fetch(`${API_URL}?action=getFailedCourses`),
-                    fetch(`${API_URL}?action=getNIMs`)
+                    fetch(KTM_API_URL_PERBAIKAN + '?t=' + Date.now(), { cache: 'no-store' })
                 ]);
 
-                if(!resFailed.ok || !resNIM.ok) throw new Error("Gagal API");
+                if(!resFailed.ok || !resKTM.ok) throw new Error("Gagal API");
 
                 const dataFailed = await resFailed.json();
-                const dataNIM = await resNIM.json();
+                const dataKTM = await resKTM.json();
 
                 if (dataFailed.status === 'success') {
                     masterFailedCourses = dataFailed.data;
                 }
 
-                if (dataNIM.status === 'success') {
-                    dataMahasiswa = dataNIM.data;
+                const listKTM = Array.isArray(dataKTM) ? dataKTM : (Array.isArray(dataKTM.data) ? dataKTM.data : []);
+                if (listKTM.length) {
+                    dataMahasiswa = listKTM.map(normalisasiMhsKTM);
+                    try { localStorage.setItem(KTM_CACHE_KEY_PERBAIKAN, JSON.stringify(listKTM)); } catch (e) {}
+                } else {
+                    try {
+                        const cached = JSON.parse(localStorage.getItem(KTM_CACHE_KEY_PERBAIKAN) || '[]');
+                        if (Array.isArray(cached)) dataMahasiswa = cached.map(normalisasiMhsKTM);
+                    } catch (e) {}
                 }
 
                 resetCourseContainer();
@@ -852,7 +870,7 @@
             this.parentElement.style.borderColor = '#f1f5f9';
             resetCourseContainer();
 
-            if (inputVal.length >= 2) { // Tampilkan saran jika minimal 2 karakter
+            if (inputVal.length >= 1) { // Tampilkan saran jika minimal 1 karakter
                 // Filter berdasarkan Nama atau NIM
                 const matches = dataMahasiswa.filter(m => 
                     m.nama.toLowerCase().includes(inputVal) || 
