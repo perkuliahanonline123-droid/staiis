@@ -436,11 +436,11 @@
         <span class="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-brand-700/80">
           <i class="fa-solid fa-shield-halved"></i> Panel Admin
         </span>
-        <h3 class="mt-1.5 text-lg font-extrabold tracking-tight text-slate-800">Persetujuan Syarat Ijazah</h3>
+        <h3 class="mt-1.5 text-lg font-extrabold tracking-tight text-slate-800">Panel Admin</h3>
       </div>
 
       <div id="adminSyaratLoginBox" class="mt-4">
-        <p class="text-xs font-medium leading-relaxed text-slate-500">Masukkan sandi admin untuk melihat pengajuan syarat ijazah mahasiswa.</p>
+        <p class="text-xs font-medium leading-relaxed text-slate-500">Masukkan sandi admin untuk mengelola syarat ijazah, artikel jurnal, dan usulan buku.</p>
         <div class="mt-3 flex flex-col gap-2 sm:flex-row">
           <input id="adminSyaratPin" type="password" autocomplete="off" placeholder="Sandi admin" class="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-slate-700 outline-none transition focus:border-brand-400 focus:bg-white focus:ring-4 focus:ring-brand-100/70" />
           <button type="button" id="adminSyaratLoginBtn" class="shrink-0 rounded-xl bg-brand-700 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-brand-800">Buka</button>
@@ -470,6 +470,12 @@
           <div class="text-sm font-extrabold text-slate-800">Artikel Menunggu Persetujuan</div>
           <p id="adminSyaratInfo" class="mt-1 text-xs font-bold text-slate-500"></p>
           <div id="adminSyaratList" class="mt-2.5 space-y-2.5"></div>
+        </div>
+
+        <div class="mt-4">
+          <div class="text-sm font-extrabold text-slate-800">Usulan Buku Menunggu Persetujuan</div>
+          <p id="adminBukuInfo" class="mt-1 text-xs font-bold text-slate-500"></p>
+          <div id="adminBukuList" class="mt-2.5 space-y-2.5"></div>
         </div>
       </div>
     </div>
@@ -560,7 +566,7 @@
 
   <footer class="w-full px-4 py-5 text-center text-[11px] font-semibold text-slate-500" data-staiis-admin-footer="1">
     <div class="flex flex-wrap items-center justify-center gap-2">
-      <span>&copy; <span id="tahunIni"></span> STAI Imam Syafi'i Cianjur</span>
+      <button type="button" id="footerAdminTrigger" title="Buka Panel Admin" class="cursor-pointer rounded px-1 font-semibold transition hover:text-brand-700 hover:underline">© <span id="tahunIni"></span> STAI Imam Syafi'i Cianjur</button>
       <span class="text-slate-300">•</span>
       <span>Unggah Artikel &amp; Perpustakaan</span>
       <span class="text-slate-300">•</span>
@@ -568,10 +574,6 @@
         <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
         <span id="staiisVisitorCount">…</span> pengunjung
       </span>
-    </div>
-    <div class="mt-2 flex flex-wrap items-center justify-center gap-2 text-[10px]">
-      <button type="button" id="adminSyaratBtn" class="rounded-full border border-slate-200 bg-white px-3 py-1 font-bold text-slate-500 transition hover:border-brand-200 hover:text-brand-700">Admin Syarat Ijazah</button>
-      <button type="button" class="admin-open rounded-full border border-slate-200 bg-white px-3 py-1 font-bold text-slate-500 transition hover:border-brand-200 hover:text-brand-700">Admin Sumbangan Buku</button>
     </div>
   </footer>
 
@@ -958,7 +960,7 @@
     const syaratProgress = document.getElementById('syaratProgress');
     const syaratProgressText = document.getElementById('syaratProgressText');
     const syaratList = document.getElementById('syaratList');
-    const adminSyaratBtn = document.getElementById('adminSyaratBtn');
+    const footerAdminTrigger = document.getElementById('footerAdminTrigger');
     const modalAdminSyarat = document.getElementById('modalAdminSyarat');
     const adminSyaratClose = document.getElementById('adminSyaratClose');
     const adminSyaratLoginBox = document.getElementById('adminSyaratLoginBox');
@@ -974,6 +976,8 @@
     const adminSyaratSelectedNama = document.getElementById('adminSyaratSelectedNama');
     const adminSyaratSelectedMeta = document.getElementById('adminSyaratSelectedMeta');
     const adminSyaratManageList = document.getElementById('adminSyaratManageList');
+    const adminBukuInfo = document.getElementById('adminBukuInfo');
+    const adminBukuList = document.getElementById('adminBukuList');
 
     let syaratSelected = null;
     let syaratStatusMap = {};
@@ -1255,6 +1259,91 @@
       });
     }
 
+    function renderAdminBukuList(rows) {
+      adminBukuList.innerHTML = '';
+      if (!Array.isArray(rows) || !rows.length) {
+        adminBukuInfo.textContent = 'Tidak ada usulan buku yang menunggu.';
+        const empty = document.createElement('p');
+        empty.className = 'rounded-xl border border-dashed border-slate-200 bg-slate-50 p-4 text-center text-xs font-semibold text-slate-400';
+        empty.textContent = 'Semua usulan buku sudah diproses.';
+        adminBukuList.appendChild(empty);
+        return;
+      }
+      adminBukuInfo.textContent = `Menunggu persetujuan: ${rows.length} usulan buku`;
+      rows.forEach((it) => {
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl border border-slate-200 bg-slate-50/60 p-3.5';
+
+        const nm = document.createElement('div');
+        nm.className = 'text-sm font-extrabold text-slate-800';
+        nm.textContent = `${it.nama || '-'} • ${it.prodi || '-'}`;
+        const meta = document.createElement('div');
+        meta.className = 'mt-0.5 text-[11px] font-semibold text-slate-400';
+        meta.textContent = it.waktu || '';
+        const judul = document.createElement('p');
+        judul.className = 'mt-2 text-xs font-bold leading-relaxed text-slate-700';
+        judul.textContent = it.judul || '';
+        const penulis = document.createElement('p');
+        penulis.className = 'mt-0.5 text-[11px] font-medium text-slate-500';
+        penulis.textContent = it.penulis ? 'Penulis: ' + it.penulis : '';
+
+        const actions = document.createElement('div');
+        actions.className = 'mt-3 flex items-center gap-2';
+        const btnOk = document.createElement('button');
+        btnOk.type = 'button';
+        btnOk.className = 'flex-1 rounded-xl bg-emerald-600 px-3 py-2 text-xs font-extrabold text-white transition hover:bg-emerald-700 disabled:opacity-60';
+        btnOk.textContent = 'Setujui';
+        btnOk.addEventListener('click', () => putuskanBuku(it.row, 'Disetujui', btnOk));
+        const btnNo = document.createElement('button');
+        btnNo.type = 'button';
+        btnNo.className = 'flex-1 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-extrabold text-rose-600 transition hover:bg-rose-100 disabled:opacity-60';
+        btnNo.textContent = 'Tolak';
+        btnNo.addEventListener('click', () => putuskanBuku(it.row, 'Ditolak', btnNo));
+        actions.appendChild(btnOk);
+        actions.appendChild(btnNo);
+
+        card.appendChild(nm);
+        card.appendChild(meta);
+        card.appendChild(judul);
+        if (it.penulis) card.appendChild(penulis);
+        card.appendChild(actions);
+        adminBukuList.appendChild(card);
+      });
+    }
+
+    async function muatAdminBuku() {
+      try {
+        const res = await callKelulusanApi({ action: 'adminlist', pin: pinAdminSyarat });
+        if (!res || res.status !== 'success') {
+          adminBukuInfo.textContent = (res && (res.message || res.pesan)) || 'Gagal memuat usulan buku.';
+          return;
+        }
+        renderAdminBukuList(res.data || []);
+      } catch (err) {
+        adminBukuInfo.textContent = 'Gagal memuat usulan buku.';
+      }
+    }
+
+    async function putuskanBuku(row, keputusan, btn) {
+      if (!pinAdminSyarat) return;
+      btn.disabled = true;
+      try {
+        const res = await callKelulusanApi({ action: 'putuskan', pin: pinAdminSyarat, row: row, keputusan: keputusan });
+        if (!res || res.status !== 'success') {
+          alert((res && (res.message || res.pesan)) || 'Gagal memproses usulan buku.');
+          btn.disabled = false;
+          return;
+        }
+        await muatAdminBuku();
+        if (typeof window.muatBuku === 'function') {
+          try { window.muatBuku(); } catch (e) {}
+        }
+      } catch (err) {
+        alert('Gagal memproses usulan buku. Periksa koneksi Anda.');
+        btn.disabled = false;
+      }
+    }
+
     async function muatAdminSyarat() {
       adminSyaratLoginMsg.textContent = '';
       try {
@@ -1273,6 +1362,7 @@
         } else {
           renderAdminSyaratManageList();
         }
+        await muatAdminBuku();
       } catch (err) {
         adminSyaratLoginMsg.textContent = 'Gagal memuat data. Periksa koneksi Anda.';
       }
@@ -1486,7 +1576,7 @@
       setTimeout(hideAdminSyaratSuggestions, 130);
     });
 
-    adminSyaratBtn.addEventListener('click', openAdminSyaratModal);
+    footerAdminTrigger.addEventListener('click', openAdminSyaratModal);
     adminSyaratClose.addEventListener('click', closeAdminSyaratModal);
     modalAdminSyarat.addEventListener('click', (e) => {
       if (e.target === modalAdminSyarat) closeAdminSyaratModal();
@@ -1553,14 +1643,9 @@
       try {
         const params = new URLSearchParams(location.search);
         const adminParam = params.get('admin');
-        if (adminParam === 'buku') {
-          setMainView('buku', false);
-          setTimeout(() => {
-            const btn = document.querySelector('.admin-open');
-            if (btn) btn.click();
-          }, 120);
-        } else if (adminParam === 'syarat') {
-          setMainView('syarat', false);
+        if (adminParam) {
+          if (adminParam === 'buku') setMainView('buku', false);
+          else if (adminParam === 'syarat') setMainView('syarat', false);
           setTimeout(() => openAdminSyaratModal(), 120);
         }
       } catch (e) {}
