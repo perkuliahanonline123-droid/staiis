@@ -10,7 +10,7 @@
   <link rel="icon" href="https://i.ibb.co.com/fGv3qQ11/logo-staiis.webp" type="image/webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>
@@ -18,19 +18,20 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif']
+            sans: ['Outfit', 'sans-serif'],
+            serif: ['Playfair Display', 'serif']
           },
           colors: {
             brand: {
-              950: '#0b4630',
-              900: '#064e3b',
-              800: '#065f46',
-              700: '#0b6b4f',
-              600: '#14724e',
-              500: '#1b8a60',
-              400: '#34a97b',
-              100: '#d1fae5',
-              50: '#ecfdf5'
+              950: '#450a0a',
+              900: '#7f1d1d',
+              800: '#991b1b',
+              700: '#b91c1c',
+              600: '#dc2626',
+              500: '#ef4444',
+              400: '#f87171',
+              100: '#fee2e2',
+              50: '#fef2f2'
             },
             gold: { 400: '#e8c766', 500: '#d4af37', 100: '#f7df8b' }
           }
@@ -40,49 +41,69 @@
   </script>
   <style>
     body {
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      background-color: #f5f7f7;
-      color: #111f18;
+      font-family: 'Outfit', system-ui, sans-serif;
+      background-color: #f6f7f8;
+      color: #1e293b;
     }
-    .glass-card { background: rgba(255, 255, 255, 0.98); }
+    .glass-card { background: #ffffff; }
     .kel-header {
-      background-color: #0b5345;
+      position: relative;
+      width: 100%;
+      padding: 116px 0 104px;
+      overflow: hidden;
+      background-color: #4c0b0b;
       background-image:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.07' stroke-width='1.1'%3E%3Cpath d='M60 2c11 20 11 40 0 58-11-18-11-38 0-58z'/%3E%3Cpath d='M118 60c-20 11-40 11-58 0 18-11 38-11 58 0z'/%3E%3Cpath d='M60 118c-11-20-11-40 0-58 11 18 11 38 0 58z'/%3E%3Cpath d='M2 60c20-11 40-11 58 0-18 11-38 11-58 0z'/%3E%3Ccircle cx='60' cy='60' r='9'/%3E%3Ccircle cx='0' cy='0' r='22'/%3E%3Ccircle cx='120' cy='120' r='22'/%3E%3C/g%3E%3C/svg%3E"),
-        radial-gradient(circle at 80% 0%, rgba(255,255,255,.08), transparent 35%),
-        linear-gradient(135deg, #073b31 0%, #0a5143 52%, #0e6654 100%);
-      background-size: 120px 120px, 100% 100%, 100% 100%;
+        radial-gradient(circle at 22% 18%, rgba(255,255,255,.085) 0 1.5px, transparent 2px),
+        radial-gradient(circle at 78% 58%, rgba(255,255,255,.06) 0 1.5px, transparent 2px),
+        radial-gradient(1200px 500px at 88% -10%, rgba(220,38,38,.28), transparent 62%),
+        linear-gradient(135deg, #3b0808 0%, #5f1010 45%, #841818 100%);
+      background-size: 38px 38px, 58px 58px, 100% 100%, 100% 100%;
       color: #ffffff;
     }
+    .kel-header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: .35;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.10' stroke-width='1'%3E%3Cpath d='M60 6l16 16-16 16-16-16z'/%3E%3Cpath d='M60 26l16 16-16 16-16-16z'/%3E%3Cpath d='M32 34l12 12-12 12-12-12z'/%3E%3Cpath d='M88 34l12 12-12 12-12-12z'/%3E%3Ccircle cx='60' cy='60' r='34'/%3E%3Cpath d='M4 4h18v18H4zM98 98h18v18H98z'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 170px 170px;
+    }
     .kel-nav {
+      position: fixed;
+      top: 16px;
+      left: 0;
+      right: 0;
+      z-index: 70;
+      width: min(1020px, calc(100% - 28px));
+      margin: 0 auto;
       display: flex;
       align-items: center;
-      gap: 10px;
-      background: rgba(255, 255, 255, 0.97);
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(255,255,255,.7);
       border-radius: 999px;
       padding: 9px 12px 9px 14px;
-      box-shadow: 0 18px 42px -18px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 12px 34px rgba(40,10,10,.22);
+      transition: top .25s ease, border-radius .25s ease, background .25s ease, box-shadow .25s ease;
     }
     .kel-brand {
       display: flex;
       align-items: center;
-      gap: 10px;
-      flex: none;
+      gap: 12px;
+      flex: 1 1 auto;
+      min-width: 0;
       text-decoration: none;
       color: inherit;
-      padding-right: 4px;
     }
     .kel-menu {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      justify-content: center;
-      gap: 2px;
-      flex: 1 1 auto;
-      min-width: 0;
-      overflow-x: auto;
-      scrollbar-width: none;
+      gap: 9px;
+      margin-top: 18px;
     }
-    .kel-menu::-webkit-scrollbar { display: none; }
     .kel-menu button { white-space: nowrap; cursor: pointer; }
     .kel-portal {
       flex: none;
@@ -91,31 +112,54 @@
       gap: 6px;
       border-radius: 999px;
       padding: 8px 11px;
-      color: #0b5446;
+      color: #7f1d1d;
       font-size: 12px;
       font-weight: 800;
       text-decoration: none;
       transition: background .2s ease;
     }
-    .kel-portal:hover { background: #ecfdf5; }
-    .kel-hero { padding: 34px 4px 54px; }
-    .kel-hero-title { margin: 0; font-size: 2.35rem; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
-    .kel-hero-desc { margin: 9px 0 0; max-width: 560px; font-size: 0.9rem; line-height: 1.6; font-weight: 500; color: rgba(236, 253, 245, 0.86); }
+    .kel-portal:hover { background: #fef2f2; }
+    .kel-hero { position: relative; z-index: 2; }
+    .kel-hero-title { margin: 0; font-size: clamp(1.85rem, 5vw, 2.7rem); line-height: 1.08; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
+    .kel-hero-desc { margin: 8px 0 0; max-width: 620px; font-size: 0.85rem; line-height: 1.6; font-weight: 500; color: rgba(255, 255, 255, 0.82); }
     #viewBuku > section:first-of-type { display: none !important; }
-    .kel-footer {
-      background-color: #0a4a3e;
-      background-image: linear-gradient(135deg, #073b31 0%, #0b5345 55%, #0e6654 100%);
-      color: #ecfdf5;
-      border-top: 3px solid #d4af37;
+    .kel-main {
+      position: relative;
+      z-index: 20;
+      width: 100%;
+      max-width: 1040px;
+      margin: -62px auto 0;
+      padding: 0 12px 48px;
+      flex: 1;
     }
-    .kel-footer a:hover { color: #ffffff; }
+    .kel-shell {
+      width: 100%;
+      background: #ffffff;
+      border-radius: 24px;
+      border: 1px solid rgba(226,232,240,.75);
+      box-shadow: 0 24px 55px -28px rgba(60,10,10,.32), 0 8px 22px -16px rgba(15,23,42,.14);
+      padding: 18px 16px 22px;
+    }
+    #viewBuku > section { max-width: 100% !important; padding-left: 0 !important; padding-right: 0 !important; }
+    @media (min-width: 768px) {
+      .kel-main { padding: 0 24px 56px; margin-top: -72px; }
+      .kel-shell { padding: 24px 26px 28px; }
+    }
     @media (max-width: 640px) {
-      .kel-nav { border-radius: 22px; flex-wrap: wrap; justify-content: space-between; padding: 8px 10px; }
-      .kel-menu { order: 3; flex: 1 1 100%; justify-content: flex-start; padding-top: 2px; }
-      .kel-hero { padding: 22px 2px 40px; }
-      .kel-hero-title { font-size: 1.85rem; }
-      .kel-hero-desc { font-size: 0.82rem; }
+      .kel-header { padding: 96px 0 92px; }
+      .kel-main { margin-top: -52px; padding: 0 10px 40px; }
+      .kel-shell { border-radius: 20px; padding: 16px 12px 20px; }
+      .kel-nav { border-radius: 22px; }
     }
+    .kel-footer {
+      background: transparent;
+      color: #94a3b8;
+      border-top: 0;
+      margin-top: auto;
+      position: relative;
+      z-index: 10;
+    }
+    .kel-footer a:hover, .kel-footer button:hover { color: #64748b; }
     input::placeholder, textarea::placeholder { color: #94a69c; }
     input[type="file"]::file-selector-button { display: none; }
     .field-card {
@@ -129,8 +173,10 @@
     @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
     .fade-up { animation: fadeUp 0.35s ease-out both; }
     @media print {
-      .kel-header, footer, .no-print { display: none !important; }
+      .kel-header, .kel-nav, footer, .no-print { display: none !important; }
       body { background: #fff !important; }
+      .kel-main { margin: 0 auto !important; max-width: 100% !important; }
+      .kel-shell { box-shadow: none !important; border: 0 !important; }
     }
   </style>
   <style id="sumbangan-buku-style">
@@ -174,37 +220,35 @@
 <body class="min-h-screen antialiased flex flex-col">
 
   <header class="kel-header no-print">
-    <div class="mx-auto max-w-5xl px-4 pt-5 sm:px-6">
-      <nav class="kel-nav" aria-label="Navigasi layanan kelulusan">
-        <a href="/" class="kel-brand">
-          <span class="flex h-9 w-9 flex-none items-center justify-center overflow-hidden rounded-full bg-white shadow-sm ring-1 ring-slate-200">
-            <img src="https://i.ibb.co.com/fGv3qQ11/logo-staiis.webp" alt="Logo STAI Imam Syafi'i Cianjur" class="h-full w-full object-cover" />
-          </span>
-          <span class="leading-none">
-            <span class="block text-[1.05rem] font-extrabold tracking-tight text-brand-700">STAIIS</span>
-            <span class="mt-0.5 block text-[9px] font-bold uppercase tracking-[0.16em] text-slate-400">Kelulusan</span>
-          </span>
-        </a>
-        <div class="kel-menu" role="tablist" aria-label="Menu layanan">
-          <button type="button" id="mainTabSyarat" role="tab" aria-selected="true" class="rounded-full bg-emerald-50 px-4 py-2 text-sm font-extrabold text-brand-700 transition">Syarat Ijazah</button>
-          <button type="button" id="mainTabSkripsi" role="tab" class="rounded-full px-4 py-2 text-sm font-bold text-slate-600 transition hover:bg-slate-100 hover:text-brand-700">Unggah Skripsi</button>
-          <button type="button" id="mainTabKelulusan" role="tab" aria-selected="false" class="rounded-full px-4 py-2 text-sm font-bold text-slate-600 transition hover:bg-slate-100 hover:text-brand-700">Unggah Artikel</button>
-          <button type="button" id="mainTabBuku" role="tab" class="rounded-full px-4 py-2 text-sm font-bold text-slate-600 transition hover:bg-slate-100 hover:text-brand-700">Sumbangan Buku</button>
-        </div>
-        <a href="/" class="kel-portal" title="Kembali ke Portal Akademik">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
-          <span class="hidden sm:inline">Portal</span>
-        </a>
-      </nav>
-      <div class="kel-hero">
-        <h1 id="heroTitle" class="kel-hero-title">Syarat Ijazah</h1>
-        <p id="heroSubtitle" class="kel-hero-desc">Pilih nama mahasiswa dari data KTM untuk melihat syarat ijazah yang sudah diverifikasi admin. Data ini hanya dapat dilihat.</p>
+    <nav class="kel-nav" aria-label="Identitas halaman">
+      <a href="/" class="kel-brand">
+        <span class="flex h-11 w-11 flex-none items-center justify-center overflow-hidden rounded-full bg-white shadow-md">
+          <img src="https://i.ibb.co.com/fGv3qQ11/logo-staiis.webp" alt="Logo STAI Imam Syafi'i Cianjur" class="h-full w-full object-cover" />
+        </span>
+        <span class="min-w-0">
+          <span class="block truncate text-[1.02rem] font-extrabold uppercase leading-tight tracking-[0.25px] text-[#3b0a0a]">KELULUSAN</span>
+          <span class="mt-0.5 block truncate text-[0.67rem] font-bold uppercase tracking-[1.1px] text-[#991b1b]">STAI IMAM SYAFI'I CIANJUR</span>
+        </span>
+      </a>
+      <a href="/" class="kel-portal" title="Kembali ke Portal Akademik">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+        <span class="hidden sm:inline">Portal</span>
+      </a>
+    </nav>
+    <div class="kel-hero mx-auto w-full max-w-[820px] px-4 sm:px-5">
+      <h1 id="heroTitle" class="kel-hero-title">Syarat Ijazah</h1>
+      <p id="heroSubtitle" class="kel-hero-desc">Pilih nama mahasiswa dari data KTM untuk melihat syarat ijazah yang sudah diverifikasi admin. Data ini hanya dapat dilihat.</p>
+      <div class="kel-menu" role="tablist" aria-label="Menu layanan">
+        <button type="button" id="mainTabSyarat" role="tab" aria-selected="true" class="rounded-full border border-white/15 bg-white/95 px-4 py-2 text-sm font-extrabold text-[#5f1010] shadow-sm transition">Syarat Ijazah</button>
+        <button type="button" id="mainTabSkripsi" role="tab" class="rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-bold text-white transition hover:bg-white/20">Unggah Skripsi</button>
+        <button type="button" id="mainTabKelulusan" role="tab" aria-selected="false" class="rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-bold text-white transition hover:bg-white/20">Unggah Artikel</button>
+        <button type="button" id="mainTabBuku" role="tab" class="rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-bold text-white transition hover:bg-white/20">Sumbangan Buku</button>
       </div>
     </div>
   </header>
 
-  <main class="flex-1 w-full px-4 py-7 sm:px-6 lg:px-8">
-    <div class="mx-auto max-w-5xl space-y-6">
+  <main class="kel-main flex-1 w-full">
+    <div class="kel-shell space-y-6">
 
       <div id="viewKelulusan" class="hidden mx-auto max-w-3xl space-y-6">
 
@@ -748,25 +792,18 @@
         </div>
     </div>
 
-  <footer class="kel-footer w-full" data-staiis-admin-footer="1">
-    <div class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-3 px-4 py-6 text-center sm:flex-row sm:px-6 sm:text-left">
-      <div class="flex items-center gap-3">
-        <span class="flex h-9 w-9 flex-none items-center justify-center overflow-hidden rounded-full bg-white shadow-sm">
-          <img src="https://i.ibb.co.com/fGv3qQ11/logo-staiis.webp" alt="Logo STAI Imam Syafi'i Cianjur" class="h-full w-full object-cover" />
-        </span>
-        <div>
-          <button type="button" id="footerAdminTrigger" title="Buka Panel Admin" class="block cursor-pointer text-left text-[13px] font-extrabold text-white transition hover:underline">© <span id="tahunIni"></span> STAI Imam Syafi'i Cianjur</button>
-          <span class="mt-0.5 block text-[10px] font-bold uppercase tracking-[0.14em] text-emerald-100/70">Kelulusan &amp; Perpustakaan</span>
-        </div>
-      </div>
-      <div class="flex flex-wrap items-center justify-center gap-2.5 text-[11px] font-semibold text-emerald-50/80 sm:justify-end">
-        <a href="/" class="transition">Portal Akademik</a>
-        <span class="text-emerald-200/40">•</span>
-        <span id="staiisVisitor" aria-label="Jumlah pengunjung" class="inline-flex items-center gap-1.5 opacity-90">
-          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
-          <span id="staiisVisitorCount">…</span> pengunjung
-        </span>
-      </div>
+  <footer class="kel-footer w-full px-4 py-6 text-center text-[11px] font-semibold tracking-wide" data-staiis-admin-footer="1">
+    <div class="flex flex-wrap items-center justify-center gap-2.5">
+      <button type="button" id="footerAdminTrigger" title="Buka Panel Admin" class="cursor-pointer transition hover:underline">© <span id="tahunIni"></span> STAI Imam Syafi'i Cianjur</button>
+      <span class="text-slate-300">•</span>
+      <span>Kelulusan &amp; Perpustakaan</span>
+      <span class="text-slate-300">•</span>
+      <a href="/" class="transition">Portal Akademik</a>
+      <span class="text-slate-300">•</span>
+      <span id="staiisVisitor" aria-label="Jumlah pengunjung" class="inline-flex items-center gap-1.5 opacity-90">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span id="staiisVisitorCount">…</span> pengunjung
+      </span>
     </div>
   </footer>
 
@@ -2299,10 +2336,10 @@
       ];
       tabDefs.forEach((t) => {
         if (t.key === active) {
-          t.el.className = 'rounded-full bg-emerald-50 px-4 py-2 text-sm font-extrabold text-brand-700 transition';
+          t.el.className = 'rounded-full border border-white/15 bg-white/95 px-4 py-2 text-sm font-extrabold text-[#5f1010] shadow-sm transition';
           t.el.setAttribute('aria-selected', 'true');
         } else {
-          t.el.className = 'rounded-full px-4 py-2 text-sm font-bold text-slate-600 transition hover:bg-slate-100 hover:text-brand-700';
+          t.el.className = 'rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-bold text-white transition hover:bg-white/20';
           t.el.setAttribute('aria-selected', 'false');
         }
       });
