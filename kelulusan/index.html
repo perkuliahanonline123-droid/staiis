@@ -180,6 +180,12 @@
           </div>
         </div>
 
+        <!-- NIM -->
+        <div class="field-card">
+          <label for="nimInput" class="block text-sm font-extrabold text-brand-950">NIM <span class="text-rose-500">*</span></label>
+          <input id="nimInput" type="text" readonly placeholder="Terisi otomatis dari nama" class="mt-2.5 w-full border-b-2 border-slate-200 bg-transparent pb-2 text-sm font-bold text-brand-800 outline-none" />
+        </div>
+
         <!-- Nomor WA -->
         <div class="field-card">
           <label for="waInput" class="block text-sm font-extrabold text-brand-950">Nomor WA <span class="text-rose-500">*</span></label>
@@ -750,6 +756,7 @@
     const form = document.getElementById('kelulusanForm');
     const formAlert = document.getElementById('formAlert');
     const namaInput = document.getElementById('namaInput');
+    const nimInput = document.getElementById('nimInput');
     const namaSuggestions = document.getElementById('namaSuggestions');
     const namaTerpilih = document.getElementById('namaTerpilih');
     const terpilihNama = document.getElementById('terpilihNama');
@@ -852,6 +859,7 @@
       selectedStudent = null;
       namaTerpilih.classList.add('hidden');
       namaTerpilih.classList.remove('flex');
+      if (nimInput) nimInput.value = '';
       if (!keepInput) namaInput.value = '';
       namaRequestId++;
     }
@@ -914,6 +922,7 @@
       if (!item) return;
       selectedStudent = item;
       namaInput.value = item.nama || item.namaArab || '';
+      if (nimInput) nimInput.value = item.nim || '';
       hideSuggestions();
       namaTerpilih.classList.remove('hidden');
       namaTerpilih.classList.add('flex');
