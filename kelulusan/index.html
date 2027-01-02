@@ -447,9 +447,9 @@
         <!-- Berkas Artikel -->
         <div class="field-card">
           <label for="berkasInput" class="block text-sm font-extrabold text-brand-950">Berkas Artikel <span class="text-rose-500">*</span></label>
-          <p class="mt-1 text-[11px] font-medium text-slate-400">Upload 1 file dokumen yang didukung: PDF, DOC, DOCX, RTF, ODT, TXT. Maks 10 MB.</p>
+          <p class="mt-1 text-[11px] font-medium text-slate-400">Upload 1 file dokumen yang didukung: DOC, DOCX. Maks 10 MB.</p>
           <div class="mt-3 flex flex-wrap items-center gap-2.5">
-            <input id="berkasInput" type="file" accept=".pdf,.doc,.docx,.rtf,.odt,.txt,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/rtf,application/vnd.oasis.opendocument.text,text/plain" class="sr-only" />
+            <input id="berkasInput" type="file" accept=".doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" class="sr-only" />
             <label for="berkasInput" class="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-brand-200 bg-brand-50 px-4 py-2.5 text-xs font-extrabold text-brand-700 transition hover:bg-brand-100">
               <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
               Tambahkan file
@@ -946,7 +946,7 @@
     const API_URL = 'https://script.google.com/macros/s/AKfycbzN6Dvuh6H1wvouEi5nIms86LqKmJefocOyQZ7lvnyyDJaioDbEtQyXl-XKNMb12Umx/exec';
     const KTM_API_URL = 'https://script.google.com/macros/s/AKfycbw7pgDjQaj0hpuOXYCc1JJ5KWjd8er1_rfm9yK0_WOSv51Jvdqo54mGz0WSqGT5NCh3MA/exec';
     const MAX_BYTES = 10 * 1024 * 1024;
-    const ALLOWED_EXT = ['pdf', 'doc', 'docx', 'rtf', 'odt', 'txt'];
+    const ALLOWED_EXT = ['doc', 'docx'];
     const KTM_CACHE_KEY = 'staiis_kelulusan_ktm_v1';
 
     const form = document.getElementById('kelulusanForm');
@@ -1171,7 +1171,7 @@
       }
       if (ALLOWED_EXT.indexOf(fileExt(file.name)) === -1) {
         resetFile();
-        showAlert('error', 'Format berkas tidak didukung. Gunakan PDF, DOC, DOCX, RTF, ODT, atau TXT.');
+        showAlert('error', 'Format berkas tidak didukung. Gunakan DOC atau DOCX.');
         return;
       }
       if (file.size > MAX_BYTES) {
