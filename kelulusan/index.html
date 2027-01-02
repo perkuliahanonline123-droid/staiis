@@ -433,15 +433,6 @@
           <p class="mt-2 text-[11px] font-medium text-slate-400">Nomor WhatsApp aktif yang dapat dihubungi.</p>
         </div>
 
-        <!-- Status -->
-        <div class="field-card">
-          <label for="statusInput" class="block text-sm font-extrabold text-brand-950">Status <span class="text-rose-500">*</span></label>
-          <select id="statusInput" class="mt-2.5 w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm font-semibold text-slate-800 outline-none transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-500/20 sm:max-w-xs">
-            <option value="">Pilih</option>
-            <option value="Draft">Draft</option>
-            <option value="Terpublikasi">Terpublikasi</option>
-          </select>
-        </div>
 
 
         <!-- Berkas Artikel -->
@@ -976,7 +967,6 @@
     const terpilihNama = document.getElementById('terpilihNama');
     const terpilihMeta = document.getElementById('terpilihMeta');
     const waInput = document.getElementById('waInput');
-    const statusInput = document.getElementById('statusInput');
     const berkasInput = document.getElementById('berkasInput');
     const hapusBerkasBtn = document.getElementById('hapusBerkasBtn');
     const berkasMeta = document.getElementById('berkasMeta');
@@ -1225,7 +1215,6 @@
       clearSelection(false);
       hideSuggestions();
       waInput.value = '';
-      statusInput.value = '';
       resetFile();
       hideAlert();
       kirimBtn.disabled = false;
@@ -1249,12 +1238,6 @@
         waInput.focus();
         return;
       }
-      const status = statusInput.value.trim();
-      if (!status) {
-        showAlert('error', 'Silakan pilih status terlebih dahulu.');
-        statusInput.focus();
-        return;
-      }
       if (!selectedFile) {
         showAlert('error', 'Berkas artikel wajib diunggah.');
         return;
@@ -1272,7 +1255,6 @@
           nama: selectedStudent.nama || '',
           programStudi: selectedStudent.programStudi || '',
           wa: wa,
-          status: status,
           berkas: {
             namaFile: selectedFile.name,
             mimeType: selectedFile.type || 'application/octet-stream',
